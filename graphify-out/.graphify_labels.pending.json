@@ -1,12 +1,12 @@
 {
   "0": "NvidiaV4.tsx",
   "1": "sys",
-  "2": "NvidiaDemo.tsx",
+  "2": "kit.tsx",
   "3": "package.json",
-  "4": "S1",
+  "4": "NvidiaDemo.tsx",
   "5": "Main.tsx",
   "6": "compilerOptions",
-  "7": "stills.mjs",
+  "7": "RomanianBox.tsx",
   "8": "MASTER PROMPT — \"Stick-in-3D\" video factory (9:16, locked)",
   "9": "Ponytail",
   "10": "ACTION LIBRARY (what exists; extend and log new entries)",
@@ -25,5 +25,9 @@
   "23": "bootstrap_remotion.sh",
   "24": "env_report.sh",
   "25": "forensics.sh",
-  "26": "voice/README.md"
+  "26": "voice/README.md",
+  "27": "ENV-REPORT.md",
+  "28": "CLAUDE.md",
+  "29": "romanian-box/_ledger.md",
+  "30": "stills.mjs"
 }
