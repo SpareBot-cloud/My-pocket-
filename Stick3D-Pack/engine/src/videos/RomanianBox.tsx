@@ -16,6 +16,11 @@ import { Cam, Key, FaceGroup, hand, Curtain, SpotCone, Building, StreetLamp, Str
 import { Bill, CashBrick, MoneyBox } from "../style/money";
 import { Scene } from "./NvidiaV4";
 import { Captions } from "../Main";
+import WORDS from "../../public/words.json";
+import AI from "./romanianbox-ai-starts.json";
+// Scenes were timed on the AI-voice word starts (AI); warp the real voiceover's time onto them word by word.
+const NS = (WORDS as { start: number }[]).map((w) => w.start), OS = AI as number[];
+const warp = (tn: number) => { if (tn <= NS[0]) return tn; let i = 0; while (i < NS.length - 2 && tn >= NS[i + 1]) i++; const k = (tn - NS[i]) / Math.max(1e-3, NS[i + 1] - NS[i]); return i >= NS.length - 2 && tn >= NS[NS.length - 1] ? OS[OS.length - 1] + tn - NS[NS.length - 1] : OS[i] + k * (OS[i + 1] - OS[i]); };
 
 const WALK = 3.4;
 type Ctx = { t: number; f: number };
@@ -366,7 +371,7 @@ const S9 = ({ t, f }: Ctx) => {
   </>);
 };
 
-const CUTS = [0, 5.70, 7.64, 14.40, 22.08, 27.91, 30.18, 34.09, 35.62, 40.69, 46.3];
+const CUTS = [0, ...[19, 24, 45, 68, 90, 99, 111, 115, 133].map((i) => NS[i]), 1382 / 30];
 const TINT = ["rgba(0,160,140,.05)", "rgba(40,60,200,.06)", "rgba(255,150,60,.12)", "rgba(120,190,255,.04)", "rgba(140,40,200,.08)", "rgba(30,40,140,.10)", "rgba(255,170,100,.05)", "rgba(255,120,120,.06)", "rgba(0,120,255,.06)", "rgba(180,20,40,.05)"];
 export const RomanianBox: React.FC = () => {
   const f = useCurrentFrame(), t = f / 30;
@@ -377,7 +382,7 @@ export const RomanianBox: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Audio src={staticFile("mix.wav")} />
-      {S.map((Sc, i) => <Scene key={i} first={i === 0} start={CUTS[i]} end={CUTS[i + 1]} bg={bg[i]} trans={tr[i]}>{(c) => <Sc {...c} />}</Scene>)}
+      {S.map((Sc, i) => <Scene key={i} first={i === 0} start={CUTS[i]} end={CUTS[i + 1]} bg={bg[i]} trans={tr[i]}>{(c) => <Sc t={warp(c.t)} f={c.f} />}</Scene>)}
       <Grade t={t} shaft={false} tint={TINT[si]} />
       <Captions />
     </AbsoluteFill>

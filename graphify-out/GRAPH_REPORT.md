@@ -1,17 +1,17 @@
 # Graph Report - My-pocket-  (2026-12-06)
 
 ## Corpus Check
-- 62 files · ~41,146 words
+- 67 files · ~43,029 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
 ## Summary
-- 385 nodes · 1261 edges · 30 communities (12 shown, 18 thin omitted)
+- 389 nodes · 1267 edges · 31 communities (13 shown, 18 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `29848551`
+- Built from commit: `5dec44e2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -45,6 +45,7 @@
 - ENV-REPORT.md
 - CLAUDE.md
 - romanian-box/_ledger.md
+- stills.mjs
 
 ## God Nodes (most connected - your core abstractions)
 1. `Box()` - 53 edges
@@ -73,39 +74,39 @@
 ## Import Cycles
 - None detected.
 
-## Communities (30 total, 18 thin omitted)
+## Communities (31 total, 18 thin omitted)
 
 ### Community 0 - "NvidiaV4.tsx"
-Cohesion: 0.09
-Nodes (70): Arrow3D(), Barrier(), Bench(), Bin(), Building(), Cam(), camAt(), v() (+62 more)
+Cohesion: 0.10
+Nodes (72): Arrow3D(), Barrier(), Bench(), Bin(), Building(), Cam(), camAt(), v() (+64 more)
 
 ### Community 1 - "sys"
 Cohesion: 0.08
 Nodes (5): note(), save(), t(), circle_logo(), square_crop()
 
 ### Community 2 - "kit.tsx"
-Cohesion: 0.12
-Nodes (19): react, @react-three/fiber, three, mix3(), Room(), V3, Arms, drawPuppet() (+11 more)
+Cohesion: 0.10
+Nodes (20): @react-three/fiber, @react-three/fiber@^8.17.10, Calendar(), mix3(), Room(), Stairs(), V3, Arms (+12 more)
 
 ### Community 3 - "package.json"
-Cohesion: 0.06
-Nodes (37): @fontsource/inter, lucide-react, react-dom, @remotion/cli, @remotion/layout-utils, @remotion/media-utils, @remotion/paths, @remotion/three (+29 more)
+Cohesion: 0.08
+Nodes (36): @fontsource/inter, lucide-react, react, react-dom, remotion, @remotion/cli, @remotion/layout-utils, @remotion/media-utils (+28 more)
 
 ### Community 4 - "NvidiaDemo.tsx"
-Cohesion: 0.15
-Nodes (57): analyst, Captions(), ceo, crowdLooks, Ctx, CUTS, G, groups (+49 more)
+Cohesion: 0.14
+Nodes (58): analyst, Captions(), ceo, ceoPos(), crowdLooks, Ctx, CUTS, G (+50 more)
 
 ### Community 5 - "Main.tsx"
 Cohesion: 0.12
-Nodes (25): ceoPos(), Inner(), stairPos(), Ctx, FPS, G, groups, hero (+17 more)
+Nodes (21): Inner(), Ctx, FPS, G, groups, hero, Inner(), LEAD (+13 more)
 
 ### Community 6 - "compilerOptions"
 Cohesion: 0.15
 Nodes (12): compilerOptions, allowJs, esModuleInterop, jsx, module, moduleResolution, noEmit, resolveJsonModule (+4 more)
 
 ### Community 7 - "RomanianBox.tsx"
-Cohesion: 0.09
-Nodes (28): remotion, Captions(), Root(), Key, Grade(), CashBrick(), NvidiaV4(), Scene() (+20 more)
+Cohesion: 0.08
+Nodes (28): Captions(), Key, Mug(), Grade(), NvidiaV4(), Scene(), buyer, Ctx (+20 more)
 
 ### Community 8 - "MASTER PROMPT — "Stick-in-3D" video factory (9:16, locked)"
 Cohesion: 0.20
@@ -123,23 +124,27 @@ Nodes (7): toWorld(), yawTo(), ACTION LIBRARY (what exists; extend and log new e
 Cohesion: 0.33
 Nodes (5): Chromium, GPU, Network (HTTP status; 000 = blocked/unreachable), Python libs, Tools
 
+### Community 30 - "stills.mjs"
+Cohesion: 0.20
+Nodes (4): cands, found, [eng, id, out, scale, list], gl
+
 ## Knowledge Gaps
 - **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `kit.tsx` to `NvidiaV4.tsx`, `package.json`, `NvidiaDemo.tsx`, `Main.tsx`, `RomanianBox.tsx`?**
+- **Why does `react` connect `package.json` to `NvidiaV4.tsx`, `kit.tsx`, `NvidiaDemo.tsx`, `Main.tsx`, `RomanianBox.tsx`?**
   _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **Should `NvidiaV4.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.09311424100156494 - nodes in this community are weakly interconnected._
-- **Why does `remotion` connect `RomanianBox.tsx` to `NvidiaV4.tsx`, `kit.tsx`, `package.json`, `NvidiaDemo.tsx`, `Main.tsx`?**
+  _Cohesion score 0.09945945945945946 - nodes in this community are weakly interconnected._
+- **Why does `remotion` connect `package.json` to `NvidiaV4.tsx`, `kit.tsx`, `NvidiaDemo.tsx`, `Main.tsx`, `RomanianBox.tsx`?**
   _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **Should `sys` be split into smaller, more focused modules?**
   _Cohesion score 0.07922705314009662 - nodes in this community are weakly interconnected._
+- **Why does `@remotion/cli` connect `package.json` to `stills.mjs`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Should `kit.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.12307692307692308 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10461538461538461 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.05813953488372093 - nodes in this community are weakly interconnected._
-- **Should `Main.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.1164021164021164 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07692307692307693 - nodes in this community are weakly interconnected._

@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/script.json": {
-    "mtime": 1796543223.6589847,
-    "seen": 1796544137.6431596,
+    "mtime": 1796544700.1885238,
+    "seen": 1796546419.50953,
     "ast_hash": "04b1bd64331c10a984a67408e6f1ea2e",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/words.json": {
-    "mtime": 1796543223.6586509,
-    "seen": 1796544137.6431608,
-    "ast_hash": "4497ec0adad851889f416607af6cc029",
+    "mtime": 1796544700.1881502,
+    "seen": 1796546419.5095322,
+    "ast_hash": "cc14582d2010278169e01fb3ad6f31e9",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/remotion.config.ts": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/Root.tsx": {
-    "mtime": 1796543594.6454268,
-    "seen": 1796544137.643166,
-    "ast_hash": "750a5b699bc0d4387a120f583e4fd4e0",
+    "mtime": 1796544715.1691349,
+    "seen": 1796546419.5095384,
+    "ast_hash": "b75f4700e7577c2fec0bb40f4be1e2eb",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/examples/NvidiaDemo.tsx": {
@@ -372,9 +372,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/RomanianBox.tsx": {
-    "mtime": 1796543762.4275534,
-    "seen": 1796544137.6431758,
-    "ast_hash": "04e2503f605f6f44791a9d9ea1433256",
+    "mtime": 1796544715.1684828,
+    "seen": 1796546419.5095506,
+    "ast_hash": "526eed2b11848a6b39b560d0805ff960",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -414,15 +414,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/mix.wav": {
-    "mtime": 1796543604.6441228,
-    "seen": 1796544137.6432135,
-    "ast_hash": "98bdb4873c1110275cd09478dcae3c10",
+    "mtime": 1796544715.5121624,
+    "seen": 1796546419.509601,
+    "ast_hash": "dcccd56ea79a4c3af3eb94a7e5e0d127",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/voice.wav": {
-    "mtime": 1796543223.6590674,
-    "seen": 1796544137.6432147,
-    "ast_hash": "05e859153dd4d82dcfc9b5418dbc7f4f",
+    "mtime": 1796544700.1908567,
+    "seen": 1796546419.5096023,
+    "ast_hash": "b2d0d66fdfe498646011dd330a903319",
     "semantic_hash": ""
   },
   "Stick3D-Pack/sfx/chime.wav": {
@@ -549,6 +549,60 @@
     "mtime": 1796543135.418153,
     "seen": 1796544137.6432364,
     "ast_hash": "88cbb1b24e06aa2f15822e0cb075110a",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/romanian-box/user-voice/out/cuts.json": {
+    "mtime": 1796544699.2238958,
+    "seen": 1796546419.5095203,
+    "ast_hash": "f89095a943f0ab500011330947dacb05",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/romanian-box/user-voice/sfx-events.json": {
+    "mtime": 1796544715.1764395,
+    "seen": 1796546419.5095222,
+    "ast_hash": "0488e7c44d7643b954cd1d399128f768",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/romanian-box/user-voice/spoken.json": {
+    "mtime": 1796544698.0619795,
+    "seen": 1796546419.5095234,
+    "ast_hash": "275b868d6d60a864835d875093c2b12a",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/romanian-box/user-voice/words.json": {
+    "mtime": 1796544700.1430235,
+    "seen": 1796546419.5095253,
+    "ast_hash": "cc14582d2010278169e01fb3ad6f31e9",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/src/videos/romanianbox-ai-starts.json": {
+    "mtime": 1796544698.0506551,
+    "seen": 1796546419.5095515,
+    "ast_hash": "45d4c0e53f54fecd15bf6552349ce92e",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/romanian-box/user-voice/script.txt": {
+    "mtime": 1796544698.1048849,
+    "seen": 1796546419.5095809,
+    "ast_hash": "16711773d86a02dada3e07f34331fd0d",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/romanian-box/user-voice/out/voiceover-trimmed.mp3": {
+    "mtime": 1796544699.1681619,
+    "seen": 1796546419.5095978,
+    "ast_hash": "ce68342ade5f54be8eb39663c5c5f283",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/romanian-box/user-voice/out/voiceover-trimmed.wav": {
+    "mtime": 1796544698.7121618,
+    "seen": 1796546419.509599,
+    "ast_hash": "b2d0d66fdfe498646011dd330a903319",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/99-exports/romanian-box-short.mp4": {
+    "mtime": 1796546418.5922234,
+    "seen": 1796546419.5096,
+    "ast_hash": "5eba2a5ee230243f9cc0279285fc40d1",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/package-lock.json": {
