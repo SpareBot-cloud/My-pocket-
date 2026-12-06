@@ -4,7 +4,7 @@
   "2": "kit.tsx",
   "3": "package.json",
   "4": "NvidiaDemo.tsx",
-  "5": "Main.tsx",
+  "5": "lerp",
   "6": "compilerOptions",
   "7": "RomanianBox.tsx",
   "8": "MASTER PROMPT — \"Stick-in-3D\" video factory (9:16, locked)",
@@ -28,6 +28,5 @@
   "26": "voice/README.md",
   "27": "ENV-REPORT.md",
   "28": "CLAUDE.md",
-  "29": "romanian-box/_ledger.md",
-  "30": "stills.mjs"
+  "29": "romanian-box/_ledger.md"
 }

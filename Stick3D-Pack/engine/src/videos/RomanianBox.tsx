@@ -366,14 +366,14 @@ const S9 = ({ t, f }: Ctx) => {
     {[-1.8, 1.8].map((x) => <group key={x} position={[x, 0, 1.4]}><Cyl p={[0, 0.6, 0]} rt={0.06} h={1.2} color="#e0ad3a" line={2} /><Ball p={[0, 1.25, 0]} r={0.1} color="#e0ad3a" /></group>)}
     <Box p={[0, 1.1, 1.4]} s={[3.6, 0.07, 0.07]} color="#a0202e" line={1} />
     <Plant p={[-5.6, 0, -4]} s={1.3} /><Bench p={[-4, 0, -2.8]} />
-    <Person p={[2.4, 0, 1.0]} h={3.2} look={buyer} f={f} pose={{ mood: t < 44.4 ? "deadpan" : "worry", lookX: -1, arms: "shrug", armK: sad, hunch: sad * 0.8, tilt: sad * -0.05 }} />
+    <Person p={[1.9, 0, 1.1]} h={3.2} look={buyer} f={f} pose={{ mood: t < 44.4 ? "deadpan" : "worry", lookX: -1, arms: "shrug", armK: sad, hunch: sad * 0.8, tilt: sad * -0.05 }} />
     <Dust t={t} area={[5, 5, 3]} />
   </>);
 };
 
 const CUTS = [0, ...[19, 24, 45, 68, 90, 99, 111, 115, 133].map((i) => NS[i]), 1382 / 30];
 const TINT = ["rgba(0,160,140,.05)", "rgba(40,60,200,.06)", "rgba(255,150,60,.12)", "rgba(120,190,255,.04)", "rgba(140,40,200,.08)", "rgba(30,40,140,.10)", "rgba(255,170,100,.05)", "rgba(255,120,120,.06)", "rgba(0,120,255,.06)", "rgba(180,20,40,.05)"];
-export const RomanianBox: React.FC = () => {
+export const RomanianBox: React.FC<{ noCaps?: boolean }> = ({ noCaps }) => {
   const f = useCurrentFrame(), t = f / 30;
   const si = Math.max(0, CUTS.findIndex((c, i) => t >= c && t < CUTS[i + 1]));
   const S = [S1, S2, S3, S4, S5, S6, S7, S8a, S8b, S9];
@@ -384,7 +384,7 @@ export const RomanianBox: React.FC = () => {
       <Audio src={staticFile("mix.wav")} />
       {S.map((Sc, i) => <Scene key={i} first={i === 0} start={CUTS[i]} end={CUTS[i + 1]} bg={bg[i]} trans={tr[i]}>{(c) => <Sc t={warp(c.t)} f={c.f} />}</Scene>)}
       <Grade t={t} shaft={false} tint={TINT[si]} />
-      <Captions />
+      {noCaps ? null : <Captions />}
     </AbsoluteFill>
   );
 };
