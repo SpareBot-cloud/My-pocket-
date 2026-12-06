@@ -1,0 +1,12 @@
+# Anti-template ledger (read before designing; update after every video)
+video | scene | composition grammar | signature mechanic | entrances/transitions | environment/background | camera path | subject treatment
+romanian-box | S1 0-5.70 | low angle through brass teller cage | two bills raised to hanging lamp, checked, presented with green glow | first | bank lobby, teal + gold, vault door | low tilt-up -> rise -> push-in | teller on raised platform behind counter
+romanian-box | S2 5.70-7.64 | reverse angle over counter | trembling hands, sweat, nervous grin | zoom | navy lobby, queue + pillars | slow push-in + FOV kick on "shaking" | buyer centred, extras behind
+romanian-box | S3 7.64-14.40 | clock close-up -> medium room | clock spins backward (flashback), paper slides between rollers, roller glint | ghost (sepia tint) | hotel room, orange wood, dusk window | tilt down from clock, push to box, pull back | Lustig behind table, buyer watching
+romanian-box | S4 14.40-22.08 | side-on sidewalk tableau | shrug, two bills held up, street clock races, snail on bench, taxi decelerates in | whip | daytime street, blue sky, bank facade | lateral track -> bench close-up -> reveal taxi | Lustig flips to point at taxi
+romanian-box | S5 22.08-27.91 | giant-object scale (tiny buyer) | cash towers grow, hinged APPROVED sign bounces down | zoom | purple curtain stage, gold spot | worm's-eye -> pan to bank -> eye close-up | buyer tiny, gulp, shock
+romanian-box | S6 27.91-30.18 | wide night street | cash brick thrown on parabola + caught; box lifted from bench, carried | ghost | night street, stars, moon, lamps | follow-cam truck right | walk phase = distance
+romanian-box | S7 30.18-34.09 | table medium -> window | feed sheet, clock races, sun rises night->dawn, blank sheet out, jump-back | zoom | kitchen, teal brick, tile floor | push to window, return | shock + hands to head
+romanian-box | S8a 34.09-35.62 | one-point perspective road | taxi recedes to horizon with dust puffs, dropped bill | whip | dawn road, pink/orange | static low push | no character
+romanian-box | S8b 35.62-40.69 | blueprint x-ray cutaway | false floor drawer with two glowing bills, Lustig closes it, grin | flash | blueprint blue grid | wide -> into box -> pull back | Lustig at side
+romanian-box | S9 40.69-46.27 | museum pedestal | rollers spin empty, sheet printed TRUST rises | ghost | red museum, frames, velvet rope | close -> high pull-back | buyer shrug + hunch
