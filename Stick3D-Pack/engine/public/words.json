@@ -1,237 +1,747 @@
 [
  {
-  "word": "Nvidia",
+  "word": "The",
   "start": 0.0,
-  "end": 0.54
+  "end": 0.15
  },
  {
-  "word": "just",
-  "start": 0.54,
-  "end": 0.83
+  "word": "teller",
+  "start": 0.15,
+  "end": 0.46
  },
  {
-  "word": "lost",
-  "start": 0.83,
-  "end": 1.16
+  "word": "held",
+  "start": 0.46,
+  "end": 0.74
  },
  {
-  "word": "1.7",
-  "start": 1.16,
-  "end": 2.26
+  "word": "both",
+  "start": 0.74,
+  "end": 1.01
  },
  {
-  "word": "trillion",
-  "start": 2.26,
-  "end": 3.02
+  "word": "hundred-dollar",
+  "start": 1.01,
+  "end": 1.68
  },
  {
-  "word": "in",
-  "start": 3.37,
-  "end": 3.43
+  "word": "bills",
+  "start": 1.68,
+  "end": 2.08
  },
  {
-  "word": "six",
-  "start": 3.43,
-  "end": 3.95
+  "word": "up",
+  "start": 2.08,
+  "end": 2.18
  },
  {
-  "word": "weeks",
-  "start": 3.95,
+  "word": "to",
+  "start": 2.18,
+  "end": 2.28
+ },
+ {
+  "word": "the",
+  "start": 2.28,
+  "end": 2.37
+ },
+ {
+  "word": "light",
+  "start": 2.37,
+  "end": 2.9
+ },
+ {
+  "word": "checked",
+  "start": 2.9,
+  "end": 3.16
+ },
+ {
+  "word": "the",
+  "start": 3.16,
+  "end": 3.26
+ },
+ {
+  "word": "serial",
+  "start": 3.26,
+  "end": 3.73
+ },
+ {
+  "word": "numbers",
+  "start": 3.73,
   "end": 4.19
  },
  {
-  "word": "Then",
-  "start": 4.93,
-  "end": 5.35
+  "word": "and",
+  "start": 4.19,
+  "end": 4.28
  },
  {
-  "word": "CEO",
-  "start": 5.35,
-  "end": 5.96
+  "word": "looked",
+  "start": 4.28,
+  "end": 4.53
  },
  {
-  "word": "Jensen",
-  "start": 5.96,
-  "end": 6.52
+  "word": "up",
+  "start": 4.53,
+  "end": 4.78
  },
  {
-  "word": "Huang",
-  "start": 6.52,
-  "end": 6.77
+  "word": "Both",
+  "start": 4.78,
+  "end": 5.16
  },
  {
-  "word": "resigned",
-  "start": 6.77,
-  "end": 7.58
- },
- {
-  "word": "days",
-  "start": 7.58,
-  "end": 7.96
- },
- {
-  "word": "before",
-  "start": 7.96,
-  "end": 8.31
- },
- {
-  "word": "earnings",
-  "start": 8.31,
-  "end": 8.9
- },
- {
-  "word": "Six",
-  "start": 9.08,
-  "end": 9.56
- },
- {
-  "word": "straight",
-  "start": 9.56,
-  "end": 9.96
- },
- {
-  "word": "weekly",
-  "start": 9.96,
-  "end": 10.37
- },
- {
-  "word": "drops",
-  "start": 10.37,
-  "end": 10.97
- },
- {
-  "word": "the",
-  "start": 11.09,
-  "end": 11.16
- },
- {
-  "word": "longest",
-  "start": 11.16,
-  "end": 11.67
- },
- {
-  "word": "streak",
-  "start": 11.67,
-  "end": 12.07
- },
- {
-  "word": "since",
-  "start": 12.07,
-  "end": 12.36
- },
- {
-  "word": "2012",
-  "start": 12.36,
-  "end": 13.27
- },
- {
-  "word": "Interim",
-  "start": 13.48,
-  "end": 13.88
- },
- {
-  "word": "chief",
-  "start": 13.88,
-  "end": 14.17
- },
- {
-  "word": "Colette",
-  "start": 14.17,
-  "end": 14.57
- },
- {
-  "word": "Kress",
-  "start": 14.57,
-  "end": 15.06
- },
- {
-  "word": "now",
-  "start": 15.06,
-  "end": 15.33
- },
- {
-  "word": "faces",
-  "start": 15.33,
-  "end": 15.77
- },
- {
-  "word": "Wall",
-  "start": 15.77,
-  "end": 16.02
- },
- {
-  "word": "Street",
-  "start": 16.02,
-  "end": 16.42
- },
- {
-  "word": "on",
-  "start": 16.42,
-  "end": 16.54
- },
- {
-  "word": "November",
-  "start": 16.54,
-  "end": 16.97
- },
- {
-  "word": "17",
-  "start": 16.97,
-  "end": 17.58
+  "word": "genuine",
+  "start": 5.16,
+  "end": 5.78
  },
  {
   "word": "The",
-  "start": 17.94,
-  "end": 18.11
+  "start": 5.95,
+  "end": 6.02
  },
  {
-  "word": "AI",
-  "start": 18.11,
-  "end": 18.46
+  "word": "buyer's",
+  "start": 6.02,
+  "end": 6.45
  },
  {
-  "word": "throne",
-  "start": 18.46,
-  "end": 18.94
+  "word": "hands",
+  "start": 6.45,
+  "end": 6.82
  },
  {
-  "word": "is",
-  "start": 18.94,
-  "end": 19.07
+  "word": "started",
+  "start": 6.82,
+  "end": 7.18
  },
  {
   "word": "shaking",
-  "start": 19.07,
-  "end": 19.9
+  "start": 7.18,
+  "end": 7.69
+ },
+ {
+  "word": "Six",
+  "start": 7.89,
+  "end": 8.22
+ },
+ {
+  "word": "hours",
+  "start": 8.22,
+  "end": 8.6
+ },
+ {
+  "word": "earlier",
+  "start": 8.6,
+  "end": 9.04
+ },
+ {
+  "word": "Victor",
+  "start": 9.04,
+  "end": 9.44
+ },
+ {
+  "word": "Lustig",
+  "start": 9.44,
+  "end": 9.87
+ },
+ {
+  "word": "had",
+  "start": 9.87,
+  "end": 9.99
+ },
+ {
+  "word": "slid",
+  "start": 9.99,
+  "end": 10.34
+ },
+ {
+  "word": "blank",
+  "start": 10.34,
+  "end": 10.68
+ },
+ {
+  "word": "paper",
+  "start": 10.68,
+  "end": 11.1
+ },
+ {
+  "word": "into",
+  "start": 11.1,
+  "end": 11.34
+ },
+ {
+  "word": "a",
+  "start": 11.34,
+  "end": 11.37
+ },
+ {
+  "word": "mahogany",
+  "start": 11.37,
+  "end": 11.95
+ },
+ {
+  "word": "box",
+  "start": 11.95,
+  "end": 12.36
+ },
+ {
+  "word": "with",
+  "start": 12.36,
+  "end": 12.5
+ },
+ {
+  "word": "brass",
+  "start": 12.5,
+  "end": 12.94
+ },
+ {
+  "word": "rollers",
+  "start": 12.94,
+  "end": 13.53
  },
  {
   "word": "and",
-  "start": 19.9,
-  "end": 20.03
+  "start": 13.53,
+  "end": 13.66
+ },
+ {
+  "word": "told",
+  "start": 13.66,
+  "end": 13.92
+ },
+ {
+  "word": "him",
+  "start": 13.92,
+  "end": 14.02
+ },
+ {
+  "word": "to",
+  "start": 14.02,
+  "end": 14.11
+ },
+ {
+  "word": "wait",
+  "start": 14.11,
+  "end": 14.51
+ },
+ {
+  "word": "Now",
+  "start": 14.66,
+  "end": 14.86
+ },
+ {
+  "word": "Lustig",
+  "start": 14.86,
+  "end": 15.28
+ },
+ {
+  "word": "shrugged",
+  "start": 15.28,
+  "end": 15.68
+ },
+ {
+  "word": "apologetically",
+  "start": 15.68,
+  "end": 16.56
+ },
+ {
+  "word": "Two",
+  "start": 16.71,
+  "end": 16.97
+ },
+ {
+  "word": "bills",
+  "start": 16.97,
+  "end": 17.34
+ },
+ {
+  "word": "every",
+  "start": 17.34,
+  "end": 17.57
+ },
+ {
+  "word": "six",
+  "start": 17.57,
+  "end": 17.91
+ },
+ {
+  "word": "hours",
+  "start": 17.91,
+  "end": 18.31
+ },
+ {
+  "word": "he",
+  "start": 18.31,
+  "end": 18.41
+ },
+ {
+  "word": "said",
+  "start": 18.41,
+  "end": 18.89
+ },
+ {
+  "word": "too",
+  "start": 18.89,
+  "end": 19.05
+ },
+ {
+  "word": "slow",
+  "start": 19.05,
+  "end": 19.41
+ },
+ {
+  "word": "to",
+  "start": 19.41,
+  "end": 19.5
+ },
+ {
+  "word": "be",
+  "start": 19.5,
+  "end": 19.61
+ },
+ {
+  "word": "worth",
+  "start": 19.61,
+  "end": 19.85
+ },
+ {
+  "word": "his",
+  "start": 19.85,
+  "end": 20.01
+ },
+ {
+  "word": "time",
+  "start": 20.01,
+  "end": 20.44
+ },
+ {
+  "word": "and",
+  "start": 20.44,
+  "end": 20.53
+ },
+ {
+  "word": "he",
+  "start": 20.53,
+  "end": 20.62
+ },
+ {
+  "word": "needed",
+  "start": 20.62,
+  "end": 20.95
+ },
+ {
+  "word": "cash",
+  "start": 20.95,
+  "end": 21.32
+ },
+ {
+  "word": "fast",
+  "start": 21.32,
+  "end": 21.84
+ },
+ {
+  "word": "The",
+  "start": 21.98,
+  "end": 22.07
+ },
+ {
+  "word": "price",
+  "start": 22.07,
+  "end": 22.39
+ },
+ {
+  "word": "was",
+  "start": 22.39,
+  "end": 22.56
+ },
+ {
+  "word": "tens",
+  "start": 22.56,
+  "end": 22.96
+ },
+ {
+  "word": "of",
+  "start": 22.96,
+  "end": 23.05
+ },
+ {
+  "word": "thousands",
+  "start": 23.05,
+  "end": 23.61
+ },
+ {
+  "word": "of",
+  "start": 23.61,
+  "end": 23.7
+ },
+ {
+  "word": "dollars",
+  "start": 23.7,
+  "end": 24.36
+ },
+ {
+  "word": "The",
+  "start": 24.52,
+  "end": 24.61
+ },
+ {
+  "word": "buyer",
+  "start": 24.61,
+  "end": 24.95
+ },
+ {
+  "word": "had",
+  "start": 24.95,
+  "end": 25.06
+ },
+ {
+  "word": "just",
+  "start": 25.06,
+  "end": 25.24
+ },
+ {
+  "word": "watched",
+  "start": 25.24,
+  "end": 25.51
+ },
+ {
+  "word": "a",
+  "start": 25.51,
+  "end": 25.55
+ },
+ {
+  "word": "bank",
+  "start": 25.55,
+  "end": 25.85
+ },
+ {
+  "word": "approve",
+  "start": 25.85,
+  "end": 26.17
  },
  {
   "word": "the",
-  "start": 20.03,
-  "end": 20.09
+  "start": 26.17,
+  "end": 26.25
  },
  {
-  "word": "whole",
-  "start": 20.09,
-  "end": 20.48
+  "word": "proof",
+  "start": 26.25,
+  "end": 26.61
  },
  {
-  "word": "world",
-  "start": 20.48,
-  "end": 21.08
+  "word": "with",
+  "start": 26.61,
+  "end": 26.71
  },
  {
-  "word": "is",
-  "start": 21.08,
-  "end": 21.2
+  "word": "his",
+  "start": 26.71,
+  "end": 26.88
  },
  {
-  "word": "watching",
-  "start": 21.2,
-  "end": 21.73
+  "word": "own",
+  "start": 26.88,
+  "end": 27.1
+ },
+ {
+  "word": "eyes",
+  "start": 27.1,
+  "end": 27.59
+ },
+ {
+  "word": "He",
+  "start": 27.76,
+  "end": 27.86
+ },
+ {
+  "word": "paid",
+  "start": 27.86,
+  "end": 28.16
+ },
+ {
+  "word": "on",
+  "start": 28.16,
+  "end": 28.26
+ },
+ {
+  "word": "the",
+  "start": 28.26,
+  "end": 28.33
+ },
+ {
+  "word": "spot",
+  "start": 28.33,
+  "end": 28.81
+ },
+ {
+  "word": "carried",
+  "start": 28.81,
+  "end": 29.23
+ },
+ {
+  "word": "the",
+  "start": 29.23,
+  "end": 29.3
+ },
+ {
+  "word": "box",
+  "start": 29.3,
+  "end": 29.68
+ },
+ {
+  "word": "home",
+  "start": 29.68,
+  "end": 30.05
+ },
+ {
+  "word": "and",
+  "start": 30.05,
+  "end": 30.16
+ },
+ {
+  "word": "fed",
+  "start": 30.16,
+  "end": 30.37
+ },
+ {
+  "word": "it",
+  "start": 30.37,
+  "end": 30.47
+ },
+ {
+  "word": "paper",
+  "start": 30.47,
+  "end": 30.85
+ },
+ {
+  "word": "that",
+  "start": 30.85,
+  "end": 31.09
+ },
+ {
+  "word": "night",
+  "start": 31.09,
+  "end": 31.46
+ },
+ {
+  "word": "Six",
+  "start": 31.64,
+  "end": 31.96
+ },
+ {
+  "word": "hours",
+  "start": 31.96,
+  "end": 32.33
+ },
+ {
+  "word": "later",
+  "start": 32.33,
+  "end": 32.76
+ },
+ {
+  "word": "only",
+  "start": 32.76,
+  "end": 33.04
+ },
+ {
+  "word": "blank",
+  "start": 33.04,
+  "end": 33.35
+ },
+ {
+  "word": "sheets",
+  "start": 33.35,
+  "end": 33.86
+ },
+ {
+  "word": "Lustig",
+  "start": 34.03,
+  "end": 34.47
+ },
+ {
+  "word": "was",
+  "start": 34.47,
+  "end": 34.63
+ },
+ {
+  "word": "long",
+  "start": 34.63,
+  "end": 34.97
+ },
+ {
+  "word": "gone",
+  "start": 34.97,
+  "end": 35.51
+ },
+ {
+  "word": "because",
+  "start": 35.51,
+  "end": 35.83
+ },
+ {
+  "word": "the",
+  "start": 35.83,
+  "end": 35.98
+ },
+ {
+  "word": "only",
+  "start": 35.98,
+  "end": 36.33
+ },
+ {
+  "word": "real",
+  "start": 36.33,
+  "end": 36.66
+ },
+ {
+  "word": "bills",
+  "start": 36.66,
+  "end": 37.04
+ },
+ {
+  "word": "in",
+  "start": 37.04,
+  "end": 37.13
+ },
+ {
+  "word": "that",
+  "start": 37.13,
+  "end": 37.35
+ },
+ {
+  "word": "box",
+  "start": 37.35,
+  "end": 37.73
+ },
+ {
+  "word": "were",
+  "start": 37.73,
+  "end": 37.82
+ },
+ {
+  "word": "the",
+  "start": 37.82,
+  "end": 37.93
+ },
+ {
+  "word": "two",
+  "start": 37.93,
+  "end": 38.19
+ },
+ {
+  "word": "he",
+  "start": 38.19,
+  "end": 38.28
+ },
+ {
+  "word": "had",
+  "start": 38.28,
+  "end": 38.38
+ },
+ {
+  "word": "hidden",
+  "start": 38.38,
+  "end": 38.72
+ },
+ {
+  "word": "inside",
+  "start": 38.72,
+  "end": 39.29
+ },
+ {
+  "word": "before",
+  "start": 39.29,
+  "end": 39.6
+ },
+ {
+  "word": "the",
+  "start": 39.6,
+  "end": 39.69
+ },
+ {
+  "word": "demonstration",
+  "start": 39.69,
+  "end": 40.61
+ },
+ {
+  "word": "The",
+  "start": 40.79,
+  "end": 40.88
+ },
+ {
+  "word": "Romanian",
+  "start": 40.88,
+  "end": 41.48
+ },
+ {
+  "word": "Box",
+  "start": 41.48,
+  "end": 41.89
+ },
+ {
+  "word": "never",
+  "start": 41.89,
+  "end": 42.13
+ },
+ {
+  "word": "printed",
+  "start": 42.13,
+  "end": 42.49
+ },
+ {
+  "word": "money",
+  "start": 42.49,
+  "end": 42.89
+ },
+ {
+  "word": "It",
+  "start": 43.03,
+  "end": 43.15
+ },
+ {
+  "word": "printed",
+  "start": 43.15,
+  "end": 43.53
+ },
+ {
+  "word": "trust",
+  "start": 43.53,
+  "end": 44.02
+ },
+ {
+  "word": "and",
+  "start": 44.02,
+  "end": 44.24
+ },
+ {
+  "word": "the",
+  "start": 44.24,
+  "end": 44.31
+ },
+ {
+  "word": "buyer",
+  "start": 44.31,
+  "end": 44.67
+ },
+ {
+  "word": "paid",
+  "start": 44.67,
+  "end": 45.05
+ },
+ {
+  "word": "for",
+  "start": 45.05,
+  "end": 45.28
+ },
+ {
+  "word": "it",
+  "start": 45.28,
+  "end": 45.34
+ },
+ {
+  "word": "himself",
+  "start": 45.34,
+  "end": 46.0
  }
 ]
