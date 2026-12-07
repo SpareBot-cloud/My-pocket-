@@ -21,7 +21,7 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
   c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = INK;
   const w = p.walk, amp = p.speed ?? 0, moving = w !== undefined && amp > 0;
   const breath = Math.sin(p.t * 0.12) * 0.012, hunch = p.hunch ?? 0;
-  const bodyTopBase = H * 0.47, bodyH = H * 0.27 * (1 + breath), bodyW = W * 0.48;
+  const bodyTopBase = H * 0.393, bodyH = H * 0.326 * (1 + breath), bodyW = W * 0.26; // proportions per owner reference: head ~30% of height, torso narrower than head
   const bob = moving ? Math.abs(Math.sin(w!)) * 9 * S * amp : 0;
   const bodyTop = bodyTopBase - bob + hunch * 8 * S;
   const shoe = look.shoe ?? INK;
@@ -35,8 +35,8 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
   }
   // arms
   const mode = p.arms ?? "down", ak = p.armK ?? 1;
-  const hr = W * 0.275;
-  const hyBase = bodyTop - hr * 0.5, hxBase = cx + hunch * 14 * S;
+  const hr = W * 0.2;
+  const hyBase = bodyTop - hr * 0.72, hxBase = cx + hunch * 14 * S;
   for (const s of [-1, 1]) {
     const swing = moving ? Math.sin(w! + (s > 0 ? 0 : Math.PI)) * 30 * S * amp : 0;
     const sx = cx + s * bodyW * 0.46, sy = bodyTop + bodyH * 0.22;
