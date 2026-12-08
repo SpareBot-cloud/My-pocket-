@@ -1,2 +1,12 @@
 graphify-out/cache/
 graphify-out/graph.html
+
+# Stick3D pack: setup output, renders, audio (regenerated per machine/video)
+Stick3D-Pack/.gl-flag
+Stick3D-Pack/ENV-REPORT.md
+Stick3D-Pack/sfx/
+Stick3D-Pack/99-exports/
+Stick3D-Pack/engine/node_modules/
+Stick3D-Pack/engine/public/*.wav
+Stick3D-Pack/02-videos/*/out/
+Stick3D-Pack/02-videos/*/*/out/

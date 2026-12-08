@@ -1,0 +1,742 @@
+[
+ {
+  "word": "Sheffield",
+  "start": 0.0,
+  "end": 0.56
+ },
+ {
+  "word": "1913",
+  "start": 0.56,
+  "end": 1.73
+ },
+ {
+  "word": "Harry",
+  "start": 1.73,
+  "end": 1.98
+ },
+ {
+  "word": "Brearley",
+  "start": 1.98,
+  "end": 2.46
+ },
+ {
+  "word": "is",
+  "start": 2.46,
+  "end": 2.6
+ },
+ {
+  "word": "hunting",
+  "start": 2.6,
+  "end": 3.04
+ },
+ {
+  "word": "for",
+  "start": 3.04,
+  "end": 3.22
+ },
+ {
+  "word": "a",
+  "start": 3.22,
+  "end": 3.25
+ },
+ {
+  "word": "steel",
+  "start": 3.25,
+  "end": 3.74
+ },
+ {
+  "word": "that",
+  "start": 3.74,
+  "end": 3.87
+ },
+ {
+  "word": "won't",
+  "start": 3.87,
+  "end": 4.2
+ },
+ {
+  "word": "wear",
+  "start": 4.2,
+  "end": 4.45
+ },
+ {
+  "word": "out",
+  "start": 4.45,
+  "end": 4.67
+ },
+ {
+  "word": "rifle",
+  "start": 4.67,
+  "end": 5.12
+ },
+ {
+  "word": "barrels",
+  "start": 5.12,
+  "end": 5.76
+ },
+ {
+  "word": "Every",
+  "start": 5.92,
+  "end": 6.18
+ },
+ {
+  "word": "test",
+  "start": 6.18,
+  "end": 6.54
+ },
+ {
+  "word": "melt",
+  "start": 6.54,
+  "end": 6.79
+ },
+ {
+  "word": "gets",
+  "start": 6.79,
+  "end": 6.98
+ },
+ {
+  "word": "a",
+  "start": 6.98,
+  "end": 7.02
+ },
+ {
+  "word": "pinch",
+  "start": 7.02,
+  "end": 7.33
+ },
+ {
+  "word": "of",
+  "start": 7.33,
+  "end": 7.42
+ },
+ {
+  "word": "chromium",
+  "start": 7.42,
+  "end": 8.03
+ },
+ {
+  "word": "and",
+  "start": 8.03,
+  "end": 8.14
+ },
+ {
+  "word": "every",
+  "start": 8.14,
+  "end": 8.41
+ },
+ {
+  "word": "failure",
+  "start": 8.41,
+  "end": 8.92
+ },
+ {
+  "word": "gets",
+  "start": 8.92,
+  "end": 9.22
+ },
+ {
+  "word": "tossed",
+  "start": 9.22,
+  "end": 9.66
+ },
+ {
+  "word": "onto",
+  "start": 9.66,
+  "end": 9.86
+ },
+ {
+  "word": "a",
+  "start": 9.86,
+  "end": 9.89
+ },
+ {
+  "word": "scrap",
+  "start": 9.89,
+  "end": 10.28
+ },
+ {
+  "word": "heap",
+  "start": 10.28,
+  "end": 10.53
+ },
+ {
+  "word": "behind",
+  "start": 10.53,
+  "end": 10.88
+ },
+ {
+  "word": "the",
+  "start": 10.88,
+  "end": 10.94
+ },
+ {
+  "word": "lab",
+  "start": 10.94,
+  "end": 11.41
+ },
+ {
+  "word": "Weeks",
+  "start": 11.59,
+  "end": 11.86
+ },
+ {
+  "word": "later",
+  "start": 11.86,
+  "end": 12.25
+ },
+ {
+  "word": "he",
+  "start": 12.25,
+  "end": 12.37
+ },
+ {
+  "word": "walks",
+  "start": 12.37,
+  "end": 12.7
+ },
+ {
+  "word": "past",
+  "start": 12.7,
+  "end": 13.12
+ },
+ {
+  "word": "that",
+  "start": 13.12,
+  "end": 13.31
+ },
+ {
+  "word": "pile",
+  "start": 13.31,
+  "end": 13.62
+ },
+ {
+  "word": "in",
+  "start": 13.62,
+  "end": 13.69
+ },
+ {
+  "word": "the",
+  "start": 13.69,
+  "end": 13.75
+ },
+ {
+  "word": "rain",
+  "start": 13.75,
+  "end": 14.33
+ },
+ {
+  "word": "Everything",
+  "start": 14.33,
+  "end": 14.79
+ },
+ {
+  "word": "is",
+  "start": 14.79,
+  "end": 14.93
+ },
+ {
+  "word": "crusted",
+  "start": 14.93,
+  "end": 15.34
+ },
+ {
+  "word": "orange",
+  "start": 15.34,
+  "end": 15.87
+ },
+ {
+  "word": "with",
+  "start": 15.87,
+  "end": 16.05
+ },
+ {
+  "word": "rust",
+  "start": 16.05,
+  "end": 16.59
+ },
+ {
+  "word": "except",
+  "start": 16.59,
+  "end": 16.98
+ },
+ {
+  "word": "one",
+  "start": 16.98,
+  "end": 17.31
+ },
+ {
+  "word": "bar",
+  "start": 17.31,
+  "end": 17.85
+ },
+ {
+  "word": "glinting",
+  "start": 17.85,
+  "end": 18.28
+ },
+ {
+  "word": "like",
+  "start": 18.28,
+  "end": 18.5
+ },
+ {
+  "word": "it",
+  "start": 18.5,
+  "end": 18.56
+ },
+ {
+  "word": "was",
+  "start": 18.56,
+  "end": 18.72
+ },
+ {
+  "word": "polished",
+  "start": 18.72,
+  "end": 19.29
+ },
+ {
+  "word": "yesterday",
+  "start": 19.29,
+  "end": 19.99
+ },
+ {
+  "word": "He",
+  "start": 19.99,
+  "end": 20.08
+ },
+ {
+  "word": "drags",
+  "start": 20.08,
+  "end": 20.47
+ },
+ {
+  "word": "it",
+  "start": 20.47,
+  "end": 20.55
+ },
+ {
+  "word": "out",
+  "start": 20.55,
+  "end": 20.77
+ },
+ {
+  "word": "and",
+  "start": 20.77,
+  "end": 20.9
+ },
+ {
+  "word": "scrubs",
+  "start": 20.9,
+  "end": 21.32
+ },
+ {
+  "word": "it",
+  "start": 21.32,
+  "end": 21.59
+ },
+ {
+  "word": "It",
+  "start": 21.59,
+  "end": 21.71
+ },
+ {
+  "word": "stays",
+  "start": 21.71,
+  "end": 22.14
+ },
+ {
+  "word": "bright",
+  "start": 22.14,
+  "end": 22.54
+ },
+ {
+  "word": "Useless",
+  "start": 22.63,
+  "end": 23.05
+ },
+ {
+  "word": "for",
+  "start": 23.05,
+  "end": 23.21
+ },
+ {
+  "word": "gun",
+  "start": 23.21,
+  "end": 23.57
+ },
+ {
+  "word": "barrels",
+  "start": 23.57,
+  "end": 24.05
+ },
+ {
+  "word": "but",
+  "start": 24.05,
+  "end": 24.18
+ },
+ {
+  "word": "he",
+  "start": 24.18,
+  "end": 24.27
+ },
+ {
+  "word": "can't",
+  "start": 24.27,
+  "end": 24.57
+ },
+ {
+  "word": "stop",
+  "start": 24.57,
+  "end": 24.88
+ },
+ {
+  "word": "staring",
+  "start": 24.88,
+  "end": 25.52
+ },
+ {
+  "word": "He",
+  "start": 25.52,
+  "end": 25.62
+ },
+ {
+  "word": "soaks",
+  "start": 25.62,
+  "end": 25.96
+ },
+ {
+  "word": "it",
+  "start": 25.96,
+  "end": 26.04
+ },
+ {
+  "word": "in",
+  "start": 26.04,
+  "end": 26.15
+ },
+ {
+  "word": "vinegar",
+  "start": 26.15,
+  "end": 26.6
+ },
+ {
+  "word": "then",
+  "start": 26.6,
+  "end": 26.82
+ },
+ {
+  "word": "lemon",
+  "start": 26.82,
+  "end": 27.24
+ },
+ {
+  "word": "juice",
+  "start": 27.24,
+  "end": 27.7
+ },
+ {
+  "word": "then",
+  "start": 27.7,
+  "end": 27.84
+ },
+ {
+  "word": "harsh",
+  "start": 27.84,
+  "end": 28.2
+ },
+ {
+  "word": "acids",
+  "start": 28.2,
+  "end": 28.96
+ },
+ {
+  "word": "It",
+  "start": 28.96,
+  "end": 29.07
+ },
+ {
+  "word": "just",
+  "start": 29.07,
+  "end": 29.26
+ },
+ {
+  "word": "shrugs",
+  "start": 29.26,
+  "end": 29.6
+ },
+ {
+  "word": "them",
+  "start": 29.6,
+  "end": 29.74
+ },
+ {
+  "word": "off",
+  "start": 29.74,
+  "end": 30.07
+ },
+ {
+  "word": "Chromium",
+  "start": 30.07,
+  "end": 30.75
+ },
+ {
+  "word": "it",
+  "start": 30.75,
+  "end": 30.84
+ },
+ {
+  "word": "turns",
+  "start": 30.84,
+  "end": 31.19
+ },
+ {
+  "word": "out",
+  "start": 31.19,
+  "end": 31.42
+ },
+ {
+  "word": "builds",
+  "start": 31.42,
+  "end": 31.86
+ },
+ {
+  "word": "an",
+  "start": 31.86,
+  "end": 31.95
+ },
+ {
+  "word": "invisible",
+  "start": 31.95,
+  "end": 32.45
+ },
+ {
+  "word": "film",
+  "start": 32.45,
+  "end": 32.86
+ },
+ {
+  "word": "on",
+  "start": 32.86,
+  "end": 32.99
+ },
+ {
+  "word": "the",
+  "start": 32.99,
+  "end": 33.06
+ },
+ {
+  "word": "surface",
+  "start": 33.06,
+  "end": 33.6
+ },
+ {
+  "word": "that",
+  "start": 33.6,
+  "end": 33.73
+ },
+ {
+  "word": "reseals",
+  "start": 33.73,
+  "end": 34.24
+ },
+ {
+  "word": "itself",
+  "start": 34.24,
+  "end": 34.63
+ },
+ {
+  "word": "the",
+  "start": 34.63,
+  "end": 34.79
+ },
+ {
+  "word": "instant",
+  "start": 34.79,
+  "end": 35.19
+ },
+ {
+  "word": "it's",
+  "start": 35.19,
+  "end": 35.33
+ },
+ {
+  "word": "scratched",
+  "start": 35.33,
+  "end": 36.07
+ },
+ {
+  "word": "Sheffield's",
+  "start": 36.07,
+  "end": 36.74
+ },
+ {
+  "word": "cutlers",
+  "start": 36.74,
+  "end": 37.1
+ },
+ {
+  "word": "laugh",
+  "start": 37.1,
+  "end": 37.48
+ },
+ {
+  "word": "at",
+  "start": 37.48,
+  "end": 37.56
+ },
+ {
+  "word": "the",
+  "start": 37.56,
+  "end": 37.7
+ },
+ {
+  "word": "idea",
+  "start": 37.7,
+  "end": 38.16
+ },
+ {
+  "word": "of",
+  "start": 38.16,
+  "end": 38.3
+ },
+ {
+  "word": "unrusting",
+  "start": 38.3,
+  "end": 39.01
+ },
+ {
+  "word": "knives",
+  "start": 39.01,
+  "end": 39.64
+ },
+ {
+  "word": "so",
+  "start": 39.64,
+  "end": 39.8
+ },
+ {
+  "word": "Brearley",
+  "start": 39.8,
+  "end": 40.22
+ },
+ {
+  "word": "makes",
+  "start": 40.22,
+  "end": 40.48
+ },
+ {
+  "word": "a",
+  "start": 40.48,
+  "end": 40.52
+ },
+ {
+  "word": "few",
+  "start": 40.52,
+  "end": 40.77
+ },
+ {
+  "word": "himself",
+  "start": 40.77,
+  "end": 41.36
+ },
+ {
+  "word": "and",
+  "start": 41.36,
+  "end": 41.48
+ },
+ {
+  "word": "lets",
+  "start": 41.48,
+  "end": 41.74
+ },
+ {
+  "word": "them",
+  "start": 41.74,
+  "end": 41.87
+ },
+ {
+  "word": "sit",
+  "start": 41.87,
+  "end": 42.11
+ },
+ {
+  "word": "wet",
+  "start": 42.11,
+  "end": 42.6
+ },
+ {
+  "word": "They",
+  "start": 42.6,
+  "end": 42.72
+ },
+ {
+  "word": "stay",
+  "start": 42.72,
+  "end": 42.98
+ },
+ {
+  "word": "clean",
+  "start": 42.98,
+  "end": 43.55
+ },
+ {
+  "word": "The",
+  "start": 43.55,
+  "end": 43.73
+ },
+ {
+  "word": "metal",
+  "start": 43.73,
+  "end": 44.12
+ },
+ {
+  "word": "that",
+  "start": 44.12,
+  "end": 44.28
+ },
+ {
+  "word": "failed",
+  "start": 44.28,
+  "end": 44.71
+ },
+ {
+  "word": "its",
+  "start": 44.71,
+  "end": 44.82
+ },
+ {
+  "word": "only",
+  "start": 44.82,
+  "end": 45.21
+ },
+ {
+  "word": "job",
+  "start": 45.21,
+  "end": 45.7
+ },
+ {
+  "word": "had",
+  "start": 45.7,
+  "end": 45.86
+ },
+ {
+  "word": "just",
+  "start": 45.86,
+  "end": 46.11
+ },
+ {
+  "word": "become",
+  "start": 46.11,
+  "end": 46.48
+ },
+ {
+  "word": "stainless",
+  "start": 46.48,
+  "end": 47.1
+ },
+ {
+  "word": "steel",
+  "start": 47.1,
+  "end": 47.55
+ }
+]

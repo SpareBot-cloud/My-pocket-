@@ -1,237 +1,672 @@
 [
  {
-  "word": "Nvidia",
+  "word": "Kristin",
   "start": 0.0,
-  "end": 0.54
+  "end": 0.43
  },
  {
-  "word": "just",
-  "start": 0.54,
-  "end": 0.83
+  "word": "Enmark",
+  "start": 0.43,
+  "end": 0.88
  },
  {
-  "word": "lost",
-  "start": 0.83,
-  "end": 1.16
+  "word": "picks",
+  "start": 0.88,
+  "end": 1.11
  },
  {
-  "word": "1.7",
-  "start": 1.16,
-  "end": 2.26
+  "word": "up",
+  "start": 1.11,
+  "end": 1.23
  },
  {
-  "word": "trillion",
-  "start": 2.26,
-  "end": 3.02
+  "word": "a",
+  "start": 1.23,
+  "end": 1.26
  },
  {
-  "word": "in",
-  "start": 3.37,
-  "end": 3.43
+  "word": "phone",
+  "start": 1.26,
+  "end": 1.63
  },
  {
-  "word": "six",
-  "start": 3.43,
-  "end": 3.95
+  "word": "inside",
+  "start": 1.63,
+  "end": 1.98
  },
  {
-  "word": "weeks",
-  "start": 3.95,
-  "end": 4.19
+  "word": "a",
+  "start": 1.98,
+  "end": 2.01
  },
  {
-  "word": "Then",
-  "start": 4.93,
-  "end": 5.35
+  "word": "bank",
+  "start": 2.01,
+  "end": 2.33
  },
  {
-  "word": "CEO",
-  "start": 5.35,
-  "end": 5.96
- },
- {
-  "word": "Jensen",
-  "start": 5.96,
-  "end": 6.52
- },
- {
-  "word": "Huang",
-  "start": 6.52,
-  "end": 6.77
- },
- {
-  "word": "resigned",
-  "start": 6.77,
-  "end": 7.58
- },
- {
-  "word": "days",
-  "start": 7.58,
-  "end": 7.96
- },
- {
-  "word": "before",
-  "start": 7.96,
-  "end": 8.31
- },
- {
-  "word": "earnings",
-  "start": 8.31,
-  "end": 8.9
- },
- {
-  "word": "Six",
-  "start": 9.08,
-  "end": 9.56
- },
- {
-  "word": "straight",
-  "start": 9.56,
-  "end": 9.96
- },
- {
-  "word": "weekly",
-  "start": 9.96,
-  "end": 10.37
- },
- {
-  "word": "drops",
-  "start": 10.37,
-  "end": 10.97
- },
- {
-  "word": "the",
-  "start": 11.09,
-  "end": 11.16
- },
- {
-  "word": "longest",
-  "start": 11.16,
-  "end": 11.67
- },
- {
-  "word": "streak",
-  "start": 11.67,
-  "end": 12.07
- },
- {
-  "word": "since",
-  "start": 12.07,
-  "end": 12.36
- },
- {
-  "word": "2012",
-  "start": 12.36,
-  "end": 13.27
- },
- {
-  "word": "Interim",
-  "start": 13.48,
-  "end": 13.88
- },
- {
-  "word": "chief",
-  "start": 13.88,
-  "end": 14.17
- },
- {
-  "word": "Colette",
-  "start": 14.17,
-  "end": 14.57
- },
- {
-  "word": "Kress",
-  "start": 14.57,
-  "end": 15.06
- },
- {
-  "word": "now",
-  "start": 15.06,
-  "end": 15.33
- },
- {
-  "word": "faces",
-  "start": 15.33,
-  "end": 15.77
- },
- {
-  "word": "Wall",
-  "start": 15.77,
-  "end": 16.02
- },
- {
-  "word": "Street",
-  "start": 16.02,
-  "end": 16.42
- },
- {
-  "word": "on",
-  "start": 16.42,
-  "end": 16.54
- },
- {
-  "word": "November",
-  "start": 16.54,
-  "end": 16.97
- },
- {
-  "word": "17",
-  "start": 16.97,
-  "end": 17.58
- },
- {
-  "word": "The",
-  "start": 17.94,
-  "end": 18.11
- },
- {
-  "word": "AI",
-  "start": 18.11,
-  "end": 18.46
- },
- {
-  "word": "throne",
-  "start": 18.46,
-  "end": 18.94
- },
- {
-  "word": "is",
-  "start": 18.94,
-  "end": 19.07
- },
- {
-  "word": "shaking",
-  "start": 19.07,
-  "end": 19.9
+  "word": "vault",
+  "start": 2.33,
+  "end": 2.67
  },
  {
   "word": "and",
-  "start": 19.9,
-  "end": 20.03
+  "start": 2.67,
+  "end": 2.8
+ },
+ {
+  "word": "calls",
+  "start": 2.8,
+  "end": 3.14
  },
  {
   "word": "the",
-  "start": 20.03,
-  "end": 20.09
+  "start": 3.14,
+  "end": 3.22
  },
  {
-  "word": "whole",
-  "start": 20.09,
-  "end": 20.48
+  "word": "Prime",
+  "start": 3.22,
+  "end": 3.6
  },
  {
-  "word": "world",
-  "start": 20.48,
-  "end": 21.08
+  "word": "Minister",
+  "start": 3.6,
+  "end": 4.0
  },
  {
-  "word": "is",
-  "start": 21.08,
-  "end": 21.2
+  "word": "of",
+  "start": 4.0,
+  "end": 4.09
  },
  {
-  "word": "watching",
-  "start": 21.2,
-  "end": 21.73
+  "word": "Sweden",
+  "start": 4.09,
+  "end": 4.55
+ },
+ {
+  "word": "She",
+  "start": 4.75,
+  "end": 4.88
+ },
+ {
+  "word": "isn't",
+  "start": 4.88,
+  "end": 5.07
+ },
+ {
+  "word": "begging",
+  "start": 5.07,
+  "end": 5.44
+ },
+ {
+  "word": "him",
+  "start": 5.44,
+  "end": 5.55
+ },
+ {
+  "word": "to",
+  "start": 5.55,
+  "end": 5.65
+ },
+ {
+  "word": "save",
+  "start": 5.65,
+  "end": 6.01
+ },
+ {
+  "word": "her",
+  "start": 6.01,
+  "end": 6.19
+ },
+ {
+  "word": "She's",
+  "start": 6.35,
+  "end": 6.5
+ },
+ {
+  "word": "defending",
+  "start": 6.5,
+  "end": 6.95
+ },
+ {
+  "word": "her",
+  "start": 6.95,
+  "end": 7.04
+ },
+ {
+  "word": "captor",
+  "start": 7.04,
+  "end": 7.49
+ },
+ {
+  "word": "It's",
+  "start": 7.71,
+  "end": 7.87
+ },
+ {
+  "word": "August",
+  "start": 7.87,
+  "end": 8.22
+ },
+ {
+  "word": "1973",
+  "start": 8.22,
+  "end": 9.4
+ },
+ {
+  "word": "and",
+  "start": 9.4,
+  "end": 9.66
+ },
+ {
+  "word": "for",
+  "start": 9.66,
+  "end": 9.77
+ },
+ {
+  "word": "six",
+  "start": 9.77,
+  "end": 10.1
+ },
+ {
+  "word": "days",
+  "start": 10.1,
+  "end": 10.59
+ },
+ {
+  "word": "an",
+  "start": 10.67,
+  "end": 10.78
+ },
+ {
+  "word": "escaped",
+  "start": 10.78,
+  "end": 11.24
+ },
+ {
+  "word": "convict",
+  "start": 11.24,
+  "end": 11.82
+ },
+ {
+  "word": "named",
+  "start": 11.82,
+  "end": 12.12
+ },
+ {
+  "word": "Jan-Erik",
+  "start": 12.12,
+  "end": 12.6
+ },
+ {
+  "word": "Olsson",
+  "start": 12.6,
+  "end": 13.04
+ },
+ {
+  "word": "has",
+  "start": 13.04,
+  "end": 13.23
+ },
+ {
+  "word": "held",
+  "start": 13.23,
+  "end": 13.47
+ },
+ {
+  "word": "four",
+  "start": 13.47,
+  "end": 13.75
+ },
+ {
+  "word": "bank",
+  "start": 13.75,
+  "end": 14.05
+ },
+ {
+  "word": "employees",
+  "start": 14.05,
+  "end": 14.68
+ },
+ {
+  "word": "at",
+  "start": 14.68,
+  "end": 14.77
+ },
+ {
+  "word": "gunpoint",
+  "start": 14.77,
+  "end": 15.33
+ },
+ {
+  "word": "in",
+  "start": 15.33,
+  "end": 15.45
+ },
+ {
+  "word": "Stockholm",
+  "start": 15.45,
+  "end": 16.15
+ },
+ {
+  "word": "alongside",
+  "start": 16.33,
+  "end": 16.88
+ },
+ {
+  "word": "his",
+  "start": 16.88,
+  "end": 17.04
+ },
+ {
+  "word": "friend",
+  "start": 17.04,
+  "end": 17.33
+ },
+ {
+  "word": "Clark",
+  "start": 17.33,
+  "end": 17.67
+ },
+ {
+  "word": "Olofsson",
+  "start": 17.67,
+  "end": 18.25
+ },
+ {
+  "word": "Kristin",
+  "start": 18.39,
+  "end": 18.76
+ },
+ {
+  "word": "tells",
+  "start": 18.76,
+  "end": 19.05
+ },
+ {
+  "word": "the",
+  "start": 19.05,
+  "end": 19.13
+ },
+ {
+  "word": "Prime",
+  "start": 19.13,
+  "end": 19.49
+ },
+ {
+  "word": "Minister",
+  "start": 19.49,
+  "end": 19.89
+ },
+ {
+  "word": "she",
+  "start": 19.89,
+  "end": 20.06
+ },
+ {
+  "word": "trusts",
+  "start": 20.06,
+  "end": 20.46
+ },
+ {
+  "word": "the",
+  "start": 20.46,
+  "end": 20.56
+ },
+ {
+  "word": "two",
+  "start": 20.56,
+  "end": 20.78
+ },
+ {
+  "word": "men",
+  "start": 20.78,
+  "end": 21.02
+ },
+ {
+  "word": "completely",
+  "start": 21.02,
+  "end": 21.62
+ },
+ {
+  "word": "It's",
+  "start": 21.79,
+  "end": 21.95
+ },
+ {
+  "word": "the",
+  "start": 21.95,
+  "end": 22.03
+ },
+ {
+  "word": "police",
+  "start": 22.03,
+  "end": 22.43
+ },
+ {
+  "word": "she",
+  "start": 22.43,
+  "end": 22.58
+ },
+ {
+  "word": "fears",
+  "start": 22.58,
+  "end": 23.14
+ },
+ {
+  "word": "Then",
+  "start": 23.31,
+  "end": 23.53
+ },
+ {
+  "word": "officers",
+  "start": 23.53,
+  "end": 24.06
+ },
+ {
+  "word": "drill",
+  "start": 24.06,
+  "end": 24.35
+ },
+ {
+  "word": "through",
+  "start": 24.35,
+  "end": 24.57
+ },
+ {
+  "word": "the",
+  "start": 24.57,
+  "end": 24.66
+ },
+ {
+  "word": "ceiling",
+  "start": 24.66,
+  "end": 25.15
+ },
+ {
+  "word": "and",
+  "start": 25.15,
+  "end": 25.27
+ },
+ {
+  "word": "flood",
+  "start": 25.27,
+  "end": 25.52
+ },
+ {
+  "word": "the",
+  "start": 25.52,
+  "end": 25.62
+ },
+ {
+  "word": "vault",
+  "start": 25.62,
+  "end": 25.98
+ },
+ {
+  "word": "with",
+  "start": 25.98,
+  "end": 26.14
+ },
+ {
+  "word": "tear",
+  "start": 26.14,
+  "end": 26.45
+ },
+ {
+  "word": "gas",
+  "start": 26.45,
+  "end": 27.0
+ },
+ {
+  "word": "and",
+  "start": 27.0,
+  "end": 27.16
+ },
+ {
+  "word": "the",
+  "start": 27.16,
+  "end": 27.22
+ },
+ {
+  "word": "hostages",
+  "start": 27.22,
+  "end": 27.76
+ },
+ {
+  "word": "stumble",
+  "start": 27.76,
+  "end": 28.23
+ },
+ {
+  "word": "out",
+  "start": 28.23,
+  "end": 28.38
+ },
+ {
+  "word": "alive",
+  "start": 28.38,
+  "end": 28.9
+ },
+ {
+  "word": "But",
+  "start": 28.9,
+  "end": 29.16
+ },
+ {
+  "word": "they",
+  "start": 29.16,
+  "end": 29.3
+ },
+ {
+  "word": "don't",
+  "start": 29.3,
+  "end": 29.53
+ },
+ {
+  "word": "turn",
+  "start": 29.53,
+  "end": 29.77
+ },
+ {
+  "word": "on",
+  "start": 29.77,
+  "end": 29.86
+ },
+ {
+  "word": "their",
+  "start": 29.86,
+  "end": 29.98
+ },
+ {
+  "word": "captors",
+  "start": 29.98,
+  "end": 30.58
+ },
+ {
+  "word": "Months",
+  "start": 30.74,
+  "end": 30.99
+ },
+ {
+  "word": "later",
+  "start": 30.99,
+  "end": 31.36
+ },
+ {
+  "word": "they",
+  "start": 31.36,
+  "end": 31.53
+ },
+ {
+  "word": "refuse",
+  "start": 31.53,
+  "end": 32.0
+ },
+ {
+  "word": "to",
+  "start": 32.0,
+  "end": 32.11
+ },
+ {
+  "word": "testify",
+  "start": 32.11,
+  "end": 32.69
+ },
+ {
+  "word": "against",
+  "start": 32.69,
+  "end": 33.04
+ },
+ {
+  "word": "them",
+  "start": 33.04,
+  "end": 33.23
+ },
+ {
+  "word": "One",
+  "start": 33.41,
+  "end": 33.57
+ },
+ {
+  "word": "even",
+  "start": 33.57,
+  "end": 33.82
+ },
+ {
+  "word": "befriends",
+  "start": 33.82,
+  "end": 34.34
+ },
+ {
+  "word": "Olofsson",
+  "start": 34.34,
+  "end": 34.9
+ },
+ {
+  "word": "afterward",
+  "start": 34.9,
+  "end": 35.48
+ },
+ {
+  "word": "A",
+  "start": 35.65,
+  "end": 35.7
+ },
+ {
+  "word": "psychiatrist",
+  "start": 35.7,
+  "end": 36.38
+ },
+ {
+  "word": "studying",
+  "start": 36.38,
+  "end": 36.79
+ },
+ {
+  "word": "the",
+  "start": 36.79,
+  "end": 36.85
+ },
+ {
+  "word": "case",
+  "start": 36.85,
+  "end": 37.23
+ },
+ {
+  "word": "gave",
+  "start": 37.23,
+  "end": 37.49
+ },
+ {
+  "word": "it",
+  "start": 37.49,
+  "end": 37.56
+ },
+ {
+  "word": "a",
+  "start": 37.56,
+  "end": 37.59
+ },
+ {
+  "word": "name",
+  "start": 37.59,
+  "end": 38.01
+ },
+ {
+  "word": "Stockholm",
+  "start": 38.18,
+  "end": 38.78
+ },
+ {
+  "word": "syndrome",
+  "start": 38.78,
+  "end": 39.39
+ },
+ {
+  "word": "the",
+  "start": 39.52,
+  "end": 39.59
+ },
+ {
+  "word": "bond",
+  "start": 39.59,
+  "end": 39.9
+ },
+ {
+  "word": "a",
+  "start": 39.9,
+  "end": 39.94
+ },
+ {
+  "word": "terrified",
+  "start": 39.94,
+  "end": 40.54
+ },
+ {
+  "word": "mind",
+  "start": 40.54,
+  "end": 40.97
+ },
+ {
+  "word": "forms",
+  "start": 40.97,
+  "end": 41.49
+ },
+ {
+  "word": "with",
+  "start": 41.49,
+  "end": 41.59
+ },
+ {
+  "word": "the",
+  "start": 41.59,
+  "end": 41.66
+ },
+ {
+  "word": "very",
+  "start": 41.66,
+  "end": 41.95
+ },
+ {
+  "word": "person",
+  "start": 41.95,
+  "end": 42.44
+ },
+ {
+  "word": "controlling",
+  "start": 42.44,
+  "end": 43.04
+ },
+ {
+  "word": "its",
+  "start": 43.04,
+  "end": 43.19
+ },
+ {
+  "word": "survival",
+  "start": 43.19,
+  "end": 43.78
  }
 ]

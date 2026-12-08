@@ -47,6 +47,7 @@ Read `rules/CREATIVE-FREEDOM.md`. For each scene: read the exact words -> write 
 4. SFX: write `02-videos/<name>/sfx-events.json` (sparse!) -> `python3 tools/mix_sfx.py engine/public/voice.wav sfx-events.json engine/public/mix.wav sfx`. Enable `<Audio src={staticFile("mix.wav")}/>`.
 5. CHECK before showing anything: 8-10 stills at scale 0.4 -> contact sheet; run `rules/QUALITY-CHECKLIST.md` (feet on ground, no teleport, no clipping, props contact, caption readable, nothing new in last 0.9 s before a cut, no shake). Fix, re-check.
 6. Render full (background, report real progress), mux with ffmpeg (`-c:v copy -c:a aac -b:a 192k`), verify duration/streams, look at a 1-fps contact sheet of the final file, send the mp4 to the user. Copy to `99-exports/`.
+6b. Thumbnail (every video): pick the most curious/shocking frame, render it without captions (`npx remotion still <Comp> f.png --frame=N --scale=1.5 --props='{"noCaps":true}'`; the composition must accept `noCaps`), then `python3 -I tools/thumbnail.py f.png thumb.jpg "TOP1" "TOP2" "BOTTOM1" "BOTTOM2"` (1080x1920, curiosity question on top, twist teaser in a red pill below). Send it with the mp4.
 7. Feedback loop: change only affected scenes (partial render + re-stitch with ffmpeg concat) unless camera/caption changes affect all.
 8. After delivery: update `_ledger.md`, add new reusable poses/props to ACTION-LIBRARY.
 
