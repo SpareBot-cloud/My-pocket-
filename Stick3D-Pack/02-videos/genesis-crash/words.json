@@ -1,0 +1,782 @@
+[
+ {
+  "word": "The",
+  "start": 0.0,
+  "end": 0.08
+ },
+ {
+  "word": "helicopter",
+  "start": 0.08,
+  "end": 0.68
+ },
+ {
+  "word": "pilot",
+  "start": 0.68,
+  "end": 1.07
+ },
+ {
+  "word": "hovers",
+  "start": 1.07,
+  "end": 1.51
+ },
+ {
+  "word": "over",
+  "start": 1.51,
+  "end": 1.72
+ },
+ {
+  "word": "the",
+  "start": 1.72,
+  "end": 1.83
+ },
+ {
+  "word": "Utah",
+  "start": 1.83,
+  "end": 2.21
+ },
+ {
+  "word": "desert",
+  "start": 2.21,
+  "end": 2.74
+ },
+ {
+  "word": "hook",
+  "start": 2.74,
+  "end": 2.95
+ },
+ {
+  "word": "trailing",
+  "start": 2.95,
+  "end": 3.64
+ },
+ {
+  "word": "waiting",
+  "start": 3.64,
+  "end": 3.99
+ },
+ {
+  "word": "for",
+  "start": 3.99,
+  "end": 4.15
+ },
+ {
+  "word": "a",
+  "start": 4.15,
+  "end": 4.18
+ },
+ {
+  "word": "capsule",
+  "start": 4.18,
+  "end": 4.81
+ },
+ {
+  "word": "that",
+  "start": 4.81,
+  "end": 4.96
+ },
+ {
+  "word": "should",
+  "start": 4.96,
+  "end": 5.1
+ },
+ {
+  "word": "be",
+  "start": 5.1,
+  "end": 5.19
+ },
+ {
+  "word": "floating",
+  "start": 5.19,
+  "end": 5.61
+ },
+ {
+  "word": "down",
+  "start": 5.61,
+  "end": 5.95
+ },
+ {
+  "word": "on",
+  "start": 5.95,
+  "end": 6.05
+ },
+ {
+  "word": "a",
+  "start": 6.05,
+  "end": 6.1
+ },
+ {
+  "word": "parafoil",
+  "start": 6.1,
+  "end": 6.79
+ },
+ {
+  "word": "Instead",
+  "start": 6.94,
+  "end": 7.66
+ },
+ {
+  "word": "a",
+  "start": 7.66,
+  "end": 7.73
+ },
+ {
+  "word": "dark",
+  "start": 7.73,
+  "end": 8.12
+ },
+ {
+  "word": "speck",
+  "start": 8.12,
+  "end": 8.52
+ },
+ {
+  "word": "is",
+  "start": 8.52,
+  "end": 8.66
+ },
+ {
+  "word": "falling",
+  "start": 8.66,
+  "end": 9.12
+ },
+ {
+  "word": "far",
+  "start": 9.12,
+  "end": 9.48
+ },
+ {
+  "word": "too",
+  "start": 9.48,
+  "end": 9.7
+ },
+ {
+  "word": "fast",
+  "start": 9.7,
+  "end": 10.31
+ },
+ {
+  "word": "Three",
+  "start": 10.31,
+  "end": 10.68
+ },
+ {
+  "word": "years",
+  "start": 10.68,
+  "end": 10.98
+ },
+ {
+  "word": "earlier",
+  "start": 10.98,
+  "end": 11.55
+ },
+ {
+  "word": "NASA",
+  "start": 11.55,
+  "end": 11.95
+ },
+ {
+  "word": "had",
+  "start": 11.95,
+  "end": 12.12
+ },
+ {
+  "word": "sent",
+  "start": 12.12,
+  "end": 12.43
+ },
+ {
+  "word": "Genesis",
+  "start": 12.43,
+  "end": 12.94
+ },
+ {
+  "word": "a",
+  "start": 12.94,
+  "end": 13.01
+ },
+ {
+  "word": "million",
+  "start": 13.01,
+  "end": 13.47
+ },
+ {
+  "word": "miles",
+  "start": 13.47,
+  "end": 13.9
+ },
+ {
+  "word": "out",
+  "start": 13.9,
+  "end": 14.13
+ },
+ {
+  "word": "to",
+  "start": 14.13,
+  "end": 14.22
+ },
+ {
+  "word": "catch",
+  "start": 14.22,
+  "end": 14.59
+ },
+ {
+  "word": "pieces",
+  "start": 14.59,
+  "end": 15.01
+ },
+ {
+  "word": "of",
+  "start": 15.01,
+  "end": 15.11
+ },
+ {
+  "word": "the",
+  "start": 15.11,
+  "end": 15.18
+ },
+ {
+  "word": "Sun",
+  "start": 15.18,
+  "end": 15.64
+ },
+ {
+  "word": "and",
+  "start": 15.64,
+  "end": 15.87
+ },
+ {
+  "word": "it",
+  "start": 15.87,
+  "end": 15.93
+ },
+ {
+  "word": "worked",
+  "start": 15.93,
+  "end": 16.28
+ },
+ {
+  "word": "perfectly",
+  "start": 16.28,
+  "end": 16.95
+ },
+ {
+  "word": "The",
+  "start": 17.07,
+  "end": 17.14
+ },
+ {
+  "word": "capsule",
+  "start": 17.14,
+  "end": 17.71
+ },
+ {
+  "word": "carried",
+  "start": 17.71,
+  "end": 18.11
+ },
+ {
+  "word": "the",
+  "start": 18.11,
+  "end": 18.17
+ },
+ {
+  "word": "most",
+  "start": 18.17,
+  "end": 18.46
+ },
+ {
+  "word": "precious",
+  "start": 18.46,
+  "end": 18.9
+ },
+ {
+  "word": "particles",
+  "start": 18.9,
+  "end": 19.56
+ },
+ {
+  "word": "ever",
+  "start": 19.56,
+  "end": 19.77
+ },
+ {
+  "word": "collected",
+  "start": 19.77,
+  "end": 20.39
+ },
+ {
+  "word": "and",
+  "start": 20.39,
+  "end": 20.65
+ },
+ {
+  "word": "all",
+  "start": 20.65,
+  "end": 20.94
+ },
+ {
+  "word": "it",
+  "start": 20.94,
+  "end": 21.0
+ },
+ {
+  "word": "had",
+  "start": 21.0,
+  "end": 21.2
+ },
+ {
+  "word": "to",
+  "start": 21.2,
+  "end": 21.29
+ },
+ {
+  "word": "do",
+  "start": 21.29,
+  "end": 21.64
+ },
+ {
+  "word": "was",
+  "start": 21.64,
+  "end": 21.81
+ },
+ {
+  "word": "open",
+  "start": 21.81,
+  "end": 22.25
+ },
+ {
+  "word": "one",
+  "start": 22.25,
+  "end": 22.47
+ },
+ {
+  "word": "parachute",
+  "start": 22.47,
+  "end": 23.17
+ },
+ {
+  "word": "The",
+  "start": 23.17,
+  "end": 23.3
+ },
+ {
+  "word": "signal",
+  "start": 23.3,
+  "end": 23.75
+ },
+ {
+  "word": "to",
+  "start": 23.75,
+  "end": 23.87
+ },
+ {
+  "word": "open",
+  "start": 23.87,
+  "end": 24.27
+ },
+ {
+  "word": "it",
+  "start": 24.27,
+  "end": 24.38
+ },
+ {
+  "word": "came",
+  "start": 24.38,
+  "end": 24.68
+ },
+ {
+  "word": "from",
+  "start": 24.68,
+  "end": 24.88
+ },
+ {
+  "word": "small",
+  "start": 24.88,
+  "end": 25.36
+ },
+ {
+  "word": "gravity",
+  "start": 25.36,
+  "end": 25.8
+ },
+ {
+  "word": "switches",
+  "start": 25.8,
+  "end": 26.49
+ },
+ {
+  "word": "built",
+  "start": 26.49,
+  "end": 26.78
+ },
+ {
+  "word": "to",
+  "start": 26.78,
+  "end": 26.88
+ },
+ {
+  "word": "feel",
+  "start": 26.88,
+  "end": 27.2
+ },
+ {
+  "word": "the",
+  "start": 27.2,
+  "end": 27.28
+ },
+ {
+  "word": "violent",
+  "start": 27.28,
+  "end": 27.9
+ },
+ {
+  "word": "jolt",
+  "start": 27.9,
+  "end": 28.37
+ },
+ {
+  "word": "of",
+  "start": 28.37,
+  "end": 28.47
+ },
+ {
+  "word": "hitting",
+  "start": 28.47,
+  "end": 28.75
+ },
+ {
+  "word": "the",
+  "start": 28.75,
+  "end": 28.87
+ },
+ {
+  "word": "atmosphere",
+  "start": 28.87,
+  "end": 29.54
+ },
+ {
+  "word": "Engineers",
+  "start": 29.78,
+  "end": 30.44
+ },
+ {
+  "word": "had",
+  "start": 30.44,
+  "end": 30.61
+ },
+ {
+  "word": "tested",
+  "start": 30.61,
+  "end": 31.02
+ },
+ {
+  "word": "almost",
+  "start": 31.02,
+  "end": 31.6
+ },
+ {
+  "word": "everything",
+  "start": 31.6,
+  "end": 32.29
+ },
+ {
+  "word": "except",
+  "start": 32.29,
+  "end": 32.76
+ },
+ {
+  "word": "which",
+  "start": 32.76,
+  "end": 33.0
+ },
+ {
+  "word": "way",
+  "start": 33.0,
+  "end": 33.26
+ },
+ {
+  "word": "those",
+  "start": 33.26,
+  "end": 33.53
+ },
+ {
+  "word": "switches",
+  "start": 33.53,
+  "end": 34.02
+ },
+ {
+  "word": "were",
+  "start": 34.02,
+  "end": 34.12
+ },
+ {
+  "word": "pointing",
+  "start": 34.12,
+  "end": 34.66
+ },
+ {
+  "word": "They",
+  "start": 34.78,
+  "end": 34.86
+ },
+ {
+  "word": "were",
+  "start": 34.86,
+  "end": 35.01
+ },
+ {
+  "word": "installed",
+  "start": 35.01,
+  "end": 35.58
+ },
+ {
+  "word": "backwards",
+  "start": 35.58,
+  "end": 36.36
+ },
+ {
+  "word": "drawn",
+  "start": 36.36,
+  "end": 36.76
+ },
+ {
+  "word": "that",
+  "start": 36.76,
+  "end": 36.94
+ },
+ {
+  "word": "way",
+  "start": 36.94,
+  "end": 37.2
+ },
+ {
+  "word": "on",
+  "start": 37.2,
+  "end": 37.33
+ },
+ {
+  "word": "the",
+  "start": 37.33,
+  "end": 37.39
+ },
+ {
+  "word": "blueprint",
+  "start": 37.39,
+  "end": 37.94
+ },
+ {
+  "word": "and",
+  "start": 37.94,
+  "end": 38.08
+ },
+ {
+  "word": "built",
+  "start": 38.08,
+  "end": 38.31
+ },
+ {
+  "word": "exactly",
+  "start": 38.31,
+  "end": 38.89
+ },
+ {
+  "word": "as",
+  "start": 38.89,
+  "end": 39.03
+ },
+ {
+  "word": "drawn",
+  "start": 39.03,
+  "end": 39.67
+ },
+ {
+  "word": "So",
+  "start": 39.67,
+  "end": 39.79
+ },
+ {
+  "word": "when",
+  "start": 39.79,
+  "end": 39.91
+ },
+ {
+  "word": "the",
+  "start": 39.91,
+  "end": 39.98
+ },
+ {
+  "word": "capsule",
+  "start": 39.98,
+  "end": 40.54
+ },
+ {
+  "word": "slammed",
+  "start": 40.54,
+  "end": 41.07
+ },
+ {
+  "word": "into",
+  "start": 41.07,
+  "end": 41.24
+ },
+ {
+  "word": "the",
+  "start": 41.24,
+  "end": 41.41
+ },
+ {
+  "word": "air",
+  "start": 41.41,
+  "end": 41.84
+ },
+ {
+  "word": "the",
+  "start": 41.84,
+  "end": 41.96
+ },
+ {
+  "word": "switches",
+  "start": 41.96,
+  "end": 42.46
+ },
+ {
+  "word": "felt",
+  "start": 42.46,
+  "end": 42.71
+ },
+ {
+  "word": "the",
+  "start": 42.71,
+  "end": 42.82
+ },
+ {
+  "word": "jolt",
+  "start": 42.82,
+  "end": 43.34
+ },
+ {
+  "word": "and",
+  "start": 43.34,
+  "end": 43.46
+ },
+ {
+  "word": "read",
+  "start": 43.46,
+  "end": 43.72
+ },
+ {
+  "word": "it",
+  "start": 43.72,
+  "end": 43.83
+ },
+ {
+  "word": "as",
+  "start": 43.83,
+  "end": 43.99
+ },
+ {
+  "word": "nothing",
+  "start": 43.99,
+  "end": 44.39
+ },
+ {
+  "word": "at",
+  "start": 44.39,
+  "end": 44.51
+ },
+ {
+  "word": "all",
+  "start": 44.51,
+  "end": 44.89
+ },
+ {
+  "word": "No",
+  "start": 45.04,
+  "end": 45.22
+ },
+ {
+  "word": "chute",
+  "start": 45.22,
+  "end": 45.76
+ },
+ {
+  "word": "No",
+  "start": 45.76,
+  "end": 45.96
+ },
+ {
+  "word": "parafoil",
+  "start": 45.96,
+  "end": 46.79
+ },
+ {
+  "word": "Just",
+  "start": 46.79,
+  "end": 47.07
+ },
+ {
+  "word": "a",
+  "start": 47.07,
+  "end": 47.11
+ },
+ {
+  "word": "hole",
+  "start": 47.11,
+  "end": 47.61
+ },
+ {
+  "word": "in",
+  "start": 47.61,
+  "end": 47.71
+ },
+ {
+  "word": "the",
+  "start": 47.71,
+  "end": 47.8
+ },
+ {
+  "word": "Utah",
+  "start": 47.8,
+  "end": 48.14
+ },
+ {
+  "word": "desert",
+  "start": 48.14,
+  "end": 48.51
+ },
+ {
+  "word": "floor",
+  "start": 48.51,
+  "end": 48.95
+ },
+ {
+  "word": "at",
+  "start": 48.95,
+  "end": 49.06
+ },
+ {
+  "word": "over",
+  "start": 49.06,
+  "end": 49.25
+ },
+ {
+  "word": "190",
+  "start": 49.25,
+  "end": 50.17
+ },
+ {
+  "word": "miles",
+  "start": 50.17,
+  "end": 50.62
+ },
+ {
+  "word": "an",
+  "start": 50.62,
+  "end": 50.72
+ },
+ {
+  "word": "hour",
+  "start": 50.72,
+  "end": 51.12
+ }
+]
