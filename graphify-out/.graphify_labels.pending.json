@@ -1,4 +1,5 @@
 {
+  "0": "NvidiaDemo.tsx",
   "1": "sys",
   "2": "Person",
   "3": "package.json",
@@ -32,9 +33,14 @@
   "31": "genesis-crash/_ledger.md",
   "32": "Stockholm.tsx",
   "33": "solid_check.mjs",
-  "34": "NvidiaDemo.tsx",
-  "35": "Box",
+  "34": "FatalInsomnia.tsx",
+  "35": "NvidiaV4.tsx",
+  "36": "RomanianBox.tsx",
   "37": "stockholm-syndrome/_ledger.md",
   "38": "mit-blackjack/_ledger.md",
-  "40": "solid_check.sh"
+  "39": "Cyl",
+  "40": "solid_check.sh",
+  "41": "extra.tsx",
+  "42": "S2",
+  "43": "fatal-insomnia/_ledger.md"
 }
