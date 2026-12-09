@@ -1,5 +1,4 @@
 {
-  "0": "NvidiaV4.tsx",
   "1": "sys",
   "2": "Person",
   "3": "package.json",
@@ -33,11 +32,9 @@
   "31": "genesis-crash/_ledger.md",
   "32": "Stockholm.tsx",
   "33": "solid_check.mjs",
-  "34": "kit.tsx",
+  "34": "NvidiaDemo.tsx",
   "35": "Box",
-  "36": "toon.tsx",
   "37": "stockholm-syndrome/_ledger.md",
   "38": "mit-blackjack/_ledger.md",
-  "39": "@react-three/fiber",
   "40": "solid_check.sh"
 }

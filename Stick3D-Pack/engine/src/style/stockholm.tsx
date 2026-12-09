@@ -2,7 +2,7 @@
 // ceiling drill with sparks, tear-gas cloud, Swedish flag, heart, cork case board with red strings, witness stand.
 import React from "react";
 import { Box, Cyl, Ball, CanvasPlane, INK } from "./toon";
-import { V3, clamp, lerp } from "./kit";
+import { V3, clamp, lerp, solidBox } from "./kit";
 import { Glow } from "./props";
 import { Extrude } from "./extra";
 
@@ -97,7 +97,7 @@ export const CaseBoard: React.FC<{ p: V3; strings?: number; labels?: string[] }>
 
 // wooden witness stand / dock (front panel faces +z), top at y = h
 export const Stand: React.FC<{ p: V3; w?: number; h?: number; color?: string; label?: string }> = ({ p, w = 2, h = 1.3, color = "#7a4a26", label }) => (
-  <group position={p}>
+  <group position={p} name="stand" userData={solidBox(w, 0.35, h)}>
     <Box p={[0, h / 2, 0]} s={[w, h, 0.12]} color={color} /><Box p={[0, h + 0.04, 0.05]} s={[w + 0.15, 0.1, 0.32]} color="#5a3418" />
     {[-1, 1].map((sd) => <Box key={sd} p={[sd * w / 2, h / 2, -0.45]} s={[0.12, h, 0.9]} color={color} />)}
     <Box p={[0, h * 0.5, 0.08]} s={[w * 0.8, h * 0.55, 0.04]} color="#8a5a32" line={1} />

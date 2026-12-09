@@ -3,7 +3,7 @@
 // count bubble (+1 / -1 running count), odds balance (HOUSE vs PLAYER tips), CCTV monitor wall, chalkboard, briefcase.
 import React from "react";
 import { Box, Cyl, Ball, CanvasPlane, INK } from "./toon";
-import { V3, clamp, lerp, solidRound } from "./kit";
+import { V3, clamp, lerp, solidRound, solidBox } from "./kit";
 import { Glow } from "./props";
 
 // Half-moon blackjack table: top surface at y = 1.1, players stand on the +z (curved) side, dealer on -z.
@@ -49,7 +49,7 @@ export const Cocktail: React.FC<{ p: V3; rot?: V3; s?: number; slosh?: number }>
 
 // Slot machine, faces +z. spin 0..1 blurs reels; win shows 7 7 7.
 export const Slot: React.FC<{ p: V3; t: number; color?: string; rotY?: number; seed?: number }> = ({ p, t, color = "#c8202e", rotY = 0, seed = 0 }) => (
-  <group position={p} rotation={[0, rotY, 0]}>
+  <group position={p} rotation={[0, rotY, 0]} name="slot machine" userData={solidBox(1.1, 0.8, 1.8)}>
     <Box p={[0, 0.9, 0]} s={[1.1, 1.8, 0.8]} color={color} />
     <Box p={[0, 2.0, 0.05]} s={[1.2, 0.4, 0.7]} color="#ffc23a" />
     <CanvasPlane p={[0, 1.25, 0.41]} s={[0.86, 0.5]} px={[172, 100]} frame={INK} draw={(c, W, H) => {

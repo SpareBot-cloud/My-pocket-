@@ -1,7 +1,7 @@
 import React from "react";
 import * as THREE from "three";
 import { Box, Cyl, Ball, CanvasPlane, Surface, INK } from "./toon";
-import { V3 } from "./kit";
+import { V3, solidBox, solidRound } from "./kit";
 
 export const Floor: React.FC<{ kind: "plank" | "tile" | "carpet" | "marble"; a: string; b: string; w?: number; d?: number; unit?: number }> = ({ kind, a, b, w = 24, d = 24, unit = 2.2 }) => (
   <Surface p={[0, 0, -2]} s={[w, d]} rot={[-Math.PI / 2, 0, 0]} kind={kind} a={a} b={b} unit={unit} />
@@ -38,7 +38,7 @@ export const Plant: React.FC<{ p: V3; s?: number; pot?: string }> = ({ p, s = 1,
 );
 export const Shelf: React.FC<{ p: V3; w?: number; rows?: number; seed?: number; wood?: string }> = ({ p, w = 3, rows = 4, seed = 1, wood = "#7a4a2a" }) => {
   const cols = ["#d94a4a", "#3a6fd8", "#e5b43a", "#2f9e6a", "#7a54d6", "#e0743a", "#f2f2f2", "#2b3350"];
-  return (<group position={p}>
+  return (<group position={p} name="shelf" userData={solidBox(w, 0.5, 2.2)}>
     <Box p={[0, rows * 0.55, 0]} s={[w, rows * 1.1 + 0.15, 0.7]} color={wood} />
     {Array.from({ length: rows }, (_, r) => { let x = -w / 2 + 0.2, i = 0; const items: React.ReactNode[] = []; while (x < w / 2 - 0.35) { const bw = 0.13 + ((seed * 7 + r * 13 + i * 5) % 5) * 0.035, bh = 0.62 + ((seed * 3 + r * 11 + i * 7) % 4) * 0.11; items.push(<Box key={i} p={[x + bw / 2, r * 1.1 + 0.15 + bh / 2 + 0.07, 0.16]} s={[bw, bh, 0.45]} color={cols[(seed + r * 3 + i) % cols.length]} line={2} />); x += bw + 0.015; i++; } return <React.Fragment key={r}>{items}</React.Fragment>; })}
   </group>);
@@ -66,7 +66,7 @@ export const Chair: React.FC<{ p: V3; rotY?: number; color?: string }> = ({ p, r
   <group position={p} rotation={[0, rotY, 0]}><Cyl p={[0, 0.35, 0]} rt={0.06} h={0.7} color="#2b3350" line={2} /><Box p={[0, 0.78, 0]} s={[1.0, 0.18, 1.0]} color={color} /><Box p={[0, 1.4, -0.45]} s={[1.0, 1.1, 0.14]} color={color} /><Box p={[0, 0.05, 0]} s={[0.9, 0.08, 0.9]} color="#2b3350" line={2} /></group>
 );
 export const Cooler: React.FC<{ p: V3 }> = ({ p }) => (<group position={p}><Cyl p={[0, 0.7, 0]} rt={0.4} h={1.4} color="#e8eef8" /><Cyl p={[0, 1.8, 0]} rt={0.32} h={0.9} color="#7ec8ff" /><Box p={[0, 1.1, 0.4]} s={[0.2, 0.12, 0.1]} color="#e23b3b" line={2} /></group>);
-export const Cabinet: React.FC<{ p: V3; w?: number; h?: number; color?: string }> = ({ p, w = 1.6, h = 2.2, color = "#8a96b8" }) => (<group position={p}><Box p={[0, h / 2, 0]} s={[w, h, 0.9]} color={color} />{[0.3, 0.55, 0.8].map((k) => <Box key={k} p={[0, h * k, 0.47]} s={[w - 0.2, 0.04, 0.04]} color={INK} line={2} />)}{[0.18, 0.42, 0.68].map((k) => <Box key={k} p={[0, h * k, 0.5]} s={[0.3, 0.07, 0.07]} color="#d8d8e0" line={2} />)}</group>);
+export const Cabinet: React.FC<{ p: V3; w?: number; h?: number; color?: string }> = ({ p, w = 1.6, h = 2.2, color = "#8a96b8" }) => (<group position={p} name="cabinet" userData={solidBox(w, 0.9, h)}><Box p={[0, h / 2, 0]} s={[w, h, 0.9]} color={color} />{[0.3, 0.55, 0.8].map((k) => <Box key={k} p={[0, h * k, 0.47]} s={[w - 0.2, 0.04, 0.04]} color={INK} line={2} />)}{[0.18, 0.42, 0.68].map((k) => <Box key={k} p={[0, h * k, 0.5]} s={[0.3, 0.07, 0.07]} color="#d8d8e0" line={2} />)}</group>);
 export const Rug: React.FC<{ p: V3; s: [number, number]; a: string; b: string }> = ({ p, s, a, b }) => (
   <CanvasPlane p={[p[0], p[1] + 0.02, p[2]]} s={s} rot={[-Math.PI / 2, 0, 0]} px={[256, Math.round(256 * s[1] / s[0])]} draw={(c, W, H) => { c.fillStyle = a; c.fillRect(0, 0, W, H); c.strokeStyle = b; c.lineWidth = 14; c.strokeRect(18, 18, W - 36, H - 36); c.strokeStyle = INK; c.lineWidth = 6; c.strokeRect(3, 3, W - 6, H - 6); c.strokeStyle = b; c.lineWidth = 5; c.strokeRect(46, 46, W - 92, H - 92); }} />
 );

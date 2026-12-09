@@ -30,14 +30,14 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/script.json": {
-    "mtime": 1796809843.9951007,
-    "seen": 1796809916.4807353,
+    "mtime": 1796811940.0709276,
+    "seen": 1796811945.399891,
     "ast_hash": "68c10cb7ef7be19c14f42db043033ec7",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/words.json": {
-    "mtime": 1796809843.9752734,
-    "seen": 1796809916.480737,
+    "mtime": 1796811940.0709276,
+    "seen": 1796811945.3998928,
     "ast_hash": "4ad122d91ac901759f62a9848e44044d",
     "semantic_hash": ""
   },
@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/extra.tsx": {
-    "mtime": 1796801455.4906764,
-    "seen": 1796809916.4807498,
-    "ast_hash": "667074ce8b6d94b427c7b41903c4cf78",
+    "mtime": 1796811716.7450125,
+    "seen": 1796811945.3999047,
+    "ast_hash": "548529abd46464523d0a0a2561804786",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/kit.tsx": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/props.tsx": {
-    "mtime": 1796801455.4908495,
-    "seen": 1796809916.4807546,
-    "ast_hash": "2905f540e9b037cee8abda81c99383c0",
+    "mtime": 1796811716.7444751,
+    "seen": 1796811945.3999097,
+    "ast_hash": "97a294221679022e220b9605177d5aa5",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/puppet.ts": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/MASTER-PROMPT.md": {
-    "mtime": 1796808834.1705332,
-    "seen": 1796809916.4808326,
-    "ast_hash": "e6cfcbedb476e2d022d306125b1cb548",
+    "mtime": 1796811940.101994,
+    "seen": 1796811945.399976,
+    "ast_hash": "b66bdee5592ca5cf83b0b31be4138b0d",
     "semantic_hash": ""
   },
   "Stick3D-Pack/START-HERE.md": {
@@ -306,9 +306,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/RULES.md": {
-    "mtime": 1796808834.1785066,
-    "seen": 1796809916.4808419,
-    "ast_hash": "a37d91d7920385d5a8db9c69452b4c09",
+    "mtime": 1796811729.3788686,
+    "seen": 1796811945.3999848,
+    "ast_hash": "c94aa9ef9ca6a7af8f9ace5af328c040",
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/STYLE-RULES-v2.md": {
@@ -570,9 +570,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/stockholm.tsx": {
-    "mtime": 1796806909.3321755,
-    "seen": 1796809916.4807642,
-    "ast_hash": "5248d1d7a35130c1432893c8325ddd35",
+    "mtime": 1796811716.745331,
+    "seen": 1796811945.3999133,
+    "ast_hash": "121b97a560d48788f4c02136b022a471",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Stockholm.tsx": {
@@ -612,9 +612,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/blackjack.tsx": {
-    "mtime": 1796807055.6433134,
-    "seen": 1796809916.4807487,
-    "ast_hash": "dc216548888c5c36fe775c89f09e6903",
+    "mtime": 1796811716.7456229,
+    "seen": 1796811945.3999033,
+    "ast_hash": "51108549ee31dabe391e89c367b8470c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/MitBlackjack.tsx": {

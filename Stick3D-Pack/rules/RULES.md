@@ -12,4 +12,4 @@
 11. Hygiene: nothing overlapping captions' key area, nothing new in the last 0.9 s before a cut, no watermarks/debug, no clipped glyphs, palette discipline per scene.
 12. Process: setup once, ask only for script+voiceover, check stills yourself before showing, partial renders for fixes, report real progress, deliver files at every milestone.
 13. Honesty: state what is approximate or impossible; never promise Blender-grade realism.
-14. Solid matter (owner, 2026-12-09): a table is always solid. Characters, limbs, chips and cards never pass through tables, desks or counters. Tag furniture with solidRound/solidBox and pass tools/solid_check.sh before rendering.
+14. Solid matter (owner, 2026-12-09): all solid things stay solid, not just tables. Characters, limbs, chips and cards never pass through tables, desks, counters, cabinets, machines or any other solid object; run the check and eyeball stills BEFORE showing a video, so older videos never need re-editing. Tag solid props with solidRound/solidBox and pass tools/solid_check.sh before rendering.

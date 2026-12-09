@@ -6,7 +6,7 @@ import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { Box, Cyl, Ball, CanvasPlane, INK } from "./toon";
-import { V3, lerp, clamp } from "./kit";
+import { V3, lerp, clamp, solidBox, solidRound } from "./kit";
 import { Glow } from "./props";
 
 const ramp = (() => { const d = new Uint8Array([90, 170, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
@@ -126,7 +126,7 @@ export const Curtain: React.FC<{ p: V3; s: [number, number]; color?: string; rot
   }} />
 );
 export const Lectern: React.FC<{ p: V3; h?: number; color?: string; label?: string }> = ({ p, h = 1.6, color = "#2a1846", label = "AI" }) => (
-  <group position={p}>
+  <group position={p} name="lectern" userData={solidBox(1.3, 0.8, h)}>
     <Box p={[0, h / 2, 0]} s={[1.3, h, 0.8]} color={color} /><Box p={[0, h + 0.06, 0.05]} s={[1.5, 0.12, 1.0]} color="#ffc23a" rot={[0.18, 0, 0]} />
     <Box p={[0, 0.05, 0]} s={[1.6, 0.1, 1.0]} color="#1a0f2e" line={2} />
     <Cyl p={[-0.5, h + 0.14, 0.25]} rt={0.03} h={0.25} color="#9aa0b8" line={2} rot={[0.4, 0, 0]} /><Ball p={[-0.5, h + 0.28, 0.3]} r={0.08} color="#2b3350" ink={0.03} />
@@ -161,7 +161,7 @@ export const StreetSign: React.FC<{ p: V3; a: string; b?: string; h?: number }> 
   </group>
 );
 export const Taxi: React.FC<{ p: V3; rotY?: number; color?: string }> = ({ p, rotY = 0, color = "#ffc928" }) => (
-  <group position={p} rotation={[0, rotY, 0]}>
+  <group position={p} rotation={[0, rotY, 0]} name="taxi" userData={solidBox(4.2, 1.9, 1.4)}>
     <Box p={[0, 0.75, 0]} s={[4.2, 0.9, 1.9]} color={color} /><Box p={[-0.2, 1.55, 0]} s={[2.4, 0.75, 1.7]} color={color} />
     <Box p={[-0.2, 1.55, 0.86]} s={[2.1, 0.5, 0.02]} color="#9fd4ff" line={2} /><Box p={[-0.2, 1.55, -0.86]} s={[2.1, 0.5, 0.02]} color="#9fd4ff" line={2} />
     <Box p={[-0.2, 2.05, 0]} s={[0.7, 0.25, 0.4]} color="#fff" line={2} /><Box p={[0, 0.85, 0.96]} s={[4.0, 0.12, 0.02]} color="#111" line={1} />
@@ -169,9 +169,9 @@ export const Taxi: React.FC<{ p: V3; rotY?: number; color?: string }> = ({ p, ro
     <Box p={[2.12, 0.85, 0.6]} s={[0.06, 0.2, 0.35]} color="#fff6c0" line={2} /><Box p={[2.12, 0.85, -0.6]} s={[0.06, 0.2, 0.35]} color="#fff6c0" line={2} />
   </group>
 );
-export const Hydrant: React.FC<{ p: V3 }> = ({ p }) => (<group position={p}><Cyl p={[0, 0.45, 0]} rt={0.22} h={0.9} color="#e5233a" /><Ball p={[0, 0.92, 0]} r={0.22} color="#e5233a" /><Cyl p={[0, 0.55, 0]} rt={0.09} h={0.7} color="#c01a2e" rot={[0, 0, Math.PI / 2]} /></group>);
-export const Bench: React.FC<{ p: V3; rotY?: number }> = ({ p, rotY = 0 }) => (<group position={p} rotation={[0, rotY, 0]}><Box p={[0, 0.75, 0]} s={[2.4, 0.14, 0.7]} color="#8a5a32" /><Box p={[0, 1.25, -0.32]} s={[2.4, 0.6, 0.1]} color="#8a5a32" /><Box p={[-1.0, 0.36, 0]} s={[0.12, 0.72, 0.6]} color="#2b3350" line={2} /><Box p={[1.0, 0.36, 0]} s={[0.12, 0.72, 0.6]} color="#2b3350" line={2} /></group>);
-export const Bin: React.FC<{ p: V3; color?: string }> = ({ p, color = "#2f8c5a" }) => (<group position={p}><Cyl p={[0, 0.55, 0]} rt={0.38} rb={0.32} h={1.1} color={color} /><Cyl p={[0, 1.12, 0]} rt={0.42} h={0.08} color="#2b3350" line={2} /></group>);
+export const Hydrant: React.FC<{ p: V3 }> = ({ p }) => (<group position={p} name="hydrant" userData={solidRound(0.25, 0.9)}><Cyl p={[0, 0.45, 0]} rt={0.22} h={0.9} color="#e5233a" /><Ball p={[0, 0.92, 0]} r={0.22} color="#e5233a" /><Cyl p={[0, 0.55, 0]} rt={0.09} h={0.7} color="#c01a2e" rot={[0, 0, Math.PI / 2]} /></group>);
+export const Bench: React.FC<{ p: V3; rotY?: number }> = ({ p, rotY = 0 }) => (<group position={p} rotation={[0, rotY, 0]} name="bench" userData={solidBox(2.4, 0.7, 0.85)}><Box p={[0, 0.75, 0]} s={[2.4, 0.14, 0.7]} color="#8a5a32" /><Box p={[0, 1.25, -0.32]} s={[2.4, 0.6, 0.1]} color="#8a5a32" /><Box p={[-1.0, 0.36, 0]} s={[0.12, 0.72, 0.6]} color="#2b3350" line={2} /><Box p={[1.0, 0.36, 0]} s={[0.12, 0.72, 0.6]} color="#2b3350" line={2} /></group>);
+export const Bin: React.FC<{ p: V3; color?: string }> = ({ p, color = "#2f8c5a" }) => (<group position={p} name="bin" userData={solidRound(0.4, 1.1)}><Cyl p={[0, 0.55, 0]} rt={0.38} rb={0.32} h={1.1} color={color} /><Cyl p={[0, 1.12, 0]} rt={0.42} h={0.08} color="#2b3350" line={2} /></group>);
 export const Barrier: React.FC<{ p: V3; w?: number; rotY?: number }> = ({ p, w = 2.6, rotY = 0 }) => (<group position={p} rotation={[0, rotY, 0]}><Box p={[0, 1.0, 0]} s={[w, 0.25, 0.08]} color="#ffd23a" line={2} /><Box p={[0, 0.55, 0]} s={[w, 0.08, 0.06]} color="#2b3350" line={2} />{[-w / 2 + 0.1, w / 2 - 0.1].map((x) => <Box key={x} p={[x, 0.55, 0]} s={[0.1, 1.1, 0.5]} color="#2b3350" line={2} />)}</group>);
 export const PressCam: React.FC<{ p: V3; s?: number }> = ({ p, s = 1 }) => (<group position={p} scale={s}><Box p={[0, 0, 0]} s={[0.42, 0.32, 0.3]} color="#1b1b2a" line={2} /><Cyl p={[0, 0, 0.26]} rt={0.12} h={0.3} color="#2b3350" line={2} rot={[Math.PI / 2, 0, 0]} /><Box p={[-0.08, 0.22, 0]} s={[0.16, 0.12, 0.14]} color="#d8d8e0" line={1} /></group>);
 export const ChipStack: React.FC<{ p: V3; n: number; color: string; r?: number }> = ({ p, n, color, r = 0.55 }) => (<group position={p}>{Array.from({ length: n }, (_, i) => <Cyl key={i} p={[Math.sin(i * 2.1) * 0.03, 0.09 + i * 0.18, Math.cos(i * 1.7) * 0.03]} rt={r} h={0.17} color={i % 2 ? color : "#f7f2e6"} line={2} />)}</group>);
