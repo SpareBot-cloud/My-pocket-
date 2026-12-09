@@ -312,8 +312,8 @@ const S8 = ({ t, f }: Ctx) => {
     {[0, 1, 2].map((i) => <Knife key={i} p={[0.0 + i * 0.6, 1.12, -1.4]} rot={[-Math.PI / 2, 0, 0.2]} s={0.8} />)}
     <HangLamp p={[0.8, 6.8, -1.2]} color="#c0643a" /><Lamp p={[-5.4, 0, -2.6]} /><Shelf p={[-5.6, 0, -3.4]} w={1.6} rows={3} seed={2} wood="#5a2e18" />
     <Mug p={[1.9, 1.1, -1.3]} /><Box p={[-1.0, 0.4, -2.6]} s={[1.2, 0.8, 0.8]} color="#6a4a2a" />
-    <Person p={[-0.4, 0, -1.0]} h={3.4} look={cutA} f={f} pose={{ mood: t < 37.0 ? "smile" : "laugh", arms: t > 37.1 ? "chest" : undefined, armK: 0.8, squash: lg * 0.05, tilt: lg * 0.05, lookX: 1 }} />
-    <Person p={[1.8, 0, -1.2]} h={3.3} look={cutB} f={f + 11} pose={{ mood: t < 37.2 ? "deadpan" : "laugh", arms: t > 37.3 ? "point" : undefined, armK: 0.9, squash: lg * 0.04, flip: true, lookX: -1 }} />
+    <Person p={[-0.4, 0, -0.55]} h={3.4} look={cutA} f={f} pose={{ mood: t < 37.0 ? "smile" : "laugh", arms: t > 37.1 ? "chest" : undefined, armK: 0.8, squash: lg * 0.05, tilt: lg * 0.05, lookX: 1 }} />
+    <Person p={[1.8, 0, -0.55]} h={3.3} look={cutB} f={f + 11} pose={{ mood: t < 37.2 ? "deadpan" : "laugh", arms: t > 37.3 ? "point" : undefined, armK: 0.9, squash: lg * 0.04, flip: true, lookX: -1 }} />
     <group position={[0.7, 5.0, -0.6]} scale={bub}><Sign p={[0, 0, 0]} s={[2.4, 0.9]} text="HA! NO RUST?" bg="#ffffff" fg="#c4182e" size={64} rot={[0, 0, Math.sin(t * 6) * 0.04]} /></group>
     <Person p={[3.0, 0, 1.2]} h={3.4} look={harry} f={f + 5} pose={{ mood: t < 37.1 ? "smile" : "worry", armR: [-0.2, 0.55], armRK: 1, lookX: -1, flip: true, hunch: seg(t, 37.4, 38) * 0.3 }} />
     <FaceGroup p={[3.0, 0, 1.2]}><SteelBar p={hand(3.4, [0.2, 0.55], 0, false, 0.2)} s={0.6} shine={0.5} /></FaceGroup>

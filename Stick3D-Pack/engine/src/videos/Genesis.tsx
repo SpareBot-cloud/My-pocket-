@@ -236,7 +236,7 @@ const K7: Key[] = [
   { t: 37.3, pos: [0.4, 6.6, 6.6], look: [0, 1.2, -0.6], fov: 56 },
 ];
 const S7 = ({ t, f }: Ctx) => {
-  const h = 3.4, P: V3 = [1.4, 0, -1.8];
+  const h = 3.4, P: V3 = [1.4, 0, -2.0];
   const ins = seg(t, 32.6, 33.2, io), stamp = seg(t, 33.27, 33.45, Easing.out(Easing.back(2.5))), circ = seg(t, 34.85, 35.4, Easing.linear), ok = seg(t, 36.45, 36.7, Easing.out(Easing.back(2)));
   const sw: V3 = [lerp(1.2, 1.4, ins), lerp(2.6, 1.32, ins), lerp(-0.9, -0.5, ins)];
   const R: [number, number] = t < 33.2 ? [lerp(-0.05, 0.0, ins), sw[1] / h + 0.04] : [0.2, 0.42];

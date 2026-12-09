@@ -1,7 +1,7 @@
 {
   "0": "NvidiaV4.tsx",
   "1": "sys",
-  "2": "NvidiaDemo.tsx",
+  "2": "Person",
   "3": "package.json",
   "4": "MitBlackjack.tsx",
   "5": "StainlessSteel.tsx",
@@ -31,11 +31,13 @@
   "29": "romanian-box/_ledger.md",
   "30": "ACTION LIBRARY (what exists; extend and log new entries)",
   "31": "genesis-crash/_ledger.md",
-  "32": "Box",
-  "33": "Person",
-  "34": "Main.tsx",
-  "35": "RomanianBox.tsx",
-  "36": "Root.tsx",
+  "32": "Stockholm.tsx",
+  "33": "solid_check.mjs",
+  "34": "kit.tsx",
+  "35": "Box",
+  "36": "toon.tsx",
   "37": "stockholm-syndrome/_ledger.md",
-  "38": "mit-blackjack/_ledger.md"
+  "38": "mit-blackjack/_ledger.md",
+  "39": "@react-three/fiber",
+  "40": "solid_check.sh"
 }

@@ -56,8 +56,8 @@ const S1 = ({ t, f }: Ctx) => {
     <Hall t={t} />
     {/* a gaming table in the background + a few gamblers */}
     <BJTable p={[-4.5, 0, -3.4]} s={0.8} />
-    <Person p={[-5.2, 0, -2.0]} h={2.5} look={stu[1]} f={f} pose={{ mood: "smile", lookX: 0.2 }} />
-    <Person p={[5.2, 0, -4.2]} h={2.5} look={stu[2]} f={f} pose={{ mood: "deadpan", lookX: -0.4, arms: "point", armK: 0.4 }} />
+    <Person p={[-5.4, 0, -1.0]} h={2.5} look={stu[1]} f={f} pose={{ mood: "smile", lookX: 0.2 }} />
+    <Person p={[5.0, 0, -4.95]} h={2.5} look={stu[2]} f={f} pose={{ mood: "deadpan", lookX: -0.4, arms: "point", armK: 0.4 }} />
     <BJTable p={[4.6, 0, -2.6]} s={0.8} rotY={-0.3} />
     {lv > 0 ? <group scale={lv} position={[0, 6.0, -6.6]}><Sign p={[0, 0, 0]} s={[4.6, 1.0]} text="LAS VEGAS" bg="#1a0a2a" fg="#ff3aa8" size={110} frame="#ffc23a" /><Glow p={[0, 0, 0.3]} r={3} color="rgba(255,60,170,1)" o={0.35} /></group> : null}
     {ld > 0 && t < 2.4 ? <group scale={ld} position={[x - 0.6, 4.0, z]}><Sign p={[0, 0, 0]} s={[1.8, 0.6]} text="HIC!" bg="#ffe14a" fg="#1a1a22" size={70} frame={INK} face /></group> : null}
@@ -71,24 +71,24 @@ const S1 = ({ t, f }: Ctx) => {
 const K2: Key[] = [
   { t: 4.0, pos: [-3.5, 4.6, 10], look: [-0.5, 1.6, -1], fov: 54 },
   { t: 6.6, pos: [0.4, 3.4, 7.6], look: [0.6, 1.8, -1], fov: 52 },
-  { t: 8.2, pos: [2.4, 3.2, 8.6], look: [1.2, 1.9, 0.6], fov: 42 },
-  { t: 9.4, pos: [2.4, 3.2, 8.2], look: [1.3, 2.0, 0.8], fov: 40 },
+  { t: 8.2, pos: [2.4, 3.6, 9.8], look: [1.2, 2.0, 1.4], fov: 44 },
+  { t: 9.4, pos: [2.4, 3.6, 9.4], look: [1.3, 2.1, 1.6], fov: 42 },
 ];
 const S2 = ({ t, f }: Ctx) => {
   const h = 2.7, wk = seg(t, 4.25, 8.2, Easing.linear), A: V3 = [-5.5, 0, 2.6], B: V3 = [-2.0, 0, 1.6];
   const P: V3 = [lerp(A[0], B[0], wk), 0, lerp(A[2], B[2], wk)], moving = wk > 0 && wk < 1, dist = Math.hypot(B[0] - A[0], B[2] - A[2]) * wk;
-  const R: [number, number] = [0.3, 0.62], ear = seg(t, 8.3, 8.6, io) * (1 - seg(t, 9.0, 9.2, io)), SP: V3 = [1.4, 0, 1.4];
+  const R: [number, number] = [0.3, 0.62], ear = seg(t, 8.3, 8.6, io) * (1 - seg(t, 9.0, 9.2, io)), SP: V3 = [1.4, 0, 2.5];
   const aim = seg(t, 5.33, 5.9, Easing.out(Easing.cubic));
   return (<>
     <Cam t={t} keys={K2} fovKick={[8.79]} />
     <Lights warm="#ffe0b0" />
     <Hall t={t} />
     <BJTable p={[0.6, 0, -0.2]} />
-    <Person p={[0.6, 0, -2.1]} h={2.6} look={dealer} f={f} pose={{ mood: "deadpan", arms: "hold", armK: 0.5, lookX: 0.2 }} />
+    <Person p={[0.6, 0, -2.95]} h={2.6} look={dealer} f={f} pose={{ mood: "deadpan", arms: "hold", armK: 0.5, lookX: 0.2 }} />
     <Person p={SP} h={2.6} look={spot} f={f} pose={{ mood: "deadpan", lookX: -0.5, armR: [lerp(0.2, 0.2, ear), lerp(0.42, 0.75, ear)], armRK: ear, armL: [-0.2, 0.42], armLK: 0.6 }} />
     <Ping p={[SP[0] + 0.52, 1.95, SP[2] + 0.35]} k={seg(t, 8.55, 9.2)} />
     <ChipStack p={[1.4, 1.12, 0.9]} n={1} color="#e5233a" r={0.14} /><Card p={[1.2, 1.12, 0.6]} label="7" s={0.22} /><Card p={[1.5, 1.12, 0.6]} label="4" red s={0.22} />
-    <Person p={[-0.3, 0, 1.7]} h={2.5} look={stu[1]} f={f} pose={{ mood: "smile", lookX: 0.3 }} />
+    <Person p={[-0.6, 0, 2.4]} h={2.5} look={stu[1]} f={f} pose={{ mood: "smile", lookX: 0.3 }} />
     {aim > 0 && t < 8.0 ? <group position={[lerp(P[0], 0.4, aim * 0.6), 0.25, 2.4]}>{[0, 1, 2].map((i) => <Box key={i} p={[i * 0.6, 0, 0]} s={[0.36, 0.04, 0.16]} color="#ffe14a" line={1} rot={[0, 0, 0]} />)}</group> : null}
     <Person p={P} h={h} look={big} f={f} pose={{ mood: "laugh", walk: moving ? dist * W : undefined, speed: moving ? 0.75 : 0, tilt: drunkTilt(t), armR: R, armRK: 1, armL: [-0.3, 0.6], lookX: 0.6 }} />
     <FaceGroup p={P}><Cocktail p={hand(h, R, 0, false, 0.1)} s={0.9} slosh={Math.sin(t * 6)} /></FaceGroup>
@@ -115,8 +115,8 @@ const S3 = ({ t, f }: Ctx) => {
     <Curtain p={[-4.5, 3.5, -5.8]} s={[3, 7]} /><Curtain p={[6.5, 3.5, -5.8]} s={[3, 7]} />
     <BJTable p={[0, 0, 0]} />
     <HangLamp p={[0, 6.0, 0]} color="#1d7a4a" />
-    <Person p={[0, 0, -1.9]} h={2.6} look={dealer} f={f} pose={{ mood: "deadpan", arms: "hold", armK: 0.4, lookX: 0.2 }} />
-    <Person p={[-2.2, 0, 1.6]} h={2.6} look={spot} f={f} shadow pose={{ mood: t < 10.6 ? "deadpan" : "smile", lookX: 0.6, arms: "chest", armK: 0.5 }} />
+    <Person p={[0, 0, -2.75]} h={2.6} look={dealer} f={f} pose={{ mood: "deadpan", arms: "hold", armK: 0.4, lookX: 0.2 }} />
+    <Person p={[-2.3, 0, 1.75]} h={2.6} look={spot} f={f} shadow pose={{ mood: t < 10.6 ? "deadpan" : "smile", lookX: 0.6, arms: "chest", armK: 0.5 }} />
     {sig > 0 ? <group scale={sig} position={[-1.0, 3.9, 1.8]}><Sign p={[0, 0, 0]} s={[1.9, 0.6]} text="SIGNAL" bg="#ffe14a" fg="#1a1a22" size={70} frame={INK} face /></group> : null}
     {CARDS.map(([lb, red], i) => { const a = 10.75 + i * 0.2, k = seg(t, a, a + 0.5, Easing.out(Easing.cubic)); if (k <= 0) return null;
       const tx = -2.6 + i * 0.72, ty = 3.4 + (i % 2) * 0.5; const p: V3 = [lerp(shoe[0], tx, k), lerp(shoe[1], ty, k) + Math.sin(k * Math.PI) * 0.6, lerp(shoe[2], -1.6, k)];
@@ -136,7 +136,7 @@ const K4: Key[] = [
   { t: 18.9, pos: [0.4, 5.0, 6.0], look: [0, 1.3, 0], fov: 50 },
 ];
 const S4 = ({ t, f }: Ctx) => {
-  const h = 2.7, P: V3 = [-1.6, 0, 1.9], throwK = seg(t, 16.6, 16.95, Easing.in(Easing.quad)), bp = seg(t, 15.37, 15.8, Easing.bounce);
+  const h = 2.7, P: V3 = [-1.6, 0, 2.3], throwK = seg(t, 16.6, 16.95, Easing.in(Easing.quad)), bp = seg(t, 15.37, 15.8, Easing.bounce);
   const R: [number, number] = t < 16.6 ? [lerp(0.2, 0.32, seg(t, 16.2, 16.6, io)), lerp(0.5, 0.82, seg(t, 16.2, 16.6, io))] : [lerp(0.32, 0.38, throwK), lerp(0.82, 0.44, throwK)];
   const hands = [16.95, 17.74, 18.12], landed = (i: number) => seg(t, hands[i], hands[i] + 0.2, Easing.out(Easing.back(2)));
   return (<>
@@ -144,8 +144,8 @@ const S4 = ({ t, f }: Ctx) => {
     <Lights warm="#ffe0b0" />
     <Hall t={t} />
     <BJTable p={[0.6, 0, -0.2]} />
-    <Person p={[0.6, 0, -2.1]} h={2.6} look={dealer} f={f} pose={{ mood: t < 17 ? "deadpan" : "shock", arms: "hold", armK: 0.5, lookX: -0.2, sweat: t > 17.5 ? 0.5 : 0 }} />
-    <Person p={[1.6, 0, 1.6]} h={2.6} look={spot} f={f} pose={{ mood: "deadpan", lookX: -0.7, arms: "chest", armK: 0.3 }} />
+    <Person p={[0.6, 0, -2.95]} h={2.6} look={dealer} f={f} pose={{ mood: t < 17 ? "deadpan" : "shock", arms: "hold", armK: 0.5, lookX: -0.2, sweat: t > 17.5 ? 0.5 : 0 }} />
+    <Person p={[1.7, 0, 2.5]} h={2.6} look={spot} f={f} pose={{ mood: "deadpan", lookX: -0.7, arms: "chest", armK: 0.3 }} />
     <ChipStack p={[1.6, 1.12, 0.9]} n={1} color="#e5233a" r={0.14} />
     <Person p={P} h={h} look={big} f={f} pose={{ mood: t < 16.8 ? "grin" : "laugh", tilt: drunkTilt(t) * 0.5, armR: R, armRK: 1, armL: [-0.26, 0.5], lookX: 0.6 }} />
     {t < 16.95 ? <FaceGroup p={P}><ChipStack p={hand(h, R, 0, false, 0.15)} n={6} color="#111" r={0.14} /></FaceGroup> : null}
@@ -159,14 +159,14 @@ const S4 = ({ t, f }: Ctx) => {
 
 /* =================== S5 18.75 – 24.8  the spotter: an hour at the table minimum, silently counting =================== */
 const K5: Key[] = [
-  { t: 18.5, pos: [3.4, 3.0, 6.4], look: [1.4, 2.2, 0], fov: 50 },
-  { t: 21.0, pos: [0.6, 3.6, 8.0], look: [-0.6, 3.0, -1], fov: 54 },
-  { t: 22.6, pos: [0.6, 4.0, 7.4], look: [0.0, 2.0, 0.4], fov: 52 },
-  { t: 25.0, pos: [0.6, 4.0, 7.8], look: [0.0, 2.6, 0.4], fov: 54 },
+  { t: 18.5, pos: [3.4, 3.4, 7.8], look: [1.4, 2.0, 0.6], fov: 52 },
+  { t: 21.0, pos: [0.6, 3.8, 9.2], look: [-0.6, 2.8, -1], fov: 54 },
+  { t: 22.6, pos: [0.6, 4.4, 8.8], look: [0.0, 1.8, 0.4], fov: 54 },
+  { t: 25.0, pos: [0.6, 4.4, 9.2], look: [0.0, 2.3, 0.4], fov: 56 },
 ];
 const COUNT = [["+1", 22.89], ["+1", 23.25], ["-1", 23.45], ["+1", 23.93], ["+1", 24.2]] as const;
 const S5 = ({ t, f }: Ctx) => {
-  const SP: V3 = [0.8, 0, 1.6], tg = pop(t, 19.65), clk = seg(t, 20.35, 21.4, io), mn = pop(t, 22.24);
+  const SP: V3 = [0.8, 0, 2.65], tg = pop(t, 19.65), clk = seg(t, 20.35, 21.4, io), mn = pop(t, 22.24);
   let run = 0; for (const [v, a] of COUNT) if (t > a) run += v === "+1" ? 1 : -1;
   return (<>
     <Cam t={t} keys={K5} fovKick={[22.24]} />
@@ -178,7 +178,7 @@ const S5 = ({ t, f }: Ctx) => {
     {pop(t, 21.06) > 0 ? <group scale={pop(t, 21.06)} position={[-1.6, 3.4, -4.3]}><Sign p={[0, 0, 0]} s={[1.8, 0.5]} text="1 HOUR" bg="#1a1a22" fg="#ffd24a" size={56} frame={INK} /></group> : null}
     <BJTable p={[0, 0, 0]} />
     <HangLamp p={[0, 6.0, 0]} color="#1d7a4a" />
-    <Person p={[0, 0, -1.9]} h={2.6} look={dealer} f={f} pose={{ mood: "deadpan", arms: "hold", armK: 0.5, lookX: 0.2 }} />
+    <Person p={[0, 0, -2.75]} h={2.6} look={dealer} f={f} pose={{ mood: "deadpan", arms: "hold", armK: 0.5, lookX: 0.2 }} />
     <Person p={SP} h={2.6} look={spot} f={f} pose={{ mood: "deadpan", lookX: -0.3 + Math.sin(t * 2.5) * 0.25, arms: "hold", armK: 0.3 }} />
     <ChipStack p={[0.8, 1.12, 0.95]} n={1} color="#e5233a" r={0.15} />
     {mn > 0 ? <group scale={mn} position={[0.8, 1.7, 1.1]}><Sign p={[0, 0, 0]} s={[1.2, 0.36]} text="MIN $10" bg="#ffffff" fg="#e0182d" size={46} frame={INK} face /></group> : null}
@@ -192,22 +192,22 @@ const S5 = ({ t, f }: Ctx) => {
 
 /* =================== S6 24.8 – 29.0  the deck turns cold; another signal; the big player wanders off =================== */
 const K6: Key[] = [
-  { t: 24.6, pos: [0, 5.4, 7.6], look: [0, 1.4, 0], fov: 52 },
-  { t: 26.6, pos: [1.6, 3.2, 6.4], look: [1.4, 2.4, 0.6], fov: 48 },
+  { t: 24.6, pos: [0, 5.6, 8.8], look: [0, 1.4, 0], fov: 54 },
+  { t: 26.6, pos: [1.6, 3.6, 8.0], look: [1.4, 2.2, 1.0], fov: 50 },
   { t: 27.6, pos: [-1.0, 3.6, 8.6], look: [0.2, 2.0, 0], fov: 54 },
   { t: 29.2, pos: [1.6, 3.6, 9.4], look: [2.6, 2.0, 0.5], fov: 54 },
 ];
 const S6 = ({ t, f }: Ctx) => {
   const cold = seg(t, 25.4, 26.0, io), sig = seg(t, 26.45, 26.8, io), wk = seg(t, 27.8, 29.3, Easing.linear);
-  const BP: V3 = [lerp(-1.6, 5.4, wk), 0, lerp(1.9, 2.6, wk)], moving = wk > 0 && wk < 1, R: [number, number] = [0.3, 0.62];
+  const BP: V3 = [lerp(-1.6, 5.4, wk), 0, lerp(2.3, 3.4, wk)], moving = wk > 0 && wk < 1, R: [number, number] = [0.3, 0.62];
   return (<>
     <Cam t={t} keys={K6} />
     <ambientLight intensity={1.3 - cold * 0.2} /><directionalLight position={[3, 8, 5]} intensity={1.2} color={cold > 0.5 ? "#b8d0ff" : "#ffe0b0"} />
     <Hall t={t} cold={cold > 0.5 ? 1 : 0} />
     <BJTable p={[0.6, 0, -0.2]} frost={cold} />
-    <Person p={[0.6, 0, -2.1]} h={2.6} look={dealer} f={f} pose={{ mood: "smile", arms: "hold", armK: 0.5, lookX: 0.2 }} />
-    <Person p={[1.6, 0, 1.6]} h={2.6} look={spot} f={f} pose={{ mood: cold > 0.5 ? "worry" : "deadpan", lookX: -0.7, arms: "chest", armK: sig }} />
-    <Ping p={[1.6, 1.5, 1.9]} k={seg(t, 26.6, 27.3)} color="rgba(120,200,255,1)" />
+    <Person p={[0.6, 0, -2.95]} h={2.6} look={dealer} f={f} pose={{ mood: "smile", arms: "hold", armK: 0.5, lookX: 0.2 }} />
+    <Person p={[1.7, 0, 2.5]} h={2.6} look={spot} f={f} pose={{ mood: cold > 0.5 ? "worry" : "deadpan", lookX: -0.7, arms: "chest", armK: sig }} />
+    <Ping p={[1.7, 1.5, 2.8]} k={seg(t, 26.6, 27.3)} color="rgba(120,200,255,1)" />
     {cold > 0 ? <><Dust t={t} area={[6, 4, 3]} color="rgba(220,240,255,1)" fall n={20} /><Glow p={[0.6, 1.4, 0]} r={2.4} color="rgba(140,200,255,1)" o={0.3 * cold} /></> : null}
     {pop(t, 25.55) > 0 ? <group scale={pop(t, 25.55)} position={[0.6, 4.6, -1.6]}><Sign p={[0, 0, 0]} s={[2.4, 0.7]} text="COLD DECK" bg="#1b5fae" fg="#e8f4ff" size={66} frame={INK} /></group> : null}
     {Array.from({ length: 4 }, (_, i) => <Card key={i} p={[-0.4 + i * 0.4, 1.13, 0.3]} label={["4", "2", "6", "3"][i]} red={i % 2 === 0} s={0.24} />)}
@@ -313,8 +313,8 @@ const K10: Key[] = [
 const S10 = ({ t, f }: Ctx) => {
   const join = seg(t, 45.2, 45.95, Easing.out(Easing.quad)), grow = seg(t, 46.08, 46.6, Easing.out(Easing.back(1.4))), cheer = seg(t, 46.74, 47.0, Easing.out(Easing.back(2)));
   const edge = pop(t, 44.02), small = pop(t, 44.48);
-  const pos: V3[] = [[-0.9, 0, 1.6], [-3.0, 0, 1.0], [3.0, 0, 1.0], [0.9, 0, 1.6]];
-  const from: V3[] = [[-0.9, 0, 1.6], [-7.5, 0, 1.0], [7.5, 0, 1.0], [6.5, 0, 2.6]];
+  const pos: V3[] = [[-0.9, 0, 2.2], [-3.0, 0, 1.0], [3.0, 0, 1.0], [0.9, 0, 2.2]];
+  const from: V3[] = [[-0.9, 0, 2.2], [-7.5, 0, 1.0], [7.5, 0, 1.0], [6.5, 0, 2.6]];
   return (<>
     <Cam t={t} keys={K10} impacts={[[46.1, 0.03]]} />
     <ambientLight intensity={1.0} /><directionalLight position={[2, 9, 5]} intensity={1.2} color="#ffe0b0" />

@@ -1,5 +1,5 @@
 # QUALITY CHECKLIST (run on stills before showing; fix and re-check)
-Physics: [ ] every character's feet touch a surface, shadow present [ ] no foot sliding (walk phase = distance) [ ] jumps/throws follow arcs with anticipation/landing squash [ ] nothing passes through walls/props [ ] doors open away, hand reaches handle first [ ] carried objects stay attached to hands
+Physics: [ ] every character's feet touch a surface, shadow present [ ] no foot sliding (walk phase = distance) [ ] jumps/throws follow arcs with anticipation/landing squash [ ] nothing passes through walls/props [ ] tables/desks are solid: `bash tools/solid_check.sh <Comp>` prints SOLID CHECK OK [ ] doors open away, hand reaches handle first [ ] carried objects stay attached to hands
 Continuity: [ ] no teleport/morph/pop-in without cause [ ] exits/entries via openings [ ] the same character looks the same across scenes
 Camera: [ ] no unwanted shake [ ] subject framed in the upper 65% (captions own the lower third) [ ] no clipping into props/lens [ ] each move has a reason
 Environment: [ ] 15-20 props, textures, depth layers, light [ ] colour world differs from the previous scene
