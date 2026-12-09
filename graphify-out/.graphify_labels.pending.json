@@ -3,7 +3,7 @@
   "1": "sys",
   "2": "NvidiaDemo.tsx",
   "3": "package.json",
-  "4": "NvidiaDemo.tsx",
+  "4": "MitBlackjack.tsx",
   "5": "StainlessSteel.tsx",
   "6": "compilerOptions",
   "7": "Genesis.tsx",
@@ -31,10 +31,11 @@
   "29": "romanian-box/_ledger.md",
   "30": "ACTION LIBRARY (what exists; extend and log new entries)",
   "31": "genesis-crash/_ledger.md",
-  "32": "Stockholm.tsx",
-  "33": "kit.tsx",
+  "32": "Box",
+  "33": "Person",
   "34": "Main.tsx",
-  "35": "stills.mjs",
-  "36": "react",
-  "37": "stockholm-syndrome/_ledger.md"
+  "35": "RomanianBox.tsx",
+  "36": "Root.tsx",
+  "37": "stockholm-syndrome/_ledger.md",
+  "38": "mit-blackjack/_ledger.md"
 }

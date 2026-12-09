@@ -7,6 +7,7 @@ import { RomanianBox } from "./videos/RomanianBox";
 import { StainlessSteel } from "./videos/StainlessSteel";
 import { Genesis } from "./videos/Genesis";
 import { Stockholm } from "./videos/Stockholm";
+import { MitBlackjack } from "./videos/MitBlackjack";
 // DURATION: set durationInFrames = ceil(voiceover_seconds * 30). Use --props or edit per video.
 export const Root: React.FC = () => <>
   <Composition id="Main" component={Main} width={720} height={1280} fps={30} durationInFrames={60} />
@@ -15,4 +16,5 @@ export const Root: React.FC = () => <>
   <Composition id="StainlessSteel" component={StainlessSteel} width={720} height={1280} fps={30} durationInFrames={1373} />
   <Composition id="Genesis" component={Genesis} width={720} height={1280} fps={30} durationInFrames={1444} />
   <Composition id="Stockholm" component={Stockholm} width={720} height={1280} fps={30} durationInFrames={1316} />
+  <Composition id="MitBlackjack" component={MitBlackjack} width={720} height={1280} fps={30} durationInFrames={1431} />
 </>;
