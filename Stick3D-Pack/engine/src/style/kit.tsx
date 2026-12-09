@@ -26,10 +26,33 @@ export const Rig: React.FC<{ t: number; t0: number; t1: number; from: V3; to: V3
   camera.lookAt(l[0], l[1], l[2]); camera.updateMatrixWorld(); return null;
 };
 
-export const Person: React.FC<{ p: V3; h?: number; look: Look; pose: Omit<Pose, "t"> & { t?: number }; f: number; shadow?: boolean; sy?: number }> = ({ p, h = 2.5, look, pose, f, shadow = true, sy }) => (
-  <>{shadow ? <Shadow p={[p[0], sy ?? p[1], p[2]]} r={h * 0.32} /> : null}
-  <Billboard p={p} h={h} draw={(c, W, H) => drawPuppet(c, W, H, look, { ...pose, t: pose.t ?? f })} /></>
-);
+// SOLID OBJECTS: tables, desks, counters are solid. Tag a prop's root group with userData={{ solid: {...} }} (see solidBox/solidRound)
+// and every Person checks each frame that its billboard (body + arms) does not cut through it. A hit logs "[SOLID] ..." and is
+// caught by tools/solid_check.sh, which must pass before the final render. Footprints are in the prop's local frame (scale/rotation ok).
+export type Solid = { kind: "box"; w: number; d: number; top: number; cx?: number; cz?: number } | { kind: "round"; r: number; top: number };
+export const solidBox = (w: number, d: number, top: number, cx = 0, cz = 0) => ({ solid: { kind: "box", w, d, top, cx, cz } as Solid });
+export const solidRound = (r: number, top: number) => ({ solid: { kind: "round", r, top } as Solid });
+const segHitsSolid = (a: THREE.Vector3, b: THREE.Vector3, s: Solid) => {
+  if (s.kind === "round") { const dx = b.x - a.x, dz = b.z - a.z, L = dx * dx + dz * dz || 1e-9; const k = clamp(-(a.x * dx + a.z * dz) / L); return Math.hypot(a.x + dx * k, a.z + dz * k) < s.r; }
+  const x0 = (s.cx ?? 0) - s.w / 2, x1 = (s.cx ?? 0) + s.w / 2, z0 = (s.cz ?? 0) - s.d / 2, z1 = (s.cz ?? 0) + s.d / 2; let t0 = 0, t1 = 1; // Liang-Barsky clip
+  for (const [p, q] of [[a.x - b.x, a.x - x0], [b.x - a.x, x1 - a.x], [a.z - b.z, a.z - z0], [b.z - a.z, z1 - a.z]] as const) {
+    if (Math.abs(p) < 1e-9) { if (q < 0) return false; continue; } const r = q / p; if (p < 0) t0 = Math.max(t0, r); else t1 = Math.min(t1, r); if (t0 > t1) return false; }
+  return true;
+};
+export const Person: React.FC<{ p: V3; h?: number; look: Look; pose: Omit<Pose, "t"> & { t?: number }; f: number; shadow?: boolean; sy?: number }> = ({ p, h = 2.5, look, pose, f, shadow = true, sy }) => {
+  const { camera, scene } = useThree();
+  React.useLayoutEffect(() => {
+    const ang = Math.atan2(camera.position.x - p[0], camera.position.z - p[2]), hw = h * 0.17; // visible half-width of body + arms
+    const A = new THREE.Vector3(p[0] - Math.cos(ang) * hw, p[1], p[2] + Math.sin(ang) * hw), B = new THREE.Vector3(p[0] + Math.cos(ang) * hw, p[1], p[2] - Math.sin(ang) * hw);
+    scene.traverse((o) => { const s = o.userData?.solid as Solid | undefined; if (!s || !o.visible) return; o.updateWorldMatrix(true, false);
+      const inv = o.matrixWorld.clone().invert(), a = A.clone().applyMatrix4(inv), b = B.clone().applyMatrix4(inv);
+      if (a.y < s.top - 0.03 && a.y + h / o.getWorldScale(new THREE.Vector3()).y > 0 && segHitsSolid(a, b, s)) {
+        const msg = `[SOLID] frame ${f}: person at [${p.map((v) => v.toFixed(2)).join(", ")}] cuts through ${o.name || s.kind} at [${new THREE.Vector3().setFromMatrixPosition(o.matrixWorld).toArray().map((v) => v.toFixed(2)).join(", ")}]`;
+        console.warn(msg); const w = window as unknown as { __solidHits?: string[] }; (w.__solidHits ??= []).push(msg); } });
+  });
+  return (<>{shadow ? <Shadow p={[p[0], sy ?? p[1], p[2]]} r={h * 0.32} /> : null}
+  <Billboard p={p} h={h} draw={(c, W, H) => drawPuppet(c, W, H, look, { ...pose, t: pose.t ?? f })} /></>);
+};
 
 export const Lights: React.FC<{ warm?: string }> = ({ warm = "#fff2d8" }) => (<><ambientLight intensity={1.55} /><directionalLight position={[4, 8, 5]} intensity={1.3} color={warm} /><directionalLight position={[-5, 3, 2]} intensity={0.5} color="#9ab8ff" /></>);
 
@@ -43,7 +66,7 @@ export const Room: React.FC<{ wall: [string, string]; side?: [string, string]; f
 );
 
 export const Desk: React.FC<{ p: V3; w?: number; top?: string; leg?: string; d?: number }> = ({ p, w = 3.4, top = "#e9edf7", leg = "#aab7dc", d = 1.7 }) => (
-  <group position={p}><Box p={[0, 1.0, 0]} s={[w, 0.2, d]} color={top} /><Box p={[-w / 2 + 0.12, 0.5, 0]} s={[0.2, 1, d - 0.1]} color={leg} /><Box p={[w / 2 - 0.12, 0.5, 0]} s={[0.2, 1, d - 0.1]} color={leg} /><Box p={[0, 0.55, -d / 2 + 0.1]} s={[w - 0.2, 0.9, 0.12]} color={leg} /></group>
+  <group position={p} name="desk" userData={solidBox(w, d, 1.1)}><Box p={[0, 1.0, 0]} s={[w, 0.2, d]} color={top} /><Box p={[-w / 2 + 0.12, 0.5, 0]} s={[0.2, 1, d - 0.1]} color={leg} /><Box p={[w / 2 - 0.12, 0.5, 0]} s={[0.2, 1, d - 0.1]} color={leg} /><Box p={[0, 0.55, -d / 2 + 0.1]} s={[w - 0.2, 0.9, 0.12]} color={leg} /></group>
 );
 
 export const Door: React.FC<{ p: V3; color?: string; open?: number; label?: string; w?: number; h?: number }> = ({ p, color = "#9fc2ee", open = 0, label, w = 2.4, h = 4.2 }) => (

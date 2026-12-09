@@ -3,12 +3,12 @@
 // count bubble (+1 / -1 running count), odds balance (HOUSE vs PLAYER tips), CCTV monitor wall, chalkboard, briefcase.
 import React from "react";
 import { Box, Cyl, Ball, CanvasPlane, INK } from "./toon";
-import { V3, clamp, lerp } from "./kit";
+import { V3, clamp, lerp, solidRound } from "./kit";
 import { Glow } from "./props";
 
 // Half-moon blackjack table: top surface at y = 1.1, players stand on the +z (curved) side, dealer on -z.
 export const BJTable: React.FC<{ p: V3; s?: number; rotY?: number; frost?: number }> = ({ p, s = 1, rotY = 0, frost = 0 }) => (
-  <group position={p} rotation={[0, rotY, 0]} scale={s}>
+  <group position={p} rotation={[0, rotY, 0]} scale={s} name="blackjack table" userData={solidRound(2.3, 1.12)}>
     <Box p={[0, 0.5, -0.2]} s={[3.2, 1.0, 1.2]} color="#4a2414" />
     <Cyl p={[0, 1.02, 0]} rt={2.3} h={0.16} color="#6a3418" />
     <Cyl p={[0, 1.1, 0]} rt={2.05} h={0.04} color={frost > 0 ? "#4a8aa8" : "#1d7a4a"} line={1} />

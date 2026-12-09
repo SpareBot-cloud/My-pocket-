@@ -61,7 +61,7 @@ const K1: Key[] = [
   { t: 4.9, pos: [-2.2, 4.0, 7.0], look: [-2.6, 3.0, -3], fov: 54 },
 ];
 const S1 = ({ t, f }: Ctx) => {
-  const h = 2.6, P: V3 = [-0.5, 0, 0.6], ph: V3 = [-1.7, 1.12, 0.4];
+  const h = 2.6, P: V3 = [-0.4, 0, 0.6], ph: V3 = [-1.7, 1.12, 0.4];
   const reach = seg(t, 0.75, 1.1, io), lift = seg(t, 1.15, 1.55, io), lifted = t > 1.12;
   const L: [number, number] = !lifted ? [lerp(-0.1, -0.44, reach), lerp(0.4, 0.46, reach)] : [lerp(-0.44, -0.16, lift), lerp(0.46, 0.84, lift)];
   const call = seg(t, 2.8, 3.6, Easing.linear), pm = pop(t, 3.22), fl = pop(t, 4.09);

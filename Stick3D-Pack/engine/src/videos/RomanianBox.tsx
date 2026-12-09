@@ -122,7 +122,7 @@ const K3: Key[] = [
 const S3 = ({ t, f }: Ctx) => {
   const clockT = 60 - 70 * seg(t, 7.64, 8.7, io);
   const feed = seg(t, 9.65, 10.7, io), wait = seg(t, 13.41, 13.7, Easing.out(Easing.back(2)));
-  const LP: V3 = [-1.3, 0, -0.2], h = 3.4;
+  const LP: V3 = [-0.9, 0, -1.6], h = 3.4;
   const push: [number, number] = feed > 0 && feed < 1 ? [lerp(0.3, 0.36, feed), 0.44] : [0.16, 0.4];
   return (<>
     <Cam t={t} keys={K3} />
@@ -265,7 +265,7 @@ const S7 = ({ t, f }: Ctx) => {
   const dawn = seg(t, 31.54, 32.5, io), feed = seg(t, 30.29, 31.0, io), out = seg(t, 32.55, 33.0, Easing.out(Easing.quad));
   const J0 = 33.0, JD = 0.36, jt = clamp((t - J0) / JD), air = t > J0 && t < J0 + JD ? Math.sin(jt * Math.PI) * 0.6 : 0;
   const sq = t < 32.88 ? 0 : t < J0 ? -0.15 : t < J0 + JD ? 0.12 : -0.22 * Math.max(0, 1 - (t - J0 - JD) / 0.2);
-  const bx = t < J0 ? 1.35 : lerp(1.35, 2.0, Easing.out(Easing.quad)(jt));
+  const bx = t < J0 ? 1.0 : lerp(1.0, 1.6, Easing.out(Easing.quad)(jt));
   const sky = (c: CanvasRenderingContext2D, W: number, H: number) => {
     const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, dawn > 0.5 ? "#4a7ad8" : "#0a1030"); g.addColorStop(1, dawn > 0.5 ? "#ffb070" : "#2a2a6a"); c.fillStyle = g; c.fillRect(0, 0, W, H);
 
@@ -288,7 +288,7 @@ const S7 = ({ t, f }: Ctx) => {
     <MoneyBox p={[-0.1, 1.1, 0.0]} s={0.9} feed={Math.max(0.001, feed)} out={out} spin={(t - 30) * (feed < 1 ? 5 : out > 0 && out < 1 ? 5 : 0)} />
     <Mug p={[-1.1, 1.1, 0.5]} color="#e0ad3a" /><Box p={[1.0, 1.16, 0.4]} s={[0.7, 0.12, 0.5]} color="#fbfaf4" line={2} />
     <Chair p={[-2.2, 0, 0.6]} rotY={0.6} color="#2f6b5e" />
-    <Person p={[bx, air, 0.4]} sy={0} h={3.4} look={buyer} f={f} pose={{ mood: t < 31.5 ? "grin" : t < 32.9 ? "smile" : "shock", armL: t < 31.1 ? [-0.3, 0.44] : undefined, armLK: t < 31.1 ? 1 : 0, arms: t > 33.3 ? "head" : "chest", armK: t > 33.3 ? seg(t, 33.3, 33.5) : 0.4, squash: sq, air: air > 0 ? 1 : 0, nerv: t > 33.4 ? 0.6 : 0, sweat: t > 33.3 ? 1 : 0, lookX: -1 }} />
+    <Person p={[bx, air, -1.25]} sy={0} h={3.4} look={buyer} f={f} pose={{ mood: t < 31.5 ? "grin" : t < 32.9 ? "smile" : "shock", armL: t < 31.1 ? [-0.3, 0.44] : undefined, armLK: t < 31.1 ? 1 : 0, arms: t > 33.3 ? "head" : "chest", armK: t > 33.3 ? seg(t, 33.3, 33.5) : 0.4, squash: sq, air: air > 0 ? 1 : 0, nerv: t > 33.4 ? 0.6 : 0, sweat: t > 33.3 ? 1 : 0, lookX: -1 }} />
     <Dust t={t} area={[5, 4, 3]} />
   </>);
 };
