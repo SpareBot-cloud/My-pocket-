@@ -38,3 +38,9 @@ Add every new pose/prop here with its pose-param names and the scene where first
 ## Sarajevo 1914 additions (style/sarajevo.tsx)
 - OpenCar: open-top 1910s car; only hood and boot are solid-tagged so seated riders (Person h~1.8 at SEAT.* via carPt, shadow off) sit in the open cabin, legs hidden by the body panel. carPt(p,yaw,local) maps seats/points to world.
 - Bomb + Puff (non-graphic blast: flash + smoke balls), RouteMap (route arrow redraw + red cross), Deli shopfront (solid), Pistol (held via FaceGroup+hand), PlumeHat, Memo envelope, Railing + Water (river quay).
+
+## J-Com fat finger additions (style/jcom.tsx)
+- TradeDesk (solid) + Screen (framed monitor, any draw fn, 400 px/unit for close-ups) + drawForm (order ticket: SHARES/PRICE boxes, highlight, `bad` red pulse, status line, WARNING popup with OK, CANCEL FAILED bar). Hero stands behind the desk at HP, screen on the desk to his right, so a camera in front sees both (portrait frame: keep camera >= 5.5 units back to fit desk + screen).
+- Pattern: numbers jump out of their boxes and swap places in an arc (Sign blocks over a blank form) = "typed in the wrong boxes".
+- CertStack (share-certificate stack, banded), GhostCert (dashed, additive: shares that don't exist), Rack (solid server rack, blinking LEDs, `glitch` turns red), Envelope (CANCEL request that bounces off), Crate (solid open crate, empty), YenCoin, RedTower (generic Tokyo lattice tower).
+- Pattern: scale reveal (one small stack on a pedestal, then 40 tall stacks rise around it while the camera pulls back).
