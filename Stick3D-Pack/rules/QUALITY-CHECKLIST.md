@@ -5,4 +5,5 @@ Camera: [ ] no unwanted shake [ ] subject framed in the upper 65% (captions own 
 Environment: [ ] 15-20 props, textures, depth layers, light [ ] colour world differs from the previous scene
 Captions/sync: [ ] 1-2 words, readable, correct text [ ] key visual on its spoken word frame [ ] length = audio
 Sound: [ ] SFX sparse and quiet, voice dominant, no SFX on every word
+Thumbnail: [ ] proofread EVERY word on the thumbnail (and any on-screen sign/board text) for typing mistakes before delivering (owner rule, 2026-12-10)
 Final: [ ] 1-fps contact sheet of the exported mp4 viewed [ ] duration/streams verified (h264 720x1280 30 fps + aac) [ ] files delivered to the user
