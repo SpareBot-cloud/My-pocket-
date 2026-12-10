@@ -13,3 +13,4 @@
 12. Process: setup once, ask only for script+voiceover, check stills yourself before showing, partial renders for fixes, report real progress, deliver files at every milestone.
 13. Honesty: state what is approximate or impossible; never promise Blender-grade realism.
 14. Solid matter (owner, 2026-12-09): all solid things stay solid, not just tables. Characters, limbs, chips and cards never pass through tables, desks, counters, cabinets, machines or any other solid object; run the check and eyeball stills BEFORE showing a video, so older videos never need re-editing. Tag solid props with solidRound/solidBox and pass tools/solid_check.sh before rendering.
+15. Thumbnail / on-screen text (owner, 2026-12-10): when the owner gives a word or spelling, use it exactly as written (e.g. J-Com thumbnail says "TYP", not "TYPO"); do not "correct" it.

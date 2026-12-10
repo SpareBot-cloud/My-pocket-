@@ -15,3 +15,4 @@ jcom | S12 39.05-41.7 | high into crate | empty crate, buyers point | ghost | br
 jcom | S13 41.7-46.05 | close to wide | dust falls, LOSS ¥40 BILLION counts | ghost | dim floor | pull back | boss points
 jcom | S14 46.05-48.75 | room | cash bricks fly out the window, clock spins | zoom | office | slow push | boss shock
 jcom | S15 48.75-end | night | lone trader, two boxes pulse red | ghost | dark floor | push | hands on head
+Thumbnail: frame 950 with props {"noCaps":true,"thumb":true}; text "ONE TYP COST" / "¥40 BILLION?" / "2 NUMBERS" / "WRONG BOXES", arrow 300 900 (Arghya asked for "TYP").
