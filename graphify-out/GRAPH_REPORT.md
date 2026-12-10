@@ -1,7 +1,7 @@
 # Graph Report - My-pocket-  (2026-12-10)
 
 ## Corpus Check
-- 108 files · ~99,305 words
+- 108 files · ~99,328 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1b9dc3ef`
+- Built from commit: `9d99f4bc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -77,14 +77,14 @@
 10. `CanvasPlane()` - 67 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `camAt()`  [INFERRED]
-  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
 - `Added in romanian-box (engine/src/style/money.tsx)` --references--> `toWorld()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/videos/NvidiaV4.tsx
 - `Added in stockholm (engine/src/style/stockholm.tsx, videos/Stockholm.tsx)` --references--> `FamilyTree()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/insomnia.tsx
 - `Added in stockholm (engine/src/style/stockholm.tsx, videos/Stockholm.tsx)` --references--> `ScanBox()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/insomnia.tsx
+- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `camAt()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
 - `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `Cam()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
 

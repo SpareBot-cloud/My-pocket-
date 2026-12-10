@@ -203,8 +203,9 @@ const K7: Key[] = [
   { t: 24.0, pos: [2.8, 2.4, 3.2], look: [5.4, 2.0, -2.4], fov: 48 },
   { t: 25.9, pos: [4.6, 2.6, 4.0], look: [5.6, 2.1, -2.6], fov: 50 },
 ];
+let THUMB = false; // thumbnail still: hide the 5 FEET measuring bar
 const S7 = ({ t, f }: Ctx) => {
-  const c = carAt(t), d = seg(t, 22.22, 22.7), hood = carPt(c.p, c.yaw, [2.35, 1.6, 0]);
+  const c = carAt(t), d = THUMB ? 0 : seg(t, 22.22, 22.7), hood = carPt(c.p, c.yaw, [2.35, 1.6, 0]);
   return (<>
     <Cam t={t} keys={K7} fovKick={[23.46, 25.18]} />
     <Quay t={t} />
@@ -370,7 +371,8 @@ const S14 = ({ t, f }: Ctx) => {
 export const SJ_FRAMES = 1427;
 const CUTS = [0, 3.3, 6.2, 12.6, 14.0, 18.6, 22.1, 25.75, 30.2, 33.9, 36.95, 40.2, 42.2, 45.25, SJ_FRAMES / 30];
 const TINT = ["rgba(255,170,80,.05)", "rgba(255,200,120,.06)", "rgba(255,160,80,.05)", "rgba(80,120,220,.05)", "rgba(255,190,90,.04)", "rgba(220,60,60,.05)", "rgba(120,90,60,.06)", "rgba(190,140,70,.22)", "rgba(220,40,40,.06)", "rgba(40,50,100,.12)", "rgba(200,40,40,.06)", "rgba(255,170,80,.06)", "rgba(200,30,30,.1)", "rgba(80,90,140,.08)"];
-export const Sarajevo: React.FC<{ noCaps?: boolean }> = ({ noCaps }) => {
+export const Sarajevo: React.FC<{ noCaps?: boolean; thumb?: boolean }> = ({ noCaps, thumb }) => {
+  THUMB = !!thumb;
   const f = useCurrentFrame(), t = f / 30;
   const si = Math.max(0, CUTS.findIndex((c, i) => t >= c && t < CUTS[i + 1]));
   const S = [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14];
