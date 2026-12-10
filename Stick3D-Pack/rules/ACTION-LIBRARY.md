@@ -44,3 +44,8 @@ Add every new pose/prop here with its pose-param names and the scene where first
 - Pattern: numbers jump out of their boxes and swap places in an arc (Sign blocks over a blank form) = "typed in the wrong boxes".
 - CertStack (share-certificate stack, banded), GhostCert (dashed, additive: shares that don't exist), Rack (solid server rack, blinking LEDs, `glitch` turns red), Envelope (CANCEL request that bounces off), Crate (solid open crate, empty), YenCoin, RedTower (generic Tokyo lattice tower).
 - Pattern: scale reveal (one small stack on a pedestal, then 40 tall stacks rise around it while the camera pulls back).
+
+## Vasa 1628 additions (style/vasa.tsx)
+- Ship: 17th-c. warship (hull profile extrude, two rows of open gunports with bronze muzzles, gilded stern, 3 masts, sails 0..1 + billow, Swedish flags). roll>0 heels to +z; pour = water into lower ports; mast<1 = broken masts on seabed. Scale 0.11 = table model.
+- On-deck rolling: keep the deck static and rotate the sea/horizon group by -roll; puppets lean with pose.tilt.
+- Sea (opaque, hides sunken parts), DeckGun / Crate / Barrel / Mast (solid-tagged), Rowboat, Weed (grows with h), Fish, Letter ("TO THE KING"), Quill, Candle, Flag.
