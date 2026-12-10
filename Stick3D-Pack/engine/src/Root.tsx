@@ -10,6 +10,7 @@ import { Stockholm } from "./videos/Stockholm";
 import { MitBlackjack } from "./videos/MitBlackjack";
 import { FatalInsomnia } from "./videos/FatalInsomnia";
 import { Sarajevo, SJ_FRAMES } from "./videos/Sarajevo";
+import { JCom, JC_FRAMES } from "./videos/JCom";
 // DURATION: set durationInFrames = ceil(voiceover_seconds * 30). Use --props or edit per video.
 export const Root: React.FC = () => <>
   <Composition id="Main" component={Main} width={720} height={1280} fps={30} durationInFrames={60} />
@@ -21,4 +22,5 @@ export const Root: React.FC = () => <>
   <Composition id="MitBlackjack" component={MitBlackjack} width={720} height={1280} fps={30} durationInFrames={1431} />
   <Composition id="FatalInsomnia" component={FatalInsomnia} width={720} height={1280} fps={30} durationInFrames={1386} />
   <Composition id="Sarajevo" component={Sarajevo} width={720} height={1280} fps={30} durationInFrames={SJ_FRAMES} />
+  <Composition id="JCom" component={JCom} width={720} height={1280} fps={30} durationInFrames={JC_FRAMES} />
 </>;
