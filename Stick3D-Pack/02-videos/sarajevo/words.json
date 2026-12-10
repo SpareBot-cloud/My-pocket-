@@ -1,0 +1,737 @@
+[
+ {
+  "word": "The",
+  "start": 0.0,
+  "end": 0.14
+ },
+ {
+  "word": "bomb",
+  "start": 0.14,
+  "end": 0.46
+ },
+ {
+  "word": "bounces",
+  "start": 0.46,
+  "end": 0.89
+ },
+ {
+  "word": "off",
+  "start": 0.89,
+  "end": 1.06
+ },
+ {
+  "word": "the",
+  "start": 1.06,
+  "end": 1.2
+ },
+ {
+  "word": "Archduke's",
+  "start": 1.2,
+  "end": 1.67
+ },
+ {
+  "word": "car",
+  "start": 1.67,
+  "end": 2.01
+ },
+ {
+  "word": "and",
+  "start": 2.01,
+  "end": 2.1
+ },
+ {
+  "word": "explodes",
+  "start": 2.1,
+  "end": 2.65
+ },
+ {
+  "word": "behind",
+  "start": 2.65,
+  "end": 3.11
+ },
+ {
+  "word": "it",
+  "start": 3.11,
+  "end": 3.38
+ },
+ {
+  "word": "Sarajevo",
+  "start": 3.38,
+  "end": 4.2
+ },
+ {
+  "word": "June",
+  "start": 4.2,
+  "end": 4.48
+ },
+ {
+  "word": "28",
+  "start": 4.48,
+  "end": 5.11
+ },
+ {
+  "word": "1914",
+  "start": 5.11,
+  "end": 6.17
+ },
+ {
+  "word": "Franz",
+  "start": 6.33,
+  "end": 6.67
+ },
+ {
+  "word": "Ferdinand",
+  "start": 6.67,
+  "end": 7.17
+ },
+ {
+  "word": "survives",
+  "start": 7.17,
+  "end": 7.83
+ },
+ {
+  "word": "furious",
+  "start": 7.83,
+  "end": 8.39
+ },
+ {
+  "word": "and",
+  "start": 8.39,
+  "end": 8.5
+ },
+ {
+  "word": "makes",
+  "start": 8.5,
+  "end": 8.75
+ },
+ {
+  "word": "one",
+  "start": 8.75,
+  "end": 8.97
+ },
+ {
+  "word": "small",
+  "start": 8.97,
+  "end": 9.39
+ },
+ {
+  "word": "decision",
+  "start": 9.39,
+  "end": 9.95
+ },
+ {
+  "word": "change",
+  "start": 10.08,
+  "end": 10.41
+ },
+ {
+  "word": "the",
+  "start": 10.41,
+  "end": 10.49
+ },
+ {
+  "word": "plan",
+  "start": 10.49,
+  "end": 10.92
+ },
+ {
+  "word": "and",
+  "start": 10.92,
+  "end": 11.06
+ },
+ {
+  "word": "visit",
+  "start": 11.06,
+  "end": 11.33
+ },
+ {
+  "word": "the",
+  "start": 11.33,
+  "end": 11.41
+ },
+ {
+  "word": "wounded",
+  "start": 11.41,
+  "end": 11.79
+ },
+ {
+  "word": "at",
+  "start": 11.79,
+  "end": 11.87
+ },
+ {
+  "word": "the",
+  "start": 11.87,
+  "end": 11.94
+ },
+ {
+  "word": "hospital",
+  "start": 11.94,
+  "end": 12.53
+ },
+ {
+  "word": "Nobody",
+  "start": 12.65,
+  "end": 12.97
+ },
+ {
+  "word": "tells",
+  "start": 12.97,
+  "end": 13.26
+ },
+ {
+  "word": "his",
+  "start": 13.26,
+  "end": 13.4
+ },
+ {
+  "word": "driver",
+  "start": 13.4,
+  "end": 13.89
+ },
+ {
+  "word": "At",
+  "start": 14.01,
+  "end": 14.13
+ },
+ {
+  "word": "the",
+  "start": 14.13,
+  "end": 14.2
+ },
+ {
+  "word": "next",
+  "start": 14.2,
+  "end": 14.51
+ },
+ {
+  "word": "corner",
+  "start": 14.51,
+  "end": 14.87
+ },
+ {
+  "word": "the",
+  "start": 14.87,
+  "end": 14.97
+ },
+ {
+  "word": "driver",
+  "start": 14.97,
+  "end": 15.39
+ },
+ {
+  "word": "turns",
+  "start": 15.39,
+  "end": 15.79
+ },
+ {
+  "word": "onto",
+  "start": 15.79,
+  "end": 16.01
+ },
+ {
+  "word": "the",
+  "start": 16.01,
+  "end": 16.14
+ },
+ {
+  "word": "old",
+  "start": 16.14,
+  "end": 16.37
+ },
+ {
+  "word": "route",
+  "start": 16.37,
+  "end": 16.68
+ },
+ {
+  "word": "Wrong",
+  "start": 16.9,
+  "end": 17.22
+ },
+ {
+  "word": "way",
+  "start": 17.22,
+  "end": 17.71
+ },
+ {
+  "word": "the",
+  "start": 17.71,
+  "end": 17.79
+ },
+ {
+  "word": "governor",
+  "start": 17.79,
+  "end": 18.16
+ },
+ {
+  "word": "shouts",
+  "start": 18.16,
+  "end": 18.67
+ },
+ {
+  "word": "The",
+  "start": 18.67,
+  "end": 18.79
+ },
+ {
+  "word": "driver",
+  "start": 18.79,
+  "end": 19.17
+ },
+ {
+  "word": "brakes",
+  "start": 19.17,
+  "end": 19.65
+ },
+ {
+  "word": "The",
+  "start": 19.76,
+  "end": 19.84
+ },
+ {
+  "word": "car",
+  "start": 19.84,
+  "end": 20.12
+ },
+ {
+  "word": "stops",
+  "start": 20.12,
+  "end": 20.55
+ },
+ {
+  "word": "dead",
+  "start": 20.55,
+  "end": 20.9
+ },
+ {
+  "word": "and",
+  "start": 20.9,
+  "end": 21.02
+ },
+ {
+  "word": "starts",
+  "start": 21.02,
+  "end": 21.39
+ },
+ {
+  "word": "to",
+  "start": 21.39,
+  "end": 21.48
+ },
+ {
+  "word": "reverse",
+  "start": 21.48,
+  "end": 22.08
+ },
+ {
+  "word": "Five",
+  "start": 22.22,
+  "end": 22.55
+ },
+ {
+  "word": "feet",
+  "start": 22.55,
+  "end": 22.76
+ },
+ {
+  "word": "away",
+  "start": 22.76,
+  "end": 23.13
+ },
+ {
+  "word": "stands",
+  "start": 23.13,
+  "end": 23.42
+ },
+ {
+  "word": "a",
+  "start": 23.42,
+  "end": 23.46
+ },
+ {
+  "word": "19-year-old",
+  "start": 23.46,
+  "end": 24.38
+ },
+ {
+  "word": "named",
+  "start": 24.38,
+  "end": 24.64
+ },
+ {
+  "word": "Gavrilo",
+  "start": 24.64,
+  "end": 25.18
+ },
+ {
+  "word": "Princip",
+  "start": 25.18,
+  "end": 25.8
+ },
+ {
+  "word": "Minutes",
+  "start": 25.8,
+  "end": 26.1
+ },
+ {
+  "word": "earlier",
+  "start": 26.1,
+  "end": 26.53
+ },
+ {
+  "word": "he",
+  "start": 26.53,
+  "end": 26.65
+ },
+ {
+  "word": "had",
+  "start": 26.65,
+  "end": 26.77
+ },
+ {
+  "word": "given",
+  "start": 26.77,
+  "end": 27.04
+ },
+ {
+  "word": "up",
+  "start": 27.04,
+  "end": 27.41
+ },
+ {
+  "word": "The",
+  "start": 27.41,
+  "end": 27.49
+ },
+ {
+  "word": "plot",
+  "start": 27.49,
+  "end": 27.74
+ },
+ {
+  "word": "had",
+  "start": 27.74,
+  "end": 27.87
+ },
+ {
+  "word": "failed",
+  "start": 27.87,
+  "end": 28.39
+ },
+ {
+  "word": "He",
+  "start": 28.52,
+  "end": 28.59
+ },
+ {
+  "word": "was",
+  "start": 28.59,
+  "end": 28.69
+ },
+ {
+  "word": "just",
+  "start": 28.69,
+  "end": 28.86
+ },
+ {
+  "word": "standing",
+  "start": 28.86,
+  "end": 29.24
+ },
+ {
+  "word": "outside",
+  "start": 29.24,
+  "end": 29.67
+ },
+ {
+  "word": "a",
+  "start": 29.67,
+  "end": 29.71
+ },
+ {
+  "word": "deli",
+  "start": 29.71,
+  "end": 30.14
+ },
+ {
+  "word": "Now",
+  "start": 30.29,
+  "end": 30.48
+ },
+ {
+  "word": "the",
+  "start": 30.48,
+  "end": 30.55
+ },
+ {
+  "word": "man",
+  "start": 30.55,
+  "end": 30.84
+ },
+ {
+  "word": "he",
+  "start": 30.84,
+  "end": 30.92
+ },
+ {
+  "word": "came",
+  "start": 30.92,
+  "end": 31.14
+ },
+ {
+  "word": "to",
+  "start": 31.14,
+  "end": 31.21
+ },
+ {
+  "word": "kill",
+  "start": 31.21,
+  "end": 31.56
+ },
+ {
+  "word": "is",
+  "start": 31.56,
+  "end": 31.64
+ },
+ {
+  "word": "stopped",
+  "start": 31.64,
+  "end": 31.99
+ },
+ {
+  "word": "right",
+  "start": 31.99,
+  "end": 32.28
+ },
+ {
+  "word": "in",
+  "start": 32.28,
+  "end": 32.4
+ },
+ {
+  "word": "front",
+  "start": 32.4,
+  "end": 32.63
+ },
+ {
+  "word": "of",
+  "start": 32.63,
+  "end": 32.73
+ },
+ {
+  "word": "him",
+  "start": 32.73,
+  "end": 32.89
+ },
+ {
+  "word": "Two",
+  "start": 33.06,
+  "end": 33.24
+ },
+ {
+  "word": "shots",
+  "start": 33.24,
+  "end": 33.81
+ },
+ {
+  "word": "Franz",
+  "start": 33.97,
+  "end": 34.28
+ },
+ {
+  "word": "Ferdinand",
+  "start": 34.28,
+  "end": 34.8
+ },
+ {
+  "word": "and",
+  "start": 34.8,
+  "end": 34.89
+ },
+ {
+  "word": "his",
+  "start": 34.89,
+  "end": 35.02
+ },
+ {
+  "word": "wife",
+  "start": 35.02,
+  "end": 35.25
+ },
+ {
+  "word": "Sophie",
+  "start": 35.25,
+  "end": 35.67
+ },
+ {
+  "word": "are",
+  "start": 35.67,
+  "end": 35.75
+ },
+ {
+  "word": "dead",
+  "start": 35.75,
+  "end": 36.06
+ },
+ {
+  "word": "within",
+  "start": 36.06,
+  "end": 36.4
+ },
+ {
+  "word": "minutes",
+  "start": 36.4,
+  "end": 36.84
+ },
+ {
+  "word": "One",
+  "start": 37.04,
+  "end": 37.2
+ },
+ {
+  "word": "month",
+  "start": 37.2,
+  "end": 37.45
+ },
+ {
+  "word": "later",
+  "start": 37.45,
+  "end": 37.84
+ },
+ {
+  "word": "Austria-Hungary",
+  "start": 37.84,
+  "end": 38.68
+ },
+ {
+  "word": "declares",
+  "start": 38.68,
+  "end": 39.14
+ },
+ {
+  "word": "war",
+  "start": 39.14,
+  "end": 39.48
+ },
+ {
+  "word": "on",
+  "start": 39.48,
+  "end": 39.62
+ },
+ {
+  "word": "Serbia",
+  "start": 39.62,
+  "end": 40.15
+ },
+ {
+  "word": "Alliances",
+  "start": 40.3,
+  "end": 40.96
+ },
+ {
+  "word": "fall",
+  "start": 40.96,
+  "end": 41.26
+ },
+ {
+  "word": "like",
+  "start": 41.26,
+  "end": 41.49
+ },
+ {
+  "word": "dominoes",
+  "start": 41.49,
+  "end": 42.15
+ },
+ {
+  "word": "Within",
+  "start": 42.28,
+  "end": 42.62
+ },
+ {
+  "word": "weeks",
+  "start": 42.62,
+  "end": 42.94
+ },
+ {
+  "word": "the",
+  "start": 42.94,
+  "end": 43.02
+ },
+ {
+  "word": "world",
+  "start": 43.02,
+  "end": 43.38
+ },
+ {
+  "word": "is",
+  "start": 43.38,
+  "end": 43.5
+ },
+ {
+  "word": "at",
+  "start": 43.5,
+  "end": 43.59
+ },
+ {
+  "word": "war",
+  "start": 43.59,
+  "end": 44.06
+ },
+ {
+  "word": "Millions",
+  "start": 44.18,
+  "end": 44.66
+ },
+ {
+  "word": "will",
+  "start": 44.66,
+  "end": 44.82
+ },
+ {
+  "word": "die",
+  "start": 44.82,
+  "end": 45.19
+ },
+ {
+  "word": "All",
+  "start": 45.33,
+  "end": 45.48
+ },
+ {
+  "word": "because",
+  "start": 45.48,
+  "end": 45.82
+ },
+ {
+  "word": "one",
+  "start": 45.82,
+  "end": 46.1
+ },
+ {
+  "word": "driver",
+  "start": 46.1,
+  "end": 46.49
+ },
+ {
+  "word": "never",
+  "start": 46.49,
+  "end": 46.73
+ },
+ {
+  "word": "got",
+  "start": 46.73,
+  "end": 46.94
+ },
+ {
+  "word": "the",
+  "start": 46.94,
+  "end": 47.01
+ },
+ {
+  "word": "memo",
+  "start": 47.01,
+  "end": 47.48
+ }
+]
