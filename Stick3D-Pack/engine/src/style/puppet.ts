@@ -6,7 +6,7 @@ export type Look = {
 export type Arms = "down" | "up" | "hold" | "point" | "head" | "chest" | "box" | "shrug";
 export type Pose = {
   t: number; walk?: number /* phase radians */; speed?: number /* 0..1 stride amplitude */; mood?: "grin" | "smile" | "shock" | "deadpan" | "worry" | "angry" | "laugh" | "gulp";
-  arms?: Arms; armK?: number; armR?: [number, number]; armL?: [number, number]; armRK?: number; armLK?: number; /* IK hand targets in puppet-height units: x from body centre (screen right +), y from feet up */ nerv?: number; sweat?: number; squash?: number; tilt?: number; lookX?: number; flip?: boolean; hunch?: number; air?: number;
+  arms?: Arms; armK?: number; armR?: [number, number]; armL?: [number, number]; armRK?: number; armLK?: number; /* IK hand targets in puppet-height units: x from body centre (screen right +), y from feet up */ nerv?: number; sweat?: number; squash?: number; tilt?: number; lookX?: number; flip?: boolean; hunch?: number; air?: number; sit?: number /* 0..1 seated: hips drop onto a low seat, knees spread */;
 };
 export const INK = "#0b0d1a";
 const sh = (c: CanvasRenderingContext2D, color: string, f: () => void) => { c.save(); f(); c.restore(); };
@@ -23,15 +23,19 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
   const breath = Math.sin(p.t * 0.12) * 0.012, hunch = p.hunch ?? 0;
   const bodyTopBase = H * 0.393, bodyH = H * 0.326 * (1 + breath), bodyW = W * 0.26; // proportions per owner reference: head ~30% of height, torso narrower than head
   const bob = moving ? Math.abs(Math.sin(w!)) * 9 * S * amp : 0;
-  const bodyTop = bodyTopBase - bob + hunch * 8 * S;
+  const sit = p.sit ?? 0;
+  const bodyTop = bodyTopBase - bob + hunch * 8 * S + sit * H * 0.11;
   const shoe = look.shoe ?? INK;
   // legs
   for (const s of [-1, 1]) {
     const ph = moving ? Math.sin(w! + (s > 0 ? Math.PI : 0)) : 0, lift = moving ? Math.max(0, Math.cos(w! + (s > 0 ? Math.PI : 0))) : 0;
     const sw = moving ? ph * 44 * S * amp : s * 12 * S + (p.air ? s * 14 * S : 0);
     const x0 = cx + s * 24 * S, y0 = bodyTop + bodyH - 8 * S, fy = feetY - 12 * S - (moving ? lift * 14 * S * amp : 0) - (p.air ?? 0) * 18 * S;
-    c.lineWidth = 10 * S; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x0 + sw * 0.2, (y0 + fy) / 2, x0 + sw, fy); c.stroke();
-    c.fillStyle = shoe; c.lineWidth = 5 * S; c.beginPath(); c.ellipse(x0 + sw + 10 * S, fy + 6 * S, 21 * S, 10 * S, 0, 0, 7); c.fill(); c.stroke();
+    c.lineWidth = 10 * S; c.beginPath(); c.moveTo(x0, y0);
+    if (sit > 0) { const kx = x0 + s * 30 * S * sit + sw * 0.2, ky = y0 + (fy - y0) * 0.25 * sit + (fy - y0) * 0.5 * (1 - sit); c.lineTo(kx, ky); c.lineTo(x0 + sw + s * 18 * S * sit, fy); }
+    else c.quadraticCurveTo(x0 + sw * 0.2, (y0 + fy) / 2, x0 + sw, fy);
+    c.stroke();
+    c.fillStyle = shoe; c.lineWidth = 5 * S; c.beginPath(); c.ellipse(x0 + sw + 10 * S + s * 18 * S * sit, fy + 6 * S, 21 * S, 10 * S, 0, 0, 7); c.fill(); c.stroke();
   }
   // arms
   const mode = p.arms ?? "down", ak = p.armK ?? 1;

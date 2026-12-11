@@ -49,3 +49,9 @@ Add every new pose/prop here with its pose-param names and the scene where first
 - Ship: 17th-c. warship (hull profile extrude, two rows of open gunports with bronze muzzles, gilded stern, 3 masts, sails 0..1 + billow, Swedish flags). roll>0 heels to +z; pour = water into lower ports; mast<1 = broken masts on seabed. Scale 0.11 = table model.
 - On-deck rolling: keep the deck static and rotate the sea/horizon group by -roll; puppets lean with pose.tilt.
 - Sea (opaque, hides sunken parts), DeckGun / Crate / Barrel / Mast (solid-tagged), Rowboat, Weed (grows with h), Fish, Letter ("TO THE KING"), Quill, Candle, Flag.
+
+## Zeigarnik additions (style/zeigarnik.tsx, videos/Zeigarnik.tsx)
+- puppet.ts `sit` 0..1: hips drop onto a seat at `seatY(h)` = 0.154 h, knees spread; blend 1->0 to stand up. Seated person sits behind a table (camera side +z), chair 0.34 behind them.
+- CafeChair is solid-tagged on its backrest only (the sitter overlaps the seat by design). CafeTable (solidRound), Counter, LabDesk solid.
+- Props: Plate/Cup, CoffeeMachine (steam), Bubble (thought bubble with any canvas draw, `pop` bursts it) + dishIcon, Blocks (tower with red nagging missing block), Beads, Sketch (draws on), HandBell, Hourglass, Clipboard, ChalkChart (two bars + "2x"), DoorLeaf (glazed door swinging toward +z), WallClock (minutes hand spins), Coin.
+- Patterns: plates thrown in arcs from cook to waiter's stack; juggling plates on a circle in a FaceGroup that vanish one by one; bill passed hand to hand via world positions from billboard yaw (R9 in S9).
