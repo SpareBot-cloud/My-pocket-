@@ -173,7 +173,7 @@ export const Armchair: React.FC<{ p: V3; sy?: number; color?: string }> = ({ p, 
 /* book standing on a table, cover faces +z */
 export const Book: React.FC<{ p: V3; title: string; color?: string; rot?: V3; s?: number }> = ({ p, title, color = "#2a3a8a", rot, s = 1 }) => (
   <group position={p} rotation={rot} scale={s}><Box p={[0, 0, 0]} s={[0.7, 0.95, 0.14]} color={color} line={2} />
-    <CanvasPlane p={[0, 0, 0.075]} s={[0.62, 0.86]} px={[124, 172]} draw={(c, W, H) => { c.fillStyle = color; c.fillRect(0, 0, W, H); c.fillStyle = "#ffd24a"; c.font = "900 20px Inter, Arial"; c.textAlign = "center"; title.split("\n").forEach((l, i) => c.fillText(l, W / 2, 34 + i * 24)); c.save(); c.translate(22, 92); drawPhoto1976(c, W - 44, 64); c.restore(); }} />
+    <CanvasPlane p={[0, 0, 0.075]} s={[0.62, 0.86]} px={[124, 172]} draw={(c, W, H) => { c.fillStyle = color; c.fillRect(0, 0, W, H); c.fillStyle = "#ffd24a"; c.textAlign = "center"; const ls = title.split("\n"); let fs = 22; c.font = `900 ${fs}px Inter, Arial`; while (fs > 9 && Math.max(...ls.map((l) => c.measureText(l).width)) > W - 14) { fs--; c.font = `900 ${fs}px Inter, Arial`; } ls.forEach((l, i) => c.fillText(l, W / 2, 34 + i * (fs + 4))); c.save(); c.translate(22, 92); drawPhoto1976(c, W - 44, 64); c.restore(); }} />
   </group>
 );
 /* wall power outlet that reads as a shocked face (two slots + round ground hole), faces +z */

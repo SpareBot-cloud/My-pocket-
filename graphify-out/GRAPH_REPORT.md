@@ -1,7 +1,7 @@
 # Graph Report - My-pocket-  (2026-12-12)
 
 ## Corpus Check
-- 134 files · ~139,070 words
+- 134 files · ~139,126 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `257c4372`
+- Built from commit: `c13ffb46`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -94,12 +94,12 @@
 ## Surprising Connections (you probably didn't know these)
 - `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `Cam()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
-- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `camAt()`  [INFERRED]
-  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
-- `Added in romanian-box (engine/src/style/money.tsx)` --references--> `toWorld()`  [INFERRED]
-  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/videos/NvidiaV4.tsx
 - `Added in stockholm (engine/src/style/stockholm.tsx, videos/Stockholm.tsx)` --references--> `LyingMan()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/insomnia.tsx
+- `Added in romanian-box (engine/src/style/money.tsx)` --references--> `toWorld()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/videos/NvidiaV4.tsx
+- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `camAt()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
 - `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `FaceGroup()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
 
@@ -247,15 +247,15 @@ Nodes (4): K3, S3(), w3v(), w3x()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Box()` connect `Box` to `seg`, `Person`, `MitBlackjack.tsx`, `Zeigarnik.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `Vasa.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `FatalInsomnia.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `kit.tsx`, `extra.tsx`, `Ball`, `Cafe`, `Cyl`, `zeigarnik.tsx`, `lerp`, `S2`, `S13`?**
-  _High betweenness centrality (0.087) - this node is a cross-community bridge._
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
 - **Should `seg` be split into smaller, more focused modules?**
   _Cohesion score 0.05974025974025974 - nodes in this community are weakly interconnected._
-- **Why does `Cam()` connect `Vasa.tsx` to `seg`, `Person`, `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `FatalInsomnia.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `extra.tsx`, `Cafe`, `zeigarnik.tsx`, `lerp`, `S2`, `S13`, `S3`?**
-  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+- **Why does `seg()` connect `Vasa.tsx` to `seg`, `Person`, `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `Main.tsx`, `FatalInsomnia.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `kit.tsx`, `extra.tsx`, `Cafe`, `lerp`, `S2`, `S13`?**
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Should `sys` be split into smaller, more focused modules?**
   _Cohesion score 0.07312925170068027 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `kit.tsx` to `seg`, `Person`, `package.json`, `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `Vasa.tsx`, `NvidiaV4.tsx`, `Root.tsx`, `Stockholm.tsx`, `Main.tsx`, `FatalInsomnia.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `extra.tsx`, `Ball`, `Cyl`, `zeigarnik.tsx`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+- **Why does `Cyl()` connect `Cyl` to `seg`, `Person`, `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `Vasa.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `FatalInsomnia.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `kit.tsx`, `extra.tsx`, `Ball`, `Cafe`, `zeigarnik.tsx`, `lerp`, `S2`?**
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Should `Person` be split into smaller, more focused modules?**
   _Cohesion score 0.0756838905775076 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**

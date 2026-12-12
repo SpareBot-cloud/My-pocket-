@@ -98,7 +98,7 @@ export const Clock: React.FC<{ p: V3; r?: number; t: number; speed?: number }> =
 export const Calendar: React.FC<{ p: V3; month: string; day: string; s?: number; mark?: string; markK?: number; rot?: V3; face?: boolean }> = ({ p, month, day, s = 1.6, mark, markK = 0, rot, face }) => (
   <CanvasPlane p={p} s={[s, s * 1.15]} rot={rot} face={face} px={[400, 460]} frame={INK} draw={(c, W, H) => {
     c.fillStyle = "#fffaf0"; c.fillRect(0, 0, W, H); c.fillStyle = "#e23b3b"; c.fillRect(0, 0, W, 120); c.fillStyle = "#fff"; c.font = "900 78px Inter, Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(month, W / 2, 62);
-    c.fillStyle = INK; c.font = "900 220px Inter, Arial"; c.fillText(day, W / 2, 270);
+    c.fillStyle = INK; let ds = 220; c.font = `900 ${ds}px Inter, Arial`; while (ds > 60 && c.measureText(day).width > W - 40) { ds -= 10; c.font = `900 ${ds}px Inter, Arial`; } c.fillText(day, W / 2, 270);
     if (mark) { c.strokeStyle = "#e23b3b"; c.lineWidth = 12; c.beginPath(); c.ellipse(W / 2, 270, 170 * markK, 115 * markK, -0.06, 0, Math.PI * 2 * markK); c.stroke(); c.fillStyle = "#e23b3b"; c.font = "900 60px Inter, Arial"; c.fillText(mark, W / 2, 400); }
   }} />
 );

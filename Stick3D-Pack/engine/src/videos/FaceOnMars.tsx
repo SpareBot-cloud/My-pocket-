@@ -81,7 +81,7 @@ const S2 = ({ t }: Ctx) => {
     {scan > 0 ? <Glow p={[ox, 1.0, -2.8]} r={1.3} color="rgba(150,230,255,1)" o={scan * 0.5} /> : null}
     <Ring p={[1.6, 0.95, -3.2]} r={0.7} k={tgt} color="#4aff7a" />
     {tgt > 0.9 ? <Ring p={[1.6, 0.95, -3.2]} r={0.35} k={1} color="#4aff7a" /> : null}
-    {cal > 0 ? <Calendar p={[-1.0, 4.6, -1]} month="JULY" day="1976" s={1.2 * cal} /> : null}
+    {cal > 0 ? <Calendar p={[1.6, 6.0, -1.5]} month="JULY" day="1976" s={1.1 * cal} /> : null}
   </>);
 };
 
@@ -257,7 +257,7 @@ const S9 = ({ t }: Ctx) => {
     <Surveyor p={[x, 2.6, -1.6]} rot={[0.1, 0.25, -0.05]} s={0.55} />
     <Ring p={[2.4, 0.85, -3.2]} r={0.6} k={cy} color="#7ad8ff" />
     {cy > 0 ? <Glow p={[2.4, 0.95, -3.2]} r={0.9} color="rgba(122,216,255,1)" o={cy * 0.4} /> : null}
-    {cal > 0 ? <Calendar p={[-2.4, 4.2, -1]} month="APRIL" day="1998" s={1.3 * cal} /> : null}
+    {cal > 0 ? <Calendar p={[1.4, 4.8, -1.5]} month="APRIL" day="1998" s={1.1 * cal} /> : null}
   </>);
 };
 
