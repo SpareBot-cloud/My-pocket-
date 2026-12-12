@@ -1,0 +1,757 @@
+[
+ {
+  "word": "A",
+  "start": 0.0,
+  "end": 0.1
+ },
+ {
+  "word": "NASA",
+  "start": 0.1,
+  "end": 0.47
+ },
+ {
+  "word": "image",
+  "start": 0.47,
+  "end": 0.83
+ },
+ {
+  "word": "team",
+  "start": 0.83,
+  "end": 1.14
+ },
+ {
+  "word": "freezes",
+  "start": 1.14,
+  "end": 1.7
+ },
+ {
+  "word": "over",
+  "start": 1.7,
+  "end": 1.97
+ },
+ {
+  "word": "a",
+  "start": 1.97,
+  "end": 2.0
+ },
+ {
+  "word": "photo",
+  "start": 2.0,
+  "end": 2.47
+ },
+ {
+  "word": "from",
+  "start": 2.47,
+  "end": 2.7
+ },
+ {
+  "word": "orbit",
+  "start": 2.7,
+  "end": 3.06
+ },
+ {
+  "word": "It's",
+  "start": 3.24,
+  "end": 3.41
+ },
+ {
+  "word": "July",
+  "start": 3.41,
+  "end": 3.75
+ },
+ {
+  "word": "1976",
+  "start": 3.75,
+  "end": 5.19
+ },
+ {
+  "word": "and",
+  "start": 5.36,
+  "end": 5.49
+ },
+ {
+  "word": "Viking",
+  "start": 5.49,
+  "end": 5.94
+ },
+ {
+  "word": "1",
+  "start": 5.94,
+  "end": 6.12
+ },
+ {
+  "word": "is",
+  "start": 6.12,
+  "end": 6.2
+ },
+ {
+  "word": "scouting",
+  "start": 6.2,
+  "end": 6.68
+ },
+ {
+  "word": "Mars",
+  "start": 6.68,
+  "end": 7.01
+ },
+ {
+  "word": "for",
+  "start": 7.01,
+  "end": 7.2
+ },
+ {
+  "word": "a",
+  "start": 7.2,
+  "end": 7.23
+ },
+ {
+  "word": "safe",
+  "start": 7.23,
+  "end": 7.67
+ },
+ {
+  "word": "landing",
+  "start": 7.67,
+  "end": 8.02
+ },
+ {
+  "word": "spot",
+  "start": 8.02,
+  "end": 8.64
+ },
+ {
+  "word": "Instead",
+  "start": 8.64,
+  "end": 9.31
+ },
+ {
+  "word": "the",
+  "start": 9.43,
+  "end": 9.5
+ },
+ {
+  "word": "picture",
+  "start": 9.5,
+  "end": 9.83
+ },
+ {
+  "word": "shows",
+  "start": 9.83,
+  "end": 10.14
+ },
+ {
+  "word": "a",
+  "start": 10.14,
+  "end": 10.18
+ },
+ {
+  "word": "face",
+  "start": 10.18,
+  "end": 10.72
+ },
+ {
+  "word": "Two",
+  "start": 10.93,
+  "end": 11.15
+ },
+ {
+  "word": "eyes",
+  "start": 11.15,
+  "end": 11.6
+ },
+ {
+  "word": "a",
+  "start": 11.73,
+  "end": 11.79
+ },
+ {
+  "word": "nose",
+  "start": 11.79,
+  "end": 12.43
+ },
+ {
+  "word": "a",
+  "start": 12.43,
+  "end": 12.48
+ },
+ {
+  "word": "mouth",
+  "start": 12.48,
+  "end": 13.16
+ },
+ {
+  "word": "over",
+  "start": 13.16,
+  "end": 13.48
+ },
+ {
+  "word": "a",
+  "start": 13.48,
+  "end": 13.51
+ },
+ {
+  "word": "mile",
+  "start": 13.51,
+  "end": 13.85
+ },
+ {
+  "word": "wide",
+  "start": 13.85,
+  "end": 14.26
+ },
+ {
+  "word": "staring",
+  "start": 14.42,
+  "end": 14.8
+ },
+ {
+  "word": "straight",
+  "start": 14.8,
+  "end": 15.18
+ },
+ {
+  "word": "up",
+  "start": 15.18,
+  "end": 15.3
+ },
+ {
+  "word": "from",
+  "start": 15.3,
+  "end": 15.48
+ },
+ {
+  "word": "the",
+  "start": 15.48,
+  "end": 15.54
+ },
+ {
+  "word": "red",
+  "start": 15.54,
+  "end": 15.8
+ },
+ {
+  "word": "desert",
+  "start": 15.8,
+  "end": 16.21
+ },
+ {
+  "word": "Within",
+  "start": 16.42,
+  "end": 16.69
+ },
+ {
+  "word": "a",
+  "start": 16.69,
+  "end": 16.72
+ },
+ {
+  "word": "week",
+  "start": 16.72,
+  "end": 17.12
+ },
+ {
+  "word": "NASA",
+  "start": 17.26,
+  "end": 17.66
+ },
+ {
+  "word": "shows",
+  "start": 17.66,
+  "end": 18.05
+ },
+ {
+  "word": "it",
+  "start": 18.05,
+  "end": 18.13
+ },
+ {
+  "word": "to",
+  "start": 18.13,
+  "end": 18.22
+ },
+ {
+  "word": "the",
+  "start": 18.22,
+  "end": 18.31
+ },
+ {
+  "word": "world",
+  "start": 18.31,
+  "end": 18.83
+ },
+ {
+  "word": "and",
+  "start": 18.83,
+  "end": 19.02
+ },
+ {
+  "word": "calls",
+  "start": 19.02,
+  "end": 19.35
+ },
+ {
+  "word": "it",
+  "start": 19.35,
+  "end": 19.42
+ },
+ {
+  "word": "a",
+  "start": 19.42,
+  "end": 19.48
+ },
+ {
+  "word": "trick",
+  "start": 19.48,
+  "end": 19.81
+ },
+ {
+  "word": "of",
+  "start": 19.81,
+  "end": 19.95
+ },
+ {
+  "word": "light",
+  "start": 19.95,
+  "end": 20.3
+ },
+ {
+  "word": "and",
+  "start": 20.3,
+  "end": 20.43
+ },
+ {
+  "word": "shadow",
+  "start": 20.43,
+  "end": 20.96
+ },
+ {
+  "word": "but",
+  "start": 21.07,
+  "end": 21.2
+ },
+ {
+  "word": "the",
+  "start": 21.2,
+  "end": 21.28
+ },
+ {
+  "word": "story",
+  "start": 21.28,
+  "end": 21.69
+ },
+ {
+  "word": "explodes",
+  "start": 21.69,
+  "end": 22.31
+ },
+ {
+  "word": "anyway",
+  "start": 22.31,
+  "end": 22.89
+ },
+ {
+  "word": "Books",
+  "start": 23.07,
+  "end": 23.37
+ },
+ {
+  "word": "and",
+  "start": 23.37,
+  "end": 23.52
+ },
+ {
+  "word": "TV",
+  "start": 23.52,
+  "end": 23.97
+ },
+ {
+  "word": "shows",
+  "start": 23.97,
+  "end": 24.33
+ },
+ {
+  "word": "swear",
+  "start": 24.33,
+  "end": 24.68
+ },
+ {
+  "word": "a",
+  "start": 24.68,
+  "end": 24.71
+ },
+ {
+  "word": "lost",
+  "start": 24.71,
+  "end": 25.16
+ },
+ {
+  "word": "civilization",
+  "start": 25.16,
+  "end": 25.88
+ },
+ {
+  "word": "carved",
+  "start": 25.88,
+  "end": 26.22
+ },
+ {
+  "word": "it",
+  "start": 26.22,
+  "end": 26.36
+ },
+ {
+  "word": "Some",
+  "start": 26.58,
+  "end": 26.79
+ },
+ {
+  "word": "even",
+  "start": 26.79,
+  "end": 27.0
+ },
+ {
+  "word": "accuse",
+  "start": 27.0,
+  "end": 27.43
+ },
+ {
+  "word": "NASA",
+  "start": 27.43,
+  "end": 27.89
+ },
+ {
+  "word": "of",
+  "start": 27.89,
+  "end": 28.02
+ },
+ {
+  "word": "hiding",
+  "start": 28.02,
+  "end": 28.38
+ },
+ {
+  "word": "the",
+  "start": 28.38,
+  "end": 28.45
+ },
+ {
+  "word": "truth",
+  "start": 28.45,
+  "end": 28.95
+ },
+ {
+  "word": "So",
+  "start": 29.16,
+  "end": 29.35
+ },
+ {
+  "word": "in",
+  "start": 29.35,
+  "end": 29.42
+ },
+ {
+  "word": "1998",
+  "start": 29.42,
+  "end": 30.71
+ },
+ {
+  "word": "Mars",
+  "start": 30.71,
+  "end": 30.99
+ },
+ {
+  "word": "Global",
+  "start": 30.99,
+  "end": 31.4
+ },
+ {
+  "word": "Surveyor",
+  "start": 31.4,
+  "end": 31.86
+ },
+ {
+  "word": "flies",
+  "start": 31.86,
+  "end": 32.35
+ },
+ {
+  "word": "over",
+  "start": 32.35,
+  "end": 32.53
+ },
+ {
+  "word": "Cydonia",
+  "start": 32.53,
+  "end": 33.33
+ },
+ {
+  "word": "and",
+  "start": 33.33,
+  "end": 33.48
+ },
+ {
+  "word": "takes",
+  "start": 33.48,
+  "end": 33.74
+ },
+ {
+  "word": "a",
+  "start": 33.74,
+  "end": 33.78
+ },
+ {
+  "word": "far",
+  "start": 33.78,
+  "end": 34.16
+ },
+ {
+  "word": "sharper",
+  "start": 34.16,
+  "end": 34.57
+ },
+ {
+  "word": "picture",
+  "start": 34.57,
+  "end": 35.05
+ },
+ {
+  "word": "No",
+  "start": 35.26,
+  "end": 35.42
+ },
+ {
+  "word": "face",
+  "start": 35.42,
+  "end": 35.96
+ },
+ {
+  "word": "Just",
+  "start": 36.2,
+  "end": 36.39
+ },
+ {
+  "word": "a",
+  "start": 36.39,
+  "end": 36.42
+ },
+ {
+  "word": "worn-down",
+  "start": 36.42,
+  "end": 36.99
+ },
+ {
+  "word": "mesa",
+  "start": 36.99,
+  "end": 37.38
+ },
+ {
+  "word": "of",
+  "start": 37.38,
+  "end": 37.56
+ },
+ {
+  "word": "rock",
+  "start": 37.56,
+  "end": 37.91
+ },
+ {
+  "word": "and",
+  "start": 37.91,
+  "end": 38.05
+ },
+ {
+  "word": "ridges",
+  "start": 38.05,
+  "end": 38.67
+ },
+ {
+  "word": "nothing",
+  "start": 38.67,
+  "end": 39.02
+ },
+ {
+  "word": "carved",
+  "start": 39.02,
+  "end": 39.38
+ },
+ {
+  "word": "at",
+  "start": 39.38,
+  "end": 39.47
+ },
+ {
+  "word": "all",
+  "start": 39.47,
+  "end": 39.78
+ },
+ {
+  "word": "The",
+  "start": 39.99,
+  "end": 40.05
+ },
+ {
+  "word": "shadows",
+  "start": 40.05,
+  "end": 40.57
+ },
+ {
+  "word": "that",
+  "start": 40.57,
+  "end": 40.71
+ },
+ {
+  "word": "built",
+  "start": 40.71,
+  "end": 40.95
+ },
+ {
+  "word": "the",
+  "start": 40.95,
+  "end": 41.12
+ },
+ {
+  "word": "eyes",
+  "start": 41.12,
+  "end": 41.55
+ },
+ {
+  "word": "and",
+  "start": 41.55,
+  "end": 41.66
+ },
+ {
+  "word": "mouth",
+  "start": 41.66,
+  "end": 42.01
+ },
+ {
+  "word": "are",
+  "start": 42.01,
+  "end": 42.1
+ },
+ {
+  "word": "gone",
+  "start": 42.1,
+  "end": 42.56
+ },
+ {
+  "word": "Your",
+  "start": 42.78,
+  "end": 42.88
+ },
+ {
+  "word": "brain",
+  "start": 42.88,
+  "end": 43.22
+ },
+ {
+  "word": "did",
+  "start": 43.22,
+  "end": 43.37
+ },
+ {
+  "word": "the",
+  "start": 43.37,
+  "end": 43.43
+ },
+ {
+  "word": "rest",
+  "start": 43.43,
+  "end": 43.88
+ },
+ {
+  "word": "It's",
+  "start": 44.07,
+  "end": 44.19
+ },
+ {
+  "word": "wired",
+  "start": 44.19,
+  "end": 44.51
+ },
+ {
+  "word": "to",
+  "start": 44.51,
+  "end": 44.58
+ },
+ {
+  "word": "find",
+  "start": 44.58,
+  "end": 44.91
+ },
+ {
+  "word": "faces",
+  "start": 44.91,
+  "end": 45.41
+ },
+ {
+  "word": "everywhere",
+  "start": 45.41,
+  "end": 46.03
+ },
+ {
+  "word": "in",
+  "start": 46.15,
+  "end": 46.26
+ },
+ {
+  "word": "clouds",
+  "start": 46.26,
+  "end": 46.9
+ },
+ {
+  "word": "in",
+  "start": 47.02,
+  "end": 47.11
+ },
+ {
+  "word": "electrical",
+  "start": 47.11,
+  "end": 47.67
+ },
+ {
+  "word": "outlets",
+  "start": 47.67,
+  "end": 48.27
+ },
+ {
+  "word": "even",
+  "start": 48.4,
+  "end": 48.65
+ },
+ {
+  "word": "on",
+  "start": 48.65,
+  "end": 48.76
+ },
+ {
+  "word": "another",
+  "start": 48.76,
+  "end": 49.03
+ },
+ {
+  "word": "planet",
+  "start": 49.03,
+  "end": 49.47
+ },
+ {
+  "word": "Scientists",
+  "start": 49.69,
+  "end": 50.26
+ },
+ {
+  "word": "call",
+  "start": 50.26,
+  "end": 50.54
+ },
+ {
+  "word": "it",
+  "start": 50.54,
+  "end": 50.61
+ },
+ {
+  "word": "pareidolia",
+  "start": 50.61,
+  "end": 51.38
+ }
+]

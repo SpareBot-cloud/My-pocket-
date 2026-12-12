@@ -13,6 +13,7 @@ import { Sarajevo, SJ_FRAMES } from "./videos/Sarajevo";
 import { JCom, JC_FRAMES } from "./videos/JCom";
 import { Vasa, VA_FRAMES } from "./videos/Vasa";
 import { Zeigarnik, ZG_FRAMES } from "./videos/Zeigarnik";
+import { FaceOnMars, FM_FRAMES } from "./videos/FaceOnMars";
 // DURATION: set durationInFrames = ceil(voiceover_seconds * 30). Use --props or edit per video.
 export const Root: React.FC = () => <>
   <Composition id="Main" component={Main} width={720} height={1280} fps={30} durationInFrames={60} />
@@ -27,4 +28,5 @@ export const Root: React.FC = () => <>
   <Composition id="JCom" component={JCom} width={720} height={1280} fps={30} durationInFrames={JC_FRAMES} />
   <Composition id="Vasa" component={Vasa} width={720} height={1280} fps={30} durationInFrames={VA_FRAMES} />
   <Composition id="Zeigarnik" component={Zeigarnik} width={720} height={1280} fps={30} durationInFrames={ZG_FRAMES} />
+  <Composition id="FaceOnMars" component={FaceOnMars} width={720} height={1280} fps={30} durationInFrames={FM_FRAMES} />
 </>;
