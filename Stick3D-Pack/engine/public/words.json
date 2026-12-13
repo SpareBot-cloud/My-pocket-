@@ -1,782 +1,737 @@
 [
  {
-  "word": "Philippa",
-  "start": 0.07,
-  "end": 0.36
+  "word": "The",
+  "start": 0.0,
+  "end": 0.1
  },
  {
-  "word": "Langley",
-  "start": 0.36,
-  "end": 0.83
+  "word": "bald",
+  "start": 0.1,
+  "end": 0.5
  },
  {
-  "word": "froze",
-  "start": 0.83,
-  "end": 1.3
+  "word": "eagle",
+  "start": 0.5,
+  "end": 0.85
  },
  {
-  "word": "in",
-  "start": 1.3,
-  "end": 1.38
+  "word": "dives",
+  "start": 0.85,
+  "end": 1.21
  },
  {
-  "word": "a",
-  "start": 1.38,
-  "end": 1.41
+  "word": "for",
+  "start": 1.21,
+  "end": 1.36
  },
  {
-  "word": "Leicester",
-  "start": 1.41,
-  "end": 1.79
+  "word": "its",
+  "start": 1.36,
+  "end": 1.47
  },
  {
-  "word": "car",
-  "start": 1.79,
-  "end": 2.08
+  "word": "perch",
+  "start": 1.47,
+  "end": 2.01
  },
  {
-  "word": "park",
-  "start": 2.08,
-  "end": 2.44
+  "word": "misses",
+  "start": 2.12,
+  "end": 2.53
  },
  {
-  "word": "certain",
-  "start": 2.6,
-  "end": 2.81
+  "word": "completely",
+  "start": 2.53,
+  "end": 3.22
  },
  {
-  "word": "she",
-  "start": 2.81,
-  "end": 2.93
+  "word": "and",
+  "start": 3.22,
+  "end": 3.35
  },
  {
-  "word": "was",
-  "start": 2.93,
-  "end": 3.06
+  "word": "slams",
+  "start": 3.35,
+  "end": 3.85
  },
  {
-  "word": "standing",
-  "start": 3.06,
-  "end": 3.49
- },
- {
-  "word": "on",
-  "start": 3.49,
-  "end": 3.61
+  "word": "into",
+  "start": 3.85,
+  "end": 4.11
  },
  {
   "word": "a",
-  "start": 3.61,
-  "end": 3.65
+  "start": 4.11,
+  "end": 4.16
  },
  {
-  "word": "grave",
-  "start": 3.65,
-  "end": 4.2
+  "word": "wall",
+  "start": 4.16,
+  "end": 4.46
  },
  {
-  "word": "Right",
-  "start": 4.44,
-  "end": 4.72
+  "word": "of",
+  "start": 4.46,
+  "end": 4.57
  },
  {
-  "word": "beside",
-  "start": 4.72,
-  "end": 5.21
+  "word": "rock",
+  "start": 4.57,
+  "end": 4.95
  },
  {
-  "word": "her",
-  "start": 5.21,
-  "end": 5.4
+  "word": "Something",
+  "start": 5.17,
+  "end": 5.5
  },
  {
-  "word": "someone",
-  "start": 5.53,
-  "end": 5.81
+  "word": "has",
+  "start": 5.5,
+  "end": 5.67
  },
  {
-  "word": "had",
-  "start": 5.81,
+  "word": "filled",
+  "start": 5.67,
   "end": 5.92
  },
  {
-  "word": "painted",
+  "word": "its",
   "start": 5.92,
-  "end": 6.3
+  "end": 6.05
  },
  {
-  "word": "a",
-  "start": 6.3,
-  "end": 6.35
+  "word": "brain",
+  "start": 6.05,
+  "end": 6.37
  },
  {
-  "word": "white",
-  "start": 6.35,
-  "end": 6.71
+  "word": "with",
+  "start": 6.37,
+  "end": 6.49
  },
  {
-  "word": "letter",
-  "start": 6.71,
-  "end": 7.06
+  "word": "holes",
+  "start": 6.49,
+  "end": 7.0
  },
  {
-  "word": "R",
-  "start": 7.06,
-  "end": 7.27
+  "word": "By",
+  "start": 7.17,
+  "end": 7.33
  },
  {
-  "word": "She",
-  "start": 7.27,
-  "end": 7.43
+  "word": "early",
+  "start": 7.33,
+  "end": 7.65
  },
  {
-  "word": "was",
-  "start": 7.43,
-  "end": 7.59
+  "word": "1995",
+  "start": 7.65,
+  "end": 8.93
  },
  {
-  "word": "hunting",
-  "start": 7.59,
-  "end": 8.01
+  "word": "twenty-nine",
+  "start": 8.93,
+  "end": 9.53
  },
  {
-  "word": "King",
-  "start": 8.01,
-  "end": 8.36
+  "word": "eagles",
+  "start": 9.53,
+  "end": 9.94
  },
  {
-  "word": "Richard",
-  "start": 8.36,
-  "end": 8.75
+  "word": "were",
+  "start": 9.94,
+  "end": 10.05
  },
  {
-  "word": "the",
-  "start": 8.75,
-  "end": 8.82
+  "word": "dead",
+  "start": 10.05,
+  "end": 10.49
  },
  {
-  "word": "Third",
-  "start": 8.82,
-  "end": 9.34
- },
- {
-  "word": "He",
-  "start": 9.48,
-  "end": 9.55
- },
- {
-  "word": "was",
-  "start": 9.55,
-  "end": 9.68
- },
- {
-  "word": "cut",
-  "start": 9.68,
-  "end": 9.91
- },
- {
-  "word": "down",
-  "start": 9.91,
-  "end": 10.2
- },
- {
-  "word": "in",
-  "start": 10.2,
-  "end": 10.32
- },
- {
-  "word": "battle",
-  "start": 10.32,
+  "word": "or",
+  "start": 10.62,
   "end": 10.72
  },
  {
-  "word": "in",
+  "word": "dying",
   "start": 10.72,
-  "end": 10.82
+  "end": 11.06
  },
  {
-  "word": "1485",
-  "start": 11.36,
-  "end": 12.75
+  "word": "around",
+  "start": 11.06,
+  "end": 11.37
  },
  {
-  "word": "and",
-  "start": 12.75,
-  "end": 12.91
+  "word": "one",
+  "start": 11.37,
+  "end": 11.56
  },
  {
-  "word": "buried",
-  "start": 12.91,
-  "end": 13.3
+  "word": "Arkansas",
+  "start": 11.56,
+  "end": 12.12
  },
  {
-  "word": "in",
-  "start": 13.3,
-  "end": 13.39
+  "word": "lake",
+  "start": 12.12,
+  "end": 12.47
  },
  {
-  "word": "a",
-  "start": 13.39,
-  "end": 13.43
+  "word": "No",
+  "start": 12.84,
+  "end": 13.04
  },
  {
-  "word": "hurry",
-  "start": 13.43,
-  "end": 13.83
+  "word": "bullets",
+  "start": 13.04,
+  "end": 13.59
+ },
+ {
+  "word": "No",
+  "start": 13.8,
+  "end": 14.0
+ },
+ {
+  "word": "known",
+  "start": 14.0,
+  "end": 14.25
+ },
+ {
+  "word": "disease",
+  "start": 14.25,
+  "end": 14.84
  },
  {
   "word": "Then",
-  "start": 13.99,
-  "end": 14.16
+  "start": 15.04,
+  "end": 15.18
  },
  {
-  "word": "the",
-  "start": 14.16,
-  "end": 14.22
+  "word": "other",
+  "start": 15.18,
+  "end": 15.4
  },
  {
-  "word": "friary",
-  "start": 14.22,
-  "end": 14.74
+  "word": "lakes",
+  "start": 15.4,
+  "end": 15.67
  },
  {
-  "word": "holding",
-  "start": 14.74,
-  "end": 15.11
+  "word": "started",
+  "start": 15.67,
+  "end": 16.02
  },
  {
-  "word": "him",
-  "start": 15.11,
-  "end": 15.3
+  "word": "losing",
+  "start": 16.02,
+  "end": 16.36
  },
  {
-  "word": "was",
-  "start": 15.3,
-  "end": 15.46
+  "word": "them",
+  "start": 16.36,
+  "end": 16.5
  },
  {
-  "word": "demolished",
-  "start": 15.46,
-  "end": 16.14
+  "word": "too",
+  "start": 16.5,
+  "end": 16.84
  },
  {
-  "word": "and",
-  "start": 16.14,
-  "end": 16.29
+  "word": "Years",
+  "start": 17.07,
+  "end": 17.35
  },
  {
-  "word": "his",
-  "start": 16.29,
-  "end": 16.42
+  "word": "later",
+  "start": 17.35,
+  "end": 17.75
  },
  {
-  "word": "grave",
-  "start": 16.42,
-  "end": 16.88
- },
- {
-  "word": "vanished",
-  "start": 16.88,
-  "end": 17.49
- },
- {
-  "word": "Legend",
-  "start": 17.68,
-  "end": 18.07
- },
- {
-  "word": "said",
-  "start": 18.07,
-  "end": 18.31
- },
- {
-  "word": "his",
-  "start": 18.31,
+  "word": "scientist",
+  "start": 17.92,
   "end": 18.47
  },
  {
-  "word": "bones",
+  "word": "Susan",
   "start": 18.47,
-  "end": 19.0
+  "end": 18.79
  },
  {
-  "word": "ended",
-  "start": 19.0,
-  "end": 19.32
+  "word": "Wilde",
+  "start": 18.79,
+  "end": 19.2
  },
  {
-  "word": "up",
-  "start": 19.32,
-  "end": 19.49
- },
- {
-  "word": "in",
-  "start": 19.49,
-  "end": 19.58
- },
- {
-  "word": "a",
-  "start": 19.58,
-  "end": 19.61
- },
- {
-  "word": "river",
-  "start": 19.61,
-  "end": 20.02
- },
- {
-  "word": "Langley",
-  "start": 20.16,
-  "end": 20.51
- },
- {
-  "word": "raised",
-  "start": 20.51,
-  "end": 20.89
+  "word": "washed",
+  "start": 19.2,
+  "end": 19.53
  },
  {
   "word": "the",
-  "start": 20.89,
-  "end": 20.95
+  "start": 19.53,
+  "end": 19.6
  },
  {
-  "word": "money",
-  "start": 20.95,
-  "end": 21.26
+  "word": "water",
+  "start": 19.6,
+  "end": 19.99
  },
  {
-  "word": "to",
-  "start": 21.26,
-  "end": 21.37
+  "word": "weeds",
+  "start": 19.99,
+  "end": 20.34
  },
  {
-  "word": "dig",
-  "start": 21.37,
-  "end": 21.64
- },
- {
-  "word": "anyway",
-  "start": 21.64,
-  "end": 22.08
- },
- {
-  "word": "The",
-  "start": 22.2,
-  "end": 22.29
- },
- {
-  "word": "lead",
-  "start": 22.29,
-  "end": 22.49
- },
- {
-  "word": "archaeologist",
-  "start": 22.49,
-  "end": 23.29
- },
- {
-  "word": "was",
-  "start": 23.29,
-  "end": 23.39
- },
- {
-  "word": "so",
-  "start": 23.39,
-  "end": 23.62
- },
- {
-  "word": "doubtful",
-  "start": 23.62,
-  "end": 24.22
- },
- {
-  "word": "he",
-  "start": 24.22,
-  "end": 24.31
- },
- {
-  "word": "promised",
-  "start": 24.31,
-  "end": 24.73
- },
- {
-  "word": "to",
-  "start": 24.73,
-  "end": 24.8
- },
- {
-  "word": "eat",
-  "start": 24.8,
-  "end": 24.98
- },
- {
-  "word": "his",
-  "start": 24.98,
-  "end": 25.14
- },
- {
-  "word": "hat",
-  "start": 25.14,
-  "end": 25.39
- },
- {
-  "word": "if",
-  "start": 25.39,
-  "end": 25.48
- },
- {
-  "word": "they",
-  "start": 25.48,
-  "end": 25.61
+  "word": "and",
+  "start": 20.34,
+  "end": 20.45
  },
  {
   "word": "found",
-  "start": 25.61,
-  "end": 25.95
+  "start": 20.45,
+  "end": 20.79
  },
  {
-  "word": "the",
-  "start": 25.95,
-  "end": 26.01
- },
- {
-  "word": "king",
-  "start": 26.01,
-  "end": 26.44
- },
- {
-  "word": "On",
-  "start": 26.66,
-  "end": 26.76
- },
- {
-  "word": "the",
-  "start": 26.76,
-  "end": 26.84
- },
- {
-  "word": "very",
-  "start": 26.84,
-  "end": 27.1
- },
- {
-  "word": "first",
-  "start": 27.1,
-  "end": 27.45
- },
- {
-  "word": "day",
-  "start": 27.45,
-  "end": 27.73
- },
- {
-  "word": "the",
-  "start": 27.73,
-  "end": 27.83
- },
- {
-  "word": "digger",
-  "start": 27.83,
-  "end": 28.15
- },
- {
-  "word": "exposed",
-  "start": 28.15,
-  "end": 28.71
- },
- {
-  "word": "two",
-  "start": 28.71,
-  "end": 28.92
- },
- {
-  "word": "leg",
-  "start": 28.92,
-  "end": 29.16
- },
- {
-  "word": "bones",
-  "start": 29.16,
-  "end": 29.77
- },
- {
-  "word": "close",
-  "start": 29.77,
-  "end": 30.13
- },
- {
-  "word": "to",
-  "start": 30.13,
-  "end": 30.24
- },
- {
-  "word": "that",
-  "start": 30.24,
-  "end": 30.47
- },
- {
-  "word": "R",
-  "start": 30.47,
-  "end": 30.78
- },
- {
-  "word": "Then",
-  "start": 30.93,
-  "end": 31.13
- },
- {
-  "word": "came",
-  "start": 31.13,
-  "end": 31.35
- },
- {
-  "word": "a",
-  "start": 31.35,
-  "end": 31.4
- },
- {
-  "word": "twisted",
-  "start": 31.4,
-  "end": 31.79
- },
- {
-  "word": "spine",
-  "start": 31.79,
-  "end": 32.35
- },
- {
-  "word": "A",
-  "start": 32.5,
-  "end": 32.56
- },
- {
-  "word": "skull",
-  "start": 32.56,
-  "end": 32.91
- },
- {
-  "word": "hacked",
-  "start": 32.91,
-  "end": 33.25
- },
- {
-  "word": "by",
-  "start": 33.25,
-  "end": 33.4
- },
- {
-  "word": "battle",
-  "start": 33.4,
-  "end": 33.78
- },
- {
-  "word": "wounds",
-  "start": 33.78,
-  "end": 34.31
- },
- {
-  "word": "But",
-  "start": 34.31,
-  "end": 34.55
- },
- {
-  "word": "skeletons",
-  "start": 34.55,
-  "end": 35.12
- },
- {
-  "word": "don't",
-  "start": 35.12,
-  "end": 35.34
- },
- {
-  "word": "carry",
-  "start": 35.34,
-  "end": 35.67
- },
- {
-  "word": "name",
-  "start": 35.67,
-  "end": 36.02
- },
- {
-  "word": "tags",
-  "start": 36.02,
-  "end": 36.59
+  "word": "nothing",
+  "start": 20.79,
+  "end": 21.17
  },
  {
   "word": "So",
-  "start": 36.75,
-  "end": 36.94
+  "start": 21.54,
+  "end": 21.71
  },
  {
-  "word": "scientists",
-  "start": 36.94,
-  "end": 37.6
+  "word": "she",
+  "start": 21.71,
+  "end": 21.9
  },
  {
-  "word": "tested",
-  "start": 37.6,
-  "end": 37.97
+  "word": "slid",
+  "start": 21.9,
+  "end": 22.2
  },
  {
   "word": "a",
-  "start": 37.97,
-  "end": 38.02
+  "start": 22.2,
+  "end": 22.23
  },
  {
-  "word": "furniture",
-  "start": 38.02,
-  "end": 38.52
+  "word": "leaf",
+  "start": 22.23,
+  "end": 22.62
  },
  {
-  "word": "maker",
-  "start": 38.52,
-  "end": 38.91
+  "word": "under",
+  "start": 22.62,
+  "end": 22.85
  },
  {
-  "word": "descended",
-  "start": 38.91,
-  "end": 39.38
+  "word": "a",
+  "start": 22.85,
+  "end": 22.88
  },
  {
-  "word": "from",
-  "start": 39.38,
-  "end": 39.57
+  "word": "glowing",
+  "start": 22.88,
+  "end": 23.37
  },
  {
-  "word": "Richard's",
-  "start": 39.57,
-  "end": 39.95
+  "word": "microscope",
+  "start": 23.37,
+  "end": 24.25
  },
  {
-  "word": "sister",
-  "start": 39.95,
-  "end": 40.43
+  "word": "Clinging",
+  "start": 24.25,
+  "end": 24.65
  },
  {
-  "word": "His",
-  "start": 40.58,
-  "end": 40.72
+  "word": "underneath",
+  "start": 24.65,
+  "end": 25.11
  },
  {
-  "word": "mitochondrial",
-  "start": 40.72,
-  "end": 41.57
+  "word": "was",
+  "start": 25.11,
+  "end": 25.23
  },
  {
-  "word": "DNA",
-  "start": 41.57,
-  "end": 42.29
+  "word": "a",
+  "start": 25.23,
+  "end": 25.27
  },
  {
-  "word": "passed",
-  "start": 42.29,
-  "end": 42.63
+  "word": "bacterium",
+  "start": 25.27,
+  "end": 26.05
  },
  {
-  "word": "from",
-  "start": 42.63,
-  "end": 42.81
+  "word": "the",
+  "start": 26.17,
+  "end": 26.26
  },
  {
-  "word": "mother",
-  "start": 42.81,
-  "end": 43.07
+  "word": "exact",
+  "start": 26.26,
+  "end": 26.69
  },
  {
-  "word": "to",
-  "start": 43.07,
-  "end": 43.2
+  "word": "same",
+  "start": 26.69,
+  "end": 26.96
  },
  {
-  "word": "child",
-  "start": 43.2,
-  "end": 43.62
+  "word": "color",
+  "start": 26.96,
+  "end": 27.39
+ },
+ {
+  "word": "as",
+  "start": 27.39,
+  "end": 27.52
+ },
+ {
+  "word": "the",
+  "start": 27.52,
+  "end": 27.59
+ },
+ {
+  "word": "leaf",
+  "start": 27.59,
+  "end": 27.97
+ },
+ {
+  "word": "Water",
+  "start": 28.19,
+  "end": 28.45
+ },
+ {
+  "word": "birds",
+  "start": 28.45,
+  "end": 28.79
+ },
+ {
+  "word": "called",
+  "start": 28.79,
+  "end": 29.07
+ },
+ {
+  "word": "coots",
+  "start": 29.07,
+  "end": 29.5
+ },
+ {
+  "word": "were",
+  "start": 29.5,
+  "end": 29.66
+ },
+ {
+  "word": "eating",
+  "start": 29.66,
+  "end": 29.95
+ },
+ {
+  "word": "those",
+  "start": 29.95,
+  "end": 30.18
+ },
+ {
+  "word": "leaves",
+  "start": 30.18,
+  "end": 30.65
+ },
+ {
+  "word": "and",
+  "start": 30.81,
+  "end": 30.91
+ },
+ {
+  "word": "turning",
+  "start": 30.91,
+  "end": 31.23
+ },
+ {
+  "word": "clumsy",
+  "start": 31.23,
+  "end": 31.74
+ },
+ {
+  "word": "Eagles",
+  "start": 31.99,
+  "end": 32.35
+ },
+ {
+  "word": "grabbed",
+  "start": 32.35,
+  "end": 32.66
+ },
+ {
+  "word": "the",
+  "start": 32.66,
+  "end": 32.79
+ },
+ {
+  "word": "easy",
+  "start": 32.79,
+  "end": 33.07
+ },
+ {
+  "word": "meals",
+  "start": 33.07,
+  "end": 33.57
+ },
+ {
+  "word": "and",
+  "start": 33.68,
+  "end": 33.79
+ },
+ {
+  "word": "the",
+  "start": 33.79,
+  "end": 33.86
+ },
+ {
+  "word": "poison",
+  "start": 33.86,
+  "end": 34.39
+ },
+ {
+  "word": "climbed",
+  "start": 34.39,
+  "end": 34.73
+ },
+ {
+  "word": "the",
+  "start": 34.73,
+  "end": 34.79
+ },
+ {
+  "word": "food",
+  "start": 34.79,
+  "end": 35.12
+ },
+ {
+  "word": "chain",
+  "start": 35.12,
+  "end": 35.51
+ },
+ {
+  "word": "But",
+  "start": 35.65,
+  "end": 35.81
+ },
+ {
+  "word": "grown",
+  "start": 35.81,
+  "end": 36.13
+ },
+ {
+  "word": "in",
+  "start": 36.13,
+  "end": 36.23
+ },
+ {
+  "word": "a",
+  "start": 36.23,
+  "end": 36.26
+ },
+ {
+  "word": "lab",
+  "start": 36.26,
+  "end": 36.77
+ },
+ {
+  "word": "the",
+  "start": 36.89,
+  "end": 36.97
+ },
+ {
+  "word": "bacterium",
+  "start": 36.97,
+  "end": 37.74
+ },
+ {
+  "word": "made",
+  "start": 37.74,
+  "end": 37.99
+ },
+ {
+  "word": "no",
+  "start": 37.99,
+  "end": 38.22
+ },
+ {
+  "word": "poison",
+  "start": 38.22,
+  "end": 38.71
+ },
+ {
+  "word": "Until",
+  "start": 38.94,
+  "end": 39.23
+ },
+ {
+  "word": "someone",
+  "start": 39.23,
+  "end": 39.61
+ },
+ {
+  "word": "added",
+  "start": 39.61,
+  "end": 39.89
+ },
+ {
+  "word": "bromide",
+  "start": 39.89,
+  "end": 40.42
+ },
+ {
+  "word": "Suddenly",
+  "start": 40.7,
+  "end": 41.23
+ },
+ {
+  "word": "the",
+  "start": 41.23,
+  "end": 41.41
+ },
+ {
+  "word": "toxin",
+  "start": 41.41,
+  "end": 41.89
+ },
+ {
+  "word": "appeared",
+  "start": 41.89,
+  "end": 42.32
+ },
+ {
+  "word": "Its",
+  "start": 42.52,
+  "end": 42.68
+ },
+ {
+  "word": "scientific",
+  "start": 42.68,
+  "end": 43.29
+ },
+ {
+  "word": "name",
+  "start": 43.29,
+  "end": 43.6
+ },
+ {
+  "word": "means",
+  "start": 43.6,
+  "end": 43.96
+ },
+ {
+  "word": "eagle",
+  "start": 43.96,
+  "end": 44.24
+ },
+ {
+  "word": "killer",
+  "start": 44.24,
+  "end": 44.67
+ },
+ {
+  "word": "And",
+  "start": 44.8,
+  "end": 44.96
+ },
+ {
+  "word": "one",
+  "start": 44.96,
+  "end": 45.12
+ },
+ {
+  "word": "suspect",
+  "start": 45.12,
+  "end": 45.64
  },
  {
   "word": "for",
-  "start": 43.62,
-  "end": 43.77
+  "start": 45.64,
+  "end": 45.76
  },
  {
-  "word": "centuries",
-  "start": 43.77,
-  "end": 44.39
+  "word": "that",
+  "start": 45.76,
+  "end": 45.9
  },
  {
-  "word": "matched",
-  "start": 44.39,
-  "end": 44.84
+  "word": "bromide",
+  "start": 45.9,
+  "end": 46.58
  },
  {
-  "word": "The",
-  "start": 45.0,
-  "end": 45.1
+  "word": "is",
+  "start": 46.58,
+  "end": 46.73
  },
  {
-  "word": "painted",
-  "start": 45.1,
-  "end": 45.51
+  "word": "the",
+  "start": 46.73,
+  "end": 46.81
  },
  {
-  "word": "R",
-  "start": 45.51,
-  "end": 45.75
+  "word": "weed",
+  "start": 46.81,
+  "end": 47.04
  },
  {
-  "word": "only",
-  "start": 45.75,
-  "end": 46.02
+  "word": "killer",
+  "start": 47.04,
+  "end": 47.44
  },
  {
-  "word": "meant",
-  "start": 46.02,
-  "end": 46.26
- },
- {
-  "word": "Reserved",
-  "start": 46.26,
-  "end": 46.87
- },
- {
-  "word": "That",
-  "start": 47.03,
-  "end": 47.26
- },
- {
-  "word": "space",
-  "start": 47.26,
-  "end": 47.62
- },
- {
-  "word": "had",
-  "start": 47.62,
-  "end": 47.72
- },
- {
-  "word": "been",
-  "start": 47.72,
+  "word": "sprayed",
+  "start": 47.44,
   "end": 47.89
  },
  {
-  "word": "taken",
+  "word": "to",
   "start": 47.89,
-  "end": 48.25
+  "end": 47.96
  },
  {
-  "word": "for",
-  "start": 48.25,
-  "end": 48.37
+  "word": "destroy",
+  "start": 47.96,
+  "end": 48.42
  },
  {
-  "word": "527",
-  "start": 48.37,
+  "word": "the",
+  "start": 48.42,
+  "end": 48.53
+ },
+ {
+  "word": "very",
+  "start": 48.53,
+  "end": 48.9
+ },
+ {
+  "word": "plant",
+  "start": 48.9,
+  "end": 49.28
+ },
+ {
+  "word": "it",
+  "start": 49.28,
+  "end": 49.37
+ },
+ {
+  "word": "lives",
+  "start": 49.37,
   "end": 49.65
  },
  {
-  "word": "years",
+  "word": "on",
   "start": 49.65,
-  "end": 50.13
+  "end": 50.02
  }
 ]

@@ -15,6 +15,7 @@ import { Vasa, VA_FRAMES } from "./videos/Vasa";
 import { Zeigarnik, ZG_FRAMES } from "./videos/Zeigarnik";
 import { FaceOnMars, FM_FRAMES } from "./videos/FaceOnMars";
 import { RichardIII, RI_FRAMES } from "./videos/RichardIII";
+import { EagleKiller, EK_FRAMES } from "./videos/EagleKiller";
 // DURATION: set durationInFrames = ceil(voiceover_seconds * 30). Use --props or edit per video.
 export const Root: React.FC = () => <>
   <Composition id="Main" component={Main} width={720} height={1280} fps={30} durationInFrames={60} />
@@ -31,4 +32,5 @@ export const Root: React.FC = () => <>
   <Composition id="Zeigarnik" component={Zeigarnik} width={720} height={1280} fps={30} durationInFrames={ZG_FRAMES} />
   <Composition id="FaceOnMars" component={FaceOnMars} width={720} height={1280} fps={30} durationInFrames={FM_FRAMES} />
   <Composition id="RichardIII" component={RichardIII} width={720} height={1280} fps={30} durationInFrames={RI_FRAMES} />
+  <Composition id="EagleKiller" component={EagleKiller} width={720} height={1280} fps={30} durationInFrames={EK_FRAMES} />
 </>;
