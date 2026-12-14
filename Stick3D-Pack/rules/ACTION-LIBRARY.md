@@ -63,3 +63,9 @@ Add every new pose/prop here with its pose-param names and the scene where first
 ## Eagle killer additions (style/eagle.tsx, videos/EagleKiller.tsx)
 - Sprite (generic yaw-only canvas billboard with any aspect + anchor), Eagle/drawEagle (cartoon bald eagle side view: `flap` -1..1, `fold` wings on back, `legs`, `talon` open, `tilt`, moods calm/fierce/dazed/sleep/shock/weak, `stars`, purple `glow`), Coot/drawCoot (floats with waterline clip, `peck`, `dizzy`, `full` body when carried), Snag (dead-tree perch, solid) + SNAG_PERCH, Cliff (rock wall, solid), Pine (solid), Lake, Hydrilla mat (`bac` glow, `dead` browning), Microscope (`glow`, `slide`), Flask (`glow` toxin bubbles), Dropper bottle (label), SprayBoat (tank label, spray mist), Feather.
 - Patterns: dive -> flare -> miss -> wall impact (squash, shake, stars, feathers) with no gore; carry = second sprite hung under the talons; food chain = three pedestals with a poison orb hopping up; microscope view = full-frame canvas with pan + highlight ring; death shown as an empty perch.
+
+## Yellow-Yellow additions (style/bear.tsx, videos/YellowYellow.tsx)
+- `Bear` sprite (yaw-only): walk/speed, sit, rear (stand up), head (nose down), mouth (shows one tooth), chew, paw target + pawK, moods calm/shy/happy/focus/puzzled/angry/sleepy, `tags` (two yellow ear tags), `grizzly` variant (brown + hump). Animals are not Persons: eyeball stills vs solids.
+- `tooth(bp, h, head)` helper in YellowYellow.tsx puts a prop exactly under the bear's tooth for macro shots.
+- `Canister` (solid): lid turn, press/press2 latches, latches 1|2, open (lid lifts off), tip (lying on side), empty/food. Tipped canisters' solid footprint is in local frame: keep people >=1.4 away.
+- `Food`, `Wrapper`, `Tent`, `Bush`, `Boulder`, `Log`, `Campfire`, `Kiosk` (trailhead board, draw()), `PawPrint`, `Fence` (chain-link pen). Tent/Boulder/Log/Campfire/Kiosk/Fence are solid-tagged.
