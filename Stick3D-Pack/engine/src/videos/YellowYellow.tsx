@@ -44,7 +44,7 @@ const S1 = ({ t }: Ctx) => {
     {sky()}
     <Forest />
     <Canister p={[tp[0], 0, -0.12]} s={0.32} press={press} />
-    <Bear p={B1} h={BH} o={YY({ head: head1(t), mouth: 0.6, mood: "focus" })} />
+    <Bear p={B1} h={BH} res={2.5} o={YY({ head: head1(t), mouth: 0.6, mood: "focus" })} />
     <Shadow p={[B1[0] + 0.3, 0, 0]} r={0.7} o={0.35} />
     <Bush p={[-2.2, 0, -1.6]} s={0.9} /><Boulder p={[1.8, 0, -1.4]} />
     {flash > 0 ? <Glow p={[tp[0], 0.28, 0.05]} r={0.25} color="rgba(255,255,220,1)" o={flash * 0.8} /> : null}
@@ -218,7 +218,7 @@ const S10 = ({ t }: Ctx) => {
     <Forest seed={6} dusk />
     <Canister p={[tp[0], 0, -0.12]} s={0.32} press={press * (1 - open)} turn={turn} open={open} food={!eat} />
     {eat ? <Food p={[tp[0] + 0.05, 0, 0.15]} s={0.55} /> : null}
-    <Bear p={B10} h={BH} o={YY(eat ? { mood: "happy", head: 0.35, chew: t * 16, mouth: 0.2 } : { head: lerp(-0.1, 0.1, down) + (t > 31.7 ? Math.sin(turn * 3) * 0.04 : 0), mouth: 0.6 * Math.max(down, t > 31.6 && t < 32.6 ? 1 : 0), mood: "focus", paw: [215, -40], pawK: t > 31.6 && t < 32.6 ? 1 : 0 })} />
+    <Bear p={B10} h={BH} res={2.5} o={YY(eat ? { mood: "happy", head: 0.35, chew: t * 16, mouth: 0.2 } : { head: lerp(-0.1, 0.1, down) + (t > 31.7 ? Math.sin(turn * 3) * 0.04 : 0), mouth: 0.6 * Math.max(down, t > 31.6 && t < 32.6 ? 1 : 0), mood: "focus", paw: [215, -40], pawK: t > 31.6 && t < 32.6 ? 1 : 0 })} />
     <Shadow p={[B10[0] + 0.3, 0, 0]} r={0.7} o={0.35} />
     <Campfire p={[-2.4, 0, -2.6]} t={t} /><Tent p={[2.4, 0, -3.0]} rotY={-0.3} />
   </>);
@@ -275,7 +275,7 @@ const S13 = ({ t }: Ctx) => {
     <Forest night seed={8} />
     <Canister p={[tp[0], 0, -0.12]} s={0.32} latches={2} press={p1 * (1 - seg(t, 40.5, 40.7))} turn={turn} press2={p2} open={open} food={open < 1} />
     {open > 0.9 ? <Food p={[tp[0] + 0.1, 0, 0.15]} s={0.5} /> : null}
-    <Bear p={B13} h={BH} o={YY(open > 0.5 ? { mood: "happy", head: 0.2 } : { head: lerp(-0.1, 0.1, down), mouth: 0.6 * down + (t > 40.7 && t < 41.6 ? 0.3 : 0), mood: "focus", paw: [215, -40], pawK: t > 40.7 && t < 41.6 ? 1 : 0 })} />
+    <Bear p={B13} h={BH} res={2.5} o={YY(open > 0.5 ? { mood: "happy", head: 0.2 } : { head: lerp(-0.1, 0.1, down), mouth: 0.6 * down + (t > 40.7 && t < 41.6 ? 0.3 : 0), mood: "focus", paw: [215, -40], pawK: t > 40.7 && t < 41.6 ? 1 : 0 })} />
     <Shadow p={[B13[0] + 0.3, 0, 0]} r={0.7} o={0.35} />
     {[40.05, 42.1].map((a) => { const fl = Math.max(0, 1 - Math.abs(t - a) * 6); return fl > 0 ? <Glow key={a} p={[tp[0], 0.28, 0.05]} r={0.22} color="rgba(255,255,220,1)" o={fl * 0.8} /> : null; })}
     <Tent p={[1.8, 0, -2.6]} rotY={-0.3} color="#8a4a3a" />

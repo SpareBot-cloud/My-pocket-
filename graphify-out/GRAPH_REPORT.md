@@ -1,7 +1,7 @@
 # Graph Report - My-pocket-  (2026-12-14)
 
 ## Corpus Check
-- 155 files · ~172,381 words
+- 155 files · ~172,430 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `916f7075`
+- Built from commit: `75d65fa9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -99,14 +99,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `Cam()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
-- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `FaceGroup()`  [INFERRED]
-  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
-- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `hand()`  [INFERRED]
-  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
 - `Added in romanian-box (engine/src/style/money.tsx)` --references--> `toWorld()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/videos/NvidiaV4.tsx
+- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `hand()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
 - `Added in stockholm (engine/src/style/stockholm.tsx, videos/Stockholm.tsx)` --references--> `EegCart()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/insomnia.tsx
+- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `FaceGroup()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
 
 ## Import Cycles
 - None detected.
@@ -264,15 +264,15 @@ Nodes (5): drawBear(), ear(), leg(), tag(), stroke()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Box()` connect `Box` to `EagleKiller.tsx`, `Person`, `MitBlackjack.tsx`, `Zeigarnik.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `Vasa.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `YellowYellow.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `props.tsx`, `extra.tsx`, `StainlessSteel.tsx`, `Cafe`, `Cyl`, `RichardIII.tsx`, `Cyl`, `Genesis`, `lerp`, `YellowYellow`, `eagle.tsx`, `NvidiaDemo.tsx`, `kit.tsx`?**
-  _High betweenness centrality (0.080) - this node is a cross-community bridge._
+  _High betweenness centrality (0.073) - this node is a cross-community bridge._
 - **Should `EagleKiller.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.08140610545790934 - nodes in this community are weakly interconnected._
 - **Why does `Cyl()` connect `Cyl` to `EagleKiller.tsx`, `Person`, `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `Vasa.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `YellowYellow.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `props.tsx`, `extra.tsx`, `StainlessSteel.tsx`, `Cafe`, `Cyl`, `RichardIII.tsx`, `Genesis`, `lerp`, `YellowYellow`, `eagle.tsx`, `NvidiaDemo.tsx`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+  _High betweenness centrality (0.053) - this node is a cross-community bridge._
 - **Should `sys` be split into smaller, more focused modules?**
   _Cohesion score 0.07312925170068027 - nodes in this community are weakly interconnected._
 - **Why does `seg()` connect `Person` to `EagleKiller.tsx`, `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `Vasa.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `Main.tsx`, `YellowYellow.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `extra.tsx`, `StainlessSteel.tsx`, `Cafe`, `RichardIII.tsx`, `Cyl`, `Genesis`, `lerp`, `YellowYellow`, `NvidiaDemo.tsx`, `kit.tsx`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **Should `Person` be split into smaller, more focused modules?**
   _Cohesion score 0.0709308894607997 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**

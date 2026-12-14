@@ -17,4 +17,4 @@
 | S13 | presses first, turns, second, click | night macro, two presses + turn, lid off | zoom |
 | S14 | the unthinkable | engineer at desk of opened canisters, hands to head, writes | flash |
 | S15 | warns campers ... in her woods | kiosk warning, campers shocked, Yellow-Yellow peeks and munches | whip |
-Thumbnail: frame 48 (tooth on latch), "BEAR-PROOF? / NOT FOR HER." + "ONE TOOTH / OPENED IT".
+Thumbnail: frame 42 (tooth over latch, before the click glow; bear sprite res=2.5 so it is sharp), "BEAR-PROOF? / NOT FOR HER." + "ONE TOOTH / OPENED IT".

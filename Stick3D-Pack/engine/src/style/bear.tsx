@@ -69,7 +69,8 @@ export const drawBear = (c: CanvasRenderingContext2D, W: number, H: number, o: B
   c.restore();
   c.restore();
 };
-export const Bear: React.FC<{ p: V3; h?: number; o: BearO }> = ({ p, h = 1.5, o }) => <Sprite p={p} h={h} oy={BEAR_GROUND} draw={(c, W, H) => drawBear(c, W, H, o)} />;
+/* res > 1 draws the sprite on a bigger canvas (sharp in macro close-ups / thumbnails) */
+export const Bear: React.FC<{ p: V3; h?: number; o: BearO; res?: number }> = ({ p, h = 1.5, o, res = 1 }) => <Sprite p={p} h={h} W={768 * res} H={512 * res} oy={BEAR_GROUND * res} draw={(c) => { c.save(); c.scale(res, res); drawBear(c, 768, 512, o); c.restore(); }} />;
 
 /* bear-resistant food canister. lid turns (turn radians); latches pressed (press 0..1) ; open lifts the lid off. Solid. */
 export const Canister: React.FC<{ p: V3; s?: number; turn?: number; press?: number; press2?: number; latches?: 1 | 2; open?: number; tip?: number; rotY?: number; food?: boolean; empty?: boolean }> = ({ p, s = 1, turn = 0, press = 0, press2 = 0, latches = 1, open = 0, tip = 0, rotY = 0, food = true, empty }) => (
