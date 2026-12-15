@@ -69,3 +69,9 @@ Add every new pose/prop here with its pose-param names and the scene where first
 - `tooth(bp, h, head)` helper in YellowYellow.tsx puts a prop exactly under the bear's tooth for macro shots.
 - `Canister` (solid): lid turn, press/press2 latches, latches 1|2, open (lid lifts off), tip (lying on side), empty/food. Tipped canisters' solid footprint is in local frame: keep people >=1.4 away.
 - `Food`, `Wrapper`, `Tent`, `Bush`, `Boulder`, `Log`, `Campfire`, `Kiosk` (trailhead board, draw()), `PawPrint`, `Fence` (chain-link pen). Tent/Boulder/Log/Campfire/Kiosk/Fence are solid-tagged.
+
+## Stratton additions (style/stratton.tsx, videos/Stratton.tsx)
+- Puppet Look: `goggle` (brass inverting lens tube over right eye, blanked left eye, strap), `blind` (blindfold), `mustache` (color).
+- Upside-down / POV world: give camera Keys `roll: Math.PI` (and animate roll back to 2π for "turns upright"). Avoid face-camera bubbles in rolled shots.
+- `StudyDoor` (opens AWAY from camera, brass knob; reach knob then open), `SkyWindow` (time-of-day sky d + sun arc), `WritingDesk` (solid), `Bookcase` (solid), `OilLamp`, `Inkwell`, `Paper`, `Teacup`, `Goggle` (3D held prop).
+- Bubble drawings: `drawHands` (hands from the top), `drawTouch` (glow on one hand, red ?), `drawHouse` (rotating picture + green tick).

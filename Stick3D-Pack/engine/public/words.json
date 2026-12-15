@@ -1,737 +1,732 @@
 [
  {
-  "word": "One",
-  "start": 0.08,
-  "end": 0.31
+  "word": "Day",
+  "start": 0.0,
+  "end": 0.17
  },
  {
-  "word": "tooth",
-  "start": 0.31,
-  "end": 0.61
- },
- {
-  "word": "presses",
-  "start": 0.61,
-  "end": 1.02
- },
- {
-  "word": "down",
-  "start": 1.02,
-  "end": 1.5
- },
- {
-  "word": "Click",
-  "start": 1.63,
-  "end": 2.06
+  "word": "one",
+  "start": 0.17,
+  "end": 0.53
  },
  {
   "word": "A",
-  "start": 2.06,
-  "end": 2.12
+  "start": 0.84,
+  "end": 0.87
  },
  {
-  "word": "lid",
-  "start": 2.12,
-  "end": 2.44
+  "word": "man",
+  "start": 0.87,
+  "end": 1.12
  },
  {
-  "word": "that",
-  "start": 2.44,
-  "end": 2.55
+  "word": "reaches",
+  "start": 1.12,
+  "end": 1.55
+ },
+ {
+  "word": "for",
+  "start": 1.55,
+  "end": 1.73
+ },
+ {
+  "word": "a",
+  "start": 1.73,
+  "end": 1.76
+ },
+ {
+  "word": "doorknob",
+  "start": 1.76,
+  "end": 2.49
+ },
+ {
+  "word": "and",
+  "start": 2.49,
+  "end": 2.6
+ },
+ {
+  "word": "his",
+  "start": 2.6,
+  "end": 2.76
+ },
+ {
+  "word": "hand",
+  "start": 2.76,
+  "end": 3.0
+ },
+ {
+  "word": "swings",
+  "start": 3.0,
+  "end": 3.41
+ },
+ {
+  "word": "through",
+  "start": 3.41,
+  "end": 3.63
+ },
+ {
+  "word": "empty",
+  "start": 3.63,
+  "end": 3.97
+ },
+ {
+  "word": "air",
+  "start": 3.97,
+  "end": 4.22
+ },
+ {
+  "word": "It's",
+  "start": 4.42,
+  "end": 4.58
+ },
+ {
+  "word": "the",
+  "start": 4.58,
+  "end": 4.75
+ },
+ {
+  "word": "1890s",
+  "start": 4.75,
+  "end": 5.9
+ },
+ {
+  "word": "and",
+  "start": 6.0,
+  "end": 6.14
+ },
+ {
+  "word": "psychologist",
+  "start": 6.14,
+  "end": 6.99
+ },
+ {
+  "word": "George",
+  "start": 6.99,
+  "end": 7.31
+ },
+ {
+  "word": "Stratton",
+  "start": 7.31,
+  "end": 7.72
  },
  {
   "word": "has",
-  "start": 2.55,
-  "end": 2.65
+  "start": 7.72,
+  "end": 7.92
  },
  {
-  "word": "stumped",
-  "start": 2.65,
-  "end": 3.06
- },
- {
-  "word": "thousand-pound",
-  "start": 3.06,
-  "end": 3.89
- },
- {
-  "word": "grizzlies",
-  "start": 3.89,
-  "end": 4.54
- },
- {
-  "word": "begins",
-  "start": 4.69,
-  "end": 5.09
- },
- {
-  "word": "to",
-  "start": 5.09,
-  "end": 5.2
- },
- {
-  "word": "turn",
-  "start": 5.2,
-  "end": 5.67
- },
- {
-  "word": "It",
-  "start": 5.86,
-  "end": 5.95
- },
- {
-  "word": "is",
-  "start": 5.95,
-  "end": 6.1
- },
- {
-  "word": "2007",
-  "start": 6.1,
-  "end": 7.17
- },
- {
-  "word": "deep",
-  "start": 7.17,
-  "end": 7.49
- },
- {
-  "word": "in",
-  "start": 7.49,
-  "end": 7.62
- },
- {
-  "word": "New",
-  "start": 7.62,
-  "end": 7.79
- },
- {
-  "word": "York's",
-  "start": 7.79,
-  "end": 8.12
- },
- {
-  "word": "Adirondack",
-  "start": 8.12,
-  "end": 8.8
- },
- {
-  "word": "Mountains",
-  "start": 8.8,
-  "end": 9.39
- },
- {
-  "word": "and",
-  "start": 9.39,
-  "end": 9.53
- },
- {
-  "word": "campers",
-  "start": 9.53,
-  "end": 10.02
- },
- {
-  "word": "are",
-  "start": 10.02,
-  "end": 10.09
- },
- {
-  "word": "finding",
-  "start": 10.09,
-  "end": 10.57
- },
- {
-  "word": "their",
-  "start": 10.57,
-  "end": 10.71
- },
- {
-  "word": "food",
-  "start": 10.71,
-  "end": 11.12
- },
- {
-  "word": "vaults",
-  "start": 11.12,
-  "end": 11.46
- },
- {
-  "word": "raided",
-  "start": 11.46,
-  "end": 11.98
- },
- {
-  "word": "These",
-  "start": 12.13,
-  "end": 12.34
- },
- {
-  "word": "containers",
-  "start": 12.34,
-  "end": 12.91
- },
- {
-  "word": "are",
-  "start": 12.91,
-  "end": 12.97
- },
- {
-  "word": "built",
-  "start": 12.97,
-  "end": 13.24
- },
- {
-  "word": "to",
-  "start": 13.24,
-  "end": 13.33
- },
- {
-  "word": "keep",
-  "start": 13.33,
-  "end": 13.57
- },
- {
-  "word": "bears",
-  "start": 13.57,
-  "end": 13.93
- },
- {
-  "word": "out",
-  "start": 13.93,
-  "end": 14.28
- },
- {
-  "word": "Test",
-  "start": 14.28,
-  "end": 14.59
- },
- {
-  "word": "bears",
-  "start": 14.59,
-  "end": 14.92
- },
- {
-  "word": "attacked",
-  "start": 14.92,
-  "end": 15.34
- },
- {
-  "word": "one",
-  "start": 15.34,
-  "end": 15.61
- },
- {
-  "word": "and",
-  "start": 15.61,
-  "end": 15.72
- },
- {
-  "word": "lost",
-  "start": 15.72,
-  "end": 16.21
- },
- {
-  "word": "So",
-  "start": 16.37,
-  "end": 16.54
- },
- {
-  "word": "who",
-  "start": 16.54,
-  "end": 16.7
- },
- {
-  "word": "is",
-  "start": 16.7,
-  "end": 16.81
- },
- {
-  "word": "getting",
-  "start": 16.81,
-  "end": 17.15
- },
- {
-  "word": "in",
-  "start": 17.15,
-  "end": 17.41
- },
- {
-  "word": "The",
-  "start": 17.59,
-  "end": 17.66
- },
- {
-  "word": "clues",
-  "start": 17.66,
-  "end": 18.0
- },
- {
-  "word": "point",
-  "start": 18.0,
-  "end": 18.27
- },
- {
-  "word": "to",
-  "start": 18.27,
-  "end": 18.37
- },
- {
-  "word": "an",
-  "start": 18.37,
-  "end": 18.45
- },
- {
-  "word": "unlikely",
-  "start": 18.45,
-  "end": 18.99
- },
- {
-  "word": "thief",
-  "start": 18.99,
-  "end": 19.42
+  "word": "strapped",
+  "start": 7.92,
+  "end": 8.33
  },
  {
   "word": "a",
-  "start": 19.51,
-  "end": 19.59
+  "start": 8.33,
+  "end": 8.37
  },
  {
-  "word": "tiny",
-  "start": 19.59,
-  "end": 20.08
+  "word": "lens",
+  "start": 8.37,
+  "end": 8.74
  },
  {
-  "word": "extremely",
-  "start": 20.08,
-  "end": 20.66
+  "word": "device",
+  "start": 8.74,
+  "end": 9.14
  },
  {
-  "word": "shy",
-  "start": 20.66,
-  "end": 21.06
+  "word": "to",
+  "start": 9.14,
+  "end": 9.26
  },
  {
-  "word": "female",
-  "start": 21.06,
-  "end": 21.66
+  "word": "his",
+  "start": 9.26,
+  "end": 9.46
  },
  {
-  "word": "bear",
-  "start": 21.66,
-  "end": 21.97
- },
- {
-  "word": "wearing",
-  "start": 21.97,
-  "end": 22.35
- },
- {
-  "word": "two",
-  "start": 22.35,
-  "end": 22.59
- },
- {
-  "word": "yellow",
-  "start": 22.59,
-  "end": 22.96
- },
- {
-  "word": "ear",
-  "start": 22.96,
-  "end": 23.13
- },
- {
-  "word": "tags",
-  "start": 23.13,
-  "end": 23.84
- },
- {
-  "word": "Her",
-  "start": 23.84,
-  "end": 23.93
- },
- {
-  "word": "name",
-  "start": 23.93,
-  "end": 24.29
- },
- {
-  "word": "is",
-  "start": 24.29,
-  "end": 24.44
- },
- {
-  "word": "Yellow-Yellow",
-  "start": 24.44,
-  "end": 25.09
- },
- {
-  "word": "No",
-  "start": 25.24,
-  "end": 25.42
- },
- {
-  "word": "trainer",
-  "start": 25.42,
-  "end": 25.82
- },
- {
-  "word": "no",
-  "start": 25.82,
-  "end": 26.07
- },
- {
-  "word": "instructions",
-  "start": 26.07,
-  "end": 26.79
- },
- {
-  "word": "just",
-  "start": 26.79,
-  "end": 27.03
- },
- {
-  "word": "trial-and-error",
-  "start": 27.03,
-  "end": 27.79
- },
- {
-  "word": "learning",
-  "start": 27.79,
-  "end": 28.26
- },
- {
-  "word": "one",
-  "start": 28.46,
-  "end": 28.71
- },
- {
-  "word": "stolen",
-  "start": 28.71,
-  "end": 29.2
- },
- {
-  "word": "dinner",
-  "start": 29.2,
-  "end": 29.49
- },
- {
-  "word": "at",
-  "start": 29.49,
-  "end": 29.56
- },
- {
-  "word": "a",
-  "start": 29.56,
-  "end": 29.62
- },
- {
-  "word": "time",
-  "start": 29.62,
-  "end": 30.04
- },
- {
-  "word": "She",
-  "start": 30.2,
-  "end": 30.32
- },
- {
-  "word": "pushes",
-  "start": 30.32,
-  "end": 30.67
- },
- {
-  "word": "the",
-  "start": 30.67,
-  "end": 30.76
- },
- {
-  "word": "latch",
-  "start": 30.76,
-  "end": 31.11
- },
- {
-  "word": "with",
-  "start": 31.11,
-  "end": 31.24
- },
- {
-  "word": "her",
-  "start": 31.24,
-  "end": 31.36
- },
- {
-  "word": "tooth",
-  "start": 31.36,
-  "end": 31.76
- },
- {
-  "word": "twists",
-  "start": 31.76,
-  "end": 32.22
- },
- {
-  "word": "the",
-  "start": 32.22,
-  "end": 32.31
- },
- {
-  "word": "lid",
-  "start": 32.31,
-  "end": 32.64
- },
- {
-  "word": "and",
-  "start": 32.64,
-  "end": 32.77
- },
- {
-  "word": "feasts",
-  "start": 32.77,
-  "end": 33.31
- },
- {
-  "word": "The",
-  "start": 33.48,
-  "end": 33.56
- },
- {
-  "word": "company",
-  "start": 33.56,
-  "end": 33.89
- },
- {
-  "word": "fights",
-  "start": 33.89,
-  "end": 34.22
- },
- {
-  "word": "back",
-  "start": 34.22,
-  "end": 34.53
- },
- {
-  "word": "with",
-  "start": 34.53,
-  "end": 34.64
- },
- {
-  "word": "a",
-  "start": 34.64,
-  "end": 34.68
- },
- {
-  "word": "second",
-  "start": 34.68,
-  "end": 35.08
- },
- {
-  "word": "latch",
-  "start": 35.08,
-  "end": 35.52
- },
- {
-  "word": "Now",
-  "start": 35.65,
-  "end": 35.86
- },
- {
-  "word": "it",
-  "start": 35.86,
-  "end": 35.94
- },
- {
-  "word": "takes",
-  "start": 35.94,
-  "end": 36.21
- },
- {
-  "word": "two",
-  "start": 36.21,
-  "end": 36.41
- },
- {
-  "word": "precise",
-  "start": 36.41,
-  "end": 36.95
- },
- {
-  "word": "moves",
-  "start": 36.95,
-  "end": 37.5
- },
- {
-  "word": "Surely",
-  "start": 37.64,
-  "end": 38.06
- },
- {
-  "word": "no",
-  "start": 38.06,
-  "end": 38.24
- },
- {
-  "word": "bear",
-  "start": 38.24,
-  "end": 38.5
- },
- {
-  "word": "can",
-  "start": 38.5,
-  "end": 38.66
- },
- {
-  "word": "manage",
-  "start": 38.66,
-  "end": 39.05
+  "word": "face",
+  "start": 9.46,
+  "end": 9.84
  },
  {
   "word": "that",
-  "start": 39.05,
-  "end": 39.44
+  "start": 9.84,
+  "end": 9.99
  },
  {
-  "word": "Yellow-Yellow",
-  "start": 39.44,
-  "end": 40.03
- },
- {
-  "word": "presses",
-  "start": 40.03,
-  "end": 40.44
+  "word": "flips",
+  "start": 9.99,
+  "end": 10.36
  },
  {
   "word": "the",
-  "start": 40.44,
-  "end": 40.52
+  "start": 10.36,
+  "end": 10.48
  },
  {
-  "word": "first",
-  "start": 40.52,
-  "end": 41.07
+  "word": "entire",
+  "start": 10.48,
+  "end": 11.03
  },
  {
-  "word": "Turns",
-  "start": 41.07,
-  "end": 41.6
+  "word": "world",
+  "start": 11.03,
+  "end": 11.44
  },
  {
-  "word": "Presses",
-  "start": 41.6,
-  "end": 42.1
+  "word": "upside",
+  "start": 11.44,
+  "end": 11.87
  },
  {
-  "word": "the",
-  "start": 42.1,
-  "end": 42.19
+  "word": "down",
+  "start": 11.87,
+  "end": 12.24
  },
  {
-  "word": "second",
-  "start": 42.19,
-  "end": 42.66
+  "word": "The",
+  "start": 12.44,
+  "end": 12.52
  },
  {
-  "word": "Click",
-  "start": 42.81,
-  "end": 43.22
+  "word": "floor",
+  "start": 12.52,
+  "end": 12.9
  },
  {
-  "word": "Finally",
-  "start": 43.22,
-  "end": 43.73
+  "word": "hangs",
+  "start": 12.9,
+  "end": 13.24
  },
  {
-  "word": "the",
-  "start": 43.73,
-  "end": 43.82
+  "word": "overhead",
+  "start": 13.24,
+  "end": 13.76
  },
  {
-  "word": "company",
-  "start": 43.82,
-  "end": 44.25
- },
- {
-  "word": "does",
-  "start": 44.25,
-  "end": 44.49
- },
- {
-  "word": "the",
-  "start": 44.49,
-  "end": 44.65
- },
- {
-  "word": "unthinkable",
-  "start": 44.65,
-  "end": 45.47
- },
- {
-  "word": "It",
-  "start": 45.47,
-  "end": 45.56
- },
- {
-  "word": "warns",
-  "start": 45.56,
-  "end": 45.97
- },
- {
-  "word": "campers",
-  "start": 45.97,
-  "end": 46.47
- },
- {
-  "word": "not",
-  "start": 46.47,
-  "end": 46.69
- },
- {
-  "word": "to",
-  "start": 46.69,
-  "end": 46.79
- },
- {
-  "word": "rely",
-  "start": 46.79,
-  "end": 47.18
- },
- {
-  "word": "on",
-  "start": 47.18,
-  "end": 47.29
- },
- {
-  "word": "its",
-  "start": 47.29,
-  "end": 47.43
+  "word": "His",
+  "start": 13.96,
+  "end": 14.12
  },
  {
   "word": "own",
-  "start": 47.43,
-  "end": 47.78
+  "start": 14.12,
+  "end": 14.29
  },
  {
-  "word": "bear",
-  "start": 47.78,
-  "end": 48.07
+  "word": "hands",
+  "start": 14.29,
+  "end": 14.62
  },
  {
-  "word": "vault",
-  "start": 48.07,
-  "end": 48.47
+  "word": "appear",
+  "start": 14.62,
+  "end": 15.06
  },
  {
-  "word": "in",
-  "start": 48.47,
-  "end": 48.55
+  "word": "where",
+  "start": 15.19,
+  "end": 15.28
  },
  {
-  "word": "her",
-  "start": 48.55,
-  "end": 48.63
+  "word": "they",
+  "start": 15.28,
+  "end": 15.39
  },
  {
-  "word": "woods",
-  "start": 48.63,
-  "end": 49.2
+  "word": "don't",
+  "start": 15.39,
+  "end": 15.59
+ },
+ {
+  "word": "belong",
+  "start": 15.59,
+  "end": 16.17
+ },
+ {
+  "word": "Every",
+  "start": 16.37,
+  "end": 16.58
+ },
+ {
+  "word": "reach",
+  "start": 16.58,
+  "end": 16.85
+ },
+ {
+  "word": "goes",
+  "start": 16.85,
+  "end": 17.09
+ },
+ {
+  "word": "the",
+  "start": 17.09,
+  "end": 17.16
+ },
+ {
+  "word": "wrong",
+  "start": 17.16,
+  "end": 17.57
+ },
+ {
+  "word": "way",
+  "start": 17.57,
+  "end": 17.81
+ },
+ {
+  "word": "He",
+  "start": 18.08,
+  "end": 18.16
+ },
+ {
+  "word": "touches",
+  "start": 18.16,
+  "end": 18.52
+ },
+ {
+  "word": "one",
+  "start": 18.52,
+  "end": 18.68
+ },
+ {
+  "word": "hand",
+  "start": 18.68,
+  "end": 19.31
+ },
+ {
+  "word": "and",
+  "start": 19.31,
+  "end": 19.42
+ },
+ {
+  "word": "his",
+  "start": 19.42,
+  "end": 19.6
+ },
+ {
+  "word": "eyes",
+  "start": 19.6,
+  "end": 19.91
+ },
+ {
+  "word": "insist",
+  "start": 19.91,
+  "end": 20.36
+ },
+ {
+  "word": "it",
+  "start": 20.36,
+  "end": 20.43
+ },
+ {
+  "word": "was",
+  "start": 20.43,
+  "end": 20.58
+ },
+ {
+  "word": "the",
+  "start": 20.58,
+  "end": 20.74
+ },
+ {
+  "word": "other",
+  "start": 20.74,
+  "end": 21.08
+ },
+ {
+  "word": "He",
+  "start": 21.28,
+  "end": 21.36
+ },
+ {
+  "word": "wears",
+  "start": 21.36,
+  "end": 21.66
+ },
+ {
+  "word": "it",
+  "start": 21.66,
+  "end": 21.72
+ },
+ {
+  "word": "for",
+  "start": 21.72,
+  "end": 21.91
+ },
+ {
+  "word": "eight",
+  "start": 21.91,
+  "end": 22.14
+ },
+ {
+  "word": "days",
+  "start": 22.14,
+  "end": 22.58
+ },
+ {
+  "word": "blindfolded",
+  "start": 22.58,
+  "end": 23.34
+ },
+ {
+  "word": "whenever",
+  "start": 23.34,
+  "end": 23.69
+ },
+ {
+  "word": "it",
+  "start": 23.69,
+  "end": 23.77
+ },
+ {
+  "word": "comes",
+  "start": 23.77,
+  "end": 24.12
+ },
+ {
+  "word": "off",
+  "start": 24.12,
+  "end": 24.43
+ },
+ {
+  "word": "so",
+  "start": 24.58,
+  "end": 24.71
+ },
+ {
+  "word": "his",
+  "start": 24.71,
+  "end": 24.86
+ },
+ {
+  "word": "eyes",
+  "start": 24.86,
+  "end": 25.14
+ },
+ {
+  "word": "never",
+  "start": 25.14,
+  "end": 25.44
+ },
+ {
+  "word": "see",
+  "start": 25.44,
+  "end": 25.67
+ },
+ {
+  "word": "the",
+  "start": 25.67,
+  "end": 25.74
+ },
+ {
+  "word": "world",
+  "start": 25.74,
+  "end": 26.13
+ },
+ {
+  "word": "right-side",
+  "start": 26.13,
+  "end": 26.65
+ },
+ {
+  "word": "up",
+  "start": 26.65,
+  "end": 26.88
+ },
+ {
+  "word": "Then",
+  "start": 27.09,
+  "end": 27.25
+ },
+ {
+  "word": "something",
+  "start": 27.25,
+  "end": 27.6
+ },
+ {
+  "word": "impossible",
+  "start": 27.6,
+  "end": 28.26
+ },
+ {
+  "word": "happens",
+  "start": 28.26,
+  "end": 28.83
+ },
+ {
+  "word": "After",
+  "start": 29.14,
+  "end": 29.46
+ },
+ {
+  "word": "a",
+  "start": 29.46,
+  "end": 29.49
+ },
+ {
+  "word": "few",
+  "start": 29.49,
+  "end": 29.71
+ },
+ {
+  "word": "days",
+  "start": 29.71,
+  "end": 30.18
+ },
+ {
+  "word": "the",
+  "start": 30.18,
+  "end": 30.33
+ },
+ {
+  "word": "chaos",
+  "start": 30.33,
+  "end": 30.84
+ },
+ {
+  "word": "starts",
+  "start": 30.84,
+  "end": 31.16
+ },
+ {
+  "word": "to",
+  "start": 31.16,
+  "end": 31.25
+ },
+ {
+  "word": "settle",
+  "start": 31.25,
+  "end": 31.7
+ },
+ {
+  "word": "He",
+  "start": 31.92,
+  "end": 32.0
+ },
+ {
+  "word": "walks",
+  "start": 32.0,
+  "end": 32.34
+ },
+ {
+  "word": "through",
+  "start": 32.34,
+  "end": 32.48
+ },
+ {
+  "word": "rooms",
+  "start": 32.48,
+  "end": 32.86
+ },
+ {
+  "word": "without",
+  "start": 32.86,
+  "end": 33.27
+ },
+ {
+  "word": "even",
+  "start": 33.27,
+  "end": 33.51
+ },
+ {
+  "word": "thinking",
+  "start": 33.51,
+  "end": 33.96
+ },
+ {
+  "word": "about",
+  "start": 33.96,
+  "end": 34.29
+ },
+ {
+  "word": "it",
+  "start": 34.29,
+  "end": 34.4
+ },
+ {
+  "word": "His",
+  "start": 34.58,
+  "end": 34.74
+ },
+ {
+  "word": "brain",
+  "start": 34.74,
+  "end": 35.06
+ },
+ {
+  "word": "has",
+  "start": 35.06,
+  "end": 35.24
+ },
+ {
+  "word": "stopped",
+  "start": 35.24,
+  "end": 35.62
+ },
+ {
+  "word": "fighting",
+  "start": 35.62,
+  "end": 36.0
+ },
+ {
+  "word": "the",
+  "start": 36.0,
+  "end": 36.08
+ },
+ {
+  "word": "picture",
+  "start": 36.08,
+  "end": 36.72
+ },
+ {
+  "word": "and",
+  "start": 36.72,
+  "end": 36.85
+ },
+ {
+  "word": "started",
+  "start": 36.85,
+  "end": 37.26
+ },
+ {
+  "word": "rewriting",
+  "start": 37.26,
+  "end": 37.78
+ },
+ {
+  "word": "the",
+  "start": 37.78,
+  "end": 37.86
+ },
+ {
+  "word": "rules",
+  "start": 37.86,
+  "end": 38.36
+ },
+ {
+  "word": "matching",
+  "start": 38.5,
+  "end": 38.94
+ },
+ {
+  "word": "what",
+  "start": 38.94,
+  "end": 39.07
+ },
+ {
+  "word": "he",
+  "start": 39.07,
+  "end": 39.17
+ },
+ {
+  "word": "sees",
+  "start": 39.17,
+  "end": 39.55
+ },
+ {
+  "word": "to",
+  "start": 39.55,
+  "end": 39.66
+ },
+ {
+  "word": "what",
+  "start": 39.66,
+  "end": 39.79
+ },
+ {
+  "word": "he",
+  "start": 39.79,
+  "end": 39.9
+ },
+ {
+  "word": "touches",
+  "start": 39.9,
+  "end": 40.48
+ },
+ {
+  "word": "Stratton",
+  "start": 40.67,
+  "end": 41.06
+ },
+ {
+  "word": "has",
+  "start": 41.06,
+  "end": 41.26
+ },
+ {
+  "word": "just",
+  "start": 41.26,
+  "end": 41.49
+ },
+ {
+  "word": "proven",
+  "start": 41.49,
+  "end": 41.83
+ },
+ {
+  "word": "perceptual",
+  "start": 41.83,
+  "end": 42.48
+ },
+ {
+  "word": "adaptation",
+  "start": 42.48,
+  "end": 43.22
+ },
+ {
+  "word": "Up",
+  "start": 43.45,
+  "end": 43.56
+ },
+ {
+  "word": "was",
+  "start": 43.56,
+  "end": 43.71
+ },
+ {
+  "word": "never",
+  "start": 43.71,
+  "end": 43.98
+ },
+ {
+  "word": "built",
+  "start": 43.98,
+  "end": 44.28
+ },
+ {
+  "word": "into",
+  "start": 44.28,
+  "end": 44.44
+ },
+ {
+  "word": "your",
+  "start": 44.44,
+  "end": 44.64
+ },
+ {
+  "word": "eyes",
+  "start": 44.64,
+  "end": 45.07
+ },
+ {
+  "word": "Your",
+  "start": 45.27,
+  "end": 45.43
+ },
+ {
+  "word": "brain",
+  "start": 45.43,
+  "end": 45.77
+ },
+ {
+  "word": "learned",
+  "start": 45.77,
+  "end": 46.02
+ },
+ {
+  "word": "it",
+  "start": 46.02,
+  "end": 46.16
  }
 ]

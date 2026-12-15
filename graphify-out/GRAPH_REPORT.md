@@ -1,17 +1,17 @@
-# Graph Report - My-pocket-  (2026-12-14)
+# Graph Report - My-pocket-  (2026-12-15)
 
 ## Corpus Check
-- 155 files · ~172,430 words
+- 162 files · ~180,741 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
 ## Summary
-- 1315 nodes · 6128 edges · 68 communities (36 shown, 32 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 214 edges (avg confidence: 0.86)
+- 1396 nodes · 6473 edges · 70 communities (36 shown, 34 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 242 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `75d65fa9`
+- Built from commit: `57bae549`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,7 +21,7 @@
 - Person
 - package.json
 - MitBlackjack.tsx
-- Box
+- CanvasPlane
 - compilerOptions
 - Zeigarnik.tsx
 - MASTER PROMPT — "Stick-in-3D" video factory (9:16, locked)
@@ -60,82 +60,84 @@
 - zeigarnik/_ledger.md
 - fatal-insomnia/_ledger.md
 - Main.tsx
-- YellowYellow.tsx
+- Stratton.tsx
 - FaceOnMars.tsx
 - sarajevo/_ledger.md
 - RomanianBox.tsx
 - props.tsx
 - extra.tsx
-- StainlessSteel.tsx
+- FatalInsomnia.tsx
 - Cafe
 - Cyl
 - RichardIII.tsx
 - vasa/_ledger.md
-- Cyl
-- Genesis
-- lerp
+- zeigarnik.tsx
+- richard.tsx
+- extra.tsx
 - richard-iii/_ledger.md
-- YellowYellow
-- eagle.tsx
+- YellowYellow.tsx
+- ACTION LIBRARY (what exists; extend and log new entries)
 - face-on-mars/_ledger.md
-- NvidiaDemo.tsx
-- kit.tsx
+- Park
+- puppet.ts
 - drawBear
 - yellow-yellow/_ledger.md
+- CafeOpts
 - eagle-bacterium/_ledger.md
+- stratton/_ledger.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `Box()` - 265 edges
-2. `Cam()` - 215 edges
-3. `seg()` - 213 edges
-4. `Cyl()` - 185 edges
-5. `Person()` - 180 edges
-6. `lerp()` - 159 edges
-7. `Glow()` - 145 edges
-8. `Ball()` - 141 edges
-9. `CanvasPlane()` - 135 edges
-10. `Floor()` - 111 edges
+1. `Box()` - 277 edges
+2. `Cam()` - 233 edges
+3. `seg()` - 216 edges
+4. `Person()` - 193 edges
+5. `Cyl()` - 190 edges
+6. `lerp()` - 169 edges
+7. `Glow()` - 151 edges
+8. `Ball()` - 144 edges
+9. `CanvasPlane()` - 137 edges
+10. `Floor()` - 114 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `Cam()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
+- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `camAt()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
 - `Added in romanian-box (engine/src/style/money.tsx)` --references--> `toWorld()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/videos/NvidiaV4.tsx
-- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `hand()`  [INFERRED]
-  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
-- `Added in stockholm (engine/src/style/stockholm.tsx, videos/Stockholm.tsx)` --references--> `EegCart()`  [INFERRED]
-  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/insomnia.tsx
-- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `FaceGroup()`  [INFERRED]
-  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
+- `Stratton additions (style/stratton.tsx, videos/Stratton.tsx)` --references--> `StudyDoor()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/stratton.tsx
+- `Stratton additions (style/stratton.tsx, videos/Stratton.tsx)` --references--> `SkyWindow()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/stratton.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (68 total, 32 thin omitted)
+## Communities (70 total, 34 thin omitted)
 
 ### Community 0 - "EagleKiller.tsx"
-Cohesion: 0.08
-Nodes (46): Coot(), Eagle(), Feather(), Lake(), Pine(), Snag(), SNAG_PERCH(), Sprite() (+38 more)
+Cohesion: 0.06
+Nodes (66): Captions(), Cliff(), Coot(), CootO, drawCoot(), drawEagle(), wing(), Dropper() (+58 more)
 
 ### Community 1 - "sys"
 Cohesion: 0.07
 Nodes (5): note(), save(), t(), circle_logo(), square_crop()
 
 ### Community 2 - "Person"
-Cohesion: 0.07
-Nodes (174): NvidiaDemo(), S1(), S2(), S3(), S4(), S5(), Demo(), Cam() (+166 more)
+Cohesion: 0.06
+Nodes (178): analyst, Captions(), ceo, ceoPos(), crowdLooks, Ctx, CUTS, G (+170 more)
 
 ### Community 3 - "package.json"
 Cohesion: 0.05
-Nodes (42): @fontsource/inter, lucide-react, react-dom, @react-three/fiber, @remotion/cli, @remotion/layout-utils, @remotion/media-utils, @remotion/paths (+34 more)
+Nodes (41): @fontsource/inter, lucide-react, react-dom, @remotion/cli, @remotion/layout-utils, @remotion/media-utils, @remotion/paths, @remotion/three (+33 more)
 
 ### Community 4 - "MitBlackjack.tsx"
 Cohesion: 0.09
-Nodes (44): BJTable(), Briefcase(), Chalkboard(), Cocktail(), CountBubble(), StandCard(), Card(), ChipStack() (+36 more)
+Nodes (43): BJTable(), Briefcase(), CctvWall(), Cocktail(), CountBubble(), OddsScale(), Slot(), StandCard() (+35 more)
 
-### Community 5 - "Box"
-Cohesion: 0.14
-Nodes (34): CctvWall(), Slot(), Dropper(), SprayBoat(), Taxi(), EegCart(), CertStack(), Crate() (+26 more)
+### Community 5 - "CanvasPlane"
+Cohesion: 0.21
+Nodes (21): Stars(), Crate(), solidBox(), Armchair(), Book(), drawPhoto1976(), drawPhoto1998(), FaceMesa() (+13 more)
 
 ### Community 6 - "compilerOptions"
 Cohesion: 0.15
@@ -143,7 +145,7 @@ Nodes (12): compilerOptions, allowJs, esModuleInterop, jsx, module, moduleResolu
 
 ### Community 7 - "Zeigarnik.tsx"
 Cohesion: 0.05
-Nodes (42): BACK, bluma, CafeOpts, CATCH, cook, COOKH, Ctx, CUTS (+34 more)
+Nodes (37): BACK, bluma, CATCH, cook, COOKH, Ctx, CUTS, DX (+29 more)
 
 ### Community 8 - "MASTER PROMPT — "Stick-in-3D" video factory (9:16, locked)"
 Cohesion: 0.20
@@ -159,121 +161,121 @@ Nodes (5): Chromium, GPU, Network (HTTP status; 000 = blocked/unreachable), Pyth
 
 ### Community 30 - "JCom.tsx"
 Cohesion: 0.06
-Nodes (52): drawForm(), box(), rr(), ChartScreen(), BG_DESKS, boss, BR, CLERK (+44 more)
+Nodes (61): CertStack(), drawForm(), box(), Envelope(), Form, GhostCert(), NAVY, Rack() (+53 more)
 
 ### Community 33 - "Sarajevo.tsx"
 Cohesion: 0.08
-Nodes (57): carPt(), OpenCar(), Pistol(), Puff(), Railing(), RouteMap(), SEAT, Water() (+49 more)
+Nodes (60): Bomb(), carPt(), Deli(), Memo(), OpenCar(), Pistol(), PlumeHat(), Puff() (+52 more)
 
 ### Community 34 - "Genesis.tsx"
-Cohesion: 0.08
-Nodes (23): Key, add(), Ctx, CUTS, eng, GN_FRAMES, io, K1 (+15 more)
+Cohesion: 0.09
+Nodes (39): Capsule(), Dial(), GhostFoil(), Heli(), Mesa(), R(), Rock(), Sage() (+31 more)
 
 ### Community 35 - "Vasa.tsx"
 Cohesion: 0.06
-Nodes (67): Crown(), Barrel(), Candle(), Crate(), Flag(), GOLD, HULL, Letter() (+59 more)
+Nodes (79): Crown(), Cyl(), Barrel(), Candle(), Crate(), DeckGun(), Fish(), Flag() (+71 more)
 
 ### Community 36 - "NvidiaV4.tsx"
-Cohesion: 0.05
-Nodes (54): Globe(), clamp(), Grade(), dark(), jump(), analyst, anaS1(), arrowR() (+46 more)
+Cohesion: 0.08
+Nodes (39): Dice(), Globe(), Throne(), clamp(), segHitsSolid(), GasCloud(), jump(), analyst (+31 more)
 
 ### Community 39 - "Root.tsx"
 Cohesion: 0.18
-Nodes (11): remotion, remotion@^4.0.250, Root(), EK_FRAMES, FM_FRAMES, JC_FRAMES, RI_FRAMES, SJ_FRAMES (+3 more)
+Nodes (11): remotion, Root(), EK_FRAMES, FM_FRAMES, JC_FRAMES, RI_FRAMES, SJ_FRAMES, ST_FRAMES (+3 more)
 
 ### Community 41 - "Stockholm.tsx"
-Cohesion: 0.07
-Nodes (26): HEART, clark, Ctx, CUTS, emp, io, judge, K1 (+18 more)
+Cohesion: 0.08
+Nodes (48): FaceGroup(), hand(), CaseBoard(), DepositWall(), Drill(), HEART, Heart(), Phone() (+40 more)
 
 ### Community 44 - "Main.tsx"
 Cohesion: 0.16
-Nodes (12): Captions(), Ctx, FPS, G, groups, hero, Inner(), LEAD (+4 more)
+Nodes (11): Ctx, FPS, G, groups, hero, Inner(), LEAD, Main() (+3 more)
 
-### Community 45 - "YellowYellow.tsx"
-Cohesion: 0.12
-Nodes (23): BEAR_GROUND, BearO, Campfire(), Fence(), Kiosk(), Log(), PawPrint(), Wrapper() (+15 more)
+### Community 45 - "Stratton.tsx"
+Cohesion: 0.06
+Nodes (76): Bookcase(), BRASS, drawHands(), drawHouse(), drawTouch(), Goggle(), GREEN, Inkwell() (+68 more)
 
 ### Community 46 - "FaceOnMars.tsx"
 Cohesion: 0.06
-Nodes (55): Lectern(), Book(), drawPhoto1976(), drawPhoto1998(), FaceMesa(), MarsGlobe(), MarsGround(), Ring() (+47 more)
+Nodes (45): Cloud(), MarsGlobe(), Outlet(), ScanBeam(), Surveyor(), Telescope(), Viking(), Ctx (+37 more)
 
 ### Community 48 - "RomanianBox.tsx"
 Cohesion: 0.08
 Nodes (22): buyer, Ctx, CUTS, extras, io, K1, K2, K3 (+14 more)
 
 ### Community 49 - "props.tsx"
-Cohesion: 0.29
-Nodes (9): react, V3, Billboard(), INK, Kind, patternTex(), ramp, Surface() (+1 more)
+Cohesion: 0.24
+Nodes (15): react, @react-three/fiber, three, Room(), Solid, solidRound(), V3, Billboard() (+7 more)
 
 ### Community 50 - "extra.tsx"
-Cohesion: 0.16
-Nodes (26): Bench(), Bin(), Building(), Dice(), Domino(), Hydrant(), PressCam(), ramp (+18 more)
+Cohesion: 0.24
+Nodes (26): Barrier(), Bench(), Bin(), Building(), Hydrant(), StreetLamp(), Taxi(), RedTower() (+18 more)
 
-### Community 51 - "StainlessSteel.tsx"
+### Community 51 - "FatalInsomnia.tsx"
 Cohesion: 0.08
-Nodes (33): Beaker(), Grinder(), Knife(), R(), Rain(), ScrapHeap(), Sparkle(), SteelBar() (+25 more)
+Nodes (47): Bed(), BolognaWindow(), BrainModel(), EegCart(), FamilyTree(), Helix(), Ledger(), page() (+39 more)
 
 ### Community 52 - "Cafe"
-Cohesion: 0.24
-Nodes (20): FaceGroup(), Bubble(), CafeChair(), Cup(), Plate(), Cafe(), S1(), S13() (+12 more)
+Cohesion: 0.25
+Nodes (16): lerp(), Plate(), K3, S1(), S10(), S16(), S2(), S3() (+8 more)
 
 ### Community 53 - "Cyl"
-Cohesion: 0.12
-Nodes (21): Beads(), BLOCKC, Blocks(), BRASS, BURG, CafeTable(), ChalkChart(), Clipboard() (+13 more)
+Cohesion: 0.16
+Nodes (19): Chalkboard(), Ping(), Beads(), Blocks(), ChalkChart(), Clipboard(), HandBell(), LabDesk() (+11 more)
 
 ### Community 54 - "RichardIII.tsx"
-Cohesion: 0.05
-Nodes (62): Barrier(), Banner(), Bone(), CarPark(), Coin(), Digger(), drawR(), drawSkeleton() (+54 more)
+Cohesion: 0.06
+Nodes (33): arch, COINS, Ctx, CUTS, friar, GEN, GX, io (+25 more)
 
-### Community 56 - "Cyl"
-Cohesion: 0.10
-Nodes (36): OddsScale(), Microscope(), Arrow3D(), Extrude(), GSwitch(), Outlet(), Helix(), Shovel() (+28 more)
+### Community 56 - "zeigarnik.tsx"
+Cohesion: 0.14
+Nodes (18): BLOCKC, BRASS, BURG, CafeChair(), CafeTable(), CoffeeMachine(), Coin(), Counter() (+10 more)
 
-### Community 57 - "Genesis"
-Cohesion: 0.24
-Nodes (17): Stars(), Capsule(), Dial(), GhostFoil(), Heli(), Mesa(), R(), Rock() (+9 more)
+### Community 57 - "richard.tsx"
+Cohesion: 0.11
+Nodes (18): Banner(), Bone(), CarPark(), Coin(), drawR(), drawTree(), FLAT, Friary() (+10 more)
 
-### Community 58 - "lerp"
-Cohesion: 0.21
-Nodes (12): Ping(), Flask(), camAt(), v(), cr(), smooth(), lerp(), S13() (+4 more)
-
-### Community 60 - "YellowYellow"
-Cohesion: 0.30
-Nodes (24): Bear(), Boulder(), Bush(), Canister(), Food(), Tent(), Shadow(), Forest() (+16 more)
-
-### Community 61 - "eagle.tsx"
-Cohesion: 0.24
-Nodes (13): Cliff(), CootO, drawCoot(), drawEagle(), wing(), EagleO, Hydrilla(), col() (+5 more)
-
-### Community 63 - "NvidiaDemo.tsx"
-Cohesion: 0.12
-Nodes (18): analyst, Captions(), ceo, ceoPos(), crowdLooks, Ctx, CUTS, G (+10 more)
-
-### Community 64 - "kit.tsx"
+### Community 58 - "extra.tsx"
 Cohesion: 0.15
-Nodes (14): Calendar(), CamSet(), mix3(), Rig(), Room(), segHitsSolid(), Solid, Stairs() (+6 more)
+Nodes (18): Arrow3D(), camAt(), v(), cr(), Curtain(), Domino(), Extrude(), Lectern() (+10 more)
+
+### Community 60 - "YellowYellow.tsx"
+Cohesion: 0.14
+Nodes (47): Bear(), BEAR_GROUND, BearO, Boulder(), Bush(), Campfire(), Canister(), Fence() (+39 more)
+
+### Community 61 - "ACTION LIBRARY (what exists; extend and log new entries)"
+Cohesion: 0.12
+Nodes (16): toWorld(), yawTo(), ACTION LIBRARY (what exists; extend and log new entries), Added in genesis-crash (engine/src/style/genesis.tsx), Added in romanian-box (engine/src/style/money.tsx), Added in stainless-steel (engine/src/style/steel.tsx), Eagle killer additions (style/eagle.tsx, videos/EagleKiller.tsx), Face on Mars additions (style/mars.tsx, videos/FaceOnMars.tsx) (+8 more)
+
+### Community 63 - "Park"
+Cohesion: 0.27
+Nodes (10): Digger(), drawSkeleton(), ParkedCar(), Spoil(), Trench(), WideHat(), Park(), S10() (+2 more)
+
+### Community 64 - "puppet.ts"
+Cohesion: 0.22
+Nodes (5): Arms, drawPuppet(), INK, Look, Pose
 
 ### Community 65 - "drawBear"
 Cohesion: 0.36
 Nodes (5): drawBear(), ear(), leg(), tag(), stroke()
 
 ## Knowledge Gaps
-- **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Box()` connect `Box` to `EagleKiller.tsx`, `Person`, `MitBlackjack.tsx`, `Zeigarnik.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `Vasa.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `YellowYellow.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `props.tsx`, `extra.tsx`, `StainlessSteel.tsx`, `Cafe`, `Cyl`, `RichardIII.tsx`, `Cyl`, `Genesis`, `lerp`, `YellowYellow`, `eagle.tsx`, `NvidiaDemo.tsx`, `kit.tsx`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
+- **Why does `Box()` connect `extra.tsx` to `EagleKiller.tsx`, `Person`, `MitBlackjack.tsx`, `CanvasPlane`, `Zeigarnik.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `Vasa.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `props.tsx`, `FatalInsomnia.tsx`, `Cafe`, `Cyl`, `RichardIII.tsx`, `zeigarnik.tsx`, `richard.tsx`, `extra.tsx`, `YellowYellow.tsx`, `Park`?**
+  _High betweenness centrality (0.082) - this node is a cross-community bridge._
 - **Should `EagleKiller.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.08140610545790934 - nodes in this community are weakly interconnected._
-- **Why does `Cyl()` connect `Cyl` to `EagleKiller.tsx`, `Person`, `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `Vasa.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `YellowYellow.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `props.tsx`, `extra.tsx`, `StainlessSteel.tsx`, `Cafe`, `Cyl`, `RichardIII.tsx`, `Genesis`, `lerp`, `YellowYellow`, `eagle.tsx`, `NvidiaDemo.tsx`?**
-  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+  _Cohesion score 0.06453028972783142 - nodes in this community are weakly interconnected._
+- **Why does `Cam()` connect `Person` to `EagleKiller.tsx`, `MitBlackjack.tsx`, `CanvasPlane`, `Zeigarnik.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `Vasa.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `extra.tsx`, `FatalInsomnia.tsx`, `Cafe`, `Cyl`, `RichardIII.tsx`, `zeigarnik.tsx`, `richard.tsx`, `extra.tsx`, `YellowYellow.tsx`, `Park`?**
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **Should `sys` be split into smaller, more focused modules?**
   _Cohesion score 0.07312925170068027 - nodes in this community are weakly interconnected._
-- **Why does `seg()` connect `Person` to `EagleKiller.tsx`, `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `Vasa.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `Main.tsx`, `YellowYellow.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `extra.tsx`, `StainlessSteel.tsx`, `Cafe`, `RichardIII.tsx`, `Cyl`, `Genesis`, `lerp`, `YellowYellow`, `NvidiaDemo.tsx`, `kit.tsx`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+- **Why does `seg()` connect `Person` to `EagleKiller.tsx`, `MitBlackjack.tsx`, `CanvasPlane`, `Zeigarnik.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Genesis.tsx`, `Vasa.tsx`, `NvidiaV4.tsx`, `Stockholm.tsx`, `Main.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `RomanianBox.tsx`, `props.tsx`, `extra.tsx`, `FatalInsomnia.tsx`, `Cafe`, `Cyl`, `RichardIII.tsx`, `richard.tsx`, `extra.tsx`, `YellowYellow.tsx`, `Park`?**
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Should `Person` be split into smaller, more focused modules?**
-  _Cohesion score 0.0709308894607997 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06468282252316465 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.05254901960784314 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.052244897959183675 - nodes in this community are weakly interconnected._

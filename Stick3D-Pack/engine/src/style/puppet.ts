@@ -1,7 +1,7 @@
 // 2D stick-figure puppet v3: thick bean body, thin sticks, shading, physics-driven transforms, nervous acting.
 export type Look = {
   skin: string; body: string; outfit?: "suit" | "leather" | "blazer" | "hoodie" | "shirt"; tie?: string; shirt?: string;
-  hair?: "none" | "short" | "bob" | "swept" | "grey"; hairColor?: string; glasses?: boolean; badge?: string; hat?: string; shoe?: string;
+  hair?: "none" | "short" | "bob" | "swept" | "grey"; hairColor?: string; glasses?: boolean; goggle?: boolean; blind?: boolean; mustache?: string; badge?: string; hat?: string; shoe?: string;
 };
 export type Arms = "down" | "up" | "hold" | "point" | "head" | "chest" | "box" | "shrug";
 export type Pose = {
@@ -129,6 +129,16 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
   else if (m === "deadpan") { c.moveTo(hx - 20 * S, my + 4 * S); c.lineTo(hx + 20 * S, my + 4 * S); c.stroke(); }
   else { c.arc(hx, my - 14 * S, 30 * S, 0.35, Math.PI - 0.35); c.stroke(); }
   if (look.glasses) { c.lineWidth = 6 * S; c.fillStyle = "rgba(190,225,255,.28)"; for (const ex of [ex0, ex1]) { c.beginPath(); c.arc(ex, eyeY, 28 * S, 0, 7); c.fill(); c.stroke(); } c.beginPath(); c.moveTo(ex0 + 28 * S, eyeY); c.lineTo(ex1 - 28 * S, eyeY); c.stroke(); }
+  if (look.mustache) { c.fillStyle = look.mustache; c.lineWidth = 4 * S; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(hx + s * 15 * S, my - 1 * S, 17 * S, 7 * S, s * 0.25, 0, 7); c.fill(); c.stroke(); } }
+  if (look.blind) { c.fillStyle = "#2a2a3a"; c.lineWidth = 5 * S; c.beginPath(); c.roundRect(hx - hr * 0.98, eyeY - 24 * S, hr * 1.96, 48 * S, 10 * S); c.fill(); c.stroke(); c.beginPath(); c.moveTo(hx + hr * 0.9, eyeY); c.lineTo(hx + hr * 1.35, eyeY + 30 * S); c.lineTo(hx + hr * 1.2, eyeY + 38 * S); c.closePath(); c.fill(); c.stroke(); }
+  if (look.goggle) { // Stratton's inverting lens tube: strap, blanked left eye, brass tube with glass over the right eye
+    c.strokeStyle = "#4a2c16"; c.lineWidth = 12 * S; c.beginPath(); c.moveTo(hx - hr * 0.97, eyeY - 6 * S); c.lineTo(hx + hr * 0.97, eyeY - 6 * S); c.stroke(); c.strokeStyle = INK;
+    c.lineWidth = 6 * S; c.fillStyle = "#b8862e"; c.beginPath(); c.arc(ex0, eyeY, 27 * S, 0, 7); c.fill(); c.stroke(); c.fillStyle = "#1a1a22"; c.beginPath(); c.arc(ex0, eyeY, 18 * S, 0, 7); c.fill();
+    c.fillStyle = "#8a6020"; c.beginPath(); c.arc(ex1 + 3 * S, eyeY + 2 * S, 32 * S, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = "#e0b24a"; c.beginPath(); c.arc(ex1, eyeY, 27 * S, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = "#9fd8f0"; c.beginPath(); c.arc(ex1, eyeY, 17 * S, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = "rgba(255,255,255,.8)"; c.beginPath(); c.arc(ex1 - 7 * S, eyeY - 7 * S, 5 * S, 0, 7); c.fill();
+  }
   // sweat: drops sliding down the face + flung drops
   const sw = p.sweat ?? 0;
   if (sw > 0) {
