@@ -1,737 +1,707 @@
 [
  {
-  "word": "One",
-  "start": 0.08,
-  "end": 0.31
+  "word": "Ten",
+  "start": 0.0,
+  "end": 0.28
  },
  {
-  "word": "tooth",
-  "start": 0.31,
-  "end": 0.61
+  "word": "minutes",
+  "start": 0.28,
+  "end": 0.58
  },
  {
-  "word": "presses",
-  "start": 0.61,
-  "end": 1.02
+  "word": "after",
+  "start": 0.58,
+  "end": 0.86
  },
  {
-  "word": "down",
-  "start": 1.02,
-  "end": 1.5
- },
- {
-  "word": "Click",
-  "start": 1.63,
-  "end": 2.06
- },
- {
-  "word": "A",
-  "start": 2.06,
-  "end": 2.12
- },
- {
-  "word": "lid",
-  "start": 2.12,
-  "end": 2.44
- },
- {
-  "word": "that",
-  "start": 2.44,
-  "end": 2.55
- },
- {
-  "word": "has",
-  "start": 2.55,
-  "end": 2.65
- },
- {
-  "word": "stumped",
-  "start": 2.65,
-  "end": 3.06
- },
- {
-  "word": "thousand-pound",
-  "start": 3.06,
-  "end": 3.89
- },
- {
-  "word": "grizzlies",
-  "start": 3.89,
-  "end": 4.54
- },
- {
-  "word": "begins",
-  "start": 4.69,
-  "end": 5.09
- },
- {
-  "word": "to",
-  "start": 5.09,
-  "end": 5.2
- },
- {
-  "word": "turn",
-  "start": 5.2,
-  "end": 5.67
- },
- {
-  "word": "It",
-  "start": 5.86,
-  "end": 5.95
- },
- {
-  "word": "is",
-  "start": 5.95,
-  "end": 6.1
- },
- {
-  "word": "2007",
-  "start": 6.1,
-  "end": 7.17
- },
- {
-  "word": "deep",
-  "start": 7.17,
-  "end": 7.49
- },
- {
-  "word": "in",
-  "start": 7.49,
-  "end": 7.62
+  "word": "a",
+  "start": 0.86,
+  "end": 0.89
  },
  {
   "word": "New",
-  "start": 7.62,
-  "end": 7.79
+  "start": 0.89,
+  "end": 1.05
  },
  {
-  "word": "York's",
-  "start": 7.79,
-  "end": 8.12
+  "word": "York",
+  "start": 1.05,
+  "end": 1.32
  },
  {
-  "word": "Adirondack",
-  "start": 8.12,
-  "end": 8.8
+  "word": "wine",
+  "start": 1.32,
+  "end": 1.62
  },
  {
-  "word": "Mountains",
-  "start": 8.8,
-  "end": 9.39
+  "word": "auction",
+  "start": 1.62,
+  "end": 2.01
  },
  {
-  "word": "and",
-  "start": 9.39,
-  "end": 9.53
+  "word": "began",
+  "start": 2.01,
+  "end": 2.54
  },
  {
-  "word": "campers",
-  "start": 9.53,
-  "end": 10.02
+  "word": "Laurent",
+  "start": 2.74,
+  "end": 3.04
  },
  {
-  "word": "are",
-  "start": 10.02,
-  "end": 10.09
+  "word": "Ponsot",
+  "start": 3.04,
+  "end": 3.6
  },
  {
-  "word": "finding",
-  "start": 10.09,
-  "end": 10.57
- },
- {
-  "word": "their",
-  "start": 10.57,
-  "end": 10.71
- },
- {
-  "word": "food",
-  "start": 10.71,
-  "end": 11.12
- },
- {
-  "word": "vaults",
-  "start": 11.12,
-  "end": 11.46
- },
- {
-  "word": "raided",
-  "start": 11.46,
-  "end": 11.98
- },
- {
-  "word": "These",
-  "start": 12.13,
-  "end": 12.34
- },
- {
-  "word": "containers",
-  "start": 12.34,
-  "end": 12.91
- },
- {
-  "word": "are",
-  "start": 12.91,
-  "end": 12.97
- },
- {
-  "word": "built",
-  "start": 12.97,
-  "end": 13.24
- },
- {
-  "word": "to",
-  "start": 13.24,
-  "end": 13.33
- },
- {
-  "word": "keep",
-  "start": 13.33,
-  "end": 13.57
- },
- {
-  "word": "bears",
-  "start": 13.57,
-  "end": 13.93
- },
- {
-  "word": "out",
-  "start": 13.93,
-  "end": 14.28
- },
- {
-  "word": "Test",
-  "start": 14.28,
-  "end": 14.59
- },
- {
-  "word": "bears",
-  "start": 14.59,
-  "end": 14.92
- },
- {
-  "word": "attacked",
-  "start": 14.92,
-  "end": 15.34
- },
- {
-  "word": "one",
-  "start": 15.34,
-  "end": 15.61
- },
- {
-  "word": "and",
-  "start": 15.61,
-  "end": 15.72
- },
- {
-  "word": "lost",
-  "start": 15.72,
-  "end": 16.21
- },
- {
-  "word": "So",
-  "start": 16.37,
-  "end": 16.54
- },
- {
-  "word": "who",
-  "start": 16.54,
-  "end": 16.7
- },
- {
-  "word": "is",
-  "start": 16.7,
-  "end": 16.81
- },
- {
-  "word": "getting",
-  "start": 16.81,
-  "end": 17.15
+  "word": "rushed",
+  "start": 3.6,
+  "end": 3.96
  },
  {
   "word": "in",
-  "start": 17.15,
-  "end": 17.41
+  "start": 3.96,
+  "end": 4.31
  },
  {
-  "word": "The",
-  "start": 17.59,
-  "end": 17.66
+  "word": "flown",
+  "start": 4.31,
+  "end": 4.73
  },
  {
-  "word": "clues",
-  "start": 17.66,
-  "end": 18.0
- },
- {
-  "word": "point",
-  "start": 18.0,
-  "end": 18.27
- },
- {
-  "word": "to",
-  "start": 18.27,
-  "end": 18.37
- },
- {
-  "word": "an",
-  "start": 18.37,
-  "end": 18.45
- },
- {
-  "word": "unlikely",
-  "start": 18.45,
-  "end": 18.99
- },
- {
-  "word": "thief",
-  "start": 18.99,
-  "end": 19.42
- },
- {
-  "word": "a",
-  "start": 19.51,
-  "end": 19.59
- },
- {
-  "word": "tiny",
-  "start": 19.59,
-  "end": 20.08
- },
- {
-  "word": "extremely",
-  "start": 20.08,
-  "end": 20.66
- },
- {
-  "word": "shy",
-  "start": 20.66,
-  "end": 21.06
- },
- {
-  "word": "female",
-  "start": 21.06,
-  "end": 21.66
- },
- {
-  "word": "bear",
-  "start": 21.66,
-  "end": 21.97
- },
- {
-  "word": "wearing",
-  "start": 21.97,
-  "end": 22.35
- },
- {
-  "word": "two",
-  "start": 22.35,
-  "end": 22.59
- },
- {
-  "word": "yellow",
-  "start": 22.59,
-  "end": 22.96
- },
- {
-  "word": "ear",
-  "start": 22.96,
-  "end": 23.13
- },
- {
-  "word": "tags",
-  "start": 23.13,
-  "end": 23.84
- },
- {
-  "word": "Her",
-  "start": 23.84,
-  "end": 23.93
- },
- {
-  "word": "name",
-  "start": 23.93,
-  "end": 24.29
- },
- {
-  "word": "is",
-  "start": 24.29,
-  "end": 24.44
- },
- {
-  "word": "Yellow-Yellow",
-  "start": 24.44,
-  "end": 25.09
- },
- {
-  "word": "No",
-  "start": 25.24,
-  "end": 25.42
- },
- {
-  "word": "trainer",
-  "start": 25.42,
-  "end": 25.82
- },
- {
-  "word": "no",
-  "start": 25.82,
-  "end": 26.07
- },
- {
-  "word": "instructions",
-  "start": 26.07,
-  "end": 26.79
+  "word": "in",
+  "start": 4.73,
+  "end": 4.91
  },
  {
   "word": "just",
-  "start": 26.79,
-  "end": 27.03
- },
- {
-  "word": "trial-and-error",
-  "start": 27.03,
-  "end": 27.79
- },
- {
-  "word": "learning",
-  "start": 27.79,
-  "end": 28.26
- },
- {
-  "word": "one",
-  "start": 28.46,
-  "end": 28.71
- },
- {
-  "word": "stolen",
-  "start": 28.71,
-  "end": 29.2
- },
- {
-  "word": "dinner",
-  "start": 29.2,
-  "end": 29.49
- },
- {
-  "word": "at",
-  "start": 29.49,
-  "end": 29.56
- },
- {
-  "word": "a",
-  "start": 29.56,
-  "end": 29.62
- },
- {
-  "word": "time",
-  "start": 29.62,
-  "end": 30.04
- },
- {
-  "word": "She",
-  "start": 30.2,
-  "end": 30.32
- },
- {
-  "word": "pushes",
-  "start": 30.32,
-  "end": 30.67
- },
- {
-  "word": "the",
-  "start": 30.67,
-  "end": 30.76
- },
- {
-  "word": "latch",
-  "start": 30.76,
-  "end": 31.11
- },
- {
-  "word": "with",
-  "start": 31.11,
-  "end": 31.24
- },
- {
-  "word": "her",
-  "start": 31.24,
-  "end": 31.36
- },
- {
-  "word": "tooth",
-  "start": 31.36,
-  "end": 31.76
- },
- {
-  "word": "twists",
-  "start": 31.76,
-  "end": 32.22
- },
- {
-  "word": "the",
-  "start": 32.22,
-  "end": 32.31
- },
- {
-  "word": "lid",
-  "start": 32.31,
-  "end": 32.64
- },
- {
-  "word": "and",
-  "start": 32.64,
-  "end": 32.77
- },
- {
-  "word": "feasts",
-  "start": 32.77,
-  "end": 33.31
- },
- {
-  "word": "The",
-  "start": 33.48,
-  "end": 33.56
- },
- {
-  "word": "company",
-  "start": 33.56,
-  "end": 33.89
- },
- {
-  "word": "fights",
-  "start": 33.89,
-  "end": 34.22
- },
- {
-  "word": "back",
-  "start": 34.22,
-  "end": 34.53
- },
- {
-  "word": "with",
-  "start": 34.53,
-  "end": 34.64
- },
- {
-  "word": "a",
-  "start": 34.64,
-  "end": 34.68
- },
- {
-  "word": "second",
-  "start": 34.68,
-  "end": 35.08
- },
- {
-  "word": "latch",
-  "start": 35.08,
-  "end": 35.52
- },
- {
-  "word": "Now",
-  "start": 35.65,
-  "end": 35.86
- },
- {
-  "word": "it",
-  "start": 35.86,
-  "end": 35.94
- },
- {
-  "word": "takes",
-  "start": 35.94,
-  "end": 36.21
- },
- {
-  "word": "two",
-  "start": 36.21,
-  "end": 36.41
- },
- {
-  "word": "precise",
-  "start": 36.41,
-  "end": 36.95
- },
- {
-  "word": "moves",
-  "start": 36.95,
-  "end": 37.5
- },
- {
-  "word": "Surely",
-  "start": 37.64,
-  "end": 38.06
- },
- {
-  "word": "no",
-  "start": 38.06,
-  "end": 38.24
- },
- {
-  "word": "bear",
-  "start": 38.24,
-  "end": 38.5
- },
- {
-  "word": "can",
-  "start": 38.5,
-  "end": 38.66
- },
- {
-  "word": "manage",
-  "start": 38.66,
-  "end": 39.05
- },
- {
-  "word": "that",
-  "start": 39.05,
-  "end": 39.44
- },
- {
-  "word": "Yellow-Yellow",
-  "start": 39.44,
-  "end": 40.03
- },
- {
-  "word": "presses",
-  "start": 40.03,
-  "end": 40.44
- },
- {
-  "word": "the",
-  "start": 40.44,
-  "end": 40.52
- },
- {
-  "word": "first",
-  "start": 40.52,
-  "end": 41.07
- },
- {
-  "word": "Turns",
-  "start": 41.07,
-  "end": 41.6
- },
- {
-  "word": "Presses",
-  "start": 41.6,
-  "end": 42.1
- },
- {
-  "word": "the",
-  "start": 42.1,
-  "end": 42.19
- },
- {
-  "word": "second",
-  "start": 42.19,
-  "end": 42.66
- },
- {
-  "word": "Click",
-  "start": 42.81,
-  "end": 43.22
- },
- {
-  "word": "Finally",
-  "start": 43.22,
-  "end": 43.73
- },
- {
-  "word": "the",
-  "start": 43.73,
-  "end": 43.82
- },
- {
-  "word": "company",
-  "start": 43.82,
-  "end": 44.25
- },
- {
-  "word": "does",
-  "start": 44.25,
-  "end": 44.49
- },
- {
-  "word": "the",
-  "start": 44.49,
-  "end": 44.65
- },
- {
-  "word": "unthinkable",
-  "start": 44.65,
-  "end": 45.47
- },
- {
-  "word": "It",
-  "start": 45.47,
-  "end": 45.56
- },
- {
-  "word": "warns",
-  "start": 45.56,
-  "end": 45.97
- },
- {
-  "word": "campers",
-  "start": 45.97,
-  "end": 46.47
- },
- {
-  "word": "not",
-  "start": 46.47,
-  "end": 46.69
+  "start": 4.91,
+  "end": 5.11
  },
  {
   "word": "to",
-  "start": 46.69,
-  "end": 46.79
+  "start": 5.11,
+  "end": 5.18
  },
  {
-  "word": "rely",
-  "start": 46.79,
-  "end": 47.18
+  "word": "stop",
+  "start": 5.18,
+  "end": 5.55
  },
  {
-  "word": "on",
-  "start": 47.18,
-  "end": 47.29
+  "word": "it",
+  "start": 5.55,
+  "end": 5.73
  },
  {
-  "word": "its",
-  "start": 47.29,
-  "end": 47.43
+  "word": "On",
+  "start": 5.88,
+  "end": 5.99
  },
  {
-  "word": "own",
-  "start": 47.43,
-  "end": 47.78
+  "word": "the",
+  "start": 5.99,
+  "end": 6.06
  },
  {
-  "word": "bear",
-  "start": 47.78,
-  "end": 48.07
+  "word": "block",
+  "start": 6.06,
+  "end": 6.44
  },
  {
-  "word": "vault",
-  "start": 48.07,
-  "end": 48.47
+  "word": "were",
+  "start": 6.44,
+  "end": 6.53
+ },
+ {
+  "word": "bottles",
+  "start": 6.53,
+  "end": 6.99
+ },
+ {
+  "word": "of",
+  "start": 6.99,
+  "end": 7.06
+ },
+ {
+  "word": "his",
+  "start": 7.06,
+  "end": 7.23
+ },
+ {
+  "word": "family's",
+  "start": 7.23,
+  "end": 7.68
+ },
+ {
+  "word": "Burgundy",
+  "start": 7.68,
+  "end": 8.38
+ },
+ {
+  "word": "Clos",
+  "start": 8.38,
+  "end": 8.78
+ },
+ {
+  "word": "Saint-Denis",
+  "start": 8.78,
+  "end": 9.37
+ },
+ {
+  "word": "vintage",
+  "start": 9.51,
+  "end": 9.94
+ },
+ {
+  "word": "1945",
+  "start": 10.45,
+  "end": 11.9
+ },
+ {
+  "word": "Ponsot",
+  "start": 11.9,
+  "end": 12.52
+ },
+ {
+  "word": "knew",
+  "start": 12.52,
+  "end": 12.81
+ },
+ {
+  "word": "instantly",
+  "start": 12.81,
+  "end": 13.36
+ },
+ {
+  "word": "something",
+  "start": 13.36,
+  "end": 13.81
+ },
+ {
+  "word": "was",
+  "start": 13.81,
+  "end": 13.97
+ },
+ {
+  "word": "wrong",
+  "start": 13.97,
+  "end": 14.45
+ },
+ {
+  "word": "His",
+  "start": 14.62,
+  "end": 14.76
+ },
+ {
+  "word": "winery",
+  "start": 14.76,
+  "end": 15.21
+ },
+ {
+  "word": "hadn't",
+  "start": 15.21,
+  "end": 15.54
+ },
+ {
+  "word": "made",
+  "start": 15.54,
+  "end": 15.81
+ },
+ {
+  "word": "that",
+  "start": 15.81,
+  "end": 16.01
+ },
+ {
+  "word": "wine",
+  "start": 16.01,
+  "end": 16.4
+ },
+ {
+  "word": "until",
+  "start": 16.4,
+  "end": 16.86
+ },
+ {
+  "word": "1982",
+  "start": 17.18,
+  "end": 18.46
+ },
+ {
+  "word": "The",
+  "start": 18.61,
+  "end": 18.71
+ },
+ {
+  "word": "bottles",
+  "start": 18.71,
+  "end": 19.13
+ },
+ {
+  "word": "couldn't",
+  "start": 19.13,
+  "end": 19.36
+ },
+ {
+  "word": "exist",
+  "start": 19.36,
+  "end": 19.93
+ },
+ {
+  "word": "He",
+  "start": 20.08,
+  "end": 20.18
+ },
+ {
+  "word": "demanded",
+  "start": 20.18,
+  "end": 20.67
+ },
+ {
+  "word": "the",
+  "start": 20.67,
+  "end": 20.73
+ },
+ {
+  "word": "lots",
+  "start": 20.73,
+  "end": 21.14
+ },
+ {
+  "word": "be",
+  "start": 21.14,
+  "end": 21.28
+ },
+ {
+  "word": "pulled",
+  "start": 21.28,
+  "end": 21.77
+ },
+ {
+  "word": "and",
+  "start": 21.77,
+  "end": 21.94
+ },
+ {
+  "word": "the",
+  "start": 21.94,
+  "end": 22.06
+ },
+ {
+  "word": "auction",
+  "start": 22.06,
+  "end": 22.47
+ },
+ {
+  "word": "house",
+  "start": 22.47,
+  "end": 22.81
+ },
+ {
+  "word": "withdrew",
+  "start": 22.81,
+  "end": 23.23
+ },
+ {
+  "word": "them",
+  "start": 23.23,
+  "end": 23.48
+ },
+ {
+  "word": "The",
+  "start": 23.62,
+  "end": 23.7
+ },
+ {
+  "word": "trail",
+  "start": 23.7,
+  "end": 24.08
+ },
+ {
+  "word": "led",
+  "start": 24.08,
+  "end": 24.3
+ },
+ {
+  "word": "to",
+  "start": 24.3,
+  "end": 24.38
+ },
+ {
+  "word": "Rudy",
+  "start": 24.38,
+  "end": 24.65
+ },
+ {
+  "word": "Kurniawan",
+  "start": 24.65,
+  "end": 25.33
+ },
+ {
+  "word": "a",
+  "start": 25.46,
+  "end": 25.51
+ },
+ {
+  "word": "celebrated",
+  "start": 25.51,
+  "end": 26.18
+ },
+ {
+  "word": "collector",
+  "start": 26.18,
+  "end": 26.71
+ },
+ {
+  "word": "For",
+  "start": 26.91,
+  "end": 27.04
+ },
+ {
+  "word": "years",
+  "start": 27.04,
+  "end": 27.6
  },
  {
   "word": "in",
-  "start": 48.47,
-  "end": 48.55
+  "start": 27.6,
+  "end": 27.7
  },
  {
-  "word": "her",
-  "start": 48.55,
-  "end": 48.63
+  "word": "his",
+  "start": 27.7,
+  "end": 27.85
  },
  {
-  "word": "woods",
-  "start": 48.63,
-  "end": 49.2
+  "word": "home",
+  "start": 27.85,
+  "end": 28.13
+ },
+ {
+  "word": "in",
+  "start": 28.13,
+  "end": 28.23
+ },
+ {
+  "word": "Arcadia",
+  "start": 28.23,
+  "end": 28.79
+ },
+ {
+  "word": "California",
+  "start": 28.79,
+  "end": 29.55
+ },
+ {
+  "word": "he",
+  "start": 29.7,
+  "end": 29.77
+ },
+ {
+  "word": "had",
+  "start": 29.77,
+  "end": 29.88
+ },
+ {
+  "word": "blended",
+  "start": 29.88,
+  "end": 30.28
+ },
+ {
+  "word": "cheap",
+  "start": 30.28,
+  "end": 30.6
+ },
+ {
+  "word": "wines",
+  "start": 30.6,
+  "end": 31.18
+ },
+ {
+  "word": "poured",
+  "start": 31.18,
+  "end": 31.61
+ },
+ {
+  "word": "them",
+  "start": 31.61,
+  "end": 31.74
+ },
+ {
+  "word": "into",
+  "start": 31.74,
+  "end": 31.91
+ },
+ {
+  "word": "empty",
+  "start": 31.91,
+  "end": 32.28
+ },
+ {
+  "word": "bottles",
+  "start": 32.28,
+  "end": 32.75
+ },
+ {
+  "word": "of",
+  "start": 32.75,
+  "end": 32.85
+ },
+ {
+  "word": "legendary",
+  "start": 32.85,
+  "end": 33.42
+ },
+ {
+  "word": "vintages",
+  "start": 33.42,
+  "end": 34.02
+ },
+ {
+  "word": "corked",
+  "start": 34.02,
+  "end": 34.43
+ },
+ {
+  "word": "them",
+  "start": 34.43,
+  "end": 34.7
+ },
+ {
+  "word": "and",
+  "start": 34.83,
+  "end": 34.96
+ },
+ {
+  "word": "glued",
+  "start": 34.96,
+  "end": 35.35
+ },
+ {
+  "word": "on",
+  "start": 35.35,
+  "end": 35.48
+ },
+ {
+  "word": "labels",
+  "start": 35.48,
+  "end": 35.95
+ },
+ {
+  "word": "he",
+  "start": 35.95,
+  "end": 36.04
+ },
+ {
+  "word": "printed",
+  "start": 36.04,
+  "end": 36.39
+ },
+ {
+  "word": "himself",
+  "start": 36.39,
+  "end": 36.93
+ },
+ {
+  "word": "He",
+  "start": 37.07,
+  "end": 37.16
+ },
+ {
+  "word": "sold",
+  "start": 37.16,
+  "end": 37.5
+ },
+ {
+  "word": "them",
+  "start": 37.5,
+  "end": 37.63
+ },
+ {
+  "word": "at",
+  "start": 37.63,
+  "end": 37.72
+ },
+ {
+  "word": "auction",
+  "start": 37.72,
+  "end": 38.16
+ },
+ {
+  "word": "and",
+  "start": 38.16,
+  "end": 38.27
+ },
+ {
+  "word": "in",
+  "start": 38.27,
+  "end": 38.38
+ },
+ {
+  "word": "private",
+  "start": 38.38,
+  "end": 38.78
+ },
+ {
+  "word": "deals",
+  "start": 38.78,
+  "end": 39.29
+ },
+ {
+  "word": "and",
+  "start": 39.45,
+  "end": 39.59
+ },
+ {
+  "word": "wealthy",
+  "start": 39.59,
+  "end": 39.94
+ },
+ {
+  "word": "collectors",
+  "start": 39.94,
+  "end": 40.5
+ },
+ {
+  "word": "paid",
+  "start": 40.5,
+  "end": 40.86
+ },
+ {
+  "word": "millions",
+  "start": 40.86,
+  "end": 41.36
+ },
+ {
+  "word": "without",
+  "start": 41.36,
+  "end": 41.68
+ },
+ {
+  "word": "noticing",
+  "start": 41.68,
+  "end": 42.27
+ },
+ {
+  "word": "But",
+  "start": 42.43,
+  "end": 42.54
+ },
+ {
+  "word": "one",
+  "start": 42.54,
+  "end": 42.78
+ },
+ {
+  "word": "fake",
+  "start": 42.78,
+  "end": 43.14
+ },
+ {
+  "word": "gave",
+  "start": 43.14,
+  "end": 43.4
+ },
+ {
+  "word": "him",
+  "start": 43.4,
+  "end": 43.51
+ },
+ {
+  "word": "away",
+  "start": 43.51,
+  "end": 43.98
+ },
+ {
+  "word": "a",
+  "start": 44.11,
+  "end": 44.18
+ },
+ {
+  "word": "vintage",
+  "start": 44.18,
+  "end": 44.76
+ },
+ {
+  "word": "that",
+  "start": 44.76,
+  "end": 44.89
+ },
+ {
+  "word": "had",
+  "start": 44.89,
+  "end": 45.03
+ },
+ {
+  "word": "never",
+  "start": 45.03,
+  "end": 45.31
+ },
+ {
+  "word": "been",
+  "start": 45.31,
+  "end": 45.52
+ },
+ {
+  "word": "made",
+  "start": 45.52,
+  "end": 45.97
+ },
+ {
+  "word": "In",
+  "start": 46.12,
+  "end": 46.24
+ },
+ {
+  "word": "2014",
+  "start": 46.24,
+  "end": 47.5
+ },
+ {
+  "word": "a",
+  "start": 47.66,
+  "end": 47.74
+ },
+ {
+  "word": "judge",
+  "start": 47.74,
+  "end": 48.07
+ },
+ {
+  "word": "sentenced",
+  "start": 48.07,
+  "end": 48.58
+ },
+ {
+  "word": "him",
+  "start": 48.58,
+  "end": 48.7
+ },
+ {
+  "word": "to",
+  "start": 48.7,
+  "end": 48.79
+ },
+ {
+  "word": "ten",
+  "start": 48.79,
+  "end": 49.1
+ },
+ {
+  "word": "years",
+  "start": 49.1,
+  "end": 49.44
+ },
+ {
+  "word": "in",
+  "start": 49.44,
+  "end": 49.58
+ },
+ {
+  "word": "prison",
+  "start": 49.58,
+  "end": 50.0
  }
 ]
