@@ -18,6 +18,7 @@ import { RichardIII, RI_FRAMES } from "./videos/RichardIII";
 import { EagleKiller, EK_FRAMES } from "./videos/EagleKiller";
 import { YellowYellow, YY_FRAMES } from "./videos/YellowYellow";
 import { Stratton, ST_FRAMES } from "./videos/Stratton";
+import { FakeWine, KW_FRAMES } from "./videos/FakeWine";
 // DURATION: set durationInFrames = ceil(voiceover_seconds * 30). Use --props or edit per video.
 export const Root: React.FC = () => <>
   <Composition id="Main" component={Main} width={720} height={1280} fps={30} durationInFrames={60} />
@@ -37,4 +38,5 @@ export const Root: React.FC = () => <>
   <Composition id="EagleKiller" component={EagleKiller} width={720} height={1280} fps={30} durationInFrames={EK_FRAMES} />
   <Composition id="YellowYellow" component={YellowYellow} width={720} height={1280} fps={30} durationInFrames={YY_FRAMES} />
   <Composition id="Stratton" component={Stratton} width={720} height={1280} fps={30} durationInFrames={ST_FRAMES} />
+  <Composition id="FakeWine" component={FakeWine} width={720} height={1280} fps={30} durationInFrames={KW_FRAMES} />
 </>;

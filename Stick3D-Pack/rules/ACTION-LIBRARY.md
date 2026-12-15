@@ -75,3 +75,8 @@ Add every new pose/prop here with its pose-param names and the scene where first
 - Upside-down / POV world: give camera Keys `roll: Math.PI` (and animate roll back to 2π for "turns upright"). Avoid face-camera bubbles in rolled shots.
 - `StudyDoor` (opens AWAY from camera, brass knob; reach knob then open), `SkyWindow` (time-of-day sky d + sun arc), `WritingDesk` (solid), `Bookcase` (solid), `OilLamp`, `Inkwell`, `Paper`, `Teacup`, `Goggle` (3D held prop).
 - Bubble drawings: `drawHands` (hands from the top), `drawTouch` (glow on one hand, red ?), `drawHouse` (rotating picture + green tick).
+
+## Fake wine additions (style/wine.tsx, videos/FakeWine.tsx)
+- `Bottle` (label name/year, red circle `mark`, red X `cross`, noLabel/cork for fakes), `drawLabel`, `WineGlass`, `Gavel`, `Paddle`, `Jug`, `Funnel`, `Printer` (label slides out).
+- Solid: `DisplayTable` (draped), `Rostrum` (LOT card), `Barrel`, `WorkTable`, `JudgeBench`, `House`. Also `Bars` (prison bars drop), `Palm`.
+- Chalkboard text does not shrink: keep each line short (~16 chars on a 3.4-wide board) or it clips.
