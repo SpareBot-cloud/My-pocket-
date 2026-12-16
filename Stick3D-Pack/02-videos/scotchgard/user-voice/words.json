@@ -1,0 +1,727 @@
+[
+ {
+  "word": "In",
+  "start": 0.0,
+  "end": 0.14
+ },
+ {
+  "word": "a",
+  "start": 0.14,
+  "end": 0.18
+ },
+ {
+  "word": "3M",
+  "start": 0.18,
+  "end": 0.71
+ },
+ {
+  "word": "lab",
+  "start": 0.71,
+  "end": 1.0
+ },
+ {
+  "word": "in",
+  "start": 1.0,
+  "end": 1.07
+ },
+ {
+  "word": "the",
+  "start": 1.07,
+  "end": 1.14
+ },
+ {
+  "word": "1950s",
+  "start": 1.14,
+  "end": 2.25
+ },
+ {
+  "word": "a",
+  "start": 2.36,
+  "end": 2.42
+ },
+ {
+  "word": "glass",
+  "start": 2.42,
+  "end": 2.8
+ },
+ {
+  "word": "beaker",
+  "start": 2.8,
+  "end": 3.21
+ },
+ {
+  "word": "of",
+  "start": 3.21,
+  "end": 3.29
+ },
+ {
+  "word": "synthetic",
+  "start": 3.29,
+  "end": 3.86
+ },
+ {
+  "word": "latex",
+  "start": 3.86,
+  "end": 4.43
+ },
+ {
+  "word": "slips",
+  "start": 4.43,
+  "end": 4.79
+ },
+ {
+  "word": "from",
+  "start": 4.79,
+  "end": 4.96
+ },
+ {
+  "word": "an",
+  "start": 4.96,
+  "end": 5.04
+ },
+ {
+  "word": "assistant's",
+  "start": 5.04,
+  "end": 5.63
+ },
+ {
+  "word": "hand",
+  "start": 5.63,
+  "end": 6.09
+ },
+ {
+  "word": "and",
+  "start": 6.09,
+  "end": 6.26
+ },
+ {
+  "word": "splashes",
+  "start": 6.26,
+  "end": 6.87
+ },
+ {
+  "word": "across",
+  "start": 6.87,
+  "end": 7.26
+ },
+ {
+  "word": "a",
+  "start": 7.26,
+  "end": 7.29
+ },
+ {
+  "word": "canvas",
+  "start": 7.29,
+  "end": 7.76
+ },
+ {
+  "word": "tennis",
+  "start": 7.76,
+  "end": 7.99
+ },
+ {
+  "word": "shoe",
+  "start": 7.99,
+  "end": 8.35
+ },
+ {
+  "word": "The",
+  "start": 8.58,
+  "end": 8.68
+ },
+ {
+  "word": "batch",
+  "start": 8.68,
+  "end": 8.98
+ },
+ {
+  "word": "was",
+  "start": 8.98,
+  "end": 9.16
+ },
+ {
+  "word": "meant",
+  "start": 9.16,
+  "end": 9.39
+ },
+ {
+  "word": "to",
+  "start": 9.39,
+  "end": 9.47
+ },
+ {
+  "word": "become",
+  "start": 9.47,
+  "end": 9.75
+ },
+ {
+  "word": "a",
+  "start": 9.75,
+  "end": 9.78
+ },
+ {
+  "word": "rubber",
+  "start": 9.78,
+  "end": 10.13
+ },
+ {
+  "word": "that",
+  "start": 10.13,
+  "end": 10.29
+ },
+ {
+  "word": "could",
+  "start": 10.29,
+  "end": 10.43
+ },
+ {
+  "word": "survive",
+  "start": 10.43,
+  "end": 11.0
+ },
+ {
+  "word": "jet",
+  "start": 11.0,
+  "end": 11.25
+ },
+ {
+  "word": "fuel",
+  "start": 11.25,
+  "end": 11.75
+ },
+ {
+  "word": "the",
+  "start": 11.86,
+  "end": 11.93
+ },
+ {
+  "word": "project",
+  "start": 11.93,
+  "end": 12.53
+ },
+ {
+  "word": "chemists",
+  "start": 12.53,
+  "end": 12.94
+ },
+ {
+  "word": "Patsy",
+  "start": 12.94,
+  "end": 13.36
+ },
+ {
+  "word": "Sherman",
+  "start": 13.36,
+  "end": 13.87
+ },
+ {
+  "word": "and",
+  "start": 13.87,
+  "end": 14.03
+ },
+ {
+  "word": "Sam",
+  "start": 14.03,
+  "end": 14.38
+ },
+ {
+  "word": "Smith",
+  "start": 14.38,
+  "end": 14.8
+ },
+ {
+  "word": "had",
+  "start": 14.8,
+  "end": 14.92
+ },
+ {
+  "word": "been",
+  "start": 14.92,
+  "end": 15.08
+ },
+ {
+  "word": "given",
+  "start": 15.08,
+  "end": 15.44
+ },
+ {
+  "word": "Now",
+  "start": 15.63,
+  "end": 15.8
+ },
+ {
+  "word": "it's",
+  "start": 15.8,
+  "end": 15.92
+ },
+ {
+  "word": "ruined",
+  "start": 15.92,
+  "end": 16.47
+ },
+ {
+  "word": "and",
+  "start": 16.47,
+  "end": 16.58
+ },
+ {
+  "word": "it's",
+  "start": 16.58,
+  "end": 16.74
+ },
+ {
+  "word": "early",
+  "start": 16.74,
+  "end": 17.07
+ },
+ {
+  "word": "in",
+  "start": 17.07,
+  "end": 17.16
+ },
+ {
+  "word": "Sherman's",
+  "start": 17.16,
+  "end": 17.65
+ },
+ {
+  "word": "career",
+  "start": 17.65,
+  "end": 18.1
+ },
+ {
+  "word": "The",
+  "start": 18.31,
+  "end": 18.42
+ },
+ {
+  "word": "assistant",
+  "start": 18.42,
+  "end": 18.89
+ },
+ {
+  "word": "tries",
+  "start": 18.89,
+  "end": 19.21
+ },
+ {
+  "word": "to",
+  "start": 19.21,
+  "end": 19.3
+ },
+ {
+  "word": "wash",
+  "start": 19.3,
+  "end": 19.61
+ },
+ {
+  "word": "the",
+  "start": 19.61,
+  "end": 19.71
+ },
+ {
+  "word": "shoe",
+  "start": 19.71,
+  "end": 19.99
+ },
+ {
+  "word": "clean",
+  "start": 19.99,
+  "end": 20.35
+ },
+ {
+  "word": "Nothing",
+  "start": 20.71,
+  "end": 21.06
+ },
+ {
+  "word": "works",
+  "start": 21.06,
+  "end": 21.53
+ },
+ {
+  "word": "Water",
+  "start": 21.86,
+  "end": 22.15
+ },
+ {
+  "word": "beads",
+  "start": 22.15,
+  "end": 22.45
+ },
+ {
+  "word": "up",
+  "start": 22.45,
+  "end": 22.7
+ },
+ {
+  "word": "and",
+  "start": 22.7,
+  "end": 22.81
+ },
+ {
+  "word": "runs",
+  "start": 22.81,
+  "end": 23.17
+ },
+ {
+  "word": "off",
+  "start": 23.17,
+  "end": 23.49
+ },
+ {
+  "word": "like",
+  "start": 23.61,
+  "end": 23.78
+ },
+ {
+  "word": "water",
+  "start": 23.78,
+  "end": 24.13
+ },
+ {
+  "word": "off",
+  "start": 24.13,
+  "end": 24.35
+ },
+ {
+  "word": "a",
+  "start": 24.35,
+  "end": 24.4
+ },
+ {
+  "word": "duck's",
+  "start": 24.4,
+  "end": 24.72
+ },
+ {
+  "word": "back",
+  "start": 24.72,
+  "end": 25.08
+ },
+ {
+  "word": "Solvents",
+  "start": 25.3,
+  "end": 25.77
+ },
+ {
+  "word": "bead",
+  "start": 25.77,
+  "end": 25.99
+ },
+ {
+  "word": "up",
+  "start": 25.99,
+  "end": 26.26
+ },
+ {
+  "word": "and",
+  "start": 26.26,
+  "end": 26.41
+ },
+ {
+  "word": "run",
+  "start": 26.41,
+  "end": 26.62
+ },
+ {
+  "word": "off",
+  "start": 26.62,
+  "end": 27.0
+ },
+ {
+  "word": "The",
+  "start": 27.34,
+  "end": 27.42
+ },
+ {
+  "word": "canvas",
+  "start": 27.42,
+  "end": 27.86
+ },
+ {
+  "word": "looks",
+  "start": 27.86,
+  "end": 28.07
+ },
+ {
+  "word": "exactly",
+  "start": 28.07,
+  "end": 28.61
+ },
+ {
+  "word": "the",
+  "start": 28.61,
+  "end": 28.68
+ },
+ {
+  "word": "same",
+  "start": 28.68,
+  "end": 29.19
+ },
+ {
+  "word": "yet",
+  "start": 29.31,
+  "end": 29.44
+ },
+ {
+  "word": "no",
+  "start": 29.44,
+  "end": 29.62
+ },
+ {
+  "word": "liquid",
+  "start": 29.62,
+  "end": 29.98
+ },
+ {
+  "word": "will",
+  "start": 29.98,
+  "end": 30.07
+ },
+ {
+  "word": "soak",
+  "start": 30.07,
+  "end": 30.45
+ },
+ {
+  "word": "in",
+  "start": 30.45,
+  "end": 30.65
+ },
+ {
+  "word": "Sherman",
+  "start": 30.89,
+  "end": 31.32
+ },
+ {
+  "word": "and",
+  "start": 31.32,
+  "end": 31.43
+ },
+ {
+  "word": "Smith",
+  "start": 31.43,
+  "end": 31.78
+ },
+ {
+  "word": "realize",
+  "start": 31.78,
+  "end": 32.34
+ },
+ {
+  "word": "they're",
+  "start": 32.34,
+  "end": 32.48
+ },
+ {
+  "word": "looking",
+  "start": 32.48,
+  "end": 32.86
+ },
+ {
+  "word": "at",
+  "start": 32.86,
+  "end": 32.94
+ },
+ {
+  "word": "something",
+  "start": 32.94,
+  "end": 33.41
+ },
+ {
+  "word": "far",
+  "start": 33.41,
+  "end": 33.78
+ },
+ {
+  "word": "more",
+  "start": 33.78,
+  "end": 34.0
+ },
+ {
+  "word": "valuable",
+  "start": 34.0,
+  "end": 34.66
+ },
+ {
+  "word": "than",
+  "start": 34.66,
+  "end": 34.81
+ },
+ {
+  "word": "rubber",
+  "start": 34.81,
+  "end": 35.28
+ },
+ {
+  "word": "a",
+  "start": 35.42,
+  "end": 35.49
+ },
+ {
+  "word": "coating",
+  "start": 35.49,
+  "end": 35.92
+ },
+ {
+  "word": "that",
+  "start": 35.92,
+  "end": 36.04
+ },
+ {
+  "word": "makes",
+  "start": 36.04,
+  "end": 36.32
+ },
+ {
+  "word": "fabric",
+  "start": 36.32,
+  "end": 36.86
+ },
+ {
+  "word": "repel",
+  "start": 36.86,
+  "end": 37.39
+ },
+ {
+  "word": "oil",
+  "start": 37.39,
+  "end": 37.69
+ },
+ {
+  "word": "water",
+  "start": 37.83,
+  "end": 38.3
+ },
+ {
+  "word": "and",
+  "start": 38.3,
+  "end": 38.49
+ },
+ {
+  "word": "other",
+  "start": 38.49,
+  "end": 38.69
+ },
+ {
+  "word": "liquids",
+  "start": 38.69,
+  "end": 39.21
+ },
+ {
+  "word": "Three",
+  "start": 39.39,
+  "end": 39.66
+ },
+ {
+  "word": "years",
+  "start": 39.66,
+  "end": 39.95
+ },
+ {
+  "word": "of",
+  "start": 39.95,
+  "end": 40.04
+ },
+ {
+  "word": "refining",
+  "start": 40.04,
+  "end": 40.51
+ },
+ {
+  "word": "followed",
+  "start": 40.51,
+  "end": 41.0
+ },
+ {
+  "word": "Then",
+  "start": 41.35,
+  "end": 41.5
+ },
+ {
+  "word": "the",
+  "start": 41.5,
+  "end": 41.65
+ },
+ {
+  "word": "accident",
+  "start": 41.65,
+  "end": 42.19
+ },
+ {
+  "word": "that",
+  "start": 42.19,
+  "end": 42.33
+ },
+ {
+  "word": "ruined",
+  "start": 42.33,
+  "end": 42.71
+ },
+ {
+  "word": "a",
+  "start": 42.71,
+  "end": 42.75
+ },
+ {
+  "word": "batch",
+  "start": 42.75,
+  "end": 43.12
+ },
+ {
+  "word": "of",
+  "start": 43.12,
+  "end": 43.19
+ },
+ {
+  "word": "jet-fuel",
+  "start": 43.19,
+  "end": 43.86
+ },
+ {
+  "word": "rubber",
+  "start": 43.86,
+  "end": 44.16
+ },
+ {
+  "word": "reached",
+  "start": 44.16,
+  "end": 44.53
+ },
+ {
+  "word": "store",
+  "start": 44.53,
+  "end": 44.84
+ },
+ {
+  "word": "shelves",
+  "start": 44.84,
+  "end": 45.29
+ },
+ {
+  "word": "as",
+  "start": 45.29,
+  "end": 45.37
+ },
+ {
+  "word": "Scotchgard",
+  "start": 45.37,
+  "end": 46.18
+ },
+ {
+  "word": "a",
+  "start": 46.34,
+  "end": 46.37
+ },
+ {
+  "word": "fabric",
+  "start": 46.37,
+  "end": 46.86
+ },
+ {
+  "word": "protector",
+  "start": 46.86,
+  "end": 47.44
+ }
+]

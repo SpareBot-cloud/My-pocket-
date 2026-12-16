@@ -80,3 +80,4 @@ Add every new pose/prop here with its pose-param names and the scene where first
 - `Bottle` (label name/year, red circle `mark`, red X `cross`, noLabel/cork for fakes), `drawLabel`, `WineGlass`, `Gavel`, `Paddle`, `Jug`, `Funnel`, `Printer` (label slides out).
 - Solid: `DisplayTable` (draped), `Rostrum` (LOT card), `Barrel`, `WorkTable`, `JudgeBench`, `House`. Also `Bars` (prison bars drop), `Palm`.
 - Chalkboard text does not shrink: keep each line short (~16 chars on a 3.4-wide board) or it clips.
+- (Scotchgard, style/scotch.tsx) TennisShoe (wet sheen), Bead + beadPos (drop falls, beads, rolls off an edge, falls), Duck, Sink island (solid, SINK_SPOUT), Splash/Burst (shattered beaker + latex puddle), RubberRing, Jet (toy jet on stand), FuelDrum (solid), SprayCan (labelled, spray puff), CanShelf (solid store shelf), Swatch (fabric with soak stain). Note: toon Ball adds a fixed 0.07 outline, so tiny balls need ink ~0.18*r or they turn into black rings.
