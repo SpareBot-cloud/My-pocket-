@@ -1,0 +1,4 @@
+# Nick Alkemade fall ledger
+13 scenes, 27.3 s, on Arghya's voiceover. In-world text only: calendar MARCH 1944. Fire is stylised toon flames; nobody is shown burning.
+S1 turret cutaway, burning chute pack, push to Nick | S2 Lancaster over snowy Germany, searchlights, flak (whip) | S3 tail-side push, fire grows (ghost) | S4 close-up, small flames on sleeve, pats (zoom) | S5 chase cam, burning bomber (whip) | S6 turret swings, he tips backward out (flash) | S7 freefall, clouds rush up, blacks out (zoom + fade to black) | S8 pine boughs bend + snow bursts (ghost) | S9 lands in deep snow (flash) | S10 sits up, grins (zoom) | S11 Gestapo office, officer points (whip) | S12 side angle, Nick explains (ghost) | S13 forest torchlight, officer holds up harness (zoom)
+Thumbnail: frame 425 (freefall under the moon), "18,000 FT / NO PARACHUTE?" + "AND HE / WALKED AWAY".

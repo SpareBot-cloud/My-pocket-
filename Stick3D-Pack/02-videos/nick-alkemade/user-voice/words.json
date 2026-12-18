@@ -1,0 +1,417 @@
+[
+ {
+  "word": "His",
+  "start": 0.07,
+  "end": 0.2
+ },
+ {
+  "word": "parachute",
+  "start": 0.2,
+  "end": 0.68
+ },
+ {
+  "word": "is",
+  "start": 0.68,
+  "end": 0.81
+ },
+ {
+  "word": "on",
+  "start": 0.81,
+  "end": 0.97
+ },
+ {
+  "word": "fire",
+  "start": 0.97,
+  "end": 1.42
+ },
+ {
+  "word": "He",
+  "start": 1.56,
+  "end": 1.65
+ },
+ {
+  "word": "jumps",
+  "start": 1.65,
+  "end": 2.03
+ },
+ {
+  "word": "anyway",
+  "start": 2.03,
+  "end": 2.5
+ },
+ {
+  "word": "March",
+  "start": 2.64,
+  "end": 2.88
+ },
+ {
+  "word": "1944",
+  "start": 2.88,
+  "end": 3.95
+ },
+ {
+  "word": "over",
+  "start": 3.95,
+  "end": 4.14
+ },
+ {
+  "word": "Germany",
+  "start": 4.14,
+  "end": 4.68
+ },
+ {
+  "word": "Rear",
+  "start": 4.9,
+  "end": 5.14
+ },
+ {
+  "word": "gunner",
+  "start": 5.14,
+  "end": 5.47
+ },
+ {
+  "word": "Nick",
+  "start": 5.47,
+  "end": 5.71
+ },
+ {
+  "word": "Alkemade",
+  "start": 5.71,
+  "end": 6.27
+ },
+ {
+  "word": "is",
+  "start": 6.27,
+  "end": 6.4
+ },
+ {
+  "word": "trapped",
+  "start": 6.4,
+  "end": 6.72
+ },
+ {
+  "word": "in",
+  "start": 6.72,
+  "end": 6.8
+ },
+ {
+  "word": "a",
+  "start": 6.8,
+  "end": 6.83
+ },
+ {
+  "word": "burning",
+  "start": 6.83,
+  "end": 7.21
+ },
+ {
+  "word": "Lancaster",
+  "start": 7.21,
+  "end": 7.88
+ },
+ {
+  "word": "flames",
+  "start": 7.88,
+  "end": 8.41
+ },
+ {
+  "word": "already",
+  "start": 8.41,
+  "end": 8.84
+ },
+ {
+  "word": "in",
+  "start": 8.84,
+  "end": 8.93
+ },
+ {
+  "word": "his",
+  "start": 8.93,
+  "end": 9.07
+ },
+ {
+  "word": "clothes",
+  "start": 9.07,
+  "end": 9.79
+ },
+ {
+  "word": "Staying",
+  "start": 9.79,
+  "end": 10.24
+ },
+ {
+  "word": "means",
+  "start": 10.24,
+  "end": 10.59
+ },
+ {
+  "word": "burning",
+  "start": 10.59,
+  "end": 10.98
+ },
+ {
+  "word": "alive",
+  "start": 10.98,
+  "end": 11.5
+ },
+ {
+  "word": "So",
+  "start": 11.62,
+  "end": 11.73
+ },
+ {
+  "word": "he",
+  "start": 11.73,
+  "end": 11.8
+ },
+ {
+  "word": "falls",
+  "start": 11.8,
+  "end": 12.11
+ },
+ {
+  "word": "backward",
+  "start": 12.11,
+  "end": 12.52
+ },
+ {
+  "word": "out",
+  "start": 12.52,
+  "end": 12.64
+ },
+ {
+  "word": "of",
+  "start": 12.64,
+  "end": 12.71
+ },
+ {
+  "word": "the",
+  "start": 12.71,
+  "end": 12.79
+ },
+ {
+  "word": "turret",
+  "start": 12.79,
+  "end": 13.37
+ },
+ {
+  "word": "eighteen",
+  "start": 13.37,
+  "end": 13.82
+ },
+ {
+  "word": "thousand",
+  "start": 13.82,
+  "end": 14.26
+ },
+ {
+  "word": "feet",
+  "start": 14.26,
+  "end": 14.7
+ },
+ {
+  "word": "about",
+  "start": 14.7,
+  "end": 14.97
+ },
+ {
+  "word": "120",
+  "start": 14.97,
+  "end": 15.92
+ },
+ {
+  "word": "miles",
+  "start": 15.92,
+  "end": 16.3
+ },
+ {
+  "word": "an",
+  "start": 16.3,
+  "end": 16.38
+ },
+ {
+  "word": "hour",
+  "start": 16.38,
+  "end": 16.74
+ },
+ {
+  "word": "and",
+  "start": 16.74,
+  "end": 16.84
+ },
+ {
+  "word": "blacks",
+  "start": 16.84,
+  "end": 17.23
+ },
+ {
+  "word": "out",
+  "start": 17.23,
+  "end": 17.52
+ },
+ {
+  "word": "Then",
+  "start": 17.66,
+  "end": 17.88
+ },
+ {
+  "word": "pine",
+  "start": 17.88,
+  "end": 18.24
+ },
+ {
+  "word": "branches",
+  "start": 18.24,
+  "end": 18.7
+ },
+ {
+  "word": "slow",
+  "start": 18.7,
+  "end": 19.03
+ },
+ {
+  "word": "him",
+  "start": 19.03,
+  "end": 19.15
+ },
+ {
+  "word": "down",
+  "start": 19.15,
+  "end": 19.58
+ },
+ {
+  "word": "and",
+  "start": 19.58,
+  "end": 19.76
+ },
+ {
+  "word": "eighteen",
+  "start": 19.76,
+  "end": 20.25
+ },
+ {
+  "word": "inches",
+  "start": 20.25,
+  "end": 20.58
+ },
+ {
+  "word": "of",
+  "start": 20.58,
+  "end": 20.66
+ },
+ {
+  "word": "snow",
+  "start": 20.66,
+  "end": 21.08
+ },
+ {
+  "word": "catches",
+  "start": 21.08,
+  "end": 21.51
+ },
+ {
+  "word": "him",
+  "start": 21.51,
+  "end": 21.73
+ },
+ {
+  "word": "No",
+  "start": 21.9,
+  "end": 22.1
+ },
+ {
+  "word": "broken",
+  "start": 22.1,
+  "end": 22.48
+ },
+ {
+  "word": "bones",
+  "start": 22.48,
+  "end": 23.02
+ },
+ {
+  "word": "The",
+  "start": 23.16,
+  "end": 23.26
+ },
+ {
+  "word": "Gestapo",
+  "start": 23.26,
+  "end": 23.82
+ },
+ {
+  "word": "calls",
+  "start": 23.82,
+  "end": 24.12
+ },
+ {
+  "word": "him",
+  "start": 24.12,
+  "end": 24.23
+ },
+ {
+  "word": "a",
+  "start": 24.23,
+  "end": 24.26
+ },
+ {
+  "word": "spy",
+  "start": 24.26,
+  "end": 24.84
+ },
+ {
+  "word": "He",
+  "start": 24.84,
+  "end": 24.93
+ },
+ {
+  "word": "tells",
+  "start": 24.93,
+  "end": 25.21
+ },
+ {
+  "word": "them",
+  "start": 25.21,
+  "end": 25.35
+ },
+ {
+  "word": "to",
+  "start": 25.35,
+  "end": 25.42
+ },
+ {
+  "word": "search",
+  "start": 25.42,
+  "end": 25.78
+ },
+ {
+  "word": "for",
+  "start": 25.78,
+  "end": 25.9
+ },
+ {
+  "word": "his",
+  "start": 25.9,
+  "end": 26.03
+ },
+ {
+  "word": "harness",
+  "start": 26.03,
+  "end": 26.48
+ },
+ {
+  "word": "They",
+  "start": 26.57,
+  "end": 26.71
+ },
+ {
+  "word": "find",
+  "start": 26.71,
+  "end": 27.07
+ },
+ {
+  "word": "it",
+  "start": 27.07,
+  "end": 27.21
+ }
+]
