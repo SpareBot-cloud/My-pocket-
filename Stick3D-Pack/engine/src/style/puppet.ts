@@ -1,7 +1,7 @@
 // 2D stick-figure puppet v3: thick bean body, thin sticks, shading, physics-driven transforms, nervous acting.
 export type Look = {
   skin: string; body: string; outfit?: "suit" | "leather" | "blazer" | "hoodie" | "shirt"; tie?: string; shirt?: string;
-  hair?: "none" | "short" | "bob" | "swept" | "grey"; hairColor?: string; glasses?: boolean; goggle?: boolean; blind?: boolean; mustache?: string; badge?: string; hat?: string; shoe?: string; crest?: string /* Roman helmet crest (with hat) */; laurel?: boolean /* leaf wreath */; crown?: boolean /* gold king's crown */;
+  hair?: "none" | "short" | "bob" | "swept" | "grey"; hairColor?: string; glasses?: boolean; goggle?: boolean; blind?: boolean; mustache?: string; badge?: string; hat?: string; shoe?: string; crest?: string /* Roman helmet crest (with hat) */; laurel?: boolean /* leaf wreath */; crown?: boolean /* gold king's crown */; aviator?: string /* reel style: leather flying cap + goggles */; scarf?: string /* reel style: knitted scarf */;
 };
 export type Arms = "down" | "up" | "hold" | "point" | "head" | "chest" | "box" | "shrug";
 export type Pose = {
@@ -85,6 +85,10 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
   const g = c.createLinearGradient(cx - bodyW / 2, 0, cx + bodyW / 2, 0); g.addColorStop(0, "rgba(255,255,255,.10)"); g.addColorStop(0.55, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,20,.34)"); c.fillStyle = g; c.fillRect(cx - bodyW, bodyTop - 20, bodyW * 2, bodyH + 40);
   c.restore();
   c.lineWidth = 10 * S; torso(); c.stroke();
+  if (look.scarf) { const sway = Math.sin(p.t * 0.15) * 3 * S + (moving ? Math.sin(w!) * 6 * S : 0); c.fillStyle = look.scarf; c.lineWidth = 6 * S;
+    c.beginPath(); c.roundRect(cx + 4 * S + sway, bodyTop + 4 * S, 30 * S, bodyH * 0.72, 8 * S); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(cx - bodyW * 0.52, bodyTop - 14 * S, bodyW * 1.04, 30 * S, 14 * S); c.fill(); c.stroke();
+    c.strokeStyle = "rgba(0,0,0,.28)"; c.lineWidth = 3 * S; for (let k = 1; k < 6; k++) { const y = bodyTop + 4 * S + k * bodyH * 0.12; c.beginPath(); c.moveTo(cx + 6 * S + sway, y); c.lineTo(cx + 32 * S + sway, y); c.stroke(); } c.strokeStyle = INK; }
   if (look.badge) { const sw = Math.sin(p.t * 0.15) * 2 * S + (moving ? Math.sin(w!) * 4 * S : 0); c.fillStyle = "#fff"; c.strokeStyle = INK; c.lineWidth = 4 * S; c.fillRect(cx + 22 * S + sw, bodyTop + bodyH * 0.42, 36 * S, 46 * S); c.strokeRect(cx + 22 * S + sw, bodyTop + bodyH * 0.42, 36 * S, 46 * S); c.fillStyle = look.badge; c.fillRect(cx + 26 * S + sw, bodyTop + bodyH * 0.42 + 4 * S, 28 * S, 11 * S); c.fillStyle = "#99a"; c.fillRect(cx + 28 * S + sw, bodyTop + bodyH * 0.42 + 22 * S, 24 * S, 4 * S); c.fillRect(cx + 28 * S + sw, bodyTop + bodyH * 0.42 + 31 * S, 16 * S, 4 * S); }
   // head
   const hy = hyBase + Math.sin(p.t * 0.12) * 1.5 * S + (moving ? Math.sin((w ?? 0) * 2) * 3 * S * amp : 0), hx = hxBase;
@@ -149,6 +153,13 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
       c.beginPath(); c.moveTo(x, y - r * 1.6); c.quadraticCurveTo(x + r, y, x, y + r * 0.6); c.quadraticCurveTo(x - r, y, x, y - r * 1.6); c.fill(); c.stroke();
     }
     if (sw > 0.6) for (let k = 0; k < 2; k++) { const u = ((p.t * 0.06 + k * 0.5) % 1), dir = k ? -1 : 1, x = hx + dir * (hr + u * 70 * S), y = hy - hr * 0.5 - Math.sin(u * Math.PI) * 40 * S + u * u * 60 * S; c.globalAlpha = 1 - u; c.beginPath(); c.arc(x, y, 6 * S, 0, 7); c.fill(); c.globalAlpha = 1; }
+  }
+  if (look.aviator) { const ay = hy - hr * 0.12; c.fillStyle = look.aviator; c.lineWidth = 8 * S;
+    for (const s of [-1, 1]) { c.beginPath(); c.roundRect(hx + s * hr * 0.97 - hr * 0.16, ay - hr * 0.1, hr * 0.32, hr * 0.78, hr * 0.12); c.fill(); c.stroke(); }
+    c.beginPath(); c.arc(hx, hy, hr * 1.05, Math.PI * 1.06, Math.PI * 1.94); c.quadraticCurveTo(hx, ay + hr * 0.1, hx - hr * 1.05 * Math.cos(Math.PI * 0.06), ay); c.fill(); c.stroke();
+    c.strokeStyle = "rgba(255,255,255,.25)"; c.lineWidth = 5 * S; c.beginPath(); c.arc(hx, hy, hr * 0.85, Math.PI * 1.2, Math.PI * 1.45); c.stroke(); c.strokeStyle = INK;
+    const gy = hy - hr * 0.5; c.lineWidth = 10 * S; c.beginPath(); c.moveTo(hx - hr * 0.95, gy + 6 * S); c.lineTo(hx + hr * 0.95, gy + 6 * S); c.stroke();
+    c.lineWidth = 6 * S; for (const s of [-1, 1]) { c.fillStyle = "#c8913a"; c.beginPath(); c.arc(hx + s * hr * 0.33, gy, hr * 0.25, 0, 7); c.fill(); c.stroke(); c.fillStyle = "#9fd8c8"; c.beginPath(); c.arc(hx + s * hr * 0.33, gy, hr * 0.16, 0, 7); c.fill(); c.stroke(); c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.arc(hx + s * hr * 0.33 - hr * 0.06, gy - hr * 0.06, hr * 0.045, 0, 7); c.fill(); }
   }
   if (look.hat) { c.fillStyle = look.hat; c.lineWidth = 8 * S; c.beginPath(); c.ellipse(hx, hy - hr * 0.8, hr * 0.95, hr * 0.28, 0, Math.PI, 0); c.fill(); c.stroke(); }
   if (look.crest) { c.fillStyle = look.crest; c.lineWidth = 7 * S; c.beginPath(); c.ellipse(hx, hy - hr * 1.04, hr * 0.62, hr * 0.34, 0, Math.PI, 0); c.closePath(); c.fill(); c.stroke(); }
