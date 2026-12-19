@@ -23,6 +23,7 @@ import { Scotchgard, SG_FRAMES } from "./videos/Scotchgard";
 import { Alkemade, NA_FRAMES } from "./videos/Alkemade";
 import { Didius, DJ_FRAMES } from "./videos/Didius";
 import { ReelDemo, RD_FRAMES } from "./videos/ReelDemo";
+import { ReelDemo2, RD2_FRAMES } from "./videos/ReelDemo2";
 // DURATION: set durationInFrames = ceil(voiceover_seconds * 30). Use --props or edit per video.
 export const Root: React.FC = () => <>
   <Composition id="Main" component={Main} width={720} height={1280} fps={30} durationInFrames={60} />
@@ -47,4 +48,5 @@ export const Root: React.FC = () => <>
   <Composition id="Didius" component={Didius} width={720} height={1280} fps={30} durationInFrames={DJ_FRAMES} />
   <Composition id="Alkemade" component={Alkemade} width={720} height={1280} fps={30} durationInFrames={NA_FRAMES} />
   <Composition id="ReelDemo" component={ReelDemo} width={720} height={1280} fps={30} durationInFrames={RD_FRAMES} />
+  <Composition id="ReelDemo2" component={ReelDemo2} width={720} height={1280} fps={30} durationInFrames={RD2_FRAMES} />
 </>;
