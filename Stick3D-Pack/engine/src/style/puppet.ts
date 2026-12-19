@@ -1,7 +1,7 @@
 // 2D stick-figure puppet v3: thick bean body, thin sticks, shading, physics-driven transforms, nervous acting.
 export type Look = {
   skin: string; body: string; outfit?: "suit" | "leather" | "blazer" | "hoodie" | "shirt"; tie?: string; shirt?: string;
-  hair?: "none" | "short" | "bob" | "swept" | "grey"; hairColor?: string; glasses?: boolean; goggle?: boolean; blind?: boolean; mustache?: string; badge?: string; hat?: string; shoe?: string; crest?: string /* Roman helmet crest (with hat) */; laurel?: boolean /* leaf wreath */;
+  hair?: "none" | "short" | "bob" | "swept" | "grey"; hairColor?: string; glasses?: boolean; goggle?: boolean; blind?: boolean; mustache?: string; badge?: string; hat?: string; shoe?: string; crest?: string /* Roman helmet crest (with hat) */; laurel?: boolean /* leaf wreath */; crown?: boolean /* gold king's crown */;
 };
 export type Arms = "down" | "up" | "hold" | "point" | "head" | "chest" | "box" | "shrug";
 export type Pose = {
@@ -152,6 +152,7 @@ export function drawPuppet(c: CanvasRenderingContext2D, W: number, H: number, lo
   }
   if (look.hat) { c.fillStyle = look.hat; c.lineWidth = 8 * S; c.beginPath(); c.ellipse(hx, hy - hr * 0.8, hr * 0.95, hr * 0.28, 0, Math.PI, 0); c.fill(); c.stroke(); }
   if (look.crest) { c.fillStyle = look.crest; c.lineWidth = 7 * S; c.beginPath(); c.ellipse(hx, hy - hr * 1.04, hr * 0.62, hr * 0.34, 0, Math.PI, 0); c.closePath(); c.fill(); c.stroke(); }
+  if (look.crown) { c.strokeStyle = INK; const bw = hr * 0.84, by = hy - hr * 0.78; c.lineWidth = 6 * S; c.fillStyle = "#ffc928"; c.beginPath(); c.moveTo(hx - bw, by); for (let k = 0; k < 4; k++) { c.lineTo(hx - bw + (k + 0.5) * bw * 0.5, by - hr * 0.55); c.lineTo(hx - bw + (k + 1) * bw * 0.5, by - hr * 0.16); } c.lineTo(hx + bw, by + hr * 0.12); c.lineTo(hx - bw, by + hr * 0.12); c.closePath(); c.fill(); c.stroke(); c.fillStyle = "#e5233a"; c.beginPath(); c.arc(hx, by + hr * 0.0, hr * 0.09, 0, 7); c.fill(); c.stroke(); }
   if (look.laurel) { c.lineWidth = 4 * S; for (let k = 0; k < 9; k++) { const a = Math.PI * (1.08 + k * 0.105); c.fillStyle = k % 2 ? "#3f9a3a" : "#5cbf48"; c.beginPath(); c.ellipse(hx + Math.cos(a) * hr * 0.97, hy - hr * 0.1 + Math.sin(a) * hr * 0.72, hr * 0.2, hr * 0.1, a + Math.PI / 2, 0, 7); c.fill(); c.stroke(); } }
   c.restore();
 }

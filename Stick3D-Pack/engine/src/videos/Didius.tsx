@@ -1,5 +1,5 @@
 // "The Roman Empire sold at auction" (Didius Julianus, 193 AD) — 9:16 720x1280 30fps, 13 scenes on Arghya's voiceover.
-// Non-graphic: both deaths shown only as an empty throne and a falling laurel wreath. In-world text: FOR SALE, LOT 1, 25,000, SPQR, calendar 193 AD.
+// Non-graphic: both deaths shown only as an empty throne and a falling gold crown. In-world text: FOR SALE, LOT 1, 25,000, SPQR, calendar 193 AD.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, Easing, Audio, staticFile } from "remotion";
 import { Box, Cyl, Ball, INK } from "../style/toon";
@@ -20,7 +20,7 @@ const H = 2.4;
 const guard: Look = { skin: "#f2d6b8", body: "#b02a30", outfit: "shirt", shirt: "#b02a30", hair: "short", hairColor: "#2a1a10", hat: "#d0a848", crest: "#c41e2a", shoe: "#6a4626" };
 const general: Look = { ...guard, body: "#6a1820", shirt: "#6a1820", hat: "#e8c050", crest: "#f0d040", mustache: "#2a1a10" };
 const julian: Look = { skin: "#f4dcc4", body: "#f4f0e4", outfit: "shirt", shirt: "#f4f0e4", tie: PURPLE, hair: "grey", hairColor: "#b8b8b8", shoe: "#8a5a2a" };
-const julianL: Look = { ...julian, laurel: true };
+const julianL: Look = { ...julian, crown: true };
 const senator = (i: number): Look => ({ ...julian, hair: i % 3 ? "short" : "grey", hairColor: ["#3a2616", "#bbb", "#1a1a1a", "#6a4a2a"][i % 4], skin: ["#f4dcc4", "#e8c8a8", "#f0d4b8"][i % 3] });
 const citizen = (i: number): Look => ({ skin: ["#f2d6b8", "#e0b894", "#f4dcc4"][i % 3], body: ["#8a6a3a", "#3a6a9a", "#5a8a4a", "#9a4a3a"][i % 4], outfit: "shirt", shirt: ["#8a6a3a", "#3a6a9a", "#5a8a4a", "#9a4a3a"][i % 4], hair: i % 2 ? "short" : "bob", hairColor: ["#2a1a10", "#5a3a1a", "#1a1a1a"][i % 3], shoe: "#6a4626" });
 
@@ -248,14 +248,14 @@ const S11 = ({ t, f }: Ctx) => {
 };
 
 /* ============ S12 22.66 – 24.73  He bought Rome for sixty-six days ============ */
-const K12: Key[] = [{ t: 22.6, pos: [1.8, 1.8, 3.8], look: [-0.6, 1.5, -2.6], fov: 52 }, { t: 24.8, pos: [1.0, 1.9, 3.0], look: [-1.2, 1.8, -3.0], fov: 48 }];
+const K12: Key[] = [{ t: 22.6, pos: [1.2, 2.2, 4.8], look: [0, 2.3, -3.0], fov: 54 }, { t: 24.8, pos: [0.6, 2.4, 4.2], look: [0, 2.6, -3.0], fov: 52 }];
 const S12 = ({ t, f }: Ctx) => {
   const day = Math.max(1, Math.round(lerp(1, 66, tf(t, 22.9, 24.25))));
   return (<>
     <Cam t={t} keys={K12} fovKick={[23.47, 24.16]} />
     <Hall t={t} dim={0.4} />
     <Laurel p={[1.6, 0.06, -0.6]} s={0.9} />
-    <Calendar p={[-1.6, 2.1, -3.9]} month="193 AD" day={String(day)} s={1.1} />
+    <Calendar p={[0, 3.9, -3.9]} month="193 AD" day={String(day)} s={1.2} />
     {[[-0.6, 0.42, -1.8], [0.4, 0.42, -1.6], [0.1, 0.39, -2.0], [-0.9, 0.02, -1.0]].map((q, i) => <Cyl key={i} p={q as V3} rt={0.08} h={0.03} color="#ffd23a" line={1} />)}
     <Glow p={[0, 1.2, -2.3]} r={1.6} color="rgba(255,210,120,1)" o={0.25} />
   </>);

@@ -31,10 +31,15 @@ export const RomanThrone: React.FC<{ p: V3; rot?: V3 }> = ({ p, rot }) => (
   </group>
 );
 
-// 3D laurel wreath (lies flat when rot = 0)
+// king's crown (gold band, tall pointed spikes with ball tips, jewels, purple velvet inside); lies flat when rot = 0. Name kept from the first draft.
 export const Laurel: React.FC<{ p: V3; s?: number; rot?: V3 }> = ({ p, s = 1, rot }) => (
-  <group position={p} rotation={rot} scale={s}>
-    {Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2; return <Ball key={i} p={[Math.cos(a) * 0.22, 0, Math.sin(a) * 0.22]} r={0.06} color={i % 2 ? "#3f9a3a" : "#e8c040"} ink={0.02} />; })}
+  <group position={p} rotation={rot} scale={s * 0.55}>
+    <Cyl p={[0, 0.2, 0]} rt={0.4} rb={0.4} h={0.4} color={GILT} line={3} />
+    <Cyl p={[0, 0.32, 0]} rt={0.33} rb={0.33} h={0.3} color={PURPLE} line={0} />
+    <Cyl p={[0, 0.02, 0]} rt={0.43} rb={0.43} h={0.07} color="#ffe27a" line={2} />
+    {Array.from({ length: 6 }, (_, i) => { const a = (i / 6) * Math.PI * 2, x = Math.sin(a) * 0.36, z = Math.cos(a) * 0.36; return (<React.Fragment key={i}>
+      <Cyl p={[x, 0.65, z]} rt={0} rb={0.15} h={0.5} color={GILT} line={3} /><Ball p={[x, 0.93, z]} r={0.07} color="#fff3a0" ink={0.03} />
+      <Ball p={[Math.sin(a) * 0.41, 0.22, Math.cos(a) * 0.41]} r={0.065} color={["#e5233a", "#2f8cff", "#2fd46a"][i % 3]} ink={0.02} /></React.Fragment>); })}
   </group>
 );
 
