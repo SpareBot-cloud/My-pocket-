@@ -3,7 +3,7 @@
 // In-world text only (stamps, certificate, scale LCD, density cards). Proofread: FINE GOLD, 999.9, 10 OZ, CERTIFICATE OF ASSAY, GOLD & COIN, EST. 1978, 311.03 g, Au 99.99%, GOLD 19.32, TUNGSTEN 19.25.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, Audio, staticFile, Img, Easing, interpolate } from "remotion";
-import { Stick2D, Outfit, Pose, proj, stand, poly, walkPose, handAt, Cam, P3, INK } from "../style/flat2d";
+import { StickLook, Stick2D, Outfit, Pose, proj, stand, poly, walkPose, handAt, Cam, P3, INK } from "../style/flat2d";
 import { Captions } from "../Main";
 import CAMS from "./tungsten-cams.json";
 
@@ -194,7 +194,10 @@ const S10 = ({ t }: S) => <Z t={t} a={21.95} b={26.7} z0={1.0} z1={1.14} fy={560
 export const TG_FRAMES = 800;
 const CUTS = [0, 2.45, 7.25, 8.2, 8.95, 9.8, 11.2, 12.45, 13.75, 14.95, 20.45, 21.95, TG_FRAMES / 30];
 const SC = [S1, S2, S3a, S3b, S3c, S4, S5, S6, S7, S8, S9, S10];
-export const Tungsten: React.FC<{ noCaps?: boolean }> = ({ noCaps }) => {
+// True-stickman remake (Arghya 2026-12-20): same video, stick look; old dealer also wears an everyday flat cap over his white hair.
+export const TungstenStick: React.FC = () => <StickLook.Provider value={true}><Tungsten capDealer /></StickLook.Provider>;
+export const Tungsten: React.FC<{ noCaps?: boolean; capDealer?: boolean }> = ({ noCaps, capDealer }) => {
+  DEALER.hat = capDealer ? "cap" : undefined;
   const f = useCurrentFrame(), t = f / 30;
   const i = Math.max(0, CUTS.findIndex((c, j) => t >= c && t < CUTS[j + 1])), Sc = SC[i];
   const punch = i ? 1 - k(t, CUTS[i], CUTS[i] + 0.2, Easing.out(Easing.cubic)) : 0;

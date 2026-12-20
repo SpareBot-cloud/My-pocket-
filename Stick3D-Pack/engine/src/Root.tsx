@@ -22,7 +22,7 @@ import { FakeWine, KW_FRAMES } from "./videos/FakeWine";
 import { Scotchgard, SG_FRAMES } from "./videos/Scotchgard";
 import { Alkemade, NA_FRAMES } from "./videos/Alkemade";
 import { Didius, DJ_FRAMES } from "./videos/Didius";
-import { Tungsten, TG_FRAMES } from "./videos/Tungsten";
+import { Tungsten, TungstenStick, TG_FRAMES } from "./videos/Tungsten";
 // DURATION: set durationInFrames = ceil(voiceover_seconds * 30). Use --props or edit per video.
 export const Root: React.FC = () => <>
   <Composition id="Main" component={Main} width={720} height={1280} fps={30} durationInFrames={60} />
@@ -46,5 +46,6 @@ export const Root: React.FC = () => <>
   <Composition id="Scotchgard" component={Scotchgard} width={720} height={1280} fps={30} durationInFrames={SG_FRAMES} />
   <Composition id="Didius" component={Didius} width={720} height={1280} fps={30} durationInFrames={DJ_FRAMES} />
   <Composition id="Tungsten" component={Tungsten} width={720} height={1280} fps={30} durationInFrames={TG_FRAMES} />
+  <Composition id="TungstenStick" component={TungstenStick} width={720} height={1280} fps={30} durationInFrames={TG_FRAMES} />
   <Composition id="Alkemade" component={Alkemade} width={720} height={1280} fps={30} durationInFrames={NA_FRAMES} />
 </>;
