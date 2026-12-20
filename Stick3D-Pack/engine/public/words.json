@@ -1,457 +1,392 @@
 [
  {
-  "word": "The",
-  "start": 0.0,
-  "end": 0.11
+  "word": "How",
+  "start": 0.07,
+  "end": 0.19
  },
  {
-  "word": "Roman",
-  "start": 0.11,
-  "end": 0.46
+  "word": "do",
+  "start": 0.19,
+  "end": 0.26
  },
  {
-  "word": "Empire",
-  "start": 0.46,
-  "end": 0.91
+  "word": "you",
+  "start": 0.26,
+  "end": 0.36
  },
  {
-  "word": "was",
-  "start": 0.91,
+  "word": "fake",
+  "start": 0.36,
+  "end": 0.66
+ },
+ {
+  "word": "gold",
+  "start": 0.66,
   "end": 1.08
  },
  {
-  "word": "once",
+  "word": "that",
   "start": 1.08,
-  "end": 1.3
+  "end": 1.17
  },
  {
-  "word": "sold",
-  "start": 1.3,
-  "end": 1.63
+  "word": "weighs",
+  "start": 1.17,
+  "end": 1.46
  },
  {
-  "word": "at",
-  "start": 1.63,
-  "end": 1.72
+  "word": "exactly",
+  "start": 1.46,
+  "end": 1.99
  },
  {
-  "word": "auction",
-  "start": 1.72,
-  "end": 2.13
- },
- {
-  "word": "The",
-  "start": 2.32,
-  "end": 2.46
- },
- {
-  "word": "emperor's",
-  "start": 2.46,
-  "end": 2.84
- },
- {
-  "word": "own",
-  "start": 2.84,
-  "end": 3.03
- },
- {
-  "word": "bodyguards",
-  "start": 3.03,
-  "end": 3.74
- },
- {
-  "word": "had",
-  "start": 3.74,
-  "end": 3.84
- },
- {
-  "word": "just",
-  "start": 3.84,
-  "end": 4.1
- },
- {
-  "word": "murdered",
-  "start": 4.1,
-  "end": 4.44
- },
- {
-  "word": "him",
-  "start": 4.44,
-  "end": 4.67
- },
- {
-  "word": "so",
-  "start": 4.84,
-  "end": 4.96
- },
- {
-  "word": "they",
-  "start": 4.96,
-  "end": 5.09
- },
- {
-  "word": "climbed",
-  "start": 5.09,
-  "end": 5.49
- },
- {
-  "word": "their",
-  "start": 5.49,
-  "end": 5.62
- },
- {
-  "word": "camp",
-  "start": 5.62,
-  "end": 5.98
- },
- {
-  "word": "wall",
-  "start": 5.98,
-  "end": 6.35
- },
- {
-  "word": "and",
-  "start": 6.35,
-  "end": 6.45
- },
- {
-  "word": "offered",
-  "start": 6.45,
-  "end": 6.79
- },
- {
-  "word": "the",
-  "start": 6.79,
-  "end": 6.85
- },
- {
-  "word": "throne",
-  "start": 6.85,
-  "end": 7.3
- },
- {
-  "word": "to",
-  "start": 7.3,
-  "end": 7.45
- },
- {
-  "word": "anyone",
-  "start": 7.45,
-  "end": 7.84
- },
- {
-  "word": "who",
-  "start": 7.84,
-  "end": 7.93
- },
- {
-  "word": "could",
-  "start": 7.93,
-  "end": 8.06
- },
- {
-  "word": "pay",
-  "start": 8.06,
-  "end": 8.5
- },
- {
-  "word": "Only",
-  "start": 8.65,
-  "end": 8.91
- },
- {
-  "word": "two",
-  "start": 8.91,
-  "end": 9.11
- },
- {
-  "word": "men",
-  "start": 9.11,
-  "end": 9.35
- },
- {
-  "word": "bid",
-  "start": 9.35,
-  "end": 9.61
+  "word": "right",
+  "start": 1.99,
+  "end": 2.36
  },
  {
   "word": "A",
-  "start": 9.8,
+  "start": 2.54,
+  "end": 2.6
+ },
+ {
+  "word": "New",
+  "start": 2.6,
+  "end": 2.75
+ },
+ {
+  "word": "York",
+  "start": 2.75,
+  "end": 3.02
+ },
+ {
+  "word": "dealer",
+  "start": 3.02,
+  "end": 3.34
+ },
+ {
+  "word": "buys",
+  "start": 3.34,
+  "end": 3.69
+ },
+ {
+  "word": "$100,000",
+  "start": 3.69,
+  "end": 5.01
+ },
+ {
+  "word": "of",
+  "start": 5.01,
+  "end": 5.11
+ },
+ {
+  "word": "gold",
+  "start": 5.11,
+  "end": 5.42
+ },
+ {
+  "word": "bars",
+  "start": 5.42,
+  "end": 5.88
+ },
+ {
+  "word": "from",
+  "start": 5.88,
+  "end": 6.02
+ },
+ {
+  "word": "a",
+  "start": 6.02,
+  "end": 6.06
+ },
+ {
+  "word": "trusted",
+  "start": 6.06,
+  "end": 6.48
+ },
+ {
+  "word": "supplier",
+  "start": 6.48,
+  "end": 7.1
+ },
+ {
+  "word": "Serial",
+  "start": 7.3,
+  "end": 7.73
+ },
+ {
+  "word": "numbers",
+  "start": 7.73,
+  "end": 8.27
+ },
+ {
+  "word": "Paperwork",
+  "start": 8.27,
+  "end": 8.99
+ },
+ {
+  "word": "Perfect",
+  "start": 8.99,
+  "end": 9.36
+ },
+ {
+  "word": "weight",
+  "start": 9.36,
   "end": 9.85
  },
  {
-  "word": "rich",
+  "word": "Every",
   "start": 9.85,
-  "end": 10.08
+  "end": 10.12
  },
  {
-  "word": "senator",
-  "start": 10.08,
-  "end": 10.62
+  "word": "test",
+  "start": 10.12,
+  "end": 10.48
  },
  {
-  "word": "Didius",
-  "start": 10.83,
-  "end": 11.19
+  "word": "says",
+  "start": 10.48,
+  "end": 10.73
  },
  {
-  "word": "Julianus",
-  "start": 11.19,
-  "end": 12.01
+  "word": "real",
+  "start": 10.73,
+  "end": 11.09
  },
  {
-  "word": "won",
-  "start": 12.01,
-  "end": 12.18
+  "word": "Then",
+  "start": 11.24,
+  "end": 11.41
  },
  {
-  "word": "with",
-  "start": 12.18,
-  "end": 12.33
+  "word": "he",
+  "start": 11.41,
+  "end": 11.53
  },
  {
-  "word": "twenty-five",
-  "start": 12.33,
-  "end": 12.91
+  "word": "starts",
+  "start": 11.53,
+  "end": 11.94
  },
  {
-  "word": "thousand",
-  "start": 12.91,
-  "end": 13.27
+  "word": "drilling",
+  "start": 11.94,
+  "end": 12.38
  },
  {
-  "word": "sesterces",
-  "start": 13.27,
-  "end": 13.92
+  "word": "Gray",
+  "start": 12.51,
+  "end": 12.73
  },
  {
-  "word": "for",
-  "start": 13.92,
-  "end": 14.08
+  "word": "metal",
+  "start": 12.73,
+  "end": 13.08
  },
  {
-  "word": "every",
-  "start": 14.08,
-  "end": 14.3
+  "word": "inside",
+  "start": 13.08,
+  "end": 13.81
  },
  {
-  "word": "soldier",
-  "start": 14.3,
-  "end": 14.78
+  "word": "Four",
+  "start": 13.81,
+  "end": 14.01
  },
  {
-  "word": "But",
-  "start": 14.94,
-  "end": 15.07
+  "word": "bars",
+  "start": 14.01,
+  "end": 14.36
  },
  {
-  "word": "Rome",
-  "start": 15.07,
-  "end": 15.36
+  "word": "are",
+  "start": 14.36,
+  "end": 14.42
  },
  {
-  "word": "cursed",
-  "start": 15.36,
-  "end": 15.75
+  "word": "fake",
+  "start": 14.42,
+  "end": 14.85
  },
  {
-  "word": "him",
-  "start": 15.75,
+  "word": "Each",
+  "start": 15.0,
+  "end": 15.19
+ },
+ {
+  "word": "one",
+  "start": 15.19,
+  "end": 15.39
+ },
+ {
+  "word": "is",
+  "start": 15.39,
+  "end": 15.5
+ },
+ {
+  "word": "a",
+  "start": 15.5,
+  "end": 15.54
+ },
+ {
+  "word": "real",
+  "start": 15.54,
   "end": 15.84
  },
  {
-  "word": "in",
+  "word": "gold",
   "start": 15.84,
-  "end": 15.92
+  "end": 16.12
  },
  {
-  "word": "the",
-  "start": 15.92,
-  "end": 15.98
+  "word": "shell",
+  "start": 16.12,
+  "end": 16.46
  },
  {
-  "word": "streets",
-  "start": 15.98,
-  "end": 16.48
+  "word": "hollowed",
+  "start": 16.46,
+  "end": 16.87
  },
  {
-  "word": "Weeks",
-  "start": 16.69,
-  "end": 16.95
+  "word": "out",
+  "start": 16.87,
+  "end": 17.11
  },
  {
-  "word": "later",
-  "start": 16.95,
-  "end": 17.34
- },
- {
-  "word": "a",
-  "start": 17.47,
+  "word": "sealed",
+  "start": 17.11,
   "end": 17.51
  },
  {
-  "word": "rival",
+  "word": "shut",
   "start": 17.51,
-  "end": 17.9
- },
- {
-  "word": "general",
-  "start": 17.9,
-  "end": 18.31
- },
- {
-  "word": "marched",
-  "start": 18.31,
-  "end": 18.67
- },
- {
-  "word": "on",
-  "start": 18.67,
-  "end": 18.75
- },
- {
-  "word": "the",
-  "start": 18.75,
-  "end": 18.82
- },
- {
-  "word": "city",
-  "start": 18.82,
-  "end": 19.31
- },
- {
-  "word": "the",
-  "start": 19.31,
-  "end": 19.42
- },
- {
-  "word": "Senate",
-  "start": 19.42,
-  "end": 19.79
- },
- {
-  "word": "turned",
-  "start": 19.79,
-  "end": 20.11
- },
- {
-  "word": "on",
-  "start": 20.11,
-  "end": 20.25
- },
- {
-  "word": "him",
-  "start": 20.25,
-  "end": 20.44
+  "end": 17.92
  },
  {
   "word": "and",
-  "start": 20.59,
-  "end": 20.69
+  "start": 17.92,
+  "end": 18.05
  },
  {
-  "word": "a",
-  "start": 20.69,
-  "end": 20.72
- },
- {
-  "word": "soldier",
-  "start": 20.72,
-  "end": 21.16
- },
- {
-  "word": "killed",
-  "start": 21.16,
-  "end": 21.46
- },
- {
-  "word": "him",
-  "start": 21.46,
-  "end": 21.57
- },
- {
-  "word": "in",
-  "start": 21.57,
-  "end": 21.63
- },
- {
-  "word": "his",
-  "start": 21.63,
-  "end": 21.78
- },
- {
-  "word": "own",
-  "start": 21.78,
-  "end": 21.92
- },
- {
-  "word": "palace",
-  "start": 21.92,
-  "end": 22.45
- },
- {
-  "word": "He",
-  "start": 22.66,
-  "end": 22.76
- },
- {
-  "word": "bought",
-  "start": 22.76,
-  "end": 23.0
- },
- {
-  "word": "Rome",
-  "start": 23.0,
-  "end": 23.33
- },
- {
-  "word": "for",
-  "start": 23.33,
-  "end": 23.47
- },
- {
-  "word": "sixty-six",
-  "start": 23.47,
-  "end": 24.16
- },
- {
-  "word": "days",
-  "start": 24.16,
-  "end": 24.62
- },
- {
-  "word": "and",
-  "start": 24.73,
-  "end": 24.85
- },
- {
-  "word": "paid",
-  "start": 24.85,
-  "end": 25.12
- },
- {
-  "word": "for",
-  "start": 25.12,
-  "end": 25.31
- },
- {
-  "word": "it",
-  "start": 25.31,
-  "end": 25.37
+  "word": "refilled",
+  "start": 18.05,
+  "end": 18.49
  },
  {
   "word": "with",
-  "start": 25.37,
-  "end": 25.5
+  "start": 18.49,
+  "end": 18.6
  },
  {
-  "word": "his",
-  "start": 25.5,
-  "end": 25.64
+  "word": "something",
+  "start": 18.6,
+  "end": 18.95
  },
  {
-  "word": "life",
-  "start": 25.64,
-  "end": 26.07
+  "word": "that",
+  "start": 18.95,
+  "end": 19.08
+ },
+ {
+  "word": "costs",
+  "start": 19.08,
+  "end": 19.49
+ },
+ {
+  "word": "almost",
+  "start": 19.49,
+  "end": 19.9
+ },
+ {
+  "word": "nothing",
+  "start": 19.9,
+  "end": 20.29
+ },
+ {
+  "word": "Someone",
+  "start": 20.45,
+  "end": 20.82
+ },
+ {
+  "word": "pocketed",
+  "start": 20.82,
+  "end": 21.29
+ },
+ {
+  "word": "the",
+  "start": 21.29,
+  "end": 21.35
+ },
+ {
+  "word": "gold",
+  "start": 21.35,
+  "end": 21.81
+ },
+ {
+  "word": "The",
+  "start": 21.95,
+  "end": 22.02
+ },
+ {
+  "word": "metal",
+  "start": 22.02,
+  "end": 22.35
+ },
+ {
+  "word": "is",
+  "start": 22.35,
+  "end": 22.5
+ },
+ {
+  "word": "tungsten",
+  "start": 22.5,
+  "end": 23.08
+ },
+ {
+  "word": "and",
+  "start": 23.2,
+  "end": 23.32
+ },
+ {
+  "word": "it",
+  "start": 23.32,
+  "end": 23.38
+ },
+ {
+  "word": "weighs",
+  "start": 23.38,
+  "end": 23.67
+ },
+ {
+  "word": "almost",
+  "start": 23.67,
+  "end": 24.06
+ },
+ {
+  "word": "exactly",
+  "start": 24.06,
+  "end": 24.61
+ },
+ {
+  "word": "the",
+  "start": 24.61,
+  "end": 24.7
+ },
+ {
+  "word": "same",
+  "start": 24.7,
+  "end": 25.07
+ },
+ {
+  "word": "as",
+  "start": 25.07,
+  "end": 25.19
+ },
+ {
+  "word": "gold",
+  "start": 25.19,
+  "end": 25.7
  }
 ]
