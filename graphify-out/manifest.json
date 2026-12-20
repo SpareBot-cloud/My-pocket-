@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/script.json": {
-    "mtime": 1797769456.9518645,
-    "seen": 1797769576.7654116,
-    "ast_hash": "7349031b5f7b10045743a444eddd9b91",
+    "mtime": 1797771098.9885597,
+    "seen": 1797773081.128394,
+    "ast_hash": "87367ea318c7e792dcad055731fefa93",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/words.json": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7654128,
-    "ast_hash": "c6a956f285307c07da853caa937985e2",
+    "mtime": 1797771098.9881165,
+    "seen": 1797773081.1283956,
+    "ast_hash": "7050de6f18fa87d4e9d509362ee40d6b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/remotion.config.ts": {
@@ -48,8 +48,8 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/scripts/stills.mjs": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7654164,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1283987,
     "ast_hash": "001472cc4c8e7df9818b1ff0cd5f484d",
     "semantic_hash": ""
   },
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/Root.tsx": {
-    "mtime": 1797769515.0846145,
-    "seen": 1797769576.7654185,
-    "ast_hash": "b0c5519800226825e95d924bf689f06b",
+    "mtime": 1797771485.1971219,
+    "seen": 1797773081.1284008,
+    "ast_hash": "b11e5d409ecefc26c27b000c0af4d8e4",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/examples/NvidiaDemo.tsx": {
@@ -78,26 +78,26 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/extra.tsx": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7654264,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.128409,
     "ast_hash": "548529abd46464523d0a0a2561804786",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/kit.tsx": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.765433,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1284134,
     "ast_hash": "6949ed70ff6ae72b2394c1dcee84d26f",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/props.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.765437,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.128416,
     "ast_hash": "97a294221679022e220b9605177d5aa5",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/puppet.ts": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654376,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.128417,
     "ast_hash": "a18e97ee8cadca3a0c5e2e2b4032e36a",
     "semantic_hash": ""
   },
@@ -108,8 +108,8 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/NvidiaV4.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654645,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.128438,
     "ast_hash": "a51fc275b29d70157e11a6f6976f11e2",
     "semantic_hash": ""
   },
@@ -258,15 +258,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/CLAUDE.md": {
-    "mtime": 1797753796.3688269,
-    "seen": 1797768305.7781415,
-    "ast_hash": "f72a5604d0a38aa0606d143398fcf0d7",
+    "mtime": 1797771071.4632795,
+    "seen": 1797773081.1285284,
+    "ast_hash": "fcce6ed903ec064f698f46117579c7ac",
     "semantic_hash": ""
   },
   "Stick3D-Pack/MASTER-PROMPT.md": {
-    "mtime": 1797769456.9512148,
-    "seen": 1797769576.7655656,
-    "ast_hash": "621d490cbf1004f23942e5e67794a9e7",
+    "mtime": 1797771071.4632795,
+    "seen": 1797773081.128529,
+    "ast_hash": "6a737b1b8ff0ab05a072342f3ab40f7a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/START-HERE.md": {
@@ -282,8 +282,8 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/ACTION-LIBRARY.md": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.765569,
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.128532,
     "ast_hash": "ab7c0678d7740130f7feafdb754c6a91",
     "semantic_hash": ""
   },
@@ -300,14 +300,14 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/QUALITY-CHECKLIST.md": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.7655718,
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.1285346,
     "ast_hash": "9fc0a746edab22681769a7973b666cd6",
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/RULES.md": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.7655728,
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.1285355,
     "ast_hash": "8eae657f0814a9c853876d6e69daf7e8",
     "semantic_hash": ""
   },
@@ -318,8 +318,8 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/STYLE-SPEC.md": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.765575,
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.1285374,
     "ast_hash": "b1f3d0402e5ebf131905c95b20a7d8bb",
     "semantic_hash": ""
   },
@@ -342,32 +342,32 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/romanian-box/sfx-events.json": {
-    "mtime": 1797769456.9498086,
-    "seen": 1797769576.7653563,
+    "mtime": 1797771071.4614534,
+    "seen": 1797773081.1283476,
     "ast_hash": "e6a77924e2772340dc7e1e7a2e454906",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/romanian-box/spoken.json": {
-    "mtime": 1797769456.9498086,
-    "seen": 1797769576.7653575,
+    "mtime": 1797771071.4614534,
+    "seen": 1797773081.128348,
     "ast_hash": "275b868d6d60a864835d875093c2b12a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/romanian-box/words.json": {
-    "mtime": 1797769456.9498925,
-    "seen": 1797769576.7653635,
+    "mtime": 1797771071.4615972,
+    "seen": 1797773081.1283524,
     "ast_hash": "4497ec0adad851889f416607af6cc029",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/money.tsx": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7654357,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1284149,
     "ast_hash": "ebcaa7ff9f785e1222a7f1722fc89e07",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/RomanianBox.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654674,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.12844,
     "ast_hash": "495588d91ea400fbe82818fb0757af9d",
     "semantic_hash": ""
   },
@@ -378,1070 +378,1190 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/romanian-box/_ledger.md": {
-    "mtime": 1797769456.9496148,
-    "seen": 1797769576.7655401,
+    "mtime": 1797771071.4612818,
+    "seen": 1797773081.1285045,
     "ast_hash": "e5af1b3d311e97567831df8c6c328172",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/romanian-box/script.txt": {
-    "mtime": 1797769456.9498086,
-    "seen": 1797769576.765541,
+    "mtime": 1797771071.4614534,
+    "seen": 1797773081.1285052,
     "ast_hash": "16711773d86a02dada3e07f34331fd0d",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/romanian-box/user-voice/sfx-events.json": {
-    "mtime": 1797769456.9498925,
-    "seen": 1797769576.7653592,
+    "mtime": 1797771071.4615972,
+    "seen": 1797773081.12835,
     "ast_hash": "0488e7c44d7643b954cd1d399128f768",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/romanian-box/user-voice/spoken.json": {
-    "mtime": 1797769456.9498925,
-    "seen": 1797769576.7653604,
+    "mtime": 1797771071.4615972,
+    "seen": 1797773081.1283507,
     "ast_hash": "275b868d6d60a864835d875093c2b12a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/romanian-box/user-voice/words.json": {
-    "mtime": 1797769456.9498925,
-    "seen": 1797769576.7653623,
+    "mtime": 1797771071.4615972,
+    "seen": 1797773081.1283514,
     "ast_hash": "cc14582d2010278169e01fb3ad6f31e9",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/romanianbox-ai-starts.json": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.7654796,
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.1284494,
     "ast_hash": "45d4c0e53f54fecd15bf6552349ce92e",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/romanian-box/user-voice/script.txt": {
-    "mtime": 1797769456.9498086,
-    "seen": 1797769576.765542,
+    "mtime": 1797771071.4614534,
+    "seen": 1797773081.1285062,
     "ast_hash": "16711773d86a02dada3e07f34331fd0d",
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/thumbnail.py": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.7655022,
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.1284702,
     "ast_hash": "35612e2a6ffbf1da45130689340ff882",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stainless-steel/spoken.json": {
-    "mtime": 1797769456.9503765,
-    "seen": 1797769576.7653751,
+    "mtime": 1797771071.4621787,
+    "seen": 1797773081.1283612,
     "ast_hash": "3cf50cb7e364b9db1157495b9dd10a18",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stainless-steel/user-voice/sfx-events.json": {
-    "mtime": 1797769456.9504318,
-    "seen": 1797769576.7653766,
+    "mtime": 1797771071.4622543,
+    "seen": 1797773081.128362,
     "ast_hash": "b268b107488609a85612b60d73937ff5",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stainless-steel/user-voice/spoken.json": {
-    "mtime": 1797769456.9504318,
-    "seen": 1797769576.7653778,
+    "mtime": 1797771071.4622543,
+    "seen": 1797773081.1283627,
     "ast_hash": "3cf50cb7e364b9db1157495b9dd10a18",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stainless-steel/user-voice/words.json": {
-    "mtime": 1797769456.9504318,
-    "seen": 1797769576.7653792,
+    "mtime": 1797771071.4622543,
+    "seen": 1797773081.1283636,
     "ast_hash": "3913eecd6b73a8db717dde29adc12d0c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stainless-steel/words.json": {
-    "mtime": 1797769456.9504318,
-    "seen": 1797769576.7653804,
+    "mtime": 1797771071.4622543,
+    "seen": 1797773081.1283643,
     "ast_hash": "9dcfdff815ba7ee9461ff97d00075483",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/steel.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654445,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284215,
     "ast_hash": "8f9c7c057477104480622e45b92126ef",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/StainlessSteel.tsx": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.765471,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.128442,
     "ast_hash": "3117e94caf7e2aba83880f9c2565115b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/stainless-ai-starts.json": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.7654808,
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.1284504,
     "ast_hash": "c3c32b20168faf8f2ffc884266fb3146",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stainless-steel/_ledger.md": {
-    "mtime": 1797769456.9502254,
-    "seen": 1797769576.7655482,
+    "mtime": 1797771071.4620225,
+    "seen": 1797773081.1285117,
     "ast_hash": "358cd4db16cb0ae98b70513434ea1a8c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stainless-steel/script.txt": {
-    "mtime": 1797769456.9503765,
-    "seen": 1797769576.7655494,
+    "mtime": 1797771071.4621787,
+    "seen": 1797773081.1285126,
     "ast_hash": "5c413df652f2d746e720d4a57fde46ea",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stainless-steel/user-voice/script.txt": {
-    "mtime": 1797769456.9503765,
-    "seen": 1797769576.7655504,
+    "mtime": 1797771071.4621787,
+    "seen": 1797773081.1285133,
     "ast_hash": "5c413df652f2d746e720d4a57fde46ea",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/genesis-crash/spoken.json": {
-    "mtime": 1797769456.9485354,
-    "seen": 1797769576.765313,
+    "mtime": 1797771071.4599252,
+    "seen": 1797773081.128315,
     "ast_hash": "41543c2d638280a509998dd79eb01c54",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/genesis-crash/user-voice/sfx-events.json": {
-    "mtime": 1797769456.9485888,
-    "seen": 1797769576.765315,
+    "mtime": 1797771071.4599848,
+    "seen": 1797773081.1283164,
     "ast_hash": "19154fcb21840fd760856d3eab8ba756",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/genesis-crash/user-voice/spoken.json": {
-    "mtime": 1797769456.9485888,
-    "seen": 1797769576.7653167,
+    "mtime": 1797771071.4599848,
+    "seen": 1797773081.1283176,
     "ast_hash": "41543c2d638280a509998dd79eb01c54",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/genesis-crash/user-voice/words.json": {
-    "mtime": 1797769456.9485888,
-    "seen": 1797769576.7653184,
+    "mtime": 1797771071.4599848,
+    "seen": 1797773081.1283185,
     "ast_hash": "a657530cb1bbe878dde60100f684e200",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/genesis-crash/words.json": {
-    "mtime": 1797769456.9485888,
-    "seen": 1797769576.7653198,
+    "mtime": 1797771071.4599848,
+    "seen": 1797773081.1283195,
     "ast_hash": "d02b54dcdb7db3c1c4f231a0fb05a2ac",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/genesis.tsx": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7654293,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1284106,
     "ast_hash": "ba42b116c65528821b4c863a826e0b70",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Genesis.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.765461,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284354,
     "ast_hash": "4939de5b9100b053457914e06070f1a4",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/genesis-crash/_ledger.md": {
-    "mtime": 1797769456.9484172,
-    "seen": 1797769576.7655218,
+    "mtime": 1797771071.459778,
+    "seen": 1797773081.1284878,
     "ast_hash": "cdbd0e49f67d02ea060fbb6544c54e0b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/genesis-crash/script.txt": {
-    "mtime": 1797769456.9485354,
-    "seen": 1797769576.7655227,
+    "mtime": 1797771071.4599252,
+    "seen": 1797773081.128489,
     "ast_hash": "e01430ce1a0e840880e7b244222b7ae7",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/genesis-crash/user-voice/script.txt": {
-    "mtime": 1797769456.9485354,
-    "seen": 1797769576.7655237,
+    "mtime": 1797771071.4599252,
+    "seen": 1797773081.1284897,
     "ast_hash": "e01430ce1a0e840880e7b244222b7ae7",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stockholm-syndrome/sfx-events.json": {
-    "mtime": 1797769456.9505847,
-    "seen": 1797769576.7653813,
+    "mtime": 1797771071.4624445,
+    "seen": 1797773081.1283655,
     "ast_hash": "b3185a73c6636ff92dfdee3b28148920",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stockholm-syndrome/spoken.json": {
-    "mtime": 1797769456.9505847,
-    "seen": 1797769576.7653823,
+    "mtime": 1797771071.4624445,
+    "seen": 1797773081.1283662,
     "ast_hash": "26fee6dee9abbc5f1429a5fa1f5cbfd3",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stockholm-syndrome/words.json": {
-    "mtime": 1797769456.9505847,
-    "seen": 1797769576.7653835,
+    "mtime": 1797771071.4624445,
+    "seen": 1797773081.1283672,
     "ast_hash": "ff2e32c9b83c42b8f25d058149d5f480",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/stockholm.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654457,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284227,
     "ast_hash": "121b97a560d48788f4c02136b022a471",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Stockholm.tsx": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.765472,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284428,
     "ast_hash": "db2418e0d89319d76bf05d354a2c9c5f",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stockholm-syndrome/_ledger.md": {
-    "mtime": 1797769456.9504318,
-    "seen": 1797769576.765551,
+    "mtime": 1797771071.4622543,
+    "seen": 1797773081.1285143,
     "ast_hash": "d4a662c7294a23286282da2c64c91376",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stockholm-syndrome/script.txt": {
-    "mtime": 1797769456.9505847,
-    "seen": 1797769576.7655518,
+    "mtime": 1797771071.4624445,
+    "seen": 1797773081.1285148,
     "ast_hash": "76bc4bfbff4000d15c7084dd591ff318",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/mit-blackjack/sfx-events.json": {
-    "mtime": 1797769456.9492998,
-    "seen": 1797769576.7653334,
+    "mtime": 1797771071.4608376,
+    "seen": 1797773081.1283298,
     "ast_hash": "6c4df3a2e1ef37a59a5f32b406549885",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/mit-blackjack/spoken.json": {
-    "mtime": 1797769456.9492998,
-    "seen": 1797769576.7653348,
+    "mtime": 1797771071.4608376,
+    "seen": 1797773081.128331,
     "ast_hash": "f0a69c184bce08c5029a3ce1ae9f7b2b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/mit-blackjack/words.json": {
-    "mtime": 1797769456.9492998,
-    "seen": 1797769576.765336,
+    "mtime": 1797771071.4608376,
+    "seen": 1797773081.1283321,
     "ast_hash": "4ad122d91ac901759f62a9848e44044d",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/blackjack.tsx": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7654245,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1284065,
     "ast_hash": "51108549ee31dabe391e89c367b8470c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/MitBlackjack.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654636,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.128437,
     "ast_hash": "6efcc8acb4ca3707108367d71980eb1a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/mit-blackjack/_ledger.md": {
-    "mtime": 1797769456.949134,
-    "seen": 1797769576.7655296,
+    "mtime": 1797771071.4606538,
+    "seen": 1797773081.1284955,
     "ast_hash": "331bc86f88dff7687d662e6b32ed09c8",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/mit-blackjack/script.txt": {
-    "mtime": 1797769456.9492998,
-    "seen": 1797769576.7655303,
+    "mtime": 1797771071.4608376,
+    "seen": 1797773081.1284962,
     "ast_hash": "f33c1c1eb9654fe272a0568ae1b736e7",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/scripts/solid_check.mjs": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7654152,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1283975,
     "ast_hash": "4e96c53020c50438dcc041932bff1122",
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/solid_check.sh": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.7654996,
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.1284683,
     "ast_hash": "ed1b3c831d74b48fd7b5ac74e0ce4398",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/fatal-insomnia/sfx-events.json": {
-    "mtime": 1797769456.9484172,
-    "seen": 1797769576.7653072,
+    "mtime": 1797771071.459778,
+    "seen": 1797773081.1283112,
     "ast_hash": "13888a57925bbb9c8d6d29e3fc53e7b6",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/fatal-insomnia/spoken.json": {
-    "mtime": 1797769456.9484172,
-    "seen": 1797769576.7653089,
+    "mtime": 1797771071.459778,
+    "seen": 1797773081.128312,
     "ast_hash": "08913b099f1fd27497de754cec34569c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/fatal-insomnia/words.json": {
-    "mtime": 1797769456.9484172,
-    "seen": 1797769576.7653112,
+    "mtime": 1797771071.459778,
+    "seen": 1797773081.1283133,
     "ast_hash": "49d35e883be7d42eb63e537ead9e9bb5",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/insomnia.tsx": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7654307,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1284115,
     "ast_hash": "4fff1dfd92133ded20a774193a6a1c7f",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/FatalInsomnia.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654598,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284344,
     "ast_hash": "21810458d0d09a8a4cea880bc1d5c684",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/fatal-insomnia/_ledger.md": {
-    "mtime": 1797769456.94822,
-    "seen": 1797769576.7655196,
+    "mtime": 1797771071.4596035,
+    "seen": 1797773081.1284862,
     "ast_hash": "7e6dbfaa63278b15686df86bd6e5e34c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/fatal-insomnia/script.txt": {
-    "mtime": 1797769456.9484172,
-    "seen": 1797769576.7655206,
+    "mtime": 1797771071.459778,
+    "seen": 1797773081.128487,
     "ast_hash": "839c9f712b1fb0205167ee430b6cb507",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/sarajevo/sfx-events.json": {
-    "mtime": 1797769456.950044,
-    "seen": 1797769576.7653656,
+    "mtime": 1797771071.461774,
+    "seen": 1797773081.1283534,
     "ast_hash": "0e6d62d5196db9efa2237870207f4d21",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/sarajevo/spoken.json": {
-    "mtime": 1797769456.950044,
-    "seen": 1797769576.7653668,
+    "mtime": 1797771071.461774,
+    "seen": 1797773081.1283545,
     "ast_hash": "3ee814f34e44001b94f37e630cd2fb78",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/sarajevo/words.json": {
-    "mtime": 1797769456.950044,
-    "seen": 1797769576.765368,
+    "mtime": 1797771071.461774,
+    "seen": 1797773081.1283555,
     "ast_hash": "25cfac5139daa2718406c9b96d87203e",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/sarajevo.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654414,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284199,
     "ast_hash": "41bb05a7d3c5c59ba8e4eaf56c4e0c3e",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Sarajevo.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654686,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284406,
     "ast_hash": "f51291edbd7066232f30d50cc0e5410c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/sarajevo/_ledger.md": {
-    "mtime": 1797769456.9498925,
-    "seen": 1797769576.7655435,
+    "mtime": 1797771071.4615972,
+    "seen": 1797773081.128507,
     "ast_hash": "f530bb03b11dd29ecc78ff51c4f38bee",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/sarajevo/script.txt": {
-    "mtime": 1797769456.950044,
-    "seen": 1797769576.7655444,
+    "mtime": 1797771071.461774,
+    "seen": 1797773081.1285079,
     "ast_hash": "a6f85ba24ff8438ad5edc8e2d7148a9c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/jcom/sfx-events.json": {
-    "mtime": 1797769456.9488652,
-    "seen": 1797769576.765322,
+    "mtime": 1797771071.4601626,
+    "seen": 1797773081.128321,
     "ast_hash": "324fbd12632922eecaaa4df40152410c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/jcom/spoken.json": {
-    "mtime": 1797769456.9488652,
-    "seen": 1797769576.7653232,
+    "mtime": 1797771071.4601626,
+    "seen": 1797773081.1283221,
     "ast_hash": "fe30685723db533f1d4fb961e5357e9b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/jcom/words.json": {
-    "mtime": 1797769456.9488652,
-    "seen": 1797769576.7653248,
+    "mtime": 1797771071.4601626,
+    "seen": 1797773081.128323,
     "ast_hash": "fac9e36eb3fb4faacb8365b4a194529c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/jcom.tsx": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.765432,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1284125,
     "ast_hash": "32053ac2422c7f1dd4860fb53779484a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/JCom.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654622,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284363,
     "ast_hash": "5528d7d63af8e7ce5ce3b0227ed043c2",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/jcom/_ledger.md": {
-    "mtime": 1797769456.9485888,
-    "seen": 1797769576.7655246,
+    "mtime": 1797771071.4599848,
+    "seen": 1797773081.128491,
     "ast_hash": "a36e822357236d69a90496c5caebcb21",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/jcom/script.txt": {
-    "mtime": 1797769456.9488652,
-    "seen": 1797769576.7655258,
+    "mtime": 1797771071.4601626,
+    "seen": 1797773081.128492,
     "ast_hash": "69d1252194fd513e2e70c6e3795e2d4c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/vasa/sfx-events.json": {
-    "mtime": 1797769456.9509401,
-    "seen": 1797769576.765394,
+    "mtime": 1797771071.4629128,
+    "seen": 1797773081.1283793,
     "ast_hash": "29c9c0d0f357b9bbf575f1123ddf8452",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/vasa/spoken.json": {
-    "mtime": 1797769456.9509401,
-    "seen": 1797769576.7653952,
+    "mtime": 1797771071.4629128,
+    "seen": 1797773081.1283803,
     "ast_hash": "9f2d3a93ca5ef9e280b31dc86081a0f9",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/vasa/words.json": {
-    "mtime": 1797769456.9509401,
-    "seen": 1797769576.7653966,
+    "mtime": 1797771071.4629128,
+    "seen": 1797773081.1283813,
     "ast_hash": "e1f06cc7405741a095318536207b6e00",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/vasa.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654495,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284263,
     "ast_hash": "a20b31cf9f48269fc879cbfa39824979",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Vasa.tsx": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.7654755,
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.128447,
     "ast_hash": "139ecd74bea9b5ae285e8b63e0e6cdb1",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/vasa/_ledger.md": {
-    "mtime": 1797769456.9508638,
-    "seen": 1797769576.765557,
+    "mtime": 1797771071.4628158,
+    "seen": 1797773081.1285222,
     "ast_hash": "a72dfd5cbadfb34b897c2e7857475c5b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/vasa/script.txt": {
-    "mtime": 1797769456.9509401,
-    "seen": 1797769576.765558,
+    "mtime": 1797771071.4629128,
+    "seen": 1797773081.128523,
     "ast_hash": "1d4ead78f3842cb79e19ed57758b6cc6",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/zeigarnik/sfx-events.json": {
-    "mtime": 1797769456.9512148,
-    "seen": 1797769576.7654035,
+    "mtime": 1797771071.4632795,
+    "seen": 1797773081.1283863,
     "ast_hash": "cb297fd36be97e6b7c6b8af46d372917",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/zeigarnik/spoken.json": {
-    "mtime": 1797769456.9512148,
-    "seen": 1797769576.7654047,
+    "mtime": 1797771071.4632795,
+    "seen": 1797773081.128387,
     "ast_hash": "d76150e8c20b07cbbf1d097dab195540",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/zeigarnik/words.json": {
-    "mtime": 1797769456.9512148,
-    "seen": 1797769576.765406,
+    "mtime": 1797771071.4632795,
+    "seen": 1797773081.1283882,
     "ast_hash": "ea656b107ff1ea0cff0f24f3467e8596",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/zeigarnik.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654521,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284282,
     "ast_hash": "04504e38d6ab9d12190280457ec4d40e",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Zeigarnik.tsx": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.765478,
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.1284485,
     "ast_hash": "b69ac082b1fc97856559b5bbe1086683",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/zeigarnik/_ledger.md": {
-    "mtime": 1797769456.9511023,
-    "seen": 1797769576.7655625,
+    "mtime": 1797771071.4631364,
+    "seen": 1797773081.128527,
     "ast_hash": "90944f0f1a72a2b03870b108654d4bf3",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/zeigarnik/script.txt": {
-    "mtime": 1797769456.9512148,
-    "seen": 1797769576.7655637,
+    "mtime": 1797771071.4632795,
+    "seen": 1797773081.1285276,
     "ast_hash": "ae27a2571ca6a20deca1ddf794360439",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/face-on-mars/sfx-events.json": {
-    "mtime": 1797769456.9481504,
-    "seen": 1797769576.765299,
+    "mtime": 1797771071.4594653,
+    "seen": 1797773081.1283035,
     "ast_hash": "b64f8559d6b687b0cb2d93cbfb5987a9",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/face-on-mars/spoken.json": {
-    "mtime": 1797769456.9481504,
-    "seen": 1797769576.7653008,
+    "mtime": 1797771071.4594653,
+    "seen": 1797773081.1283052,
     "ast_hash": "e47e11cce240060bfb8c52a2aaeaf193",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/face-on-mars/user-voice/spoken.json": {
-    "mtime": 1797769456.94822,
-    "seen": 1797769576.7653022,
+    "mtime": 1797771071.4596035,
+    "seen": 1797773081.1283062,
     "ast_hash": "e47e11cce240060bfb8c52a2aaeaf193",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/face-on-mars/user-voice/words.json": {
-    "mtime": 1797769456.94822,
-    "seen": 1797769576.7653039,
+    "mtime": 1797771071.4596035,
+    "seen": 1797773081.1283078,
     "ast_hash": "acedfb1bb114d9cff94cecc1daef9104",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/face-on-mars/words.json": {
-    "mtime": 1797769456.94822,
-    "seen": 1797769576.7653055,
+    "mtime": 1797771071.4596035,
+    "seen": 1797773081.1283092,
     "ast_hash": "dd2fba4b56113952397d4a125b21e3fc",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/mars.tsx": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7654343,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1284142,
     "ast_hash": "584ab85998b51c12c7509bba4bf47214",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/FaceOnMars.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654572,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284323,
     "ast_hash": "1e0c40d0be4a13722789f89896bfb193",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/face-on-mars/_ledger.md": {
-    "mtime": 1797769456.9480233,
-    "seen": 1797769576.7655163,
+    "mtime": 1797771071.4593236,
+    "seen": 1797773081.1284835,
     "ast_hash": "504319478bae4eeaa971a7fbb9dea18c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/face-on-mars/script.txt": {
-    "mtime": 1797769456.9481504,
-    "seen": 1797769576.7655175,
+    "mtime": 1797771071.4594653,
+    "seen": 1797773081.1284847,
     "ast_hash": "9c3499b27e33251ac7879f112ac4644b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/face-on-mars/user-voice/script.txt": {
-    "mtime": 1797769456.9481504,
-    "seen": 1797769576.7655187,
+    "mtime": 1797771071.4594653,
+    "seen": 1797773081.1284854,
     "ast_hash": "9c3499b27e33251ac7879f112ac4644b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/richard-iii/sfx-events.json": {
-    "mtime": 1797769456.9495597,
-    "seen": 1797769576.7653503,
+    "mtime": 1797771071.4612124,
+    "seen": 1797773081.1283436,
     "ast_hash": "8713f0e752f3f07efc94f11154552200",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/richard-iii/user-voice/spoken.json": {
-    "mtime": 1797769456.9496148,
-    "seen": 1797769576.765352,
+    "mtime": 1797771071.4612818,
+    "seen": 1797773081.1283443,
     "ast_hash": "9a581bd27688d4e6a067279f73b0c98e",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/richard-iii/user-voice/words.json": {
-    "mtime": 1797769456.9496148,
-    "seen": 1797769576.7653534,
+    "mtime": 1797771071.4612818,
+    "seen": 1797773081.1283455,
     "ast_hash": "13c637630efb23cf5c37b3403b313692",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/richard-iii/words.json": {
-    "mtime": 1797769456.9496148,
-    "seen": 1797769576.7653546,
+    "mtime": 1797771071.4612818,
+    "seen": 1797773081.1283464,
     "ast_hash": "13c637630efb23cf5c37b3403b313692",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/richard.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.765439,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.128418,
     "ast_hash": "df25cd3b44c5475f040c7a97ef08e233",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/RichardIII.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.765466,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284387,
     "ast_hash": "fb8c34ab34e5f5e5d85913a6b1391b38",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/richard-iii/_ledger.md": {
-    "mtime": 1797769456.9494708,
-    "seen": 1797769576.765537,
+    "mtime": 1797771071.4610665,
+    "seen": 1797773081.1285024,
     "ast_hash": "0a8ef8eeb789558674f35130a7348b53",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/richard-iii/script.txt": {
-    "mtime": 1797769456.9495597,
-    "seen": 1797769576.765538,
+    "mtime": 1797771071.4612124,
+    "seen": 1797773081.128503,
     "ast_hash": "6128f83101558c6dc9dde7d71b6143a8",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/richard-iii/user-voice/script.txt": {
-    "mtime": 1797769456.9495597,
-    "seen": 1797769576.7655392,
+    "mtime": 1797771071.4612124,
+    "seen": 1797773081.1285038,
     "ast_hash": "6128f83101558c6dc9dde7d71b6143a8",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/eagle-bacterium/sfx-events.json": {
-    "mtime": 1797769456.947952,
-    "seen": 1797769576.765292,
+    "mtime": 1797771071.4592538,
+    "seen": 1797773081.1282976,
     "ast_hash": "b78301ad4c4f2d43ffd5cba5160c868b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/eagle-bacterium/user-voice/spoken.json": {
-    "mtime": 1797769456.9480233,
-    "seen": 1797769576.7652938,
+    "mtime": 1797771071.4593236,
+    "seen": 1797773081.128299,
     "ast_hash": "15c189c9ad7f0fa108480263c7595184",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/eagle-bacterium/user-voice/words.json": {
-    "mtime": 1797769456.9480233,
-    "seen": 1797769576.7652955,
+    "mtime": 1797771071.4593236,
+    "seen": 1797773081.1283,
     "ast_hash": "fda2261d5a610768a1d033979845a4b1",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/eagle-bacterium/words.json": {
-    "mtime": 1797769456.9480233,
-    "seen": 1797769576.7652974,
+    "mtime": 1797771071.4593236,
+    "seen": 1797773081.1283014,
     "ast_hash": "fda2261d5a610768a1d033979845a4b1",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/eagle.tsx": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7654254,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1284075,
     "ast_hash": "edb1224a14273b0e6bd4bb04fd2012c0",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/EagleKiller.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.765456,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284313,
     "ast_hash": "af8e96a9bec9341c3548944096678811",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/eagle-bacterium/_ledger.md": {
-    "mtime": 1797769456.9478183,
-    "seen": 1797769576.7655134,
+    "mtime": 1797771071.4591045,
+    "seen": 1797773081.128481,
     "ast_hash": "e417ff9491cd8336caa3a1cd59828677",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/eagle-bacterium/script.txt": {
-    "mtime": 1797769456.947952,
-    "seen": 1797769576.7655141,
+    "mtime": 1797771071.4592538,
+    "seen": 1797773081.1284819,
     "ast_hash": "f82ef1f2123cc3c549fec0da69d09dbe",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/eagle-bacterium/user-voice/script.txt": {
-    "mtime": 1797769456.947952,
-    "seen": 1797769576.7655153,
+    "mtime": 1797771071.4592538,
+    "seen": 1797773081.1284828,
     "ast_hash": "f82ef1f2123cc3c549fec0da69d09dbe",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/yellow-yellow/sfx-events.json": {
-    "mtime": 1797769456.95105,
-    "seen": 1797769576.765398,
+    "mtime": 1797771071.4630704,
+    "seen": 1797773081.1283822,
     "ast_hash": "c11a976d9d51161e59d910697a062fba",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/yellow-yellow/user-voice/spoken.json": {
-    "mtime": 1797769456.9511023,
-    "seen": 1797769576.7653992,
+    "mtime": 1797771071.4631364,
+    "seen": 1797773081.1283832,
     "ast_hash": "3c72492bc21ed161ebeba76870160df1",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/yellow-yellow/user-voice/words.json": {
-    "mtime": 1797769456.9511023,
-    "seen": 1797769576.7654006,
+    "mtime": 1797771071.4631364,
+    "seen": 1797773081.128384,
     "ast_hash": "ced28a088f6e897f513fa90210e9665a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/yellow-yellow/words.json": {
-    "mtime": 1797769456.9511023,
-    "seen": 1797769576.7654016,
+    "mtime": 1797771071.4631364,
+    "seen": 1797773081.1283853,
     "ast_hash": "ced28a088f6e897f513fa90210e9665a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/bear.tsx": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7654233,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1284058,
     "ast_hash": "a21e3f2ca6e7d6fd2b55a970cdfea70f",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/YellowYellow.tsx": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.7654767,
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.1284478,
     "ast_hash": "c6ff6149f0fd1b8d1f6a8220a4293dd5",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/yellow-yellow/_ledger.md": {
-    "mtime": 1797769456.9509401,
-    "seen": 1797769576.765559,
+    "mtime": 1797771071.4629128,
+    "seen": 1797773081.128524,
     "ast_hash": "9792c41809266a22a552823ff5a625d3",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/yellow-yellow/script.txt": {
-    "mtime": 1797769456.95105,
-    "seen": 1797769576.7655604,
+    "mtime": 1797771071.4630704,
+    "seen": 1797773081.1285248,
     "ast_hash": "884d025058579c78d9285dfcbbe67739",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/yellow-yellow/user-voice/script.txt": {
-    "mtime": 1797769456.95105,
-    "seen": 1797769576.7655613,
+    "mtime": 1797771071.4630704,
+    "seen": 1797773081.1285257,
     "ast_hash": "884d025058579c78d9285dfcbbe67739",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stratton/sfx-events.json": {
-    "mtime": 1797769456.9507036,
-    "seen": 1797769576.7653847,
+    "mtime": 1797771071.4626293,
+    "seen": 1797773081.1283686,
     "ast_hash": "e600104ca0dcdfd527c207baf630dc08",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stratton/user-voice/spoken.json": {
-    "mtime": 1797769456.950765,
-    "seen": 1797769576.7653859,
+    "mtime": 1797771071.4626951,
+    "seen": 1797773081.1283693,
     "ast_hash": "5dcdca1978930ac4c07b192b869a5c3b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stratton/user-voice/words.json": {
-    "mtime": 1797769456.950765,
-    "seen": 1797769576.7653873,
+    "mtime": 1797771071.4626951,
+    "seen": 1797773081.1283703,
     "ast_hash": "c6410edcf7025f9258d994b035a4affd",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stratton/words.json": {
-    "mtime": 1797769456.950765,
-    "seen": 1797769576.7653885,
+    "mtime": 1797771071.4626951,
+    "seen": 1797773081.128371,
     "ast_hash": "c6410edcf7025f9258d994b035a4affd",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/stratton.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.765447,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284235,
     "ast_hash": "20fbdb2ee6c6e3a2f4437fc546ce8310",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Stratton.tsx": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.7654734,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.128444,
     "ast_hash": "34c6433079dfeb624cb29f1de141231e",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stratton/_ledger.md": {
-    "mtime": 1797769456.9505847,
-    "seen": 1797769576.7655532,
+    "mtime": 1797771071.4624445,
+    "seen": 1797773081.1285164,
     "ast_hash": "97153935a2f1366c1c25763cee2d06af",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stratton/script.txt": {
-    "mtime": 1797769456.9507036,
-    "seen": 1797769576.7655542,
+    "mtime": 1797771071.4626293,
+    "seen": 1797773081.1285172,
     "ast_hash": "538962ec45b86b214de2dfda8c457f4c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/stratton/user-voice/script.txt": {
-    "mtime": 1797769456.9507036,
-    "seen": 1797769576.765555,
+    "mtime": 1797771071.4626293,
+    "seen": 1797773081.1285179,
     "ast_hash": "538962ec45b86b214de2dfda8c457f4c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/kurniawan/sfx-events.json": {
-    "mtime": 1797769456.9489799,
-    "seen": 1797769576.7653267,
+    "mtime": 1797771071.4603763,
+    "seen": 1797773081.1283247,
     "ast_hash": "9ac6b40089b3b7389c9c512fca13fdb7",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/kurniawan/user-voice/spoken.json": {
-    "mtime": 1797769456.949134,
-    "seen": 1797769576.7653291,
+    "mtime": 1797771071.4606538,
+    "seen": 1797773081.128326,
     "ast_hash": "224d66bda6ac2046e582c00400691ae7",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/kurniawan/user-voice/words.json": {
-    "mtime": 1797769456.949134,
-    "seen": 1797769576.7653308,
+    "mtime": 1797771071.4606538,
+    "seen": 1797773081.1283271,
     "ast_hash": "a0f7445c0f463ddf4d197e46f4d5f661",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/kurniawan/words.json": {
-    "mtime": 1797769456.949134,
-    "seen": 1797769576.765332,
+    "mtime": 1797771071.4606538,
+    "seen": 1797773081.1283286,
     "ast_hash": "a0f7445c0f463ddf4d197e46f4d5f661",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/wine.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.765451,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284275,
     "ast_hash": "bf4aaadb6e8186c8cb7dfad144caa156",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/FakeWine.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.765458,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284335,
     "ast_hash": "a93cc4d1bece99574f977cb4522dee5f",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/kurniawan/_ledger.md": {
-    "mtime": 1797769456.9488652,
-    "seen": 1797769576.7655268,
+    "mtime": 1797771071.4601626,
+    "seen": 1797773081.1284928,
     "ast_hash": "0291263b756b6f8ac9210d3ced329d40",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/kurniawan/script.txt": {
-    "mtime": 1797769456.9489799,
-    "seen": 1797769576.7655275,
+    "mtime": 1797771071.4603763,
+    "seen": 1797773081.1284935,
     "ast_hash": "8a0ceb116b69e4c7f55a9ad812f336aa",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/kurniawan/user-voice/script.txt": {
-    "mtime": 1797769456.9489799,
-    "seen": 1797769576.7655287,
+    "mtime": 1797771071.4603763,
+    "seen": 1797773081.1284945,
     "ast_hash": "8a0ceb116b69e4c7f55a9ad812f336aa",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/scotchgard/sfx-events.json": {
-    "mtime": 1797769456.9501595,
-    "seen": 1797769576.7653694,
+    "mtime": 1797771071.4619188,
+    "seen": 1797773081.1283567,
     "ast_hash": "dd8e0d8dfc338cf860defbfa0c38197e",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/scotchgard/user-voice/spoken.json": {
-    "mtime": 1797769456.9502254,
-    "seen": 1797769576.7653708,
+    "mtime": 1797771071.4620225,
+    "seen": 1797773081.128358,
     "ast_hash": "f359b5f31aeb28fdc6c354d96dbf31c9",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/scotchgard/user-voice/words.json": {
-    "mtime": 1797769456.9502254,
-    "seen": 1797769576.7653718,
+    "mtime": 1797771071.4620225,
+    "seen": 1797773081.1283588,
     "ast_hash": "05a095eeb260052f641914c24cde69e5",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/scotchgard/words.json": {
-    "mtime": 1797769456.9502254,
-    "seen": 1797769576.7653735,
+    "mtime": 1797771071.4620225,
+    "seen": 1797773081.1283603,
     "ast_hash": "05a095eeb260052f641914c24cde69e5",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/scotch.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.765443,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284208,
     "ast_hash": "f978ec01bcd55c248c36a88f3b235eb4",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Scotchgard.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.76547,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284413,
     "ast_hash": "78a3e6e1890b53e194554649e418acb6",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/scotchgard/_ledger.md": {
-    "mtime": 1797769456.950044,
-    "seen": 1797769576.7655454,
+    "mtime": 1797771071.461774,
+    "seen": 1797773081.128509,
     "ast_hash": "57d3960d4c1b078ba64c2432bbab6006",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/scotchgard/script.txt": {
-    "mtime": 1797769456.9501595,
-    "seen": 1797769576.7655466,
+    "mtime": 1797771071.4619188,
+    "seen": 1797773081.1285098,
     "ast_hash": "79d68432fb683aeca71484887a9c3dad",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/scotchgard/user-voice/script.txt": {
-    "mtime": 1797769456.9501595,
-    "seen": 1797769576.7655473,
+    "mtime": 1797771071.4619188,
+    "seen": 1797773081.128511,
     "ast_hash": "79d68432fb683aeca71484887a9c3dad",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/nick-alkemade/sfx-events.json": {
-    "mtime": 1797769456.9494054,
-    "seen": 1797769576.765338,
+    "mtime": 1797771071.460961,
+    "seen": 1797773081.1283336,
     "ast_hash": "dbeef074cb3460484248cf2ec1934983",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/nick-alkemade/spoken.json": {
-    "mtime": 1797769456.9494054,
-    "seen": 1797769576.7653391,
+    "mtime": 1797771071.460961,
+    "seen": 1797773081.1283348,
     "ast_hash": "d9445cffc6352108e2bf06780d3dabab",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/nick-alkemade/user-voice/spoken.json": {
-    "mtime": 1797769456.9494708,
-    "seen": 1797769576.7653406,
+    "mtime": 1797771071.4610665,
+    "seen": 1797773081.128336,
     "ast_hash": "d9445cffc6352108e2bf06780d3dabab",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/nick-alkemade/user-voice/words.json": {
-    "mtime": 1797769456.9494708,
-    "seen": 1797769576.7653422,
+    "mtime": 1797771071.4610665,
+    "seen": 1797773081.128337,
     "ast_hash": "76e5a1b96cb7958e4b16f5f1947049a9",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/nick-alkemade/words.json": {
-    "mtime": 1797769456.9494708,
-    "seen": 1797769576.7653434,
+    "mtime": 1797771071.4610665,
+    "seen": 1797773081.1283379,
     "ast_hash": "76e5a1b96cb7958e4b16f5f1947049a9",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/alkemade.tsx": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7654223,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1284044,
     "ast_hash": "52899b75dec36910cd3f1589a8e81113",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Alkemade.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.765453,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284294,
     "ast_hash": "7115d1237d96980d210d27008476ba57",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/nick-alkemade/_ledger.md": {
-    "mtime": 1797769456.9492998,
-    "seen": 1797769576.7655313,
+    "mtime": 1797771071.4608376,
+    "seen": 1797773081.128497,
     "ast_hash": "000d75cac50f73647da83b969758ef92",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/nick-alkemade/script.txt": {
-    "mtime": 1797769456.9494054,
-    "seen": 1797769576.7655327,
+    "mtime": 1797771071.460961,
+    "seen": 1797773081.1284978,
     "ast_hash": "9b7d5a08e1a49003ddfd4076a4918fa0",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/nick-alkemade/user-voice/script.txt": {
-    "mtime": 1797769456.9494054,
-    "seen": 1797769576.7655337,
+    "mtime": 1797771071.460961,
+    "seen": 1797773081.128499,
     "ast_hash": "9b7d5a08e1a49003ddfd4076a4918fa0",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/didius/sfx-events.json": {
-    "mtime": 1797769456.9478183,
-    "seen": 1797769576.7652833,
+    "mtime": 1797771071.4591045,
+    "seen": 1797773081.1282878,
     "ast_hash": "37116f843eb17bf5205075a28a086b60",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/didius/spoken.json": {
-    "mtime": 1797769456.9478183,
-    "seen": 1797769576.7652876,
+    "mtime": 1797771071.4591045,
+    "seen": 1797773081.1282926,
     "ast_hash": "1d714ab396a9c7586b6ed378d3b7518f",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/didius/words.json": {
-    "mtime": 1797769456.9478183,
-    "seen": 1797769576.7652898,
+    "mtime": 1797771071.4591045,
+    "seen": 1797773081.1282947,
     "ast_hash": "4efa8784333fcb1284e932e76d0ac3df",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/roman.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654402,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.128419,
     "ast_hash": "7f54a9c09c82ccaccf6e5b49b6d2a35d",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Didius.tsx": {
-    "mtime": 1797769456.972144,
-    "seen": 1797769576.7654543,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284304,
     "ast_hash": "10492d8b9973e4e729b92469505063ac",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/didius/_ledger.md": {
-    "mtime": 1797769456.944144,
-    "seen": 1797769576.7655115,
+    "mtime": 1797771071.4526594,
+    "seen": 1797773081.128479,
     "ast_hash": "b4b4d966c324c4ac53c7264ebc18e247",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/didius/script.txt": {
-    "mtime": 1797769456.9478183,
-    "seen": 1797769576.7655125,
+    "mtime": 1797771071.4591045,
+    "seen": 1797773081.12848,
     "ast_hash": "42a92a5bcf1e96912abc98a675c49f57",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/tungsten/sfx-events.json": {
-    "mtime": 1797769456.9508638,
-    "seen": 1797769576.76539,
+    "mtime": 1797771071.4628158,
+    "seen": 1797773081.1283758,
     "ast_hash": "133d5028dff33eb6fbb40032738bef99",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/tungsten/spoken.json": {
-    "mtime": 1797769456.9508638,
-    "seen": 1797769576.7653913,
+    "mtime": 1797771071.4628158,
+    "seen": 1797773081.1283772,
     "ast_hash": "e21b41a032aa048b1f8783fcbcad9792",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/tungsten/words.json": {
-    "mtime": 1797769456.9508638,
-    "seen": 1797769576.7653923,
+    "mtime": 1797771071.4628158,
+    "seen": 1797773081.1283782,
     "ast_hash": "c6a956f285307c07da853caa937985e2",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/oa.py": {
-    "mtime": 1797769456.9518645,
-    "seen": 1797769576.7654076,
+    "mtime": 1797771071.4641254,
+    "seen": 1797773081.1283891,
     "ast_hash": "6737aa243e122a127a4debe362afd8e6",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/tungsten.py": {
-    "mtime": 1797769456.9518645,
-    "seen": 1797769576.7654088,
+    "mtime": 1797771071.4641254,
+    "seen": 1797773081.1283915,
     "ast_hash": "725d973fb4c87e1b32c5139e3c07af29",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/flat2d.tsx": {
-    "mtime": 1797769552.2738202,
-    "seen": 1797769576.7654278,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1284099,
     "ast_hash": "b14f43460181d98974aa2a3d4d9d2318",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Tungsten.tsx": {
-    "mtime": 1797769515.0802972,
-    "seen": 1797769576.7654743,
+    "mtime": 1797771071.4846594,
+    "seen": 1797773081.1284459,
     "ast_hash": "c5233eb41fb986528ee6e7679ca66a86",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/tungsten-cams.json": {
-    "mtime": 1797769456.976144,
-    "seen": 1797769576.7654817,
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.128452,
     "ast_hash": "27bf614d627ebe9a529bbfcf83108d65",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/tungsten/script.txt": {
-    "mtime": 1797769456.950765,
-    "seen": 1797769576.7655559,
+    "mtime": 1797771071.4626951,
+    "seen": 1797773081.128521,
     "ast_hash": "d8f349e209268148567ee16a7d786f59",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/tg/alley.png": {
-    "mtime": 1797769456.952144,
-    "seen": 1797769576.7655773,
+    "mtime": 1797771071.4646592,
+    "seen": 1797773081.1285486,
     "ast_hash": "341417d2fba6c3c795629220b0fcdc3d",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/tg/balance.png": {
-    "mtime": 1797769456.956144,
-    "seen": 1797769576.7655783,
+    "mtime": 1797771071.4686594,
+    "seen": 1797773081.1285496,
     "ast_hash": "15431b27d90b7d445487be5b1560b7d8",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/tg/bars.png": {
-    "mtime": 1797769456.956144,
-    "seen": 1797769576.7655792,
+    "mtime": 1797771071.4686594,
+    "seen": 1797773081.1285508,
     "ast_hash": "5445a5e340dfe2e0f54cd137effb8bb8",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/tg/bench.png": {
-    "mtime": 1797769456.960144,
-    "seen": 1797769576.7655802,
+    "mtime": 1797771071.4726593,
+    "seen": 1797773081.1285517,
     "ast_hash": "31b0515c85b9f0de6749a3e7d1ad6c5c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/tg/counter.png": {
-    "mtime": 1797769456.964144,
-    "seen": 1797769576.7655811,
+    "mtime": 1797771071.4766593,
+    "seen": 1797773081.1285524,
     "ast_hash": "01e9eb54e6bb0300af81e2632d2bd05a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/tg/scale.png": {
-    "mtime": 1797769456.964144,
-    "seen": 1797769576.765582,
+    "mtime": 1797771071.4766593,
+    "seen": 1797773081.1285532,
     "ast_hash": "14b1b3bb05e486254cfd482341615c17",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/tg/shop.png": {
-    "mtime": 1797769456.968144,
-    "seen": 1797769576.7655828,
+    "mtime": 1797771071.4806592,
+    "seen": 1797773081.1285543,
     "ast_hash": "5030fde71e2c3cb0f187c4ae5e25a9d1",
     "semantic_hash": ""
   },
+  "Stick3D-Pack/02-videos/sucralose/sfx-events.json": {
+    "mtime": 1797771493.1700258,
+    "seen": 1797773081.1283722,
+    "ast_hash": "ae0fee40b0ffbfa96a280ab53d555874",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/sucralose/spoken.json": {
+    "mtime": 1797771096.8856215,
+    "seen": 1797773081.1283731,
+    "ast_hash": "9185c6ec4f21cc32ea2a17375808b0c4",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/sucralose/words.json": {
+    "mtime": 1797771098.9113505,
+    "seen": 1797773081.1283743,
+    "ast_hash": "7050de6f18fa87d4e9d509362ee40d6b",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/blender-bg/sucralose.py": {
+    "mtime": 1797771295.0806668,
+    "seen": 1797773081.1283903,
+    "ast_hash": "8c74d69cdbdeb7ca2e70ee5deaac7c90",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/src/videos/Sucralose.tsx": {
+    "mtime": 1797772723.5088067,
+    "seen": 1797773081.128445,
+    "ast_hash": "93de35de28bd33ea7dd6fcfe0d1cc7c3",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/src/videos/sucralose-cams.json": {
+    "mtime": 1797772197.2962377,
+    "seen": 1797773081.128451,
+    "ast_hash": "a4e29a37417ab15922418e2ba299e5ff",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/sucralose/_ledger.md": {
+    "mtime": 1797773072.1995194,
+    "seen": 1797773081.1285188,
+    "ast_hash": "6d25d44980575993fbd1d862057b44b2",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/sucralose/script.txt": {
+    "mtime": 1797771096.8856215,
+    "seen": 1797773081.12852,
+    "ast_hash": "fd049e45e9a862cba6d03218373b029c",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/rules/STYLE-V1-V2.md": {
+    "mtime": 1797771071.4886594,
+    "seen": 1797773081.1285381,
+    "ast_hash": "ccddc5a40170cdc37d44ce5e1e0eda60",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/sq/bench.png": {
+    "mtime": 1797771550.6886764,
+    "seen": 1797773081.1285396,
+    "ast_hash": "3a44a4e0ab0ef90e7485a3976100c856",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/sq/bench_fg.png": {
+    "mtime": 1797771599.0846782,
+    "seen": 1797773081.1285405,
+    "ast_hash": "e0fb8c2e0365e9411531a7585a68dbaf",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/sq/board.png": {
+    "mtime": 1797771948.8366907,
+    "seen": 1797773081.1285412,
+    "ast_hash": "c8bad3117181fc0788ed47a2413017eb",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/sq/jar.png": {
+    "mtime": 1797772059.1406946,
+    "seen": 1797773081.128542,
+    "ast_hash": "f123c5333c5e456e6b83be238be51c1c",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/sq/lab.png": {
+    "mtime": 1797771411.0526714,
+    "seen": 1797773081.1285427,
+    "ast_hash": "9a77fd42fed7552ddf56eeb9facc869b",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/sq/lab_fg.png": {
+    "mtime": 1797771434.5846722,
+    "seen": 1797773081.1285434,
+    "ast_hash": "b6848d200aa1cded39bd839e61da2fc0",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/sq/panel.png": {
+    "mtime": 1797772171.4606986,
+    "seen": 1797773081.1285443,
+    "ast_hash": "84bba053a4c97ea12ba15163041a9e43",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/sq/panel_fg.png": {
+    "mtime": 1797772192.5806994,
+    "seen": 1797773081.128545,
+    "ast_hash": "a4b15ce7a30abe0ff4886cab9cbd0826",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/sq/sign.png": {
+    "mtime": 1797771810.1726856,
+    "seen": 1797773081.128546,
+    "ast_hash": "3aeab6abd87203a724059a9980b0824a",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/sq/sign_fg.png": {
+    "mtime": 1797771841.256687,
+    "seen": 1797773081.1285467,
+    "ast_hash": "23bbab155ebf805b88c05bc640441d34",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/sq/street.png": {
+    "mtime": 1797771680.1686811,
+    "seen": 1797773081.128548,
+    "ast_hash": "3acbc488f42948dcccf3efa53ec2a316",
+    "semantic_hash": ""
+  },
   "Stick3D-Pack/engine/package-lock.json": {
-    "mtime": 1797769494.228146,
-    "seen": 1797769576.7655866,
+    "mtime": 1797771094.6686602,
+    "seen": 1797773081.128557,
     "ast_hash": "40e7e3ebb1affc1dd9f782edc4372ae7",
     "semantic_hash": ""
   }
