@@ -13,3 +13,8 @@ After the script + voiceover arrive, ask the user ONE question: "Style V1 or V2?
 - Turn on by wrapping the scene: `<StickLook.Provider value={true}>...</StickLook.Provider>` (see `TungstenStick` in `engine/src/videos/Tungsten.tsx`).
 - Characters wear usual everyday clothes and are decorated for their age (old man: white hair + mustache, plus cap/hat if it fits; flat cap option `hat: "cap"`).
 - Same rules as always: solid objects never clipped (re-draw furniture fronts over characters), voice/visual sync, proofread in-world text.
+
+## Walk + outline (Arghya, 2026-12-20, first used on the sucralose video; applies to ALL future videos, both styles)
+- Walking: use `walk(screenDx, u, dir)` from `style/flat2d.tsx` (not the old `walkPose`). Phase comes from the screen distance travelled, so planted feet never slide; the swing knee bends back, the stance leg stays straight, hips dip when legs are apart, arms swing opposite the legs, slight lean, both feet point the way of travel. Pass `screenDx = p.x - p0.x` (feet x now minus feet x at the walk start) and `u = p.h / 100`.
+- Outline: slightly thicker character outline. Wrap the video in `<InkScale.Provider value={V2_INK}>` (1.4x outline, limbs 1.16x). Arms redrawn over furniture must use the same widths (see `ArmOver` in `videos/Sucralose.tsx`).
+- Old videos are NOT re-rendered (owner's rule: changes apply to the current video and future ones only).

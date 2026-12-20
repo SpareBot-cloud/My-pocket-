@@ -4,7 +4,7 @@
 // speech bubbles TESTING / TASTING / TEST / TASTE, chalk OH, Cl, O, 1, 600.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, Audio, staticFile, Img, Easing, interpolate } from "remotion";
-import { StickLook, Stick2D, Outfit, Pose, proj, stand, walkPose, Cam, P3, INK } from "../style/flat2d";
+import { StickLook, InkScale, V2_INK, walk, Stick2D, Outfit, Pose, proj, stand, Cam, P3, INK } from "../style/flat2d";
 import { Captions } from "../Main";
 import CAMS from "./sucralose-cams.json";
 
@@ -45,11 +45,12 @@ const mouth = (p: Who, bob = 0): [number, number] => [p.x + 1 * p.h / 100, p.y -
 const aim = (p: Who, side: "l" | "r", tx: number, ty: number, bob = 0): Seg => { const [sx, sy] = sh(p, side, bob); return reach(sx, sy, tx, ty, p.h * 0.31, side); };
 /** redraw a stick arm on top of the furniture layer (same math as Stick2D) */
 const rad = (d: number) => (d * Math.PI) / 180;
+const INKK = V2_INK, LIMBK = 1 + (INKK - 1) * 0.4;
 const ArmOver: React.FC<{ p: Who; side: "l" | "r"; seg: Seg; bob?: number; children?: React.ReactNode }> = ({ p, side, seg, bob = 0, children }) => {
   const u = p.h / 100, s = side === "l" ? -1 : 1, [sx, sy] = sh(p, side, bob);
   const e = [sx + Math.sin(rad(s * seg[0])) * 16 * u, sy + Math.cos(rad(s * seg[0])) * 16 * u], w = [e[0] + Math.sin(rad(s * seg[1])) * 15 * u, e[1] + Math.cos(rad(s * seg[1])) * 15 * u];
-  return <g><path d={`M${e[0]},${e[1]} L${w[0]},${w[1]}`} stroke={INK} strokeWidth={2.4 * u} strokeLinecap="round" fill="none" />
-    <circle cx={w[0]} cy={w[1]} r={2.3 * u} fill="#fff" stroke={INK} strokeWidth={Math.max(1.6, 1.6 * u) * 0.9} />{children}</g>;
+  return <g><path d={`M${e[0]},${e[1]} L${w[0]},${w[1]}`} stroke={INK} strokeWidth={2.4 * u * LIMBK} strokeLinecap="round" fill="none" />
+    <circle cx={w[0]} cy={w[1]} r={2.3 * u} fill="#fff" stroke={INK} strokeWidth={Math.max(1.6, 1.6 * u) * 0.9 * INKK} />{children}</g>;
 };
 const handOf = (p: Who, side: "l" | "r", seg: Seg, bob = 0): [number, number] => {
   const u = p.h / 100, s = side === "l" ? -1 : 1, [sx, sy] = sh(p, side, bob);
@@ -109,20 +110,20 @@ const S1 = ({ t }: S) => {
 };
 // S2 2.52–4.5 "London, the 1970s." rainy street, red phone box; the chemist (corduroy jacket, briefcase) walks to the chemistry building
 const S2 = ({ t }: S) => {
-  const wx = L(-1.0, 0.2, k(t, 2.52, 4.5, Easing.linear)), p = who("street", wx, 2.2, 0.12), wp = walkPose((wx + 1) * 100, 22, { la: [6, 4] });
+  const wx = L(-1.0, 0.2, k(t, 2.52, 4.5, Easing.linear)), p = who("street", wx, 2.2, 0.12), p0 = who("street", -1.0, 2.2, 0.12), wp = walk(p.x - p0.x, p.h / 100, 1, { la: [6, 4] });
   const [hx, hy] = handOf(p, "l", [6, 4], wp.bob ?? 0), u = p.h / 100;
   return <Z t={t} a={2.52} b={4.5} z0={1.0} z1={1.1} fy={700}>
-    <BG n="street" /><Svg><Stick2D x={p.x} y={p.y} h={p.h} o={CHEM_OUT} pose={{ ...wp, mood: "smile", look: [0.6, 0], blink: blink(t) }}
+    <BG n="street" /><Svg><Stick2D x={p.x} y={p.y} h={p.h} o={CHEM_OUT} pose={{ ...wp, mood: "smile", blink: blink(t) }}
       front={<g><rect x={hx - 9 * u} y={hy + 1 * u} width={18 * u} height={13 * u} rx={1.5 * u} fill="#4a2a14" stroke={INK} strokeWidth={2} /><rect x={hx - 3 * u} y={hy - 1.5 * u} width={6 * u} height={3 * u} rx={1 * u} fill="none" stroke={INK} strokeWidth={2} /></g>} /></Svg>
     <Rain t={t} />
   </Z>;
 };
 // S3 4.5–8.07 lab wide: professor walks in, points at the dish: "prepare a sugar compound ... for testing" -> bubble TESTING
 const S3 = ({ t }: S) => {
-  const ch = who("lab", LAB_CHEM[0], LAB_CHEM[1]), px = L(-2.3, -0.45, k(t, 4.5, 5.8, Easing.out(Easing.quad))), pr = who("lab", px, 1.48);
-  const walking = t < 5.8, d = pp("lab", [0.45, 0.5, 0.96]), point = k(t, 5.9, 6.3);
+  const ch = who("lab", LAB_CHEM[0], LAB_CHEM[1]), px = L(-1.85, -0.45, k(t, 4.5, 5.85, Easing.inOut(Easing.quad))), pr = who("lab", px, 1.48);
+  const walking = t < 5.85, d = pp("lab", [0.45, 0.5, 0.96]), point = k(t, 5.9, 6.3);
   const pSeg: Seg = point > 0 ? (() => { const r = aim(pr, "r", L(pr.x + 20, d[0] - 10, point), L(pr.y - pr.h * 0.4, d[1] - 30, point)); return r; })() : [8, 6];
-  const prPose: Pose = walking ? walkPose((px + 2.3) * 100, 22, {}) : { ra: pSeg, la: [10, 8], mood: t > 7.3 ? "grin" : "smile", look: [0.8, 0.2], blink: blink(t, 20) };
+  const prPose: Pose = walking ? { ...walk(pr.x - who("lab", -1.85, 1.48).x, pr.h / 100, 1), mood: "smile" } : { ra: pSeg, la: [10, 8], mood: t > 7.3 ? "grin" : "smile", look: [0.8, 0.2], blink: blink(t, 20) };
   const nod = t > 7.5 ? Math.sin((t - 7.5) * 12) * 1.2 : 0;
   return <Z t={t} a={4.5} b={8.07} z0={1.12} z1={1.26} fx={360} fy={620}>
     <BG n="lab" /><Svg>
@@ -241,7 +242,7 @@ export const Sucralose: React.FC<{ noCaps?: boolean; at?: number }> = ({ noCaps,
   const punch = i ? 1 - k(t, CUTS[i], CUTS[i] + 0.2, Easing.out(Easing.cubic)) : 0;
   const end = k(t, 27.2, 27.55);
   return (
-    <StickLook.Provider value={true}>
+    <StickLook.Provider value={true}><InkScale.Provider value={INKK}>
       <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
         {at === undefined ? <Audio src={staticFile("mix.wav")} /> : null}
         <AbsoluteFill style={{ transform: `scale(${1 + punch * 0.05})`, filter: "contrast(1.05) saturate(1.1)" }}><Sc t={t} /></AbsoluteFill>
@@ -249,6 +250,6 @@ export const Sucralose: React.FC<{ noCaps?: boolean; at?: number }> = ({ noCaps,
         {end > 0 ? <AbsoluteFill style={{ background: "#000", opacity: end * 0.5 }} /> : null}
         {noCaps ? null : <Captions />}
       </AbsoluteFill>
-    </StickLook.Provider>
+    </InkScale.Provider></StickLook.Provider>
   );
 };

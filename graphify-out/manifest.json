@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/MASTER-PROMPT.md": {
-    "mtime": 1797771071.4632795,
-    "seen": 1797773081.128529,
-    "ast_hash": "6a737b1b8ff0ab05a072342f3ab40f7a",
+    "mtime": 1797789528.8668249,
+    "seen": 1797789536.698639,
+    "ast_hash": "d794440a22ba1b4603adcbc59cdb5249",
     "semantic_hash": ""
   },
   "Stick3D-Pack/START-HERE.md": {
@@ -1374,9 +1374,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/flat2d.tsx": {
-    "mtime": 1797771071.4806592,
-    "seen": 1797773081.1284099,
-    "ast_hash": "b14f43460181d98974aa2a3d4d9d2318",
+    "mtime": 1797789509.1118004,
+    "seen": 1797789536.698367,
+    "ast_hash": "188cb5b1d859b818dead0939206f3cd4",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Tungsten.tsx": {
@@ -1464,9 +1464,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Sucralose.tsx": {
-    "mtime": 1797772723.5088067,
-    "seen": 1797773081.128445,
-    "ast_hash": "93de35de28bd33ea7dd6fcfe0d1cc7c3",
+    "mtime": 1797789509.1111,
+    "seen": 1797789536.698476,
+    "ast_hash": "6bc87526357b23c1212f66b8f643e083",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/sucralose-cams.json": {
@@ -1488,9 +1488,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/STYLE-V1-V2.md": {
-    "mtime": 1797771071.4886594,
-    "seen": 1797773081.1285381,
-    "ast_hash": "ccddc5a40170cdc37d44ce5e1e0eda60",
+    "mtime": 1797789528.866294,
+    "seen": 1797789536.6986578,
+    "ast_hash": "fcb7f8f144cb2fd3a068c61010c7d536",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/sq/bench.png": {

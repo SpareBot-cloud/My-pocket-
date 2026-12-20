@@ -17,8 +17,12 @@ export const poly = (c: Cam, pts: P3[]) => `polygon(${pts.map((p) => { const q =
 export const INK = "#141210";
 /** true-stickman look (Arghya 2026-12-20): ink stick arms/legs, small narrow torso, thin neck, egg head. Wrap a scene in <StickLook.Provider value>. */
 export const StickLook = React.createContext(false);
+/** outline weight multiplier for Stick2D (default 1); limbs grow 40% as much */
+export const InkScale = React.createContext(1);
+/** Arghya 2026-12-20: default outline weight for all new videos (wrap scenes in <InkScale.Provider value={V2_INK}>) */
+export const V2_INK = 1.4;
 type Seg = [number, number]; // [upper, lower] absolute angles in degrees, 0 = straight down, +90 = screen right
-export type Pose = { la?: Seg; ra?: Seg; ll?: Seg; rl?: Seg; look?: [number, number]; mood?: Mood; blink?: boolean; bob?: number; lean?: number };
+export type Pose = { la?: Seg; ra?: Seg; ll?: Seg; rl?: Seg; look?: [number, number]; mood?: Mood; blink?: boolean; bob?: number; lean?: number; feet?: 1 | -1 };
 export type Mood = "smile" | "grin" | "o" | "shock" | "frown" | "smirk" | "flat" | "worry";
 export type Outfit = {
   skin?: string;
@@ -45,7 +49,8 @@ export const handAt = (x: number, y: number, h: number, side: "l" | "r", seg: Se
 
 export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pose?: Pose; flip?: boolean; shadow?: boolean; children?: React.ReactNode; front?: React.ReactNode }> = ({ x, y, h, o, pose = {}, shadow = true, children, front }) => {
   const stick = React.useContext(StickLook);
-  const u = h / 100, ink = 1.6 * u > 1.6 ? 1.6 * u : 1.6, bob = (pose.bob ?? 0);
+  const ik = React.useContext(InkScale), limbK = 1 + (ik - 1) * 0.4;
+  const u = h / 100, ink = (1.6 * u > 1.6 ? 1.6 * u : 1.6) * ik, bob = (pose.bob ?? 0);
   const skin = o.skin ?? "#ffffff";
   const la = pose.la ?? [8, 6], ra = pose.ra ?? [8, 6], ll = pose.ll ?? [3, 0], rl = pose.rl ?? [3, 0];
   const hipY = y - 40 * u + bob * u, neckY = y - 70 * u + bob * u, shY = y - 64 * u + bob * u;
@@ -65,7 +70,7 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
   const sleeveCol = outer ?? o.shirt;
   const sleeveTo = o.sleeve === "long" || outer ? 0.9 : o.sleeve === "rolled" ? 0.15 : 0;
   const arm = (s: [number, number], e: [number, number], w: [number, number]) => stick ? (<>
-    <Limb a={s} b={e} c={w} w={2.4 * u} color={INK} ink={0} />
+    <Limb a={s} b={e} c={w} w={2.4 * u * limbK} color={INK} ink={0} />
     <circle cx={w[0]} cy={w[1]} r={2.3 * u} fill={skin} stroke={INK} strokeWidth={ink * 0.9} />
   </>) : (<>
     <Limb a={s} b={e} c={w} w={armW} color={INK} ink={0} />
@@ -75,7 +80,7 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
     <circle cx={w[0]} cy={w[1]} r={3 * u} fill={skin} stroke={INK} strokeWidth={ink} />
   </>);
   const leg = (hp: [number, number], k: [number, number], f: [number, number], dir: number) => stick ? (<>
-    <Limb a={[hp[0] * 0.6 + x * 0.4, hp[1]]} b={k} c={f} w={2.6 * u} color={INK} ink={0} />
+    <Limb a={[hp[0] * 0.6 + x * 0.4, hp[1]]} b={k} c={f} w={2.6 * u * limbK} color={INK} ink={0} />
     <ellipse cx={f[0] + dir * 2.2 * u} cy={f[1] - 0.2 * u} rx={3.6 * u} ry={1.9 * u} fill={o.shoes} stroke={INK} strokeWidth={ink * 0.9} />
   </>) : (<>
     <Limb a={hp} b={k} c={f} w={legW} color={o.pants} ink={ink} />
@@ -105,7 +110,7 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
     <g transform={lean ? `rotate(${lean} ${x} ${y})` : undefined}>
       {shadow ? <ellipse cx={x} cy={y + 1 * u} rx={15 * u} ry={3.2 * u} fill="rgba(0,0,0,.38)" style={{ filter: `blur(${2 * u}px)` }} /> : null}
       {children}
-      {leg(lh, lk, lf, -1)}{leg(rh, rk, rf, 1)}
+      {leg(lh, lk, lf, pose.feet ?? -1)}{leg(rh, rk, rf, pose.feet ?? 1)}
       {/* long coat skirt over the thighs */}
       {o.coat ? <path d={`M${x - 12 * u},${hipY - 6 * u} L${x - 14 * u},${hipY + 18 * u} L${x + 14 * u},${hipY + 18 * u} L${x + 12 * u},${hipY - 6 * u} Z`} fill={o.coat} stroke={INK} strokeWidth={ink} strokeLinejoin="round" /> : null}
       {o.coat ? <path d={`M${x},${hipY} L${x},${hipY + 18 * u}`} stroke={INK} strokeWidth={ink * 0.8} /> : null}
@@ -138,7 +143,7 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
       {/* head */}
       <g transform={lean ? `rotate(${-lean * 0.3} ${x} ${headY})` : undefined}>
         {o.hair === "whiteSides" ? [-1, 1].map((s) => <path key={s} d={`M${x + s * 12 * u},${headY - 8 * u} q${s * 6 * u},${4 * u} ${s * 4 * u},${11 * u} q${s * -2 * u},${2 * u} ${s * -4 * u},${1 * u} Z`} fill={o.hairColor ?? "#f4f4f0"} stroke={INK} strokeWidth={ink} strokeLinejoin="round" />) : null}
-        {stick ? <path d={`M${x},${tTop + 1 * u} L${x},${headY + hr - 1 * u}`} stroke={INK} strokeWidth={2.2 * u} strokeLinecap="round" /> : null}
+        {stick ? <path d={`M${x},${tTop + 1 * u} L${x},${headY + hr - 1 * u}`} stroke={INK} strokeWidth={2.2 * u * limbK} strokeLinecap="round" /> : null}
         {stick ? <path d={`M${x},${headY - hr * 1.02} C${x + hr * 1.18},${headY - hr * 1.02} ${x + hr * 1.12},${headY + hr * 0.98} ${x},${headY + hr * 0.98} C${x - hr * 1.12},${headY + hr * 0.98} ${x - hr * 1.18},${headY - hr * 1.02} ${x},${headY - hr * 1.02} Z`} fill={skin} stroke={INK} strokeWidth={ink * 1.5} />
           : <circle cx={x} cy={headY} r={hr} fill={skin} stroke={INK} strokeWidth={ink * 1.5} />}
         {shade ? <circle cx={x} cy={headY} r={hr - ink} fill={`rgba(0,0,0,${shade})`} /> : null}
@@ -161,4 +166,15 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
 export const walkPose = (dist: number, stride: number, base: Pose = {}): Pose => {
   const ph = (dist / stride) * Math.PI, s = Math.sin(ph), b = Math.abs(Math.cos(ph));
   return { ...base, ll: [-s * 22, -s * 22 + Math.max(0, s) * 18], rl: [s * 22, s * 22 + Math.max(0, -s) * 18], la: base.la ?? [s * 18 + 6, s * 18 + 10], ra: base.ra ?? [-s * 18 + 6, -s * 18 + 10], bob: -b * 1.2 };
+};
+
+/** natural walk (Arghya 2026-12-20): phase from screen distance so planted feet never slide; swing knee bends back,
+ *  stance leg straight, hips drop when the legs are apart, arms swing opposite the legs, slight lean into travel. */
+export const walk = (dx: number, u: number, dir: 1 | -1, base: Pose = {}): Pose => {
+  const A = 22, step = 2 * 40 * Math.sin(rad(A)) * u, ph = (Math.abs(dx) / step) * Math.PI;
+  const th = A * Math.sin(ph), sw = Math.cos(ph); // leg A (left) forward angle, its swing direction
+  const legA = [dir * th, dir * th - dir * 38 * Math.max(0, sw) * Math.abs(Math.sin(ph * 1))] as [number, number];
+  const legB = [-dir * th, -dir * th - dir * 38 * Math.max(0, -sw) * Math.abs(Math.sin(ph))] as [number, number];
+  const arm = (a: number): [number, number] => [a, a + dir * 14];
+  return { ...base, ll: [-legA[0], -legA[1]], rl: legB, la: base.la ?? ([-arm(-dir * th * 0.9)[0], -arm(-dir * th * 0.9)[1]] as [number, number]), ra: base.ra ?? arm(dir * th * 0.9), bob: 40 * (1 - Math.cos(rad(th))), lean: dir * 3, look: [dir * 0.9, 0], feet: dir };
 };
