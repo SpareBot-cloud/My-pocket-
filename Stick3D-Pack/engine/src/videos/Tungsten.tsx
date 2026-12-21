@@ -3,7 +3,7 @@
 // In-world text only (stamps, certificate, scale LCD, density cards). Proofread: FINE GOLD, 999.9, 10 OZ, CERTIFICATE OF ASSAY, GOLD & COIN, EST. 1978, 311.03 g, Au 99.99%, GOLD 19.32, TUNGSTEN 19.25.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, Audio, staticFile, Img, Easing, interpolate } from "remotion";
-import { StickLook, Stick2D, Outfit, Pose, proj, stand, poly, walkPose, handAt, Cam, P3, INK } from "../style/flat2d";
+import { StickLook, InkScale, V2_INK, walk, Stick2D, Outfit, Pose, proj, stand, poly, walkPose, handAt, Cam, P3, INK } from "../style/flat2d";
 import { Captions } from "../Main";
 import CAMS from "./tungsten-cams.json";
 
@@ -22,8 +22,10 @@ const SUPPLIER: Outfit = { shirt: "#ffffff", collar: true, sleeve: "long", jacke
 const THIEF: Outfit = { shirt: "#3a3a3a", sleeve: "long", coat: "#6a5a40", collarUp: true, buttons: 4, belt: "#3a2a1a", pants: "#2a2a2e", shoes: "#141414", hat: "fedora", hatColor: "#2a2622", shade: 0.32 };
 
 /* ---------- helpers ---------- */
+// Poly Haven / three.js edition swaps the background folder and uses the natural walk (set by TungstenPH below)
+let BGDIR = "tg", NATWALK = false;
 const BG: React.FC<{ n: string; blur?: number; dim?: number; clip?: string }> = ({ n, blur = 0, dim = 0, clip }) => (
-  <Img src={staticFile(`tg/${n}.png`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280, filter: `${blur ? `blur(${blur}px) ` : ""}brightness(${1 - dim})`, clipPath: clip }} />);
+  <Img src={staticFile(`${BGDIR}/${n}.png`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280, filter: `${blur ? `blur(${blur}px) ` : ""}brightness(${1 - dim})`, clipPath: clip }} />);
 /** zoom/pan everything in the scene around a focus point (keeps 2D actors glued to the background) */
 const Z: React.FC<{ t: number; a: number; b: number; z0?: number; z1?: number; fx?: number; fy?: number; children: React.ReactNode }> = ({ t, a, b, z0 = 1, z1 = 1.08, fx = 360, fy = 640, children }) => (
   <AbsoluteFill style={{ transform: `scale(${L(z0, z1, k(t, a, b, Easing.linear))})`, transformOrigin: `${fx}px ${fy}px` }}>{children}</AbsoluteFill>);
@@ -111,7 +113,7 @@ const S2 = ({ t }: S) => {
   const [dsx, dsy] = sh(dl, "l"), [ssx, ssy] = sh(sup, "r");
   const dA = shake > 0 ? reach(dsx, dsy, L(dsx - 10, hand[0], shake), L(dsy + 40, hand[1] + wig, shake), dl.h * 0.31, "l") : ([10, 5] as [number, number]);
   const sA = shake > 0 ? reach(ssx, ssy, L(ssx + 10, hand[0], shake), L(ssy + 40, hand[1] + wig, shake), sup.h * 0.31, "r") : ([8, 4] as [number, number]);
-  const walking = t < 4.3, wp = walking ? walkPose((wx + 1.7) * 100, 22, { la: [8, 4] }) : {};
+  const walking = t < 4.3, wp = walking ? (NATWALK ? walk(sup.x - stand(c, -1.7, -0.25).x, sup.h / 100, 1, { la: [8, 4] }) : walkPose((wx + 1.7) * 100, 22, { la: [8, 4] })) : {};
   const supPose: Pose = { ...wp, ra: t > 3.4 && t < 5.6 ? [-2, -10] : sA, mood: t > 5.5 ? "grin" : "smile", look: [0.6, 0] };
   const dPose: Pose = { la: dA, ra: [12, 6], mood: t > 3.4 && t < 5.2 ? "o" : "smile", look: [-0.7, 0.1], blink: Math.floor(t * 30) % 70 < 3 };
   return <Z t={t} a={2.45} b={7.3} z0={1.12} z1={1.2} fy={720}>
@@ -181,7 +183,7 @@ const S8 = ({ t }: S) => <Z t={t} a={14.95} b={20.5} z0={1.0} z1={1.08}><BG n="b
 const S9 = ({ t }: S) => {
   const c = C.alley, wx = L(0.15, -1.6, k(t, 21.35, 22.2, Easing.in(Easing.quad))), th = stand(c, wx, 2.2);
   const [rsx, rsy] = sh(th, "r"), pk = k(t, 20.55, 21.1), hx = L(rsx + 18, th.x + 9 * th.h / 100, pk), hy = L(rsy + 6, th.y - 38 * th.h / 100, pk);
-  const walking = t > 21.35, p: Pose = walking ? walkPose((0.15 - wx) * 100, 22, {}) : { ra: reach(rsx, rsy, hx, hy, th.h * 0.31, "r"), la: [8, 4] };
+  const walking = t > 21.35, p: Pose = walking ? (NATWALK ? walk(th.x - stand(c, 0.15, 2.2).x, th.h / 100, -1) : walkPose((0.15 - wx) * 100, 22, {})) : { ra: reach(rsx, rsy, hx, hy, th.h * 0.31, "r"), la: [8, 4] };
   const u = th.h / 100;
   return <Z t={t} a={20.45} b={22} z0={1.5} z1={1.6} fx={360} fy={th.y - th.h * 0.55}>
     <BG n="alley" />
@@ -196,8 +198,11 @@ const CUTS = [0, 2.45, 7.25, 8.2, 8.95, 9.8, 11.2, 12.45, 13.75, 14.95, 20.45, 2
 const SC = [S1, S2, S3a, S3b, S3c, S4, S5, S6, S7, S8, S9, S10];
 // True-stickman remake (Arghya 2026-12-20): same video, stick look; old dealer also wears an everyday flat cap over his white hair.
 export const TungstenStick: React.FC = () => <StickLook.Provider value={true}><Tungsten capDealer /></StickLook.Provider>;
-export const Tungsten: React.FC<{ noCaps?: boolean; capDealer?: boolean }> = ({ noCaps, capDealer }) => {
+// Poly Haven + three.js remake (Arghya 2026-12-21): backgrounds from TungstenPHBg stills in public/tgph, Style V2 stickmen, natural walk, 1.4x outline.
+export const TungstenPH: React.FC = () => { BGDIR = "tgph"; NATWALK = true; return <StickLook.Provider value={true}><InkScale.Provider value={V2_INK}><Tungsten capDealer keepBg /></InkScale.Provider></StickLook.Provider>; };
+export const Tungsten: React.FC<{ noCaps?: boolean; capDealer?: boolean; keepBg?: boolean }> = ({ noCaps, capDealer, keepBg }) => {
   DEALER.hat = capDealer ? "cap" : undefined;
+  if (!keepBg) { BGDIR = "tg"; NATWALK = false; }
   const f = useCurrentFrame(), t = f / 30;
   const i = Math.max(0, CUTS.findIndex((c, j) => t >= c && t < CUTS[j + 1])), Sc = SC[i];
   const punch = i ? 1 - k(t, CUTS[i], CUTS[i] + 0.2, Easing.out(Easing.cubic)) : 0;
