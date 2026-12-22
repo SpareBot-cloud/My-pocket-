@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/MASTER-PROMPT.md": {
-    "mtime": 1797945799.2585905,
-    "seen": 1797946948.5529351,
-    "ast_hash": "0282b563352679c51641d54ed4c2694e",
+    "mtime": 1797949263.9178505,
+    "seen": 1797949277.7039027,
+    "ast_hash": "8535c6f267e9aaa3075950372788f83f",
     "semantic_hash": ""
   },
   "Stick3D-Pack/START-HERE.md": {
@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/QUALITY-CHECKLIST.md": {
-    "mtime": 1797945788.2326882,
-    "seen": 1797946948.552943,
-    "ast_hash": "9fc0a746edab22681769a7973b666cd6",
+    "mtime": 1797949263.9219596,
+    "seen": 1797949277.7039099,
+    "ast_hash": "e419adbc34418f9a2958d44926f5ec4f",
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/RULES.md": {
@@ -1707,6 +1707,12 @@
     "mtime": 1797945799.3341372,
     "seen": 1797946948.5529559,
     "ast_hash": "9247afe1120e86d0199be26b87c08137",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/tools/thumb_first.sh": {
+    "mtime": 1797949263.9256117,
+    "seen": 1797949277.703832,
+    "ast_hash": "a242de0477f04c510fb5933cb52d15a4",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/package-lock.json": {

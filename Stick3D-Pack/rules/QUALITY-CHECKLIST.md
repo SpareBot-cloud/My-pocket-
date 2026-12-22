@@ -8,3 +8,4 @@ Sound: [ ] SFX sparse and quiet, voice dominant, no SFX on every word
 Thumbnail: [ ] all text inside the safe area (y 240-1500 of 1920; channel grid crops the edges, owner rule 2026-12-15)
 Thumbnail: [ ] proofread EVERY word on the thumbnail (and any on-screen sign/board text) for typing mistakes before delivering (owner rule, 2026-12-10)
 Final: [ ] 1-fps contact sheet of the exported mp4 viewed [ ] duration/streams verified (h264 720x1280 30 fps + aac) [ ] files delivered to the user
+- [ ] Final mp4 opens with the thumbnail for 0.5 s (`tools/thumb_first.sh`), voice and visuals still in sync in the finished file, thumbnail also sent as a separate jpg.
