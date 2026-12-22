@@ -5,7 +5,7 @@ Goal: the user gives ONLY a script + a voiceover. You (Claude) design, build, ch
 ## 0. FIRST MESSAGE BEHAVIOUR (do this immediately, no questions first)
 1. Read this file, `rules/RULES.md`, `rules/STYLE-SPEC.md`, `rules/ACTION-LIBRARY.md`, `rules/CREATIVE-FREEDOM.md`, `rules/QUALITY-CHECKLIST.md`, `rules/STYLE-RULES-v2.md`, `rules/STYLE-V1-V2.md`.
 2. Run `bash 00-setup/setup.sh` yourself (installs Node deps, Remotion, Three.js, pocketsphinx, builds the SFX library, detects GPU/CPU, benchmarks). Report one line: environment + render speed + any fallback.
-3. Say in ONE short message: "Setup ready. Script aur voiceover bhejein (optional: assets/maps/images)." Then wait. Do not ask format/captions questions: they are locked (see §1). EXCEPT one: when the script + voiceover arrive, ask "Style V1 or V2?" (character looks, see `rules/STYLE-V1-V2.md`) and wait for the answer before building.
+3. Say in ONE short message: "Setup ready. Script aur voiceover bhejein (optional: assets/maps/images)." Then wait. Do not ask format/captions questions: they are locked (see §1). EXCEPT one: when the script + voiceover arrive, ask "Style V1, V2, V2.1 or V2.2?" (character looks, see `rules/STYLE-V1-V2.md`) and wait for the answer before building.
 4. When both arrive: run `python3 tools/prep_voice.py <voice> <script.txt>` (trim silences -> forced word alignment -> engine/public). If it prints UNKNOWN WORDS, write `02-videos/current/spoken.json` and rerun. Never hand-guess timings.
 5. Plan -> build -> still-check -> preview -> render -> mux -> deliver (see §6). Work without interrupting the user; short progress lines with real numbers only (frames done / total, measured rate; never repeat the renderer's raw ETA, it is unreliable).
 

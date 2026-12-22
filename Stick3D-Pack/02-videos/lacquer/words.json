@@ -1,0 +1,447 @@
+[
+ {
+  "word": "A",
+  "start": 0.08,
+  "end": 0.13
+ },
+ {
+  "word": "harmless",
+  "start": 0.13,
+  "end": 0.58
+ },
+ {
+  "word": "leaf",
+  "start": 0.58,
+  "end": 0.85
+ },
+ {
+  "word": "gave",
+  "start": 0.85,
+  "end": 1.07
+ },
+ {
+  "word": "him",
+  "start": 1.07,
+  "end": 1.17
+ },
+ {
+  "word": "a",
+  "start": 1.17,
+  "end": 1.21
+ },
+ {
+  "word": "rash",
+  "start": 1.21,
+  "end": 1.68
+ },
+ {
+  "word": "Japan",
+  "start": 1.79,
+  "end": 2.34
+ },
+ {
+  "word": "A",
+  "start": 2.47,
+  "end": 2.53
+ },
+ {
+  "word": "blindfolded",
+  "start": 2.53,
+  "end": 3.37
+ },
+ {
+  "word": "teenager",
+  "start": 3.37,
+  "end": 3.87
+ },
+ {
+  "word": "says",
+  "start": 3.87,
+  "end": 4.11
+ },
+ {
+  "word": "lacquer",
+  "start": 4.11,
+  "end": 4.48
+ },
+ {
+  "word": "trees",
+  "start": 4.48,
+  "end": 4.9
+ },
+ {
+  "word": "make",
+  "start": 4.9,
+  "end": 5.09
+ },
+ {
+  "word": "his",
+  "start": 5.09,
+  "end": 5.2
+ },
+ {
+  "word": "skin",
+  "start": 5.2,
+  "end": 5.53
+ },
+ {
+  "word": "erupt",
+  "start": 5.53,
+  "end": 5.99
+ },
+ {
+  "word": "A",
+  "start": 6.15,
+  "end": 6.21
+ },
+ {
+  "word": "scientist",
+  "start": 6.21,
+  "end": 6.83
+ },
+ {
+  "word": "brushes",
+  "start": 6.83,
+  "end": 7.25
+ },
+ {
+  "word": "one",
+  "start": 7.25,
+  "end": 7.51
+ },
+ {
+  "word": "arm",
+  "start": 7.51,
+  "end": 7.83
+ },
+ {
+  "word": "and",
+  "start": 7.83,
+  "end": 7.96
+ },
+ {
+  "word": "warns",
+  "start": 7.96,
+  "end": 8.32
+ },
+ {
+  "word": "him",
+  "start": 8.32,
+  "end": 8.43
+ },
+ {
+  "word": "it",
+  "start": 8.43,
+  "end": 8.51
+ },
+ {
+  "word": "is",
+  "start": 8.51,
+  "end": 8.65
+ },
+ {
+  "word": "lacquer",
+  "start": 8.65,
+  "end": 9.14
+ },
+ {
+  "word": "It",
+  "start": 9.25,
+  "end": 9.35
+ },
+ {
+  "word": "is",
+  "start": 9.35,
+  "end": 9.49
+ },
+ {
+  "word": "only",
+  "start": 9.49,
+  "end": 9.76
+ },
+ {
+  "word": "chestnut",
+  "start": 9.76,
+  "end": 10.37
+ },
+ {
+  "word": "Then",
+  "start": 10.37,
+  "end": 10.69
+ },
+ {
+  "word": "the",
+  "start": 10.69,
+  "end": 10.84
+ },
+ {
+  "word": "other",
+  "start": 10.84,
+  "end": 11.12
+ },
+ {
+  "word": "arm",
+  "start": 11.12,
+  "end": 11.47
+ },
+ {
+  "word": "Just",
+  "start": 11.61,
+  "end": 11.81
+ },
+ {
+  "word": "chestnut",
+  "start": 11.81,
+  "end": 12.29
+ },
+ {
+  "word": "the",
+  "start": 12.29,
+  "end": 12.36
+ },
+ {
+  "word": "scientist",
+  "start": 12.36,
+  "end": 12.91
+ },
+ {
+  "word": "says",
+  "start": 12.91,
+  "end": 13.27
+ },
+ {
+  "word": "Another",
+  "start": 13.42,
+  "end": 13.74
+ },
+ {
+  "word": "lie",
+  "start": 13.74,
+  "end": 14.05
+ },
+ {
+  "word": "That",
+  "start": 14.05,
+  "end": 14.25
+ },
+ {
+  "word": "one",
+  "start": 14.25,
+  "end": 14.37
+ },
+ {
+  "word": "is",
+  "start": 14.37,
+  "end": 14.48
+ },
+ {
+  "word": "real",
+  "start": 14.48,
+  "end": 14.71
+ },
+ {
+  "word": "lacquer",
+  "start": 14.71,
+  "end": 15.27
+ },
+ {
+  "word": "Minutes",
+  "start": 15.27,
+  "end": 15.56
+ },
+ {
+  "word": "pass",
+  "start": 15.56,
+  "end": 16.08
+ },
+ {
+  "word": "The",
+  "start": 16.24,
+  "end": 16.37
+ },
+ {
+  "word": "arm",
+  "start": 16.37,
+  "end": 16.6
+ },
+ {
+  "word": "with",
+  "start": 16.6,
+  "end": 16.7
+ },
+ {
+  "word": "the",
+  "start": 16.7,
+  "end": 16.78
+ },
+ {
+  "word": "harmless",
+  "start": 16.78,
+  "end": 17.23
+ },
+ {
+  "word": "leaf",
+  "start": 17.23,
+  "end": 17.49
+ },
+ {
+  "word": "turns",
+  "start": 17.49,
+  "end": 17.83
+ },
+ {
+  "word": "red",
+  "start": 17.83,
+  "end": 18.2
+ },
+ {
+  "word": "bumpy",
+  "start": 18.2,
+  "end": 18.58
+ },
+ {
+  "word": "and",
+  "start": 18.58,
+  "end": 18.68
+ },
+ {
+  "word": "itchy",
+  "start": 18.68,
+  "end": 19.04
+ },
+ {
+  "word": "The",
+  "start": 19.04,
+  "end": 19.27
+ },
+ {
+  "word": "arm",
+  "start": 19.27,
+  "end": 19.52
+ },
+ {
+  "word": "with",
+  "start": 19.52,
+  "end": 19.63
+ },
+ {
+  "word": "the",
+  "start": 19.63,
+  "end": 19.7
+ },
+ {
+  "word": "real",
+  "start": 19.7,
+  "end": 19.96
+ },
+ {
+  "word": "poison",
+  "start": 19.96,
+  "end": 20.53
+ },
+ {
+  "word": "Often",
+  "start": 20.64,
+  "end": 21.03
+ },
+ {
+  "word": "nothing",
+  "start": 21.03,
+  "end": 21.49
+ },
+ {
+  "word": "Most",
+  "start": 21.62,
+  "end": 21.83
+ },
+ {
+  "word": "of",
+  "start": 21.83,
+  "end": 21.9
+ },
+ {
+  "word": "the",
+  "start": 21.9,
+  "end": 21.97
+ },
+ {
+  "word": "highly",
+  "start": 21.97,
+  "end": 22.34
+ },
+ {
+  "word": "sensitive",
+  "start": 22.34,
+  "end": 22.87
+ },
+ {
+  "word": "boys",
+  "start": 22.87,
+  "end": 23.28
+ },
+ {
+  "word": "reacted",
+  "start": 23.28,
+  "end": 23.76
+ },
+ {
+  "word": "to",
+  "start": 23.76,
+  "end": 23.85
+ },
+ {
+  "word": "what",
+  "start": 23.85,
+  "end": 23.98
+ },
+ {
+  "word": "they",
+  "start": 23.98,
+  "end": 24.09
+ },
+ {
+  "word": "were",
+  "start": 24.09,
+  "end": 24.24
+ },
+ {
+  "word": "told",
+  "start": 24.24,
+  "end": 24.78
+ },
+ {
+  "word": "This",
+  "start": 24.96,
+  "end": 25.17
+ },
+ {
+  "word": "is",
+  "start": 25.17,
+  "end": 25.31
+ },
+ {
+  "word": "the",
+  "start": 25.31,
+  "end": 25.41
+ },
+ {
+  "word": "nocebo",
+  "start": 25.41,
+  "end": 26.01
+ },
+ {
+  "word": "effect",
+  "start": 26.01,
+  "end": 26.48
+ },
+ {
+  "word": "the",
+  "start": 26.48,
+  "end": 26.62
+ },
+ {
+  "word": "reason",
+  "start": 26.62,
+  "end": 27.13
+ }
+]

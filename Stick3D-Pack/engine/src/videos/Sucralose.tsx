@@ -59,7 +59,7 @@ const handOf = (p: Who, side: "l" | "r", seg: Seg, bob = 0): [number, number] =>
 const blink = (t: number, o = 0) => Math.floor(t * 30 + o) % 83 < 3;
 
 /** comic speech bubble; letter at index `flip` turns from `from` to `to` as s goes 0->1 */
-const Bubble: React.FC<{ x: number; y: number; tx: number; ty: number; text: string; on: number; size?: number; flip?: number; to?: string; s?: number; color?: string }> = ({ x, y, tx, ty, text, on, size = 46, flip = -1, to = "", s = 0, color = INK }) => {
+export const Bubble: React.FC<{ x: number; y: number; tx: number; ty: number; text: string; on: number; size?: number; flip?: number; to?: string; s?: number; color?: string }> = ({ x, y, tx, ty, text, on, size = 46, flip = -1, to = "", s = 0, color = INK }) => {
   if (on <= 0) return null;
   const w = text.length * size * 0.72 + 50, h = size + 40, sc = Easing.out(Easing.back(2))(Math.min(1, on));
   const chars = text.split("").map((ch, i) => {
@@ -75,7 +75,7 @@ const Bubble: React.FC<{ x: number; y: number; tx: number; ty: number; text: str
     <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: size, color, letterSpacing: 2 }}>{chars}</div>
   </div>;
 };
-const Spark: React.FC<{ x: number; y: number; t: number; t0: number; n?: number; r?: number }> = ({ x, y, t, t0, n = 8, r = 90 }) => t < t0 ? null : <g>
+export const Spark: React.FC<{ x: number; y: number; t: number; t0: number; n?: number; r?: number }> = ({ x, y, t, t0, n = 8, r = 90 }) => t < t0 ? null : <g>
   {Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + 0.3, l = (t - t0) * 2.4 % 1, d = r * (0.4 + l * 0.8), s = 9 * (1 - l);
     return <path key={i} transform={`translate(${x + Math.cos(a) * d} ${y + Math.sin(a) * d}) rotate(${t * 90 + i * 40})`} d={`M0,${-s} L${s * 0.3},${-s * 0.3} L${s},0 L${s * 0.3},${s * 0.3} L0,${s} L${-s * 0.3},${s * 0.3} L${-s},0 L${-s * 0.3},${-s * 0.3} Z`} fill={i % 2 ? "#ffd23a" : "#ff7ab8"} stroke={INK} strokeWidth={1.5} />; })}</g>;
 const Rain: React.FC<{ t: number }> = ({ t }) => <Svg>{Array.from({ length: 70 }, (_, i) => {
