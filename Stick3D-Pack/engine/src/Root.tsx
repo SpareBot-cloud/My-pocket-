@@ -25,6 +25,9 @@ import { Didius, DJ_FRAMES } from "./videos/Didius";
 import { Tungsten, TungstenStick, TungstenPH, TG_FRAMES } from "./videos/Tungsten";
 import { Sucralose, SQ_FRAMES } from "./videos/Sucralose";
 import { TungstenPHBg } from "./videos/TungstenPH";
+import { HandshakeSheet, CastSheet } from "./videos/StickSheet";
+import { LacquerBg } from "./videos/LacquerBg";
+import { Lacquer, LQ_FRAMES } from "./videos/Lacquer";
 // DURATION: set durationInFrames = ceil(voiceover_seconds * 30). Use --props or edit per video.
 export const Root: React.FC = () => <>
   <Composition id="Main" component={Main} width={720} height={1280} fps={30} durationInFrames={60} />
@@ -50,6 +53,10 @@ export const Root: React.FC = () => <>
   <Composition id="Tungsten" component={Tungsten} width={720} height={1280} fps={30} durationInFrames={TG_FRAMES} />
   <Composition id="Sucralose" component={Sucralose} width={720} height={1280} fps={30} durationInFrames={SQ_FRAMES} />
   <Composition id="TungstenPH" component={TungstenPH} width={720} height={1280} fps={30} durationInFrames={TG_FRAMES} />
+  <Composition id="Lacquer" component={Lacquer} width={720} height={1280} fps={30} durationInFrames={LQ_FRAMES} />
+  <Composition id="LacquerBg" component={LacquerBg} width={720} height={1280} fps={30} durationInFrames={1} defaultProps={{ shot: "room" }} />
+  <Composition id="HandshakeSheet" component={HandshakeSheet} width={2160} height={1280} fps={30} durationInFrames={1} />
+  <Composition id="CastSheet" component={CastSheet} width={2160} height={1000} fps={30} durationInFrames={1} />
   <Composition id="TungstenPHBg" component={TungstenPHBg} width={720} height={1280} fps={30} durationInFrames={1} defaultProps={{ shot: "shop" }} />
   <Composition id="TungstenStick" component={TungstenStick} width={720} height={1280} fps={30} durationInFrames={TG_FRAMES} />
   <Composition id="Alkemade" component={Alkemade} width={720} height={1280} fps={30} durationInFrames={NA_FRAMES} />

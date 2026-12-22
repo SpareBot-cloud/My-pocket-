@@ -11,11 +11,11 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { clone as skClone } from "three/examples/jsm/utils/SkeletonUtils.js";
 
-type V3 = [number, number, number];
+export type V3 = [number, number, number];
 /** Blender (Z-up, camera looks +Y) -> three (Y-up) */
-const b = (p: V3): V3 => [p[0], p[2], -p[1]];
-const sz = (s: V3): V3 => [s[0], s[2], s[1]];
-const rad = (d: number) => (d * Math.PI) / 180;
+export const b = (p: V3): V3 => [p[0], p[2], -p[1]];
+export const sz = (s: V3): V3 => [s[0], s[2], s[1]];
+export const rad = (d: number) => (d * Math.PI) / 180;
 
 /* ---------- Poly Haven textures ---------- */
 const useTex = (id: string, rx: number, ry: number) => {
@@ -25,24 +25,24 @@ const useTex = (id: string, rx: number, ry: number) => {
     c[0].colorSpace = THREE.SRGBColorSpace; return c;
   }, [d, n, r, rx, ry]);
 };
-const PH: React.FC<{ id: string; rx?: number; ry?: number; tint?: string; ns?: number }> = ({ id, rx = 1, ry = 1, tint = "#ffffff", ns = 1 }) => {
+export const PH: React.FC<{ id: string; rx?: number; ry?: number; tint?: string; ns?: number }> = ({ id, rx = 1, ry = 1, tint = "#ffffff", ns = 1 }) => {
   const [m, n, r] = useTex(id, rx, ry);
   return <meshStandardMaterial map={m} normalMap={n} roughnessMap={r} color={tint} normalScale={new THREE.Vector2(ns, ns)} />;
 };
 /** textured box, Blender coords: centre + size; repeat = metres per tile */
-const TBox: React.FC<{ p: V3; s: V3; id: string; tile?: number; tint?: string; rot?: V3; shadow?: boolean }> = ({ p, s, id, tile = 1, tint, rot = [0, 0, 0], shadow = true }) => {
+export const TBox: React.FC<{ p: V3; s: V3; id: string; tile?: number; tint?: string; rot?: V3; shadow?: boolean }> = ({ p, s, id, tile = 1, tint, rot = [0, 0, 0], shadow = true }) => {
   const w = s[0], h = Math.max(s[1], s[2]);
   return <mesh position={b(p)} rotation={[rot[0], rot[2], -rot[1]]} castShadow={shadow} receiveShadow><boxGeometry args={sz(s)} /><PH id={id} rx={w / tile} ry={h / tile} tint={tint} /></mesh>;
 };
-const Box: React.FC<{ p: V3; s: V3; c: string; rough?: number; metal?: number; rot?: V3; emit?: string }> = ({ p, s, c, rough = 0.6, metal = 0, rot = [0, 0, 0], emit }) => (
+export const Box: React.FC<{ p: V3; s: V3; c: string; rough?: number; metal?: number; rot?: V3; emit?: string }> = ({ p, s, c, rough = 0.6, metal = 0, rot = [0, 0, 0], emit }) => (
   <mesh position={b(p)} rotation={[rot[0], rot[2], -rot[1]]} castShadow receiveShadow><boxGeometry args={sz(s)} />
     <meshStandardMaterial color={c} roughness={rough} metalness={metal} emissive={emit ?? "#000"} emissiveIntensity={emit ? 2.5 : 0} /></mesh>);
-const Cyl: React.FC<{ p: V3; r: number; h: number; c: string; r2?: number; rough?: number; metal?: number; horiz?: boolean }> = ({ p, r, h, c, r2, rough = 0.4, metal = 0, horiz }) => (
+export const Cyl: React.FC<{ p: V3; r: number; h: number; c: string; r2?: number; rough?: number; metal?: number; horiz?: boolean }> = ({ p, r, h, c, r2, rough = 0.4, metal = 0, horiz }) => (
   <mesh position={b(p)} rotation={horiz ? [0, 0, Math.PI / 2] : [0, 0, 0]} castShadow receiveShadow><cylinderGeometry args={[r2 ?? r, r, h, 32]} /><meshStandardMaterial color={c} roughness={rough} metalness={metal} /></mesh>);
 
 /* ---------- Poly Haven models ---------- */
 /** gltf model; p = Blender point where its bottom-centre sits; h = optional height to scale to; rz = turn (deg) around vertical */
-const Model: React.FC<{ id: string; p: V3; h?: number; rz?: number; top?: boolean }> = ({ id, p, h, rz = 0, top }) => {
+export const Model: React.FC<{ id: string; p: V3; h?: number; rz?: number; top?: boolean }> = ({ id, p, h, rz = 0, top }) => {
   const g = useLoader(GLTFLoader, staticFile(`ph/mod/${id}/${id}.gltf`));
   const obj = useMemo(() => {
     const o = skClone(g.scene); o.updateMatrixWorld(true); o.traverse((m) => { if ((m as THREE.Mesh).isMesh) { m.castShadow = true; m.receiveShadow = true; } });
@@ -53,13 +53,13 @@ const Model: React.FC<{ id: string; p: V3; h?: number; rz?: number; top?: boolea
 };
 
 /* ---------- text painted on canvas (in-world only; proofread) ---------- */
-const useCanvasTex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) => useMemo(() => {
+export const useCanvasTex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) => useMemo(() => {
   const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d")!);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   // eslint-disable-next-line react-hooks/exhaustive-deps
 }, [w, h]);
 /** flat decal lying on a surface (up = +Z) or standing on a wall (facing -Y) */
-const Decal: React.FC<{ p: V3; w: number; h: number; tex: THREE.Texture; wall?: boolean; rz?: number /* radians */; tilt?: number; rough?: number; metal?: number; transparent?: boolean }> = ({ p, w, h, tex, wall, rz = 0, tilt = 0, rough = 0.8, metal = 0, transparent }) => (
+export const Decal: React.FC<{ p: V3; w: number; h: number; tex: THREE.Texture; wall?: boolean; rz?: number /* radians */; tilt?: number; rough?: number; metal?: number; transparent?: boolean }> = ({ p, w, h, tex, wall, rz = 0, tilt = 0, rough = 0.8, metal = 0, transparent }) => (
   <group position={b(p)} rotation={[0, rz, 0]}><mesh rotation={wall ? [rad(tilt), 0, 0] : [-Math.PI / 2, 0, 0]} receiveShadow>
     <planeGeometry args={[w, h]} /><meshStandardMaterial map={tex} roughness={rough} metalness={metal} transparent={transparent} /></mesh></group>);
 
@@ -86,16 +86,16 @@ const GoldBar: React.FC<{ x: number; y: number; z: number; sn: string; rz?: numb
 };
 
 /* ---------- sets (same layout as blender-bg/tungsten.py) ---------- */
-const Env: React.FC<{ hdr: string; i: number }> = ({ hdr, i }) => {
+export const Env: React.FC<{ hdr: string; i: number }> = ({ hdr, i }) => {
   const t = useLoader(RGBELoader, staticFile(`ph/hdr/${hdr}.hdr`)), { scene } = useThree();
   useEffect(() => { t.mapping = THREE.EquirectangularReflectionMapping; scene.environment = t; scene.environmentIntensity = i; }, [t, scene, i]);
   return null;
 };
-const Spot: React.FC<{ p: V3; t: V3; i: number; c?: string; a?: number }> = ({ p, t, i, c = "#ffe2c0", a = 0.7 }) => {
+export const Spot: React.FC<{ p: V3; t: V3; i: number; c?: string; a?: number }> = ({ p, t, i, c = "#ffe2c0", a = 0.7 }) => {
   const tgt = useMemo(() => { const o = new THREE.Object3D(); o.position.set(...b(t)); return o; }, [t]);
   return <><primitive object={tgt} /><spotLight position={b(p)} target={tgt} intensity={i} color={c} angle={a} penumbra={0.8} decay={1.4} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-radius={6} /></>;
 };
-const Lamp: React.FC<{ x: number; y: number; ceil: number }> = ({ x, y, ceil }) => (<>
+export const Lamp: React.FC<{ x: number; y: number; ceil: number }> = ({ x, y, ceil }) => (<>
   <Model id="hanging_industrial_lamp" p={[x, y, ceil]} h={1.0} top />
   <pointLight position={b([x, y, ceil - 1.05])} intensity={1.4} color="#ffc98a" distance={6} decay={1.6} />
 </>);
@@ -238,7 +238,7 @@ const CamRig: React.FC<{ shot: string }> = ({ shot }) => {
   }, [camera, gl, s]);
   return null;
 };
-const Ready: React.FC<{ h: number }> = ({ h }) => { useEffect(() => { const id = setTimeout(() => continueRender(h), 400); return () => clearTimeout(id); }, [h]); return null; };
+export const Ready: React.FC<{ h: number }> = ({ h }) => { useEffect(() => { const id = setTimeout(() => continueRender(h), 400); return () => clearTimeout(id); }, [h]); return null; };
 
 export const TungstenPHBg: React.FC<{ shot: string }> = ({ shot }) => {
   const [h] = useState(() => delayRender("polyhaven assets", { timeoutInMilliseconds: 120000 })), set = SHOTS[shot].set;

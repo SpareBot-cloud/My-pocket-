@@ -1,8 +1,8 @@
-# Character styles: V1 and V2 (ask the user which, per video)
+# Character styles: V1, V2, V2.1 and V2.2 (ask the user which, per video)
 Both use the same realistic Blender 3D backgrounds (`blender-bg/`, e.g. `tungsten.py` + `oa.py`) with flat 2D outlined characters drawn on top (`engine/src/style/flat2d.tsx`, `Stick2D`). Only the character body differs.
 
 ## Before every new video
-After the script + voiceover arrive, ask the user ONE question: "Style V1 or V2?" and wait for the answer. (Coordinator asks; thread does not guess.)
+After the script + voiceover arrive, ask the user ONE question: "Style V1, V2, V2.1 or V2.2?" and wait for the answer. (Coordinator asks; thread does not guess.)
 
 ## Stickman Animation Style V1 (named by Arghya, 2026-12-20)
 - Cartoon-person body: egg torso with sleeves, thick trousers, round head. Default `Stick2D` (no provider).
@@ -18,3 +18,17 @@ After the script + voiceover arrive, ask the user ONE question: "Style V1 or V2?
 - Walking: use `walk(screenDx, u, dir)` from `style/flat2d.tsx` (not the old `walkPose`). Phase comes from the screen distance travelled, so planted feet never slide; the swing knee bends back, the stance leg stays straight, hips dip when legs are apart, arms swing opposite the legs, slight lean, both feet point the way of travel. Pass `screenDx = p.x - p0.x` (feet x now minus feet x at the walk start) and `u = p.h / 100`.
 - Outline: slightly thicker character outline. Wrap the video in `<InkScale.Provider value={V2_INK}>` (1.4x outline, limbs 1.16x). Arms redrawn over furniture must use the same widths (see `ArmOver` in `videos/Sucralose.tsx`).
 - Old videos are NOT re-rendered (owner's rule: changes apply to the current video and future ones only).
+
+## Versioning rule (Arghya, 2026-12-22)
+Each upgrade gets the next number, keeps EVERYTHING from the version before and changes only what he asked. V1 and V2 stay in the pack, untouched. `StickLook` values: `false` = V1, `true` = V2, `"v2.1"`, `"v2.2"`.
+
+## Stickman Animation Style V2.1 (Arghya, 2026-12-22): V2 + real hands + shoes that fit the story
+- Wrap the scene in `<StickLook.Provider value="v2.1">`. Hands are real vector hands (`Hand` in `style/flat2d.tsx`: palm, four fingers, thumb), not dots. `pose.lh` / `pose.rh` = `"relaxed" | "open" | "fist" | "point" | "shake" | "flat"`. A handshake = both hands `"shake"`, wrists about one hand apart, forearms meeting at the hands (see `HandshakeSheet` in `videos/StickSheet.tsx`, V2 | V2.1 | V2.2 side by side).
+- Shoes fit the character and the story: outfit `shoeStyle` = `"leather" | "sneaker" | "boot" | "sandal" | "geta" | "barefoot"` (+ `shoeAccent` colour). Never flat or round feet.
+
+## Stickman Animation Style V2.2 (Arghya, 2026-12-22): V2.1 + the round figure of his TalesInMotionTv reference screenshot
+- Wrap the scene in `<StickLook.Provider value="v2.2">` (everything from V2.1 stays). Figure type only is copied (big egg head with ear bumps, round egg body, thin stick limbs, small dot eyes, thick expressive brows, strong reactions); clothes, faces and details are our own design for each story.
+- Head is deliberately big in V2.2 (Arghya asked for the round figure); this overrides the old "head about a third of the height" note for V2.2 videos only.
+- Extras: peach skin default, cel-shaded head/body, blush, sweat drop (`pose.sweat`), moods `angry | sad | laugh | scared` added, `o.blindfold`, `o.closed` jacket, `o.buttonColor`. Legs total `LEG22 = 30`: pass it as the 5th argument, `walk(dx, u, dir, base, LEG22)`. Shoulders sit at +-11u, height 62u (`shoulderAt(p, side)` handles this).
+- Helpers for arms drawn over furniture: `armGeom`, `ArmOver` (whole arm + hand), `reachArm(p, side, tx, ty, look, bob, elbow)` (elbow DOWN by default), `handAt`.
+- First video: `videos/Lacquer.tsx` (cast in `LacquerCast.ts`, three.js room in `LacquerBg.tsx`, leaf art in `LacquerLeaves.tsx`, camera numbers in `LacquerCams.ts`). Trick used there: a top-down macro shot of bare forearms, drawn as tubes + `Hand`, with the 2D layers on one still of a three.js table.
