@@ -1,12 +1,12 @@
 """usage: thumbnail.py <still.png> <out.jpg> <TOP1> <TOP2> <BOTTOM1> <BOTTOM2-in-red-pill> [arrowX arrowY]
 Still: `npx remotion still <Comp> f.png --frame=N --scale=1.5 --props='{"noCaps":true}'` (no captions). 1080x1920 Shorts thumbnail."""
-import sys
+import sys, os
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 src, out, T1, T2, B1, B2 = sys.argv[1:7]; ax, ay = (int(sys.argv[7]), int(sys.argv[8])) if len(sys.argv) > 8 else (300, 640)
 im = Image.open(src).convert("RGB").resize((1080, 1920))
 im = ImageEnhance.Color(im).enhance(1.25); im = ImageEnhance.Contrast(im).enhance(1.08)
 # zoom toward box + buyer (upper-middle area)
-W, H = im.size; z = 1.18; cw, ch = int(W / z), int(H / z); x0, y0 = int((W - cw) * 0.45), int((H - ch) * 0.35)
+W, H = im.size; z = float(os.environ.get('THUMB_ZOOM', 1.18)); fx, fy = float(os.environ.get('THUMB_CX', 0.45)), float(os.environ.get('THUMB_CY', 0.35)); cw, ch = int(W / z), int(H / z); x0, y0 = int((W - cw) * fx), int((H - ch) * fy)
 im = im.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H))
 d = ImageDraw.Draw(im)
 F = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
