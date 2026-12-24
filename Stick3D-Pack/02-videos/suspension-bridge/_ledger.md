@@ -5,3 +5,4 @@ Bridges are 2D SVG projected from 3D numbers (videos/BridgeParts.tsx: Cables, De
 Scenes: BridgeScenes1 (S1-S8 dock, macros, tug, barge, gale), BridgeScenes2 (S9-S14 gauge, flawed link, magnifier crack, collapse, sway, broomstick/reeds), BridgeScenes3 (S15-S23 chalkboard, night fishing, dawn deck, tug finale).
 Voice: spoken.json overrides for hyphenated words (fifty-five, sixty-five, one-piece, eighty-eight, wire-spun). SFX: 20 sparse events. Music: Kevin MacLeod "Industrial Revolution" (incompetech, CC BY 4.0).
 Notes: in-world numbers only on the gauge dial and chalkboard (12, 9,988). The rival's span falls with the crew already clear; no injuries shown.
+Fix (2026-12-24, Arghya's note): the opening tower shot had cables but no deck or hangers. A wide bridge shot must always show the whole bridge (deck + hangers); cables are one smooth tapered strip with wire lines and cable bands (WireStrip), never per-segment lines.

@@ -33,16 +33,16 @@ export const S1a = ({ t }: { t: number }) => {
 
 /* ---- S1b 2.06-5.72 "for the biggest suspension bridge on earth, and instead spun it out of ten thousand thin wires" ---- */
 export const S1b = ({ t }: { t: number }) => {
-  const cam = CAM.w1, n = Math.round(L(1, 34, k(t, 3.7, 5.6))), yw = L(48, 96, k(t, 3.6, 5.5, Easing.inOut(Easing.quad))), x = HS.x - 8.4;
+  const cam = CAM.w1, n = Math.round(L(1, 34, k(t, 3.7, 5.6))), lines = Math.round(L(1, 11, k(t, 3.7, 5.6))), yw = L(48, 96, k(t, 3.6, 5.5, Easing.inOut(Easing.quad))), x = HS.x - 8.4;
   const wp = pp("w1", [x, yw, cableZ(HS, yw)]), r = Math.max(9, (cam.f * 0.9) / wp[2]), spin = t * 260;
   const wheel = t > 3.5 ? <g transform={`translate(${wp[0]} ${wp[1] + r * 0.2})`}>
     <circle r={r} fill="#d8dce2" stroke={INK} strokeWidth={4} />{[0, 60, 120].map((a) => <line key={a} x1={0} y1={-r} x2={0} y2={r} stroke="#4a515c" strokeWidth={3} transform={`rotate(${a + spin})`} />)}<circle r={r * 0.22} fill="#e8b020" stroke={INK} strokeWidth={3} />
     <path d={`M${-r * 0.6},${r * 0.7} q${-r * 0.3},${r * 1.0} ${-r * 0.2},${r * 1.7} M${r * 0.6},${r * 0.7} q${r * 0.3},${r * 1.0} ${r * 0.2},${r * 1.7}`} stroke="#5a6470" strokeWidth={2.6} fill="none" /></g> : null;
   return <Z t={t} a={2.06} b={5.72} z0={1.0} z1={1.22} fx={360} fy={470}>
     <IM n="w1_day_bg.jpg" />
-    <Svg><Cables cam={cam} sp={HS} ya={HS.y1} yb={430} kind="wire" strands={n} diam={0.9} /></Svg>
+    <Svg><DeckSegs cam={cam} sp={HS} a={HS.y1 + 5} b={430} /><Cables cam={cam} sp={HS} ya={HS.y1} yb={430} kind="wire" diam={1.4} lines={lines} hangers={[HS.y1 + 8, 428]} /></Svg>
     <IM n="w1_day_twH.png" />
-    <Svg><Cables cam={cam} sp={HS} ya={-40} yb={HS.y1} kind="wire" strands={n} diam={0.9} />{wheel}
+    <Svg><DeckSegs cam={cam} sp={HS} a={-40} b={HS.y1 - 5} /><Cables cam={cam} sp={HS} ya={-40} yb={HS.y1} kind="wire" diam={1.4} lines={lines} hangers={[-30, 95]} />{wheel}
       <Glints t={t} y0={760} y1={1180} /></Svg>
   </Z>;
 };

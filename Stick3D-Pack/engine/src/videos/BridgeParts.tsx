@@ -21,11 +21,29 @@ const camY = (cam: Cam) => { // camera world position along Y: solve from M (M =
   const m = cam.M, t = [m[0][3], m[1][3], m[2][3]], r = [m[0].slice(0, 3), m[1].slice(0, 3), m[2].slice(0, 3)];
   return [-(r[0][0] * t[0] + r[1][0] * t[1] + r[2][0] * t[2]), -(r[0][1] * t[0] + r[1][1] * t[1] + r[2][1] * t[2]), -(r[0][2] * t[0] + r[1][2] * t[1] + r[2][2] * t[2])];
 };
+/** one smooth cable drawn as a tapered strip (no joints): steel body, thin wires running along it, a highlight, and a cable band every few hangers */
+const WireStrip: React.FC<{ cam: Cam; pt: (x: number, y: number, z: number, ox?: number, oz?: number) => [number, number, number] | null; x: number; sp: Spec; y0: number; y1: number; dm: number; m: number; bright: number }> = ({ cam, pt, x, sp, y0, y1, dm, m, bright }) => {
+  const runs: { p: [number, number]; w: number; y: number }[][] = []; let cur: { p: [number, number]; w: number; y: number }[] = [];
+  for (const y of yr(y0, y1, 3)) { const a = pt(x, y, cableZ(sp, y)); if (!a) { if (cur.length) runs.push(cur); cur = []; continue; } cur.push({ p: [a[0], a[1]], w: wpx(cam, a[2], dm, 1.4), y }); }
+  if (cur.length) runs.push(cur);
+  return <g>{runs.filter((r) => r.length > 1).map((r, ri) => {
+    const nr = r.map((q, i) => { const a = r[Math.max(0, i - 1)].p, b = r[Math.min(r.length - 1, i + 1)].p, tx = b[0] - a[0], ty = b[1] - a[1], l = Math.hypot(tx, ty) || 1; return [-ty / l, tx / l] as [number, number]; });
+    const side = (o: number) => r.map((q, i) => [q.p[0] + nr[i][0] * q.w * o, q.p[1] + nr[i][1] * q.w * o] as [number, number]);
+    const poly = (a: [number, number][]) => a.map((q, i) => `${i ? "L" : "M"}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(" ");
+    const Ls = side(0.5), Rs = side(-0.5), body = `${poly(Ls)} ${Rs.slice().reverse().map((q) => `L${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(" ")} Z`, wm = r.reduce((a, q) => a + q.w, 0) / r.length;
+    const bands = r.map((q, i) => ({ q, i })).filter(({ q }) => Math.round(q.y) % 24 === 0);
+    return <g key={ri}>
+      <path d={body} fill="#5d6672" stroke={INK} strokeWidth={wm > 4 ? 2.6 : 1.8} strokeLinejoin="round" />
+      {wm > 3.2 ? Array.from({ length: m }, (_, j) => { const o = ((j + 0.5) / m - 0.5) * 0.86; return <path key={j} d={poly(side(o))} fill="none" stroke={j % 3 === 0 ? "#2a2e35" : j % 3 === 1 ? "#7d8794" : "#454c56"} strokeWidth={Math.max(0.5, (wm / m) * 0.62)} strokeLinecap="round" />; }) : null}
+      {wm > 3.2 ? <path d={poly(side(-0.3))} fill="none" stroke="#e4e9ef" strokeWidth={Math.max(0.7, wm * 0.1)} opacity={0.5 * bright} strokeLinecap="round" /> : null}
+      {wm > 3.2 ? bands.map(({ q, i }) => <line key={`b${i}`} x1={Ls[i][0] + nr[i][0] * q.w * 0.12} y1={Ls[i][1] + nr[i][1] * q.w * 0.12} x2={Rs[i][0] - nr[i][0] * q.w * 0.12} y2={Rs[i][1] - nr[i][1] * q.w * 0.12} stroke="#23272e" strokeWidth={Math.max(1.4, q.w * 0.26)} strokeLinecap="butt" />) : null}
+    </g>; })}</g>;
+};
 /** main cables of a bridge, for y in [ya, yb]. kind wire = bundle of thin wires (dark steel + highlight), chain = forged links.
  *  topDx = sideways shift (m) of the tower tops (sway); fall = per-y drop (m) for a broken cable; strands > 1 draws that many separate wires (close shots). */
-export const Cables: React.FC<{ cam: Cam; sp: Spec; ya: number; yb: number; kind: "wire" | "chain"; topDx?: number; fall?: Fall; strands?: number; diam?: number; hangers?: [number, number] | null; bright?: number; cut?: number }> =
-  ({ cam, sp, ya, yb, kind, topDx = 0, fall = NONE, strands = 1, diam, hangers = null, bright = 1, cut = 1e9 }) => {
-    const cy = camY(cam)[1], y0 = Math.max(ya, cy + 4), ys = yr(y0, Math.min(yb, cut), 5), dm = diam ?? (kind === "chain" ? 1.5 : 0.7);
+export const Cables: React.FC<{ cam: Cam; sp: Spec; ya: number; yb: number; kind: "wire" | "chain"; topDx?: number; fall?: Fall; strands?: number; diam?: number; hangers?: [number, number] | null; bright?: number; cut?: number; lines?: number }> =
+  ({ cam, sp, ya, yb, kind, topDx = 0, fall = NONE, strands = 1, diam, hangers = null, bright = 1, cut = 1e9, lines = 7 }) => {
+    const cy = camY(cam)[1], y0 = Math.max(ya, cy + 4), ys = yr(y0, Math.min(yb, cut), 5), dm = diam ?? (kind === "chain" ? 1.5 : 1.15);
     const pt = (x: number, y: number, z: number, ox = 0, oz = 0): [number, number, number] | null => {
       const f = fall(y), zz = z + oz + f.dz; if (zz < 0.2) return null;
       const w = Math.max(0, 1 - Math.abs(y - sp.y1) / 70), dx = topDx * Math.pow(z / ZT, 2) * w + (f.dx ?? 0);
@@ -34,6 +52,8 @@ export const Cables: React.FC<{ cam: Cam; sp: Spec; ya: number; yb: number; kind
     const out: React.ReactNode[] = [];
     [-1, 1].forEach((sd) => {
       const x = sp.x + sd * CABLE_X;
+      if (kind === "wire") { out.push(<WireStrip key={`ws${sd}`} cam={cam} pt={pt} x={x} sp={sp} y0={y0} y1={Math.min(yb, cut)} dm={dm} m={Math.max(1, Math.min(lines, 11))} bright={bright} />); }
+      else {
       const offs: [number, number][] = strands <= 1 ? [[0, 0]] : Array.from({ length: strands }, (_, i) => { const a = i * 2.4, r = dm * 0.5 * Math.sqrt((i + 0.5) / strands); return [Math.cos(a) * r, Math.sin(a) * r] as [number, number]; });
       offs.forEach(([ox, oz], oi) => {
         for (let i = 0; i < ys.length - 1; i++) {
@@ -49,6 +69,7 @@ export const Cables: React.FC<{ cam: Cam; sp: Spec; ya: number; yb: number; kind
           else out.push(<line key={`${sd}-${oi}-${i}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={oi % 3 === 0 ? "#2a2e35" : oi % 3 === 1 ? "#58616e" : "#8d96a3"} strokeWidth={w} strokeLinecap="round" />);
         }
       });
+      }
       if (hangers) {
         for (let y = Math.max(hangers[0], y0); y <= hangers[1]; y += 8) {
           if (y > cut) break;
