@@ -29,7 +29,7 @@ export const InkScale = React.createContext(1);
 export const V2_INK = 1.4;
 type Seg = [number, number]; // [upper, lower] absolute angles in degrees, 0 = straight down, +90 = screen right
 export type Grip = "relaxed" | "open" | "fist" | "point" | "shake" | "flat";
-export type Pose = { la?: Seg; ra?: Seg; ll?: Seg; rl?: Seg; look?: [number, number]; mood?: Mood; blink?: boolean; bob?: number; lean?: number; feet?: 1 | -1; lh?: Grip; rh?: Grip; sweat?: boolean };
+export type Pose = { la?: Seg; ra?: Seg; ll?: Seg; rl?: Seg; look?: [number, number]; mood?: Mood; blink?: boolean; bob?: number; lean?: number; feet?: 1 | -1; lh?: Grip; rh?: Grip; sweat?: boolean; talk?: boolean /* mouth open this frame; lip flaps must NEVER change the mood */ };
 export type Mood = "smile" | "grin" | "o" | "shock" | "frown" | "smirk" | "flat" | "worry" | "angry" | "sad" | "laugh" | "scared";
 export type ShoeStyle = "leather" | "sneaker" | "boot" | "sandal" | "geta" | "barefoot";
 export type Outfit = {
@@ -248,7 +248,7 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
         {v22 && (mood === "grin" || mood === "laugh" || mood === "worry" || mood === "sad") ? [-1, 1].map((s) => <ellipse key={s} cx={x + s * 11 * u} cy={ey + 5 * u} rx={2.8 * u} ry={1.9 * u} fill="rgba(255,110,110,.33)" />) : null}
         {o.glasses ? <g>{[-1, 1].map((s) => <circle key={s} cx={x + s * ex} cy={ey} r={er + 1.4 * u} fill="rgba(200,230,255,.15)" stroke="#3a2a1a" strokeWidth={ink * 0.9} />)}<path d={`M${x - ex + er + 1.4 * u},${ey} L${x + ex - er - 1.4 * u},${ey}`} stroke="#3a2a1a" strokeWidth={ink * 0.9} /></g> : null}
         <path d={`M${x + lx * 1.2 * u},${ey + 2.2 * u} q${-1.5 * u},${2.4 * u} ${0.6 * u},${2.6 * u}`} stroke={INK} strokeWidth={ink * 0.7} fill="none" strokeLinecap="round" />
-        {mouth0}
+        {pose.talk ? <ellipse cx={x} cy={my + 0.6 * u} rx={2.6 * u} ry={2.1 * u} fill="#7a1a1a" stroke={INK} strokeWidth={ink} /> : mouth0}
         {pose.sweat ? <path d={`M${x + hx * 0.78},${headY - 10 * u} q${2.6 * u},${3.8 * u} 0,${5.4 * u} q${-2.6 * u},${-1.6 * u} 0,${-5.4 * u} Z`} fill="#9fd8ff" stroke={INK} strokeWidth={ink * 0.6} /> : null}
         {o.mustache ? <path d={`M${x},${my - 2.2 * u} c${-2 * u},${-1.6 * u} ${-6 * u},${-1.2 * u} ${-7 * u},${1.8 * u} c${2 * u},${-0.8 * u} ${4 * u},${0.4 * u} ${7 * u},${-0.2 * u} c${3 * u},${0.6 * u} ${5 * u},${-0.6 * u} ${7 * u},${0.2 * u} c${-1 * u},${-3 * u} ${-5 * u},${-3.4 * u} ${-7 * u},${-1.8 * u} Z`} fill={o.mustache} stroke={INK} strokeWidth={ink * 0.8} strokeLinejoin="round" /> : null}
         {o.hat === "cap" ? <g><path d={`M${x - hx * 1.12},${headY - hr * 0.3} C${x - hx * 1.3},${headY - hr * 1.35} ${x + hx * 1.3},${headY - hr * 1.35} ${x + hx * 1.12},${headY - hr * 0.3} Q${x},${headY - hr * 0.5} ${x - hx * 1.12},${headY - hr * 0.3} Z`} fill={o.hatColor ?? "#5a4a3a"} stroke={INK} strokeWidth={ink} strokeLinejoin="round" /><path d={`M${x - hx * 0.85},${headY - hr * 0.42} Q${x},${headY - hr * 0.62} ${x + hx * 0.85},${headY - hr * 0.42} Q${x},${headY - hr * 0.05} ${x - hx * 0.85},${headY - hr * 0.42} Z`} fill={o.hatColor ?? "#5a4a3a"} stroke={INK} strokeWidth={ink} strokeLinejoin="round" /><path d={`M${x - hx * 0.7},${headY - hr * 0.9} Q${x},${headY - hr * 1.1} ${x + hx * 0.7},${headY - hr * 0.9}`} stroke="rgba(0,0,0,.25)" strokeWidth={ink * 0.8} fill="none" /></g> : null}

@@ -108,9 +108,9 @@ const Birdcage: React.FC<{ s?: number }> = ({ s = 1 }) => <g transform={`scale($
   <ellipse cx={0} cy={44} rx={52} ry={9} fill="#b98a3a" stroke={INK} strokeWidth={5} /><circle cx={0} cy={-66} r={9} fill="none" stroke={INK} strokeWidth={5} />
   <g transform="translate(0 16)"><ellipse rx={15} ry={11} fill="#ffd23a" stroke={INK} strokeWidth={3.4} /><circle cx={9} cy={-8} r={7} fill="#ffd23a" stroke={INK} strokeWidth={3.4} /><path d="M14,-8 l9,3 l-9,3 z" fill="#f08a2a" stroke={INK} strokeWidth={2} /><circle cx={11} cy={-9} r={1.6} fill={INK} /></g></g>;
 export const S5 = ({ t }: { t: number }) => {
-  const p = who("k2", 5.4, 4.45, 4.95, 1.95), u = p.h / 100, say = talk(t, 12.0, 13.2, 6), pt2 = k(t, 12.4, 12.8) * (1 - k(t, 13.8, 14.1)), b = Math.abs(Math.sin(t * 5)) * 0.4 * (1 - pt2);
+  const p = who("k2", 5.4, 4.45, 4.95, 1.95), u = p.h / 100, say = talk(t, 12.0, 13.2, 4), pt2 = k(t, 12.4, 12.8) * (1 - k(t, 13.8, 14.1)), b = Math.abs(Math.sin(t * 5)) * 0.4 * (1 - pt2);
   const sr = shoulderAt(p, "r"), tgt: [number, number] = [p.x - 120 * u, p.y - 10 * u];
-  const pose: Pose = { ra: pt2 > 0.05 ? arm(p, "r", L(sr[0] + 10 * u, tgt[0], pt2), L(sr[1] + 30 * u, tgt[1], pt2)) : arm(p, "r", p.x + 18 * u, p.y - 56 * u), la: arm(p, "l", p.x - 16 * u, p.y - 52 * u), rh: pt2 > 0.3 ? "point" : "fist", lh: "fist", mood: t > 14.0 ? "smirk" : say ? "laugh" : "smirk", look: [-0.9, 0.5], bob: b, lean: -2 + Math.sin(t * 3) * 1.2, blink: blink(t, 4) };
+  const pose: Pose = { ra: pt2 > 0.05 ? arm(p, "r", L(sr[0] + 10 * u, tgt[0], pt2), L(sr[1] + 30 * u, tgt[1], pt2)) : arm(p, "r", p.x + 18 * u, p.y - 56 * u), la: arm(p, "l", p.x - 16 * u, p.y - 52 * u), rh: pt2 > 0.3 ? "point" : "fist", lh: "fist", mood: "smirk", talk: say, look: [-0.9, 0.5], bob: b, lean: -2 + Math.sin(t * 3) * 1.2, blink: blink(t, 4) };
   const on = k(t, 12.35, 12.6), bx = p.x + 215, by = p.y - p.h * 0.72;
   return <Z t={t} a={11.9} b={15.15} z0={1.0} z1={1.12} fx={p.x} fy={p.y - p.h * 0.5}><IM n="k2_day.jpg" /><Svg>{person(p, RIVAL, pose)}</Svg><IM n="k2_day_fg.png" />
     <Svg>{on > 0 ? <g transform={`translate(${bx} ${by}) scale(${Easing.out(Easing.back(2))(Math.min(1, on))})`}><path d="M-120,40 L-190,150 L-60,90 Z" fill="#fff" stroke={INK} strokeWidth={6} strokeLinejoin="round" /><ellipse rx={150} ry={118} fill="#fff" stroke={INK} strokeWidth={6} /><g transform="translate(0 8)"><Birdcage s={1.25} /></g>
@@ -124,7 +124,7 @@ export const S6a = ({ t }: { t: number }) => {
   const rv = P(-30.2, -3.9, 1.95), cr1 = P(-28.3, -3.6, 1.72), cr2 = P(-26.9, -2.6, 1.66), u = rv.h / 100, u1 = cr1.h / 100;
   const pour = k(t, 15.7, 16.2) * (1 - k(t, 17.0, 17.25)), tilt = pour * 52;
   const mouth: [number, number] = [cr1.x + 84 * u1, cr1.y - 60 * u1 - pour * 10 * u1], mold = pp("b1", [-27.6, -4.2, 2.05]);
-  const rp: Pose = { la: arm(rv, "l", rv.x - 20 * u, rv.y - 50 * u), ra: arm(rv, "r", rv.x + 22 * u, rv.y - 52 * u), lh: "fist", rh: "fist", mood: talk(t, 15.3, 17.1, 6) ? "grin" : "smirk", look: [0.8, 0], bob: 0.3 * Math.abs(Math.sin(t * 4)), blink: blink(t, 3) };
+  const rp: Pose = { la: arm(rv, "l", rv.x - 20 * u, rv.y - 50 * u), ra: arm(rv, "r", rv.x + 22 * u, rv.y - 52 * u), lh: "fist", rh: "fist", mood: "smirk", talk: talk(t, 15.3, 17.1, 4), look: [0.8, 0], bob: 0.3 * Math.abs(Math.sin(t * 4)), blink: blink(t, 3) };
   const cp: Pose = { la: arm(cr1, "l", cr1.x + 44 * u1, cr1.y - 56 * u1), ra: arm(cr1, "r", mouth[0] - 16 * u1, mouth[1] + 6 * u1), lh: "fist", rh: "fist", mood: "grin", look: [0.9, 0.3], lean: 4 + pour * 6, blink: blink(t, 9) };
   const u2 = cr2.h / 100, c2: Pose = { la: arm(cr2, "l", cr2.x - 10 * u2, cr2.y - 40 * u2), ra: arm(cr2, "r", cr2.x + 40 * u2, cr2.y - 60 * u2 - Math.abs(Math.sin(t * 6)) * 4 * u2), lh: "fist", rh: "fist", mood: "flat", look: [0.5, 0.2], blink: blink(t, 14) };
   const sparks = Array.from({ length: 16 }, (_, i) => { const a = (t - 15.9 - rnd(i) * 1.0) % 0.7; if (a < 0 || pour < 0.5) return null; return <circle key={i} cx={mold[0] + (rnd(i + 3) - 0.5) * 120 + a * (rnd(i + 9) - 0.5) * 220} cy={mold[1] - a * 260 + a * a * 420} r={3.2} fill={i % 2 ? "#ffd23a" : "#ff7a22"} opacity={1 - a / 0.7} />; });

@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/Root.tsx": {
-    "mtime": 1798092926.1317873,
-    "seen": 1798095552.054444,
-    "ast_hash": "f12a6e89f8be74ef91ab7cc234907667",
+    "mtime": 1798099686.8738139,
+    "seen": 1798099826.7958925,
+    "ast_hash": "5e00d2976b9e1f457ef5da5a4b3b620f",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/examples/NvidiaDemo.tsx": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/MASTER-PROMPT.md": {
-    "mtime": 1798091655.8707552,
-    "seen": 1798095552.054677,
-    "ast_hash": "8535c6f267e9aaa3075950372788f83f",
+    "mtime": 1798099804.0521867,
+    "seen": 1798099826.7960927,
+    "ast_hash": "45404f8f16c1cbddba08677dfa2f21bb",
     "semantic_hash": ""
   },
   "Stick3D-Pack/START-HERE.md": {
@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/QUALITY-CHECKLIST.md": {
-    "mtime": 1798091656.090729,
-    "seen": 1798095552.0546846,
-    "ast_hash": "e419adbc34418f9a2958d44926f5ec4f",
+    "mtime": 1798100002.0984473,
+    "seen": 1798100010.8123872,
+    "ast_hash": "b9cb5673d3e411bed10990bce8a8d4fa",
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/RULES.md": {
@@ -1374,9 +1374,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/flat2d.tsx": {
-    "mtime": 1798091656.0827289,
-    "seen": 1798095552.054454,
-    "ast_hash": "f50d6a753453ce315cbbb02f8bc32a76",
+    "mtime": 1798099895.9306636,
+    "seen": 1798100010.81216,
+    "ast_hash": "3daeafd844cf6937ae8e90ec5093826a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Tungsten.tsx": {
@@ -1866,15 +1866,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Bridge.tsx": {
-    "mtime": 1798093899.501075,
-    "seen": 1798095552.0544798,
-    "ast_hash": "670b8164d591782085205ad4fc634335",
+    "mtime": 1798099737.3374937,
+    "seen": 1798099826.7959309,
+    "ast_hash": "a18b1cd53aa19723bd07996aa7db4cb5",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeBg.tsx": {
-    "mtime": 1798093659.7998838,
-    "seen": 1798095552.0544817,
-    "ast_hash": "4b0a0246f58123e2fa7716e77535a9a1",
+    "mtime": 1798099624.4324415,
+    "seen": 1798099826.7959325,
+    "ast_hash": "88015bfb5deef76ab0a1e921f2efa859",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeCams.ts": {
@@ -1890,9 +1890,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeKit.tsx": {
-    "mtime": 1798092862.5228007,
-    "seen": 1798095552.0544844,
-    "ast_hash": "5bc9210a7ebd2c25aa605696c1a5b533",
+    "mtime": 1798099569.8149364,
+    "seen": 1798099826.7959373,
+    "ast_hash": "6479d86df751be88edaa1ae45a3b99a3",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeParts.tsx": {
@@ -1902,9 +1902,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeScenes1.tsx": {
-    "mtime": 1798097763.0197437,
-    "seen": 1798098870.8869212,
-    "ast_hash": "20849e2b7d16388c351c09da993caca7",
+    "mtime": 1798099970.2629778,
+    "seen": 1798100010.8121953,
+    "ast_hash": "69cbb1fcb0b54e67c2eb8e6363a13999",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeScenes2.tsx": {
@@ -1914,15 +1914,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeScenes3.tsx": {
-    "mtime": 1798094177.1629376,
-    "seen": 1798095552.0544894,
-    "ast_hash": "c3b990d52e28a438e1bb88b43a6e92e1",
+    "mtime": 1798099970.2656848,
+    "seen": 1798100010.812198,
+    "ast_hash": "679a21c9860c5736b3ef1841b99cce50",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeWide.tsx": {
-    "mtime": 1798093738.3364365,
-    "seen": 1798095552.05449,
-    "ast_hash": "e8a9ea0e0b2adf74ab5f2726b3755552",
+    "mtime": 1798099569.815726,
+    "seen": 1798099826.795944,
+    "ast_hash": "7ec8c1b602e7611043c2e977035d719a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/suspension-bridge/_ledger.md": {
@@ -2103,6 +2103,42 @@
     "mtime": 1798093914.5228631,
     "seen": 1798095552.0547225,
     "ast_hash": "5c9b6efb256d6316bca027fdbaacc0d6",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/suspension-bridge/fx.json": {
+    "mtime": 1798099624.467346,
+    "seen": 1798099826.7958543,
+    "ast_hash": "787e070ec0f03f7b7041c9d40fd24944",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/src/style/filmfx.tsx": {
+    "mtime": 1798099773.5426993,
+    "seen": 1798099826.7959027,
+    "ast_hash": "4e69204d3d7c6f457d04f755dc026412",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/tools/still_fx.py": {
+    "mtime": 1798099624.4327652,
+    "seen": 1798099826.7960114,
+    "ast_hash": "da681fb384ae9213f7ea46ee2e9eda44",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/rules/FILM-EFFECTS.md": {
+    "mtime": 1798100008.2035196,
+    "seen": 1798100010.812385,
+    "ast_hash": "8c19e282639a750937341f16daf5b088",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br/b2_gale_link_rim.png": {
+    "mtime": 1798099634.235641,
+    "seen": 1798099826.7961144,
+    "ast_hash": "63e26fa299f5b0b5294496e16eb22e4b",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/tools/flicker_check.py": {
+    "mtime": 1798099916.4076576,
+    "seen": 1798100010.8122807,
+    "ast_hash": "3a3fc92cdfdb4c349133ae5c0d1fc410",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/package-lock.json": {

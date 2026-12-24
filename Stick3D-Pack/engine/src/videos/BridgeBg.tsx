@@ -162,14 +162,14 @@ const CamRig: React.FC<{ shot: string; tod: Tod }> = ({ shot, tod }) => {
   }, [camera, gl, s, tod]);
   return null;
 };
-export const BridgeBg: React.FC<{ shot: string; tod?: string; layer?: string }> = ({ shot, tod = "day", layer = "all" }) => {
+export const BridgeBg: React.FC<{ shot: string; tod?: string; layer?: string; rim?: boolean }> = ({ shot, tod = "day", layer = "all", rim }) => {
   const [h] = useState(() => delayRender("polyhaven assets", { timeoutInMilliseconds: 240000 })), set = SHOTS[shot].set, T = TODS[tod], alpha = ["twH", "twR", "fg", "launch", "link"].includes(layer);
   void BARGE_DECK; void Model;
   return <AbsoluteFill style={{ background: alpha ? "transparent" : "#000" }}>
     <ThreeCanvas width={720} height={1280} shadows gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} camera={{ fov: 50 }}>
       <CamRig shot={shot} tod={T} />
       <Suspense fallback={null}>
-        {set === "w" ? <SetW tod={T} layer={layer} todName={tod} /> : set === "k" ? <SetK tod={T} todName={tod} layer={layer} /> : set === "b" ? <SetB tod={T} todName={tod} layer={layer} shot={shot} /> : set === "m" ? <SetM tod={T} /> : set === "cb" ? <SetCB tod={T} /> : <SetL tod={T} layer={layer} todName={tod} />}
+        {set === "w" ? <SetW tod={T} layer={layer} todName={tod} /> : set === "k" ? <SetK tod={T} todName={tod} layer={layer} /> : set === "b" ? <SetB tod={T} todName={tod} layer={layer} shot={shot} rim={rim} /> : set === "m" ? <SetM tod={T} /> : set === "cb" ? <SetCB tod={T} /> : <SetL tod={T} layer={layer} todName={tod} />}
         <Ready h={h} />
       </Suspense>
     </ThreeCanvas>
@@ -210,9 +210,11 @@ const Barge: React.FC<{ p: V3; night?: boolean; links?: boolean }> = ({ p, night
   </>;
 };
 const BigLinks: React.FC<{ x: number; y: number }> = ({ x, y }) => (<><Chain x={x - 1.2} y={y + 1.0} z0={BARGE_DECK + 8.2} n={3} s={0.4} /><Link p={[x - 1.2, y + 1.0, BARGE_DECK + 5.3]} s={0.9} vert ry={90} /><Link p={[x - 1.2, y + 1.0, BARGE_DECK + 3.2]} s={0.9} vert /></>);
-const SetB: React.FC<{ tod: Tod; todName: string; layer: string; shot: string }> = ({ tod, todName, layer }) => {
+/** back light from behind the subject (film-effects version): a bright edge around it */
+const Rim: React.FC<{ shot: string }> = ({ shot }) => { const { loc, tgt } = SHOTS[shot]; return <directionalLight color="#bcd6ff" intensity={4} position={b([(tgt[0] - loc[0]) * 3 - 6, (tgt[1] - loc[1]) * 3, 9])} />; };
+const SetB: React.FC<{ tod: Tod; todName: string; layer: string; shot: string; rim?: boolean }> = ({ tod, todName, layer, shot, rim }) => {
   const foam = todName === "gale";
-  if (layer === "link") return <><Light tod={tod} bg={false} shadow={false} ext={30} at={[-30, 0, 2]} /><BigLinks x={-30} y={-2} /></>;
+  if (layer === "link") return <><Light tod={tod} bg={false} shadow={false} ext={30} at={[-30, 0, 2]} />{rim ? <Rim shot={shot} /> : null}<BigLinks x={-30} y={-2} /></>;
   return <>
     <Light tod={tod} shadow={todName !== "gale"} ext={30} at={[-30, 0, 2]} />
     <Sea tod={tod} rough={foam ? 2.4 : 1} foam={foam} /><Hills col={todName === "night" ? "#0d1620" : "#425447"} />

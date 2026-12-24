@@ -4,10 +4,11 @@ import { Easing, AbsoluteFill } from "remotion";
 import { INK, Pose, proj } from "../style/flat2d";
 import { Wide } from "./BridgeWide";
 import { HERO, RIVAL, CREW } from "./BridgeCast";
-import { CAM, pp, who, talk, blink, IM, Z, Svg, arm, person, k, L } from "./BridgeKit";
+import { CAM, pp, who, talk, blink, IM, Z, Svg, arm, person, k, L, Fx } from "./BridgeKit";
 import { Spool, Rope, Chalk, ChalkDefs, ChalkText, ChalkHand, crackPath } from "./BridgeParts";
 import { DECK_Z } from "./BridgeCams";
 import { rnd } from "./SkyParts";
+import { Caustics } from "../style/filmfx";
 
 /* ---------- chalkboard (board interior x 30-690, y 215-1060) ---------- */
 type Wp = [number, number, number]; // time, x, y
@@ -118,21 +119,22 @@ export const S21 = ({ t }: { t: number }) => {
 
 /* ---- S22 62.95-67.40 + S23 67.40-69.17: the launch passes the tug; hero leans over the rail, drops the spool at the rival's feet; "bring a thinner bar" ---- */
 const Fin: React.FC<{ t: number; a: number; b: number; z0: number; z1: number; fx: number; fy: number }> = ({ t, a, b, z0, z1, fx, fy }) => {
-  const h = who("l1", -0.3, -1.5, 1.1, 1.72), rv = who("l1", -1.9, 1.9, 2.4, 1.95), uh = h.h / 100, ur = rv.h / 100;
+  const glint = React.useContext(Fx), h = who("l1", -0.3, -1.5, 1.1, 1.72), rv = who("l1", -1.9, 1.9, 2.4, 1.95), uh = h.h / 100, ur = rv.h / 100;
   const slide = (1 - Easing.out(Easing.cubic)(k(t, 62.95, 64.7))) * 760, lean = k(t, 65.0, 65.55) * (1 - k(t, 66.1, 66.6)), toss = k(t, 66.02, 66.58, Easing.linear), grab = k(t, 66.85, 67.35, Easing.inOut(Easing.cubic));
   const hand: [number, number] = [h.x - (70 + lean * 40) * uh, h.y - (66 - lean * 6) * uh + Math.sin(t * 2) * 1], feet: [number, number] = [rv.x + 24 * ur, rv.y - 4 * ur], hold: [number, number] = [rv.x - 30 * ur, rv.y - 50 * ur];
   const fly: [number, number] = [L(hand[0], feet[0], toss), L(hand[1], feet[1], toss) - 4 * 110 * toss * (1 - toss)];
   const sp: [number, number] = t < 66.02 ? hand : toss < 1 ? fly : [L(feet[0], hold[0], grab), L(feet[1] - 6, hold[1], grab) - Math.sin(grab * Math.PI) * 14];
-  const mouthH = talk(t, 67.5, 69.1, 6), hp: Pose = { la: t < 66.02 ? arm(h, "l", hand[0], hand[1]) : arm(h, "l", h.x - (60 - toss * 14) * uh, h.y - 58 * uh), ra: arm(h, "r", h.x + 24 * uh, h.y - 50 * uh), lh: t < 66.02 ? "fist" : "open", rh: "fist", mood: t < 66.0 ? "smile" : "grin", look: [-0.9, 0.3], lean: -lean * 10 - 2, bob: 0.3 * Math.abs(Math.sin(t * 3)), blink: blink(t, 5) };
+  const mouthH = talk(t, 67.5, 69.1, 4), hp: Pose = { la: t < 66.02 ? arm(h, "l", hand[0], hand[1]) : arm(h, "l", h.x - (60 - toss * 14) * uh, h.y - 58 * uh), ra: arm(h, "r", h.x + 24 * uh, h.y - 50 * uh), lh: t < 66.02 ? "fist" : "open", rh: "fist", mood: t < 66.0 ? "smile" : "grin", look: [-0.9, 0.3], lean: -lean * 10 - 2, bob: 0.3 * Math.abs(Math.sin(t * 3)), blink: blink(t, 5) };
   const stoop = k(t, 66.6, 66.95) * (1 - grab), rp: Pose = { la: arm(rv, "l", rv.x - 22 * ur, rv.y - 46 * ur), ra: grab > 0 || t > 67.35 ? arm(rv, "r", L(feet[0], hold[0], Math.max(grab, t > 67.35 ? 1 : 0)), L(feet[1] - 10, hold[1], Math.max(grab, t > 67.35 ? 1 : 0))) : stoop > 0.05 ? arm(rv, "r", feet[0], feet[1]) : arm(rv, "r", rv.x + 24 * ur, rv.y - 48 * ur), lh: "fist", rh: "fist", mood: t < 66.0 ? "smirk" : t < 66.6 ? "o" : t < 67.4 ? "frown" : "angry", look: [0.6, t < 66.0 ? 0 : 0.9], lean: stoop * 12, sweat: t > 66.6, bob: 0.2, blink: blink(t, 9) };
   const rail = (z: number) => `M${pp("l1", [-1.4, -0.7, z])[0]},${pp("l1", [-1.4, -0.7, z])[1]} L${pp("l1", [0.8, -0.7, z])[0]},${pp("l1", [0.8, -0.7, z])[1]}`;
   return <Z t={t} a={a} b={b} z0={z0} z1={z1} fx={fx} fy={fy}><IM n="l1_dawn.jpg" />
+    {glint ? <Caustics t={t} x={0} y={780} w={720} h={130} /> : null}
     <Svg>{person(rv, RIVAL, rp)}</Svg>
     <div style={{ position: "absolute", inset: 0, transform: `translateX(${slide}px)` }}>
       <IM n="l1_dawn_launch.png" />
       <Svg><path d={rail(2.05)} stroke={INK} strokeWidth={13} strokeLinecap="round" /><path d={rail(2.05)} stroke="#b98a3a" strokeWidth={8} strokeLinecap="round" /><path d={rail(1.6)} stroke={INK} strokeWidth={11} strokeLinecap="round" /><path d={rail(1.6)} stroke="#b98a3a" strokeWidth={6} strokeLinecap="round" />
         {[-1.4, -0.3, 0.8].map((x) => { const p0 = pp("l1", [x, -0.7, 1.1]), p1 = pp("l1", [x, -0.7, 2.05]); return <g key={x}><line x1={p0[0]} y1={p0[1]} x2={p1[0]} y2={p1[1]} stroke={INK} strokeWidth={12} /><line x1={p0[0]} y1={p0[1]} x2={p1[0]} y2={p1[1]} stroke="#b98a3a" strokeWidth={7} /></g>; })}
-        {person(h, HERO, { ...hp, mood: mouthH ? "smile" : hp.mood })}
+        {person(h, HERO, { ...hp, talk: mouthH })}
         {t < 66.58 ? <Spool x={sp[0]} y={sp[1]} u={0.68 * L(uh, ur, toss)} rot={t < 66.02 ? 0 : toss * 540} /> : null}</Svg>
     </div>
     {t >= 66.58 ? <Svg><Spool x={sp[0]} y={sp[1]} u={0.68 * ur} rot={grab * 20} /></Svg> : null}
