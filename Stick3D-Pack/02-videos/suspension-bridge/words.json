@@ -1,0 +1,1277 @@
+[
+ {
+  "word": "He",
+  "start": 0.0,
+  "end": 0.11
+ },
+ {
+  "word": "refused",
+  "start": 0.11,
+  "end": 0.45
+ },
+ {
+  "word": "to",
+  "start": 0.45,
+  "end": 0.53
+ },
+ {
+  "word": "cast",
+  "start": 0.53,
+  "end": 0.82
+ },
+ {
+  "word": "a",
+  "start": 0.82,
+  "end": 0.86
+ },
+ {
+  "word": "single",
+  "start": 0.86,
+  "end": 1.19
+ },
+ {
+  "word": "solid",
+  "start": 1.19,
+  "end": 1.52
+ },
+ {
+  "word": "steel",
+  "start": 1.52,
+  "end": 1.78
+ },
+ {
+  "word": "cable",
+  "start": 1.78,
+  "end": 2.06
+ },
+ {
+  "word": "for",
+  "start": 2.06,
+  "end": 2.18
+ },
+ {
+  "word": "the",
+  "start": 2.18,
+  "end": 2.26
+ },
+ {
+  "word": "biggest",
+  "start": 2.26,
+  "end": 2.59
+ },
+ {
+  "word": "suspension",
+  "start": 2.59,
+  "end": 3.09
+ },
+ {
+  "word": "bridge",
+  "start": 3.09,
+  "end": 3.32
+ },
+ {
+  "word": "on",
+  "start": 3.32,
+  "end": 3.43
+ },
+ {
+  "word": "earth",
+  "start": 3.43,
+  "end": 3.7
+ },
+ {
+  "word": "and",
+  "start": 3.7,
+  "end": 3.81
+ },
+ {
+  "word": "instead",
+  "start": 3.81,
+  "end": 4.1
+ },
+ {
+  "word": "spun",
+  "start": 4.1,
+  "end": 4.32
+ },
+ {
+  "word": "it",
+  "start": 4.32,
+  "end": 4.42
+ },
+ {
+  "word": "out",
+  "start": 4.42,
+  "end": 4.55
+ },
+ {
+  "word": "of",
+  "start": 4.55,
+  "end": 4.62
+ },
+ {
+  "word": "ten",
+  "start": 4.62,
+  "end": 4.82
+ },
+ {
+  "word": "thousand",
+  "start": 4.82,
+  "end": 5.15
+ },
+ {
+  "word": "thin",
+  "start": 5.15,
+  "end": 5.29
+ },
+ {
+  "word": "wires",
+  "start": 5.29,
+  "end": 5.72
+ },
+ {
+  "word": "Everyone",
+  "start": 5.99,
+  "end": 6.35
+ },
+ {
+  "word": "on",
+  "start": 6.35,
+  "end": 6.47
+ },
+ {
+  "word": "the",
+  "start": 6.47,
+  "end": 6.55
+ },
+ {
+  "word": "dock",
+  "start": 6.55,
+  "end": 6.84
+ },
+ {
+  "word": "called",
+  "start": 6.84,
+  "end": 7.07
+ },
+ {
+  "word": "him",
+  "start": 7.07,
+  "end": 7.21
+ },
+ {
+  "word": "a",
+  "start": 7.21,
+  "end": 7.26
+ },
+ {
+  "word": "madman",
+  "start": 7.26,
+  "end": 7.82
+ },
+ {
+  "word": "A",
+  "start": 8.1,
+  "end": 8.15
+ },
+ {
+  "word": "solid",
+  "start": 8.15,
+  "end": 8.49
+ },
+ {
+  "word": "iron",
+  "start": 8.49,
+  "end": 8.75
+ },
+ {
+  "word": "bar",
+  "start": 8.75,
+  "end": 8.96
+ },
+ {
+  "word": "looks",
+  "start": 8.96,
+  "end": 9.2
+ },
+ {
+  "word": "unbreakable",
+  "start": 9.2,
+  "end": 9.79
+ },
+ {
+  "word": "Thin",
+  "start": 10.08,
+  "end": 10.28
+ },
+ {
+  "word": "wire",
+  "start": 10.28,
+  "end": 10.55
+ },
+ {
+  "word": "snaps",
+  "start": 10.55,
+  "end": 10.91
+ },
+ {
+  "word": "in",
+  "start": 10.91,
+  "end": 11.01
+ },
+ {
+  "word": "your",
+  "start": 11.01,
+  "end": 11.12
+ },
+ {
+  "word": "bare",
+  "start": 11.12,
+  "end": 11.35
+ },
+ {
+  "word": "hands",
+  "start": 11.35,
+  "end": 11.76
+ },
+ {
+  "word": "Keep",
+  "start": 12.01,
+  "end": 12.22
+ },
+ {
+  "word": "your",
+  "start": 12.22,
+  "end": 12.32
+ },
+ {
+  "word": "birdcage",
+  "start": 12.32,
+  "end": 12.88
+ },
+ {
+  "word": "the",
+  "start": 12.88,
+  "end": 13.07
+ },
+ {
+  "word": "rival",
+  "start": 13.07,
+  "end": 13.38
+ },
+ {
+  "word": "chief",
+  "start": 13.38,
+  "end": 13.64
+ },
+ {
+  "word": "engineer",
+  "start": 13.64,
+  "end": 14.02
+ },
+ {
+  "word": "sneered",
+  "start": 14.02,
+  "end": 14.34
+ },
+ {
+  "word": "from",
+  "start": 14.34,
+  "end": 14.49
+ },
+ {
+  "word": "the",
+  "start": 14.49,
+  "end": 14.56
+ },
+ {
+  "word": "tugboat",
+  "start": 14.56,
+  "end": 15.01
+ },
+ {
+  "word": "My",
+  "start": 15.29,
+  "end": 15.43
+ },
+ {
+  "word": "crew",
+  "start": 15.43,
+  "end": 15.68
+ },
+ {
+  "word": "is",
+  "start": 15.68,
+  "end": 15.79
+ },
+ {
+  "word": "pouring",
+  "start": 15.79,
+  "end": 16.11
+ },
+ {
+  "word": "one-piece",
+  "start": 16.11,
+  "end": 16.48
+ },
+ {
+  "word": "forged",
+  "start": 16.48,
+  "end": 16.76
+ },
+ {
+  "word": "links",
+  "start": 16.76,
+  "end": 17.14
+ },
+ {
+  "word": "First",
+  "start": 17.4,
+  "end": 17.64
+ },
+ {
+  "word": "span",
+  "start": 17.64,
+  "end": 17.93
+ },
+ {
+  "word": "across",
+  "start": 17.93,
+  "end": 18.26
+ },
+ {
+  "word": "the",
+  "start": 18.26,
+  "end": 18.33
+ },
+ {
+  "word": "strait",
+  "start": 18.33,
+  "end": 18.61
+ },
+ {
+  "word": "wins",
+  "start": 18.61,
+  "end": 18.87
+ },
+ {
+  "word": "the",
+  "start": 18.87,
+  "end": 18.95
+ },
+ {
+  "word": "contract",
+  "start": 18.95,
+  "end": 19.5
+ },
+ {
+  "word": "By",
+  "start": 19.73,
+  "end": 19.9
+ },
+ {
+  "word": "noon",
+  "start": 19.9,
+  "end": 20.22
+ },
+ {
+  "word": "winter",
+  "start": 20.32,
+  "end": 20.58
+ },
+ {
+  "word": "gales",
+  "start": 20.58,
+  "end": 20.93
+ },
+ {
+  "word": "hit",
+  "start": 20.93,
+  "end": 21.09
+ },
+ {
+  "word": "the",
+  "start": 21.09,
+  "end": 21.17
+ },
+ {
+  "word": "channel",
+  "start": 21.17,
+  "end": 21.55
+ },
+ {
+  "word": "At",
+  "start": 21.84,
+  "end": 21.95
+ },
+ {
+  "word": "forty",
+  "start": 21.95,
+  "end": 22.21
+ },
+ {
+  "word": "knots",
+  "start": 22.21,
+  "end": 22.57
+ },
+ {
+  "word": "the",
+  "start": 22.57,
+  "end": 22.77
+ },
+ {
+  "word": "rival's",
+  "start": 22.77,
+  "end": 23.16
+ },
+ {
+  "word": "barge",
+  "start": 23.16,
+  "end": 23.44
+ },
+ {
+  "word": "strains",
+  "start": 23.44,
+  "end": 23.82
+ },
+ {
+  "word": "against",
+  "start": 23.82,
+  "end": 24.11
+ },
+ {
+  "word": "the",
+  "start": 24.11,
+  "end": 24.19
+ },
+ {
+  "word": "current",
+  "start": 24.19,
+  "end": 24.56
+ },
+ {
+  "word": "At",
+  "start": 24.86,
+  "end": 24.97
+ },
+ {
+  "word": "fifty-five",
+  "start": 24.97,
+  "end": 25.55
+ },
+ {
+  "word": "a",
+  "start": 25.65,
+  "end": 25.74
+ },
+ {
+  "word": "hidden",
+  "start": 25.74,
+  "end": 26.01
+ },
+ {
+  "word": "flaw",
+  "start": 26.01,
+  "end": 26.24
+ },
+ {
+  "word": "inside",
+  "start": 26.24,
+  "end": 26.54
+ },
+ {
+  "word": "one",
+  "start": 26.54,
+  "end": 26.76
+ },
+ {
+  "word": "thick",
+  "start": 26.76,
+  "end": 26.94
+ },
+ {
+  "word": "forged",
+  "start": 26.94,
+  "end": 27.21
+ },
+ {
+  "word": "link",
+  "start": 27.21,
+  "end": 27.51
+ },
+ {
+  "word": "a",
+  "start": 27.51,
+  "end": 27.55
+ },
+ {
+  "word": "microscopic",
+  "start": 27.55,
+  "end": 28.22
+ },
+ {
+  "word": "air",
+  "start": 28.22,
+  "end": 28.34
+ },
+ {
+  "word": "pocket",
+  "start": 28.34,
+  "end": 28.66
+ },
+ {
+  "word": "nobody",
+  "start": 28.66,
+  "end": 29.01
+ },
+ {
+  "word": "could",
+  "start": 29.01,
+  "end": 29.17
+ },
+ {
+  "word": "see",
+  "start": 29.17,
+  "end": 29.42
+ },
+ {
+  "word": "opens",
+  "start": 29.42,
+  "end": 29.75
+ },
+ {
+  "word": "like",
+  "start": 29.75,
+  "end": 29.91
+ },
+ {
+  "word": "a",
+  "start": 29.91,
+  "end": 29.95
+ },
+ {
+  "word": "zipper",
+  "start": 29.95,
+  "end": 30.35
+ },
+ {
+  "word": "Crack",
+  "start": 30.56,
+  "end": 30.98
+ },
+ {
+  "word": "Half",
+  "start": 31.25,
+  "end": 31.46
+ },
+ {
+  "word": "a",
+  "start": 31.46,
+  "end": 31.52
+ },
+ {
+  "word": "bridge",
+  "start": 31.52,
+  "end": 31.81
+ },
+ {
+  "word": "drops",
+  "start": 31.81,
+  "end": 32.11
+ },
+ {
+  "word": "into",
+  "start": 32.11,
+  "end": 32.27
+ },
+ {
+  "word": "the",
+  "start": 32.27,
+  "end": 32.37
+ },
+ {
+  "word": "tide",
+  "start": 32.37,
+  "end": 32.76
+ },
+ {
+  "word": "At",
+  "start": 32.93,
+  "end": 33.11
+ },
+ {
+  "word": "sixty-five",
+  "start": 33.11,
+  "end": 33.72
+ },
+ {
+  "word": "the",
+  "start": 33.86,
+  "end": 33.94
+ },
+ {
+  "word": "wind",
+  "start": 33.94,
+  "end": 34.16
+ },
+ {
+  "word": "slams",
+  "start": 34.16,
+  "end": 34.51
+ },
+ {
+  "word": "the",
+  "start": 34.51,
+  "end": 34.6
+ },
+ {
+  "word": "towers",
+  "start": 34.6,
+  "end": 34.91
+ },
+ {
+  "word": "sideways",
+  "start": 34.91,
+  "end": 35.48
+ },
+ {
+  "word": "Ever",
+  "start": 35.74,
+  "end": 35.94
+ },
+ {
+  "word": "try",
+  "start": 35.94,
+  "end": 36.13
+ },
+ {
+  "word": "bending",
+  "start": 36.13,
+  "end": 36.42
+ },
+ {
+  "word": "a",
+  "start": 36.42,
+  "end": 36.46
+ },
+ {
+  "word": "thick",
+  "start": 36.46,
+  "end": 36.72
+ },
+ {
+  "word": "wooden",
+  "start": 36.72,
+  "end": 36.99
+ },
+ {
+  "word": "broomstick",
+  "start": 36.99,
+  "end": 37.42
+ },
+ {
+  "word": "until",
+  "start": 37.42,
+  "end": 37.65
+ },
+ {
+  "word": "it",
+  "start": 37.65,
+  "end": 37.72
+ },
+ {
+  "word": "snaps",
+  "start": 37.72,
+  "end": 38.14
+ },
+ {
+  "word": "versus",
+  "start": 38.31,
+  "end": 38.64
+ },
+ {
+  "word": "bundling",
+  "start": 38.64,
+  "end": 39.02
+ },
+ {
+  "word": "thin",
+  "start": 39.02,
+  "end": 39.23
+ },
+ {
+  "word": "reeds",
+  "start": 39.23,
+  "end": 39.49
+ },
+ {
+  "word": "together",
+  "start": 39.49,
+  "end": 39.87
+ },
+ {
+  "word": "so",
+  "start": 39.87,
+  "end": 40.01
+ },
+ {
+  "word": "they",
+  "start": 40.01,
+  "end": 40.12
+ },
+ {
+  "word": "flex",
+  "start": 40.12,
+  "end": 40.53
+ },
+ {
+  "word": "A",
+  "start": 40.79,
+  "end": 40.87
+ },
+ {
+  "word": "thick",
+  "start": 40.87,
+  "end": 41.09
+ },
+ {
+  "word": "solid",
+  "start": 41.09,
+  "end": 41.4
+ },
+ {
+  "word": "bar",
+  "start": 41.4,
+  "end": 41.62
+ },
+ {
+  "word": "concentrates",
+  "start": 41.62,
+  "end": 42.21
+ },
+ {
+  "word": "every",
+  "start": 42.21,
+  "end": 42.45
+ },
+ {
+  "word": "ounce",
+  "start": 42.45,
+  "end": 42.61
+ },
+ {
+  "word": "of",
+  "start": 42.61,
+  "end": 42.69
+ },
+ {
+  "word": "tension",
+  "start": 42.69,
+  "end": 43.06
+ },
+ {
+  "word": "at",
+  "start": 43.06,
+  "end": 43.15
+ },
+ {
+  "word": "its",
+  "start": 43.15,
+  "end": 43.29
+ },
+ {
+  "word": "weakest",
+  "start": 43.29,
+  "end": 43.65
+ },
+ {
+  "word": "hidden",
+  "start": 43.65,
+  "end": 43.87
+ },
+ {
+  "word": "defect",
+  "start": 43.87,
+  "end": 44.31
+ },
+ {
+  "word": "One",
+  "start": 44.57,
+  "end": 44.78
+ },
+ {
+  "word": "crack",
+  "start": 44.78,
+  "end": 45.07
+ },
+ {
+  "word": "ruins",
+  "start": 45.07,
+  "end": 45.37
+ },
+ {
+  "word": "the",
+  "start": 45.37,
+  "end": 45.47
+ },
+ {
+  "word": "whole",
+  "start": 45.47,
+  "end": 45.7
+ },
+ {
+  "word": "beam",
+  "start": 45.7,
+  "end": 46.06
+ },
+ {
+  "word": "Spun",
+  "start": 46.33,
+  "end": 46.64
+ },
+ {
+  "word": "parallel",
+  "start": 46.64,
+  "end": 47.03
+ },
+ {
+  "word": "wires",
+  "start": 47.03,
+  "end": 47.33
+ },
+ {
+  "word": "spread",
+  "start": 47.33,
+  "end": 47.62
+ },
+ {
+  "word": "the",
+  "start": 47.62,
+  "end": 47.68
+ },
+ {
+  "word": "load",
+  "start": 47.68,
+  "end": 47.91
+ },
+ {
+  "word": "across",
+  "start": 47.91,
+  "end": 48.22
+ },
+ {
+  "word": "thousands",
+  "start": 48.22,
+  "end": 48.62
+ },
+ {
+  "word": "of",
+  "start": 48.62,
+  "end": 48.71
+ },
+ {
+  "word": "independent",
+  "start": 48.71,
+  "end": 49.19
+ },
+ {
+  "word": "strands",
+  "start": 49.19,
+  "end": 49.66
+ },
+ {
+  "word": "Even",
+  "start": 49.97,
+  "end": 50.19
+ },
+ {
+  "word": "if",
+  "start": 50.19,
+  "end": 50.27
+ },
+ {
+  "word": "a",
+  "start": 50.27,
+  "end": 50.33
+ },
+ {
+  "word": "dozen",
+  "start": 50.33,
+  "end": 50.6
+ },
+ {
+  "word": "wires",
+  "start": 50.6,
+  "end": 50.93
+ },
+ {
+  "word": "carry",
+  "start": 50.93,
+  "end": 51.18
+ },
+ {
+  "word": "a",
+  "start": 51.18,
+  "end": 51.21
+ },
+ {
+  "word": "microscopic",
+  "start": 51.21,
+  "end": 51.85
+ },
+ {
+  "word": "flaw",
+  "start": 51.85,
+  "end": 52.14
+ },
+ {
+  "word": "the",
+  "start": 52.26,
+  "end": 52.38
+ },
+ {
+  "word": "other",
+  "start": 52.38,
+  "end": 52.54
+ },
+ {
+  "word": "nine",
+  "start": 52.54,
+  "end": 52.73
+ },
+ {
+  "word": "thousand",
+  "start": 52.73,
+  "end": 53.07
+ },
+ {
+  "word": "nine",
+  "start": 53.07,
+  "end": 53.28
+ },
+ {
+  "word": "hundred",
+  "start": 53.28,
+  "end": 53.52
+ },
+ {
+  "word": "and",
+  "start": 53.52,
+  "end": 53.63
+ },
+ {
+  "word": "eighty-eight",
+  "start": 53.63,
+  "end": 53.99
+ },
+ {
+  "word": "hold",
+  "start": 53.99,
+  "end": 54.18
+ },
+ {
+  "word": "the",
+  "start": 54.18,
+  "end": 54.24
+ },
+ {
+  "word": "line",
+  "start": 54.24,
+  "end": 54.54
+ },
+ {
+  "word": "and",
+  "start": 54.54,
+  "end": 54.74
+ },
+ {
+  "word": "thin",
+  "start": 54.74,
+  "end": 54.91
+ },
+ {
+  "word": "steel",
+  "start": 54.91,
+  "end": 55.19
+ },
+ {
+  "word": "can",
+  "start": 55.19,
+  "end": 55.36
+ },
+ {
+  "word": "actually",
+  "start": 55.36,
+  "end": 55.65
+ },
+ {
+  "word": "bend",
+  "start": 55.65,
+  "end": 55.86
+ },
+ {
+  "word": "around",
+  "start": 55.86,
+  "end": 56.07
+ },
+ {
+  "word": "the",
+  "start": 56.07,
+  "end": 56.2
+ },
+ {
+  "word": "anchor",
+  "start": 56.2,
+  "end": 56.41
+ },
+ {
+  "word": "shoes",
+  "start": 56.41,
+  "end": 56.73
+ },
+ {
+  "word": "without",
+  "start": 56.73,
+  "end": 56.99
+ },
+ {
+  "word": "turning",
+  "start": 56.99,
+  "end": 57.29
+ },
+ {
+  "word": "brittle",
+  "start": 57.29,
+  "end": 57.57
+ },
+ {
+  "word": "The",
+  "start": 57.85,
+  "end": 57.92
+ },
+ {
+  "word": "rival's",
+  "start": 57.92,
+  "end": 58.3
+ },
+ {
+  "word": "crew",
+  "start": 58.3,
+  "end": 58.47
+ },
+ {
+  "word": "spends",
+  "start": 58.47,
+  "end": 58.79
+ },
+ {
+  "word": "the",
+  "start": 58.79,
+  "end": 58.86
+ },
+ {
+  "word": "night",
+  "start": 58.86,
+  "end": 59.06
+ },
+ {
+  "word": "fishing",
+  "start": 59.06,
+  "end": 59.35
+ },
+ {
+  "word": "scrap",
+  "start": 59.35,
+  "end": 59.67
+ },
+ {
+  "word": "iron",
+  "start": 59.67,
+  "end": 59.88
+ },
+ {
+  "word": "out",
+  "start": 59.88,
+  "end": 60.02
+ },
+ {
+  "word": "of",
+  "start": 60.02,
+  "end": 60.1
+ },
+ {
+  "word": "the",
+  "start": 60.1,
+  "end": 60.17
+ },
+ {
+  "word": "strait",
+  "start": 60.17,
+  "end": 60.59
+ },
+ {
+  "word": "The",
+  "start": 60.82,
+  "end": 60.92
+ },
+ {
+  "word": "wire-spun",
+  "start": 60.92,
+  "end": 61.47
+ },
+ {
+  "word": "deck",
+  "start": 61.47,
+  "end": 61.69
+ },
+ {
+  "word": "locks",
+  "start": 61.69,
+  "end": 61.98
+ },
+ {
+  "word": "into",
+  "start": 61.98,
+  "end": 62.14
+ },
+ {
+  "word": "place",
+  "start": 62.14,
+  "end": 62.43
+ },
+ {
+  "word": "at",
+  "start": 62.43,
+  "end": 62.49
+ },
+ {
+  "word": "dawn",
+  "start": 62.49,
+  "end": 62.86
+ },
+ {
+  "word": "He",
+  "start": 63.12,
+  "end": 63.21
+ },
+ {
+  "word": "motors",
+  "start": 63.21,
+  "end": 63.55
+ },
+ {
+  "word": "past",
+  "start": 63.55,
+  "end": 63.8
+ },
+ {
+  "word": "the",
+  "start": 63.8,
+  "end": 63.89
+ },
+ {
+  "word": "tugboat",
+  "start": 63.89,
+  "end": 64.26
+ },
+ {
+  "word": "one",
+  "start": 64.26,
+  "end": 64.44
+ },
+ {
+  "word": "last",
+  "start": 64.44,
+  "end": 64.65
+ },
+ {
+  "word": "time",
+  "start": 64.65,
+  "end": 64.92
+ },
+ {
+  "word": "leans",
+  "start": 65.02,
+  "end": 65.3
+ },
+ {
+  "word": "over",
+  "start": 65.3,
+  "end": 65.45
+ },
+ {
+  "word": "the",
+  "start": 65.45,
+  "end": 65.53
+ },
+ {
+  "word": "rail",
+  "start": 65.53,
+  "end": 65.88
+ },
+ {
+  "word": "and",
+  "start": 65.88,
+  "end": 66.02
+ },
+ {
+  "word": "drops",
+  "start": 66.02,
+  "end": 66.26
+ },
+ {
+  "word": "a",
+  "start": 66.26,
+  "end": 66.29
+ },
+ {
+  "word": "single",
+  "start": 66.29,
+  "end": 66.6
+ },
+ {
+  "word": "spool",
+  "start": 66.6,
+  "end": 66.85
+ },
+ {
+  "word": "of",
+  "start": 66.85,
+  "end": 66.95
+ },
+ {
+  "word": "wire",
+  "start": 66.95,
+  "end": 67.28
+ },
+ {
+  "word": "Next",
+  "start": 67.57,
+  "end": 67.8
+ },
+ {
+  "word": "time",
+  "start": 67.8,
+  "end": 68.11
+ },
+ {
+  "word": "bring",
+  "start": 68.22,
+  "end": 68.43
+ },
+ {
+  "word": "a",
+  "start": 68.43,
+  "end": 68.47
+ },
+ {
+  "word": "thinner",
+  "start": 68.47,
+  "end": 68.77
+ },
+ {
+  "word": "bar",
+  "start": 68.77,
+  "end": 69.15
+ }
+]

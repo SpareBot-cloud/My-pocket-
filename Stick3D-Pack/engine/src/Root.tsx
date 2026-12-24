@@ -30,6 +30,8 @@ import { LacquerBg } from "./videos/LacquerBg";
 import { Lacquer, LQ_FRAMES } from "./videos/Lacquer";
 import { SkyBg } from "./videos/SkyBg";
 import { Skyscraper, SKY_FRAMES } from "./videos/Skyscraper";
+import { BridgeBg } from "./videos/BridgeBg";
+import { Bridge, BRIDGE_FRAMES } from "./videos/Bridge";
 // DURATION: set durationInFrames = ceil(voiceover_seconds * 30). Use --props or edit per video.
 export const Root: React.FC = () => <>
   <Composition id="Main" component={Main} width={720} height={1280} fps={30} durationInFrames={60} />
@@ -57,6 +59,8 @@ export const Root: React.FC = () => <>
   <Composition id="TungstenPH" component={TungstenPH} width={720} height={1280} fps={30} durationInFrames={TG_FRAMES} />
   <Composition id="Lacquer" component={Lacquer} width={720} height={1280} fps={30} durationInFrames={LQ_FRAMES} />
   <Composition id="SkyBg" component={SkyBg} width={720} height={1280} fps={30} durationInFrames={1} defaultProps={{ shot: "w1", layer: "all" }} />
+  <Composition id="BridgeBg" component={BridgeBg} width={720} height={1280} fps={30} durationInFrames={1} defaultProps={{ shot: "w2", tod: "day", layer: "all" }} />
+  <Composition id="Bridge" component={Bridge} width={720} height={1280} fps={30} durationInFrames={BRIDGE_FRAMES} />
   <Composition id="Skyscraper" component={Skyscraper} width={720} height={1280} fps={30} durationInFrames={SKY_FRAMES} />
   <Composition id="LacquerBg" component={LacquerBg} width={720} height={1280} fps={30} durationInFrames={1} defaultProps={{ shot: "room" }} />
   <Composition id="HandshakeSheet" component={HandshakeSheet} width={2160} height={1280} fps={30} durationInFrames={1} />
