@@ -1,7 +1,7 @@
 # Graph Report - My-pocket-  (2026-12-24)
 
 ## Corpus Check
-- 253 files · ~290,375 words
+- 253 files · ~290,407 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f3eedd39`
+- Built from commit: `ab2105fd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -130,8 +130,8 @@
 4. `Person()` - 232 edges
 5. `seg()` - 228 edges
 6. `lerp()` - 208 edges
-7. `Ball()` - 174 edges
-8. `Glow()` - 174 edges
+7. `Glow()` - 174 edges
+8. `Ball()` - 174 edges
 9. `CanvasPlane()` - 147 edges
 10. `Floor()` - 134 edges
 
@@ -407,15 +407,15 @@ Nodes (3): Arms, INK, Look
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `BridgeScenes1.tsx`, `Sucralose.tsx`, `TungstenPH.tsx`, `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `Skyscraper.tsx`, `BridgeBg.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Dust`, `Vasa.tsx`, `NvidiaV4.tsx`, `Scotchgard.tsx`, `Stockholm.tsx`, `videos/Lacquer.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `SkyBg.tsx`, `Alkemade.tsx`, `CanvasPlane`, `Didius.tsx`, `RichardIII.tsx`, `k`, `EagleKiller.tsx`, `BridgeParts.tsx`, `style/flat2d.tsx`, `package.json`, `FakeWine.tsx`, `BridgeScenes3.tsx`, `Tungsten.tsx`, `zeigarnik.tsx`, `Root.tsx`, `NvidiaV4.tsx`, `LacquerLeaves.tsx`, `Box`, `wine.tsx`, `solidRound`, `Cyl`, `stratton.tsx`, `Main.tsx`?**
-  _High betweenness centrality (0.134) - this node is a cross-community bridge._
+  _High betweenness centrality (0.128) - this node is a cross-community bridge._
 - **Should `BridgeScenes1.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.13076923076923078 - nodes in this community are weakly interconnected._
 - **Why does `remotion` connect `BridgeScenes3.tsx` to `BridgeScenes1.tsx`, `Sucralose.tsx`, `TungstenPH.tsx`, `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `Skyscraper.tsx`, `BridgeBg.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Dust`, `Vasa.tsx`, `NvidiaV4.tsx`, `Scotchgard.tsx`, `Stockholm.tsx`, `videos/Lacquer.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `SkyBg.tsx`, `Alkemade.tsx`, `CanvasPlane`, `Didius.tsx`, `RichardIII.tsx`, `k`, `EagleKiller.tsx`, `BridgeParts.tsx`, `style/flat2d.tsx`, `package.json`, `FakeWine.tsx`, `Tungsten.tsx`, `Root.tsx`, `NvidiaV4.tsx`, `react`, `Main.tsx`?**
-  _High betweenness centrality (0.094) - this node is a cross-community bridge._
+  _High betweenness centrality (0.082) - this node is a cross-community bridge._
 - **Should `Sucralose.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.11809923130677848 - nodes in this community are weakly interconnected._
 - **Why does `Box()` connect `Box` to `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Dust`, `Vasa.tsx`, `NvidiaV4.tsx`, `Scotchgard.tsx`, `Stockholm.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `Alkemade.tsx`, `CanvasPlane`, `Didius.tsx`, `seg`, `RichardIII.tsx`, `EagleKiller.tsx`, `FakeWine.tsx`, `Study`, `zeigarnik.tsx`, `NvidiaV4.tsx`, `Person`, `wine.tsx`, `Cam`, `solidRound`, `Auction`, `react`, `Cyl`, `stratton.tsx`, `Lab`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **Should `TungstenPH.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.1331923890063425 - nodes in this community are weakly interconnected._
 - **Should `MitBlackjack.tsx` be split into smaller, more focused modules?**
