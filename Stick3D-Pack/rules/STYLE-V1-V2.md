@@ -1,10 +1,16 @@
-# Character styles: V1, V2, V2.1 and V2.2 (ask the user which, per video)
+# Character styles: V1.1, V2, V2.1 and V2.2 (ask the user which, per video)
 Both use the same realistic Blender 3D backgrounds (`blender-bg/`, e.g. `tungsten.py` + `oa.py`) with flat 2D outlined characters drawn on top (`engine/src/style/flat2d.tsx`, `Stick2D`). Only the character body differs.
 
 ## Before every new video
-After the script + voiceover arrive, ask the user ONE question: "Style V1, V2, V2.1 or V2.2?" and wait for the answer. (Coordinator asks; thread does not guess.)
+After the script + voiceover arrive, ask the user ONE question: "Style V1.1, V2, V2.1 or V2.2?" and wait for the answer. (Coordinator asks; thread does not guess.)
 
-## Stickman Animation Style V1 (named by Arghya, 2026-12-20)
+## Stickman Animation Style V1.1 (Arghya, 2026-12-24): V1 updated with the V2 to V2.2 additions. Offer it in place of V1.
+- `<StickLook.Provider value="v1.1">`. Body, head and clothed thick limbs are V1's (legs 40u, plain `walk()`). Added: real hands (`pose.lh`/`rh`), story-fit shoes (`shoeStyle`, never round feet), reaction brows and eyes (laugh arcs, wide shock, angry lid), blush, cel shading, peach skin, custom outfits (uniforms, caps/hats, jackets, blindfold), age details (white hair and mustache for old men only). Shoulders match V2.2, so `arm()`/`handAt()` scenes work unchanged.
+- Drawing rules: skin forearm under short or rolled sleeves; an elbow never bends inward across the chest (real folded arms excepted); no round stub under a shoe; thin eye and glasses lines.
+- Backgrounds: realistic Blender (Cycles) stills rendered once, characters overlaid. Film effects (`rules/FILM-EFFECTS.md`) are applied before the video render: soft shadows, ambient occlusion, water reflections, real depth of field, rim light, normal/roughness maps, clouds, haze, weathering and clutter come from Blender; bloom, halation and grade from `tools/still_fx.py`; dust, beams and flare as overlays.
+- First video: the suspension-bridge Short (composition `BridgeBl`; `blender-bg/bridge.py` + `bridge_render.sh`).
+
+## Stickman Animation Style V1 (named by Arghya, 2026-12-20; replaced by V1.1, kept for old videos)
 - Cartoon-person body: egg torso with sleeves, thick trousers, round head. Default `Stick2D` (no provider).
 - First used on the tungsten fake-gold video.
 
@@ -20,7 +26,7 @@ After the script + voiceover arrive, ask the user ONE question: "Style V1, V2, V
 - Old videos are NOT re-rendered (owner's rule: changes apply to the current video and future ones only).
 
 ## Versioning rule (Arghya, 2026-12-22)
-Each upgrade gets the next number, keeps EVERYTHING from the version before and changes only what he asked. V1 and V2 stay in the pack, untouched. `StickLook` values: `false` = V1, `true` = V2, `"v2.1"`, `"v2.2"`.
+Each upgrade gets the next number, keeps EVERYTHING from the version before and changes only what he asked. V1 and V2 stay in the pack, untouched. `StickLook` values: `false` = V1, `"v1.1"`, `true` = V2, `"v2.1"`, `"v2.2"`.
 
 ## Stickman Animation Style V2.1 (Arghya, 2026-12-22): V2 + real hands + shoes that fit the story
 - Wrap the scene in `<StickLook.Provider value="v2.1">`. Hands are real vector hands (`Hand` in `style/flat2d.tsx`: palm, four fingers, thumb), not dots. `pose.lh` / `pose.rh` = `"relaxed" | "open" | "fist" | "point" | "shake" | "flat"`. A handshake = both hands `"shake"`, wrists about one hand apart, forearms meeting at the hands (see `HandshakeSheet` in `videos/StickSheet.tsx`, V2 | V2.1 | V2.2 side by side).

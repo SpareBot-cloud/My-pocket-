@@ -16,13 +16,16 @@ export const poly = (c: Cam, pts: P3[]) => `polygon(${pts.map((p) => { const q =
 
 export const INK = "#141210";
 /** Character look levels (Arghya): false = V1 cartoon person, true = V2 true stickman (2026-12-20), "v2.1" = V2 + real hands + story-fit shoes,
- *  "v2.2" = V2.1 + round egg head/body, dot eyes + strong brows (TalesInMotion-type figure, own clothes). Wrap a scene in <StickLook.Provider value>. */
-export type Look = boolean | "v2.1" | "v2.2";
+ *  "v2.2" = V2.1 + round egg head/body, dot eyes + strong brows (TalesInMotion-type figure, own clothes).
+ *  "v1.1" (2026-12-24) = the V1 cartoon person + V2.x additions: real hands, story shoes, reaction brows + mood eyes, blush, cel shading.
+ *  V1 (false) is kept unchanged. Wrap a scene in <StickLook.Provider value>. */
+export type Look = boolean | "v1.1" | "v2.1" | "v2.2";
 export const StickLook = React.createContext<Look>(false);
-const lvOf = (l: Look) => (l === "v2.2" ? 3 : l === "v2.1" ? 2 : l ? 1 : 0);
+const lvOf = (l: Look) => (l === "v2.2" ? 3 : l === "v2.1" ? 2 : l === "v1.1" ? 0 : l ? 1 : 0);
 /** total leg length (u = height/100) of a V2.2 figure; pass to walk() as its 5th argument (V1-V2.1 use 40) */
 export const LEG22 = 30;
-const SHX = (l: Look) => (lvOf(l) >= 3 ? 11 : 8), SHY = (l: Look) => (lvOf(l) >= 3 ? 62 : 64);
+// V1.1 shares V2.2's shoulder points, so arm()/handAt() in scenes work for both
+const wideSh = (l: Look) => l === "v1.1" || lvOf(l) >= 3, SHX = (l: Look) => (wideSh(l) ? 11 : 8), SHY = (l: Look) => (wideSh(l) ? 62 : 64);
 /** outline weight multiplier for Stick2D (default 1); limbs grow 40% as much */
 export const InkScale = React.createContext(1);
 /** Arghya 2026-12-20: default outline weight for all new videos (wrap scenes in <InkScale.Provider value={V2_INK}>) */
@@ -116,13 +119,14 @@ export const handAt = (x: number, y: number, h: number, side: "l" | "r", seg: Se
 };
 
 export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pose?: Pose; flip?: boolean; shadow?: boolean; children?: React.ReactNode; front?: React.ReactNode }> = ({ x, y, h, o, pose = {}, shadow = true, children, front }) => {
-  const stick = React.useContext(StickLook), lv = lvOf(stick), v21 = lv >= 2, v22 = lv >= 3;
+  const look = React.useContext(StickLook), v11 = look === "v1.1", stick = v11 ? false : look, lv = lvOf(look), v21 = lv >= 2, v22 = lv >= 3;
+  const hands = v21 || v11, emo = v22 || v11; // hands + shoes; peach skin, shading, blush, jacket/blindfold extras
   const ik = React.useContext(InkScale), limbK = 1 + (ik - 1) * 0.4;
   const u = h / 100, ink = (1.6 * u > 1.6 ? 1.6 * u : 1.6) * ik, bob = (pose.bob ?? 0);
-  const skin = o.skin ?? (v22 ? "#f4d8bc" : "#ffffff"), gid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
+  const skin = o.skin ?? (emo ? "#f4d8bc" : "#ffffff"), gid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const la = pose.la ?? [8, 6], ra = pose.ra ?? [8, 6], ll = pose.ll ?? [3, 0], rl = pose.rl ?? [3, 0];
-  const LG = (v22 ? LEG22 : 40) / 2 * u, SX = SHX(stick) * u;
-  const hipY = y - 2 * LG + bob * u, neckY = y - (v22 ? 67 : 70) * u + bob * u, shY = y - SHY(stick) * u + bob * u;
+  const LG = (v22 ? LEG22 : 40) / 2 * u, SX = SHX(look) * u;
+  const hipY = y - 2 * LG + bob * u, neckY = y - (v22 ? 67 : 70) * u + bob * u, shY = y - SHY(look) * u + bob * u;
   const lh: [number, number] = [x - (v22 ? 6 : 5) * u, hipY], rh: [number, number] = [x + (v22 ? 6 : 5) * u, hipY];
   const lk = pt(lh[0], lh[1], -ll[0], LG), lf = pt(lk[0], lk[1], -ll[1], LG - bob * u * 0.5);
   const rk = pt(rh[0], rh[1], rl[0], LG), rf = pt(rk[0], rk[1], rl[1], LG - bob * u * 0.5);
@@ -139,25 +143,27 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
   const sleeveW = 5.2 * u, armW = 1.6 * u, legW = 6 * u;
   const outer = o.coat ?? o.jacket;
   const sleeveCol = outer ?? o.shirt;
-  const sleeveTo = o.sleeve === "long" || outer ? 0.9 : o.sleeve === "rolled" ? 0.15 : 0;
+  const sleeveTo = o.sleeve === "long" || outer ? 0.9 : o.sleeve === "rolled" ? 0.15 : v11 ? 0.05 : 0;
   const arm = (s: [number, number], e: [number, number], w: [number, number], sd: "l" | "r" = "l", ang = 0, grip?: Grip) => stick ? (<>
     <Limb a={s} b={e} c={w} w={2.4 * u * limbK} color={INK} ink={0} />
     {v21 ? <Hand x={w[0]} y={w[1]} ang={ang} side={sd} u={u} ink={ink} skin={skin} grip={grip ?? "relaxed"} />
       : <circle cx={w[0]} cy={w[1]} r={2.3 * u} fill={skin} stroke={INK} strokeWidth={ink * 0.9} />}
   </>) : (<>
-    <Limb a={s} b={e} c={w} w={armW} color={INK} ink={0} />
+    {v11 ? <Limb a={s} b={e} c={w} w={3.4 * u} color={skin} ink={ink} /> : <Limb a={s} b={e} c={w} w={armW} color={INK} ink={0} />}
     <Limb a={s} b={e} c={w} w={sleeveW} color={sleeveCol} ink={ink} to={sleeveTo} />
-    {o.sleeve === "rolled" && !outer ? <circle cx={e[0] + (w[0] - e[0]) * 0.1} cy={e[1] + (w[1] - e[1]) * 0.1} r={sleeveW * 0.62} fill={o.shirt} stroke={INK} strokeWidth={ink * 0.8} /> : null}
-    {outer ? <circle cx={e[0] + (w[0] - e[0]) * 0.9} cy={e[1] + (w[1] - e[1]) * 0.9} r={sleeveW * 0.45} fill={o.shirt} stroke={INK} strokeWidth={ink * 0.6} /> : null}
-    <circle cx={w[0]} cy={w[1]} r={3 * u} fill={skin} stroke={INK} strokeWidth={ink} />
+    {o.sleeve === "rolled" && !outer && !v11 ? <circle cx={e[0] + (w[0] - e[0]) * 0.1} cy={e[1] + (w[1] - e[1]) * 0.1} r={sleeveW * 0.62} fill={o.shirt} stroke={INK} strokeWidth={ink * 0.8} /> : null}
+    {outer && !v11 ? <circle cx={e[0] + (w[0] - e[0]) * 0.9} cy={e[1] + (w[1] - e[1]) * 0.9} r={sleeveW * 0.45} fill={o.shirt} stroke={INK} strokeWidth={ink * 0.6} /> : null}
+    {v11 ? <Hand x={w[0]} y={w[1]} ang={ang} side={sd} u={u} ink={ink} skin={skin} grip={grip ?? "relaxed"} />
+      : <circle cx={w[0]} cy={w[1]} r={3 * u} fill={skin} stroke={INK} strokeWidth={ink} />}
   </>);
   const leg = (hp: [number, number], k: [number, number], f: [number, number], dir: number) => stick ? (<>
     <Limb a={[hp[0] * 0.6 + x * 0.4, hp[1]]} b={k} c={f} w={2.6 * u * limbK} color={INK} ink={0} />
     {v21 ? <Shoe x={f[0]} y={f[1]} dir={dir} u={u} ink={ink} color={o.shoes} style={o.shoeStyle} accent={o.shoeAccent} skin={skin} />
       : <ellipse cx={f[0] + dir * 2.2 * u} cy={f[1] - 0.2 * u} rx={3.6 * u} ry={1.9 * u} fill={o.shoes} stroke={INK} strokeWidth={ink * 0.9} />}
   </>) : (<>
-    <Limb a={hp} b={k} c={f} w={legW} color={o.pants} ink={ink} />
-    <ellipse cx={f[0] + dir * 2.5 * u} cy={f[1] + 0.5 * u} rx={5 * u} ry={2.6 * u} fill={o.shoes} stroke={INK} strokeWidth={ink} />
+    <Limb a={hp} b={k} c={v11 ? [f[0] + (k[0] - f[0]) * 0.2, f[1] + (k[1] - f[1]) * 0.2] : f} w={legW} color={o.pants} ink={ink} />
+    {v11 ? <Shoe x={f[0]} y={f[1]} dir={dir} u={u} ink={ink} color={o.shoes} style={o.shoeStyle} accent={o.shoeAccent} skin={skin} />
+      : <ellipse cx={f[0] + dir * 2.5 * u} cy={f[1] + 0.5 * u} rx={5 * u} ry={2.6 * u} fill={o.shoes} stroke={INK} strokeWidth={ink} />}
   </>);
   const mood = pose.mood ?? "smile";
   const [lx, ly] = pose.look ?? [0, 0];
@@ -177,6 +183,11 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
     smirk: <path d={`M${x - 3 * u},${my + 0.5 * u} Q${x + 1 * u},${my + 1.5 * u} ${x + 4.5 * u},${my - 1.5 * u}`} stroke={INK} strokeWidth={ink} fill="none" strokeLinecap="round" />,
     flat: <path d={`M${x - 3 * u},${my} L${x + 3 * u},${my}`} stroke={INK} strokeWidth={ink} strokeLinecap="round" />,
   }[mood === "angry" || mood === "sad" ? "frown" : mood === "laugh" ? "grin" : mood === "scared" ? "shock" : mood];
+  // V1.1 eyes: V1's white eyes, with laugh arcs, wide shock and an angry lid
+  const open11 = [-1, 1].map((s) => <g key={s}><circle cx={x + s * ex} cy={ey} r={er + 0.3 * u} fill="#fff" stroke={INK} strokeWidth={ink * 0.55} /><circle cx={x + s * ex + lx * er * 0.45} cy={ey + ly * er * 0.45} r={er * 0.52} fill={INK} /><circle cx={x + s * ex + lx * er * 0.45 + 0.6 * u} cy={ey + ly * er * 0.45 - 0.6 * u} r={0.55 * u} fill="#fff" /></g>);
+  const eyes11 = pose.blink || (mood !== "laugh" && mood !== "shock" && mood !== "scared") ? <>{pose.blink ? eyes0 : open11}{!pose.blink && mood === "angry" ? [-1, 1].map((s) => <path key={s} d={`M${x + s * (ex + er)},${ey - er * 0.8} L${x + s * (ex - er)},${ey - er * 0.15}`} stroke={INK} strokeWidth={ink * 1.3} strokeLinecap="round" />) : null}</>
+    : [-1, 1].map((s) => mood === "laugh" ? <path key={s} d={`M${x + s * ex - er},${ey + 1 * u} Q${x + s * ex},${ey - 3 * u} ${x + s * ex + er},${ey + 1 * u}`} stroke={INK} strokeWidth={ink * 1.1} fill="none" strokeLinecap="round" />
+      : <g key={s}><circle cx={x + s * ex} cy={ey} r={4.4 * u} fill="#fff" stroke={INK} strokeWidth={ink} /><circle cx={x + s * ex + lx * u} cy={ey + ly * u} r={1.3 * u} fill={INK} /></g>);
   // V2.2 face (reference type): small dot eyes, thick brows that carry the reaction, rosy cheeks on happy moods
   const wide = mood === "shock" || mood === "scared";
   const eyes22 = [-1, 1].map((s) => { const cx = x + s * ex, gx = cx + lx * 1.3 * u, gy = ey + ly * 1.1 * u;
@@ -186,7 +197,7 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
     return <g key={s}><ellipse cx={gx} cy={gy} rx={2.1 * u} ry={(mood === "angry" ? 1.9 : 2.7) * u} fill={INK} /><circle cx={gx + 0.6 * u} cy={gy - 0.9 * u} r={0.6 * u} fill="#fff" /></g>; });
   const BR: Record<string, [number, number, number]> = { smile: [0, -0.5, 0.8], grin: [-1.2, -1.8, 1.4], laugh: [-1.8, -2.2, 1.6], o: [-2.2, -2.2, 1.2], shock: [-3.2, -3.4, 1.6], scared: [-3.6, -2, 1.2], frown: [2, -1, 0], angry: [2.8, -1.8, 0], worry: [-2.6, 0.6, 0.4], sad: [-3, 1.2, 0.2], smirk: [0, -0.5, 0.6], flat: [0, 0, 0] };
   const brows22 = [-1, 1].map((s) => { let [bi, bo, ar] = BR[mood] ?? BR.smile; if (mood === "smirk" && s > 0) { bi = 1.6; bo = -1.4; ar = 0; }
-    const by = ey - 5.4 * u, ix = x + s * (ex - 4.6 * u), ox = x + s * (ex + 4.2 * u), mx = (ix + ox) / 2, my2 = by + ((bi + bo) / 2 - ar) * u;
+    const by = ey - (v11 ? 6.4 : 5.4) * u, ix = x + s * (ex - 4.6 * u), ox = x + s * (ex + 4.2 * u), mx = (ix + ox) / 2, my2 = by + ((bi + bo) / 2 - ar) * u;
     return <path key={s} d={`M${ix},${by + bi * u} Q${mx},${my2} ${ox},${by + bo * u}`} stroke={o.brows ?? INK} strokeWidth={Math.max(ink * 1.5, 2.3 * u)} fill="none" strokeLinecap="round" />; });
   const a22 = hx, t22 = headY - hr, b22 = headY + hr;
   const head22 = `M${x},${t22} C${x + a22 * 0.92},${t22} ${x + a22 * 1.1},${headY - hr * 0.35} ${x + a22 * 1.06},${headY + hr * 0.25} C${x + a22 * 1.02},${headY + hr * 0.75} ${x + a22 * 0.55},${b22} ${x},${b22} C${x - a22 * 0.55},${b22} ${x - a22 * 1.02},${headY + hr * 0.75} ${x - a22 * 1.06},${headY + hr * 0.25} C${x - a22 * 1.1},${headY - hr * 0.35} ${x - a22 * 0.92},${t22} ${x},${t22} Z`;
@@ -194,7 +205,7 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
   const shade = o.shade ?? 0;
   return (
     <g transform={lean ? `rotate(${lean} ${x} ${y})` : undefined}>
-      {v22 ? <defs><clipPath id={`e${gid}`}><path d={egg} /></clipPath>
+      {emo ? <defs><clipPath id={`e${gid}`}><path d={egg} /></clipPath>
         <radialGradient id={`hg${gid}`} cx="0.38" cy="0.32" r="0.78"><stop offset="0" stopColor={mix(skin, 0.28)} /><stop offset="0.6" stopColor={skin} /><stop offset="1" stopColor={mix(skin, -0.16)} /></radialGradient>
         <linearGradient id={`tg${gid}`} x1="0" x2="1" y1="0" y2="0.3"><stop offset="0" stopColor="rgba(255,255,255,.16)" /><stop offset="0.45" stopColor="rgba(255,255,255,0)" /><stop offset="1" stopColor="rgba(0,0,0,.22)" /></linearGradient></defs> : null}
       {shadow ? <ellipse cx={x} cy={y + 1 * u} rx={15 * u} ry={3.2 * u} fill="rgba(0,0,0,.38)" style={{ filter: `blur(${2 * u}px)` }} /> : null}
@@ -217,7 +228,7 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
         const c = outer ?? o.vest!, v = outer ? (o.closed ? 0.06 : o.coat ? 0.25 : 0.55) : 0.6, bot = outer ? tBot + 2 * u : hipY + 1 * u;
         const left = `M${x},${tTop + (outer ? 0 : 2) * u + v * 18 * u} L${x - 4 * u},${tTop + 0.5 * u} C${x - gw * 1.3},${tTop + 1 * u} ${x - gw * 1.1},${bot - 6 * u} ${x - 1 * u},${bot} L${x},${bot} Z`;
         const right = `M${x},${tTop + (outer ? 0 : 2) * u + v * 18 * u} L${x + 4 * u},${tTop + 0.5 * u} C${x + gw * 1.3},${tTop + 1 * u} ${x + gw * 1.1},${bot - 6 * u} ${x + 1 * u},${bot} L${x},${bot} Z`;
-        return <g clipPath={v22 ? `url(#e${gid})` : undefined}>
+        return <g clipPath={emo ? `url(#e${gid})` : undefined}>
           <path d={left} fill={c} stroke={INK} strokeWidth={ink} strokeLinejoin="round" /><path d={right} fill={c} stroke={INK} strokeWidth={ink} strokeLinejoin="round" />
           {o.lapel || o.coat ? [-1, 1].map((s) => <path key={s} d={`M${x + s * 4 * u},${tTop + 0.5 * u} L${x + s * 7.5 * u},${tTop + 6 * u} L${x + s * 4.5 * u},${tTop + 8 * u} L${x + s * 1 * u},${tTop + v * 18 * u}`} fill="rgba(0,0,0,.18)" stroke={INK} strokeWidth={ink * 0.7} strokeLinejoin="round" />) : null}
           {Array.from({ length: btn }, (_, i) => <circle key={i} cx={x + (outer ? 1.6 : 0) * u} cy={tTop + v * 18 * u + 3 * u + i * ((bot - tTop - v * 18 * u - 6 * u) / Math.max(1, btn - 1))} r={0.95 * u} fill={outer ? (o.buttonColor ?? "#222") : "#d8c080"} stroke={INK} strokeWidth={0.4 * u} />)}
@@ -225,28 +236,34 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
           {o.coat && o.belt ? null : null}
         </g>;
       })() : null}
-      {v22 ? <><path d={egg} fill={`url(#tg${gid})`} stroke="none" /><path d={egg} fill="none" stroke={INK} strokeWidth={ink * 1.3} strokeLinejoin="round" /></> : null}
+      {emo ? <><path d={egg} fill={`url(#tg${gid})`} stroke="none" /><path d={egg} fill="none" stroke={INK} strokeWidth={ink * 1.3} strokeLinejoin="round" /></> : null}
       {o.bow ? <path d={`M${x},${tTop + 2.5 * u} l${-3.5 * u},${-2 * u} l0,${4 * u} Z M${x},${tTop + 2.5 * u} l${3.5 * u},${-2 * u} l0,${4 * u} Z`} fill={o.bow} stroke={INK} strokeWidth={ink * 0.6} strokeLinejoin="round" /> : null}
       {o.collar && !o.collarUp ? [-1, 1].map((s) => <path key={s} d={`M${x},${tTop + 2 * u} L${x + s * 5 * u},${tTop - 0.5 * u} L${x + s * 3 * u},${tTop + 4.5 * u} Z`} fill="#fff" stroke={INK} strokeWidth={ink * 0.6} strokeLinejoin="round" />) : null}
       {o.collarUp ? [-1, 1].map((s) => <path key={s} d={`M${x + s * 2 * u},${tTop + 3 * u} L${x + s * 9 * u},${tTop - 5 * u} L${x + s * 8 * u},${tTop + 2 * u} Z`} fill={o.coat ?? o.jacket} stroke={INK} strokeWidth={ink * 0.8} strokeLinejoin="round" />) : null}
-      {arm(ls, le, lw, "l", -la[1], pose.lh)}{arm(rs, re, rw, "r", ra[1], pose.rh)}
+      {v11 ? [["l", ls, le, lw, -1, pose.lh] as const, ["r", rs, re, rw, 1, pose.rh] as const].map(([sd, s, e, w, d, grip]) => {
+        // thick V1 sleeves: an elbow that bends inward across the chest reads as a broken arm, so bend it outward instead
+        const inward = (e[0] - s[0]) * d < -u && (e[0] - w[0]) * d < -u;
+        const el: [number, number] = inward ? [(s[0] + w[0]) / 2 + d * 5 * u, (s[1] + w[1]) / 2 + 3 * u] : e;
+        return <React.Fragment key={sd}>{arm(s, el, w, sd, (Math.atan2(w[0] - el[0], w[1] - el[1]) * 180) / Math.PI, grip)}</React.Fragment>;
+      }) : <>{arm(ls, le, lw, "l", -la[1], pose.lh)}{arm(rs, re, rw, "r", ra[1], pose.rh)}</>}
       {/* head */}
       <g transform={lean ? `rotate(${-lean * 0.3} ${x} ${headY})` : undefined}>
         {o.hair === "whiteSides" ? [-1, 1].map((s) => <path key={s} d={`M${x + s * 12 * u},${headY - 8 * u} q${s * 6 * u},${4 * u} ${s * 4 * u},${11 * u} q${s * -2 * u},${2 * u} ${s * -4 * u},${1 * u} Z`} fill={o.hairColor ?? "#f4f4f0"} stroke={INK} strokeWidth={ink} strokeLinejoin="round" />) : null}
         {stick && !v22 ? <path d={`M${x},${tTop + 1 * u} L${x},${headY + hr - 1 * u}`} stroke={INK} strokeWidth={2.2 * u * limbK} strokeLinecap="round" /> : null}
         {v22 ? <>{[-1, 1].map((s) => <g key={s}><path d={`M${x + s * hx * 0.96},${headY - 2.4 * u} q${s * 4.6 * u},${-0.6 * u} ${s * 3.8 * u},${4 * u} q${s * -0.6 * u},${4 * u} ${s * -3.8 * u},${3.4 * u} Z`} fill={skin} stroke={INK} strokeWidth={ink * 1.1} strokeLinejoin="round" /><path d={`M${x + s * hx * 1.08},${headY - 0.4 * u} q${s * 1.6 * u},${1.2 * u} ${s * 0.2 * u},${3 * u}`} stroke="rgba(120,60,30,.4)" strokeWidth={0.7 * u} fill="none" strokeLinecap="round" /></g>)}
           <path d={head22} fill={`url(#hg${gid})`} stroke={INK} strokeWidth={ink * 1.5} strokeLinejoin="round" /></>
+          : v11 ? <circle cx={x} cy={headY} r={hr} fill={`url(#hg${gid})`} stroke={INK} strokeWidth={ink * 1.5} />
           : stick ? <path d={`M${x},${headY - hr * 1.02} C${x + hr * 1.18},${headY - hr * 1.02} ${x + hr * 1.12},${headY + hr * 0.98} ${x},${headY + hr * 0.98} C${x - hr * 1.12},${headY + hr * 0.98} ${x - hr * 1.18},${headY - hr * 1.02} ${x},${headY - hr * 1.02} Z`} fill={skin} stroke={INK} strokeWidth={ink * 1.5} />
           : <circle cx={x} cy={headY} r={hr} fill={skin} stroke={INK} strokeWidth={ink * 1.5} />}
         {shade ? <circle cx={x} cy={headY} r={hr - ink} fill={`rgba(0,0,0,${shade})`} /> : null}
         {o.hair === "slick" ? <path d={`M${x - hx},${headY - 1 * u} C${x - hx},${headY - hr * 1.35} ${x + hx},${headY - hr * 1.35} ${x + hx},${headY - 1 * u} C${x + hx * 0.6},${headY - 9 * u} ${x - hx * 0.2},${headY - 6 * u} ${x - hx},${headY - 1 * u} Z`} fill={o.hairColor ?? "#2a1a10"} stroke={INK} strokeWidth={ink} strokeLinejoin="round" /> : null}
         {o.hair === "whiteSides" ? <path d={`M${x - 6 * u},${headY - hr + 1.2 * u} q${3 * u},${-2.4 * u} ${6 * u},${-1 * u} q${3 * u},${-1.5 * u} ${6 * u},${1 * u}`} stroke={o.hairColor ?? "#f4f4f0"} strokeWidth={1.8 * u} fill="none" strokeLinecap="round" /> : null}
-        {v22 ? brows22 : brows0}{v22 ? eyes22 : eyes0}
-        {v22 && o.blindfold ? <g><path d={`M${x - hx * 1.03},${ey - 4.6 * u} Q${x},${ey - 6.8 * u} ${x + hx * 1.03},${ey - 4.6 * u} L${x + hx * 1.03},${ey + 4.4 * u} Q${x},${ey + 2.2 * u} ${x - hx * 1.03},${ey + 4.4 * u} Z`} fill={o.blindfold} stroke={INK} strokeWidth={ink * 0.9} strokeLinejoin="round" />
+        {emo ? brows22 : brows0}{v22 ? eyes22 : v11 ? eyes11 : eyes0}
+        {emo && o.blindfold ? <g><path d={`M${x - hx * 1.03},${ey - 4.6 * u} Q${x},${ey - 6.8 * u} ${x + hx * 1.03},${ey - 4.6 * u} L${x + hx * 1.03},${ey + 4.4 * u} Q${x},${ey + 2.2 * u} ${x - hx * 1.03},${ey + 4.4 * u} Z`} fill={o.blindfold} stroke={INK} strokeWidth={ink * 0.9} strokeLinejoin="round" />
           <path d={`M${x - hx * 0.9},${ey - 3.2 * u} Q${x},${ey - 5.2 * u} ${x + hx * 0.9},${ey - 3.2 * u}`} stroke="rgba(0,0,0,.12)" strokeWidth={1.2 * u} fill="none" />
           <path d={`M${x + hx * 1.0},${ey - 0.5 * u} q${5 * u},${1 * u} ${4.2 * u},${8 * u} l${-2.6 * u},${-0.6 * u} q${0.4 * u},${-3.4 * u} ${-2.4 * u},${-4.6 * u} Z`} fill={o.blindfold} stroke={INK} strokeWidth={ink * 0.7} strokeLinejoin="round" /></g> : null}
-        {v22 && (mood === "grin" || mood === "laugh" || mood === "worry" || mood === "sad") ? [-1, 1].map((s) => <ellipse key={s} cx={x + s * 11 * u} cy={ey + 5 * u} rx={2.8 * u} ry={1.9 * u} fill="rgba(255,110,110,.33)" />) : null}
-        {o.glasses ? <g>{[-1, 1].map((s) => <circle key={s} cx={x + s * ex} cy={ey} r={er + 1.4 * u} fill="rgba(200,230,255,.15)" stroke="#3a2a1a" strokeWidth={ink * 0.9} />)}<path d={`M${x - ex + er + 1.4 * u},${ey} L${x + ex - er - 1.4 * u},${ey}`} stroke="#3a2a1a" strokeWidth={ink * 0.9} /></g> : null}
+        {emo && (mood === "grin" || mood === "laugh" || mood === "worry" || mood === "sad") ? [-1, 1].map((s) => <ellipse key={s} cx={x + s * (v11 ? 10 : 11) * u} cy={ey + 5 * u} rx={2.8 * u} ry={1.9 * u} fill="rgba(255,110,110,.33)" />) : null}
+        {o.glasses ? <g>{[-1, 1].map((s) => <circle key={s} cx={x + s * ex} cy={ey} r={er + 1.4 * u} fill="rgba(200,230,255,.15)" stroke="#3a2a1a" strokeWidth={ink * (v11 ? 0.55 : 0.9)} />)}<path d={`M${x - ex + er + 1.4 * u},${ey} L${x + ex - er - 1.4 * u},${ey}`} stroke="#3a2a1a" strokeWidth={ink * (v11 ? 0.55 : 0.9)} /></g> : null}
         <path d={`M${x + lx * 1.2 * u},${ey + 2.2 * u} q${-1.5 * u},${2.4 * u} ${0.6 * u},${2.6 * u}`} stroke={INK} strokeWidth={ink * 0.7} fill="none" strokeLinecap="round" />
         {pose.talk ? <ellipse cx={x} cy={my + 0.6 * u} rx={2.6 * u} ry={2.1 * u} fill="#7a1a1a" stroke={INK} strokeWidth={ink} /> : mouth0}
         {pose.sweat ? <path d={`M${x + hx * 0.78},${headY - 10 * u} q${2.6 * u},${3.8 * u} 0,${5.4 * u} q${-2.6 * u},${-1.6 * u} 0,${-5.4 * u} Z`} fill="#9fd8ff" stroke={INK} strokeWidth={ink * 0.6} /> : null}

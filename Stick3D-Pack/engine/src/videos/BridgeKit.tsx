@@ -16,7 +16,9 @@ export const talk = (t: number, a: number, b: number, hz = 7) => t > a && t < b 
 export const blink = (t: number, o = 0) => Math.floor(t * 30 + o) % 83 < 3;
 /** true = the film-effects version: stills from br_fx/ (tools/still_fx.py) plus overlays */
 export const Fx = React.createContext(false);
-export const IM: React.FC<{ n: string; style?: React.CSSProperties }> = ({ n, style }) => <Img src={staticFile(`${React.useContext(Fx) ? "br_fx" : "br"}/${n}`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280, ...style }} />;
+/** other stills folder (the Blender renders, public/br_blfx); "" = the three.js ones */
+export const BgDir = React.createContext("");
+export const IM: React.FC<{ n: string; style?: React.CSSProperties }> = ({ n, style }) => <Img src={staticFile(`${React.useContext(BgDir) || (React.useContext(Fx) ? "br_fx" : "br")}/${n}`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280, ...style }} />;
 /** slow push-in / pull-out around a focus point */
 export const Z: React.FC<{ t: number; a: number; b: number; z0?: number; z1?: number; fx?: number; fy?: number; children: React.ReactNode }> = ({ t, a, b, z0 = 1, z1 = 1.08, fx = 360, fy = 640, children }) => (
   <AbsoluteFill style={{ transform: `scale(${L(z0, z1, k(t, a, b, lin))})`, transformOrigin: `${fx}px ${fy}px` }}>{children}</AbsoluteFill>);

@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/Root.tsx": {
-    "mtime": 1798099686.8738139,
-    "seen": 1798099826.7958925,
-    "ast_hash": "5e00d2976b9e1f457ef5da5a4b3b620f",
+    "mtime": 1798149144.5695403,
+    "seen": 1798151164.2201977,
+    "ast_hash": "3a2d1d43d6af286de68e6ebf36ef4daa",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/examples/NvidiaDemo.tsx": {
@@ -258,15 +258,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/CLAUDE.md": {
-    "mtime": 1798091655.8707552,
-    "seen": 1798095552.0546763,
-    "ast_hash": "b3101d5611fcb21a3eb1073d09a0e9ec",
+    "mtime": 1798149458.7526255,
+    "seen": 1798151164.2246141,
+    "ast_hash": "3c8c9c9bbf6f220c97221f68469cd1d8",
     "semantic_hash": ""
   },
   "Stick3D-Pack/MASTER-PROMPT.md": {
-    "mtime": 1798099804.0521867,
-    "seen": 1798099826.7960927,
-    "ast_hash": "45404f8f16c1cbddba08677dfa2f21bb",
+    "mtime": 1798149458.7486906,
+    "seen": 1798151164.2246163,
+    "ast_hash": "4560996111f3255064564f5632f6e89c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/START-HERE.md": {
@@ -1374,9 +1374,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/style/flat2d.tsx": {
-    "mtime": 1798099895.9306636,
-    "seen": 1798100010.81216,
-    "ast_hash": "3daeafd844cf6937ae8e90ec5093826a",
+    "mtime": 1798149431.3685913,
+    "seen": 1798151164.220212,
+    "ast_hash": "98bbe893bdbb1274ed65cb9d12e48da8",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Tungsten.tsx": {
@@ -1488,9 +1488,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/STYLE-V1-V2.md": {
-    "mtime": 1798091656.090729,
-    "seen": 1798095552.0546901,
-    "ast_hash": "9ad2aa4106dc72449e0b3680c0afc5fd",
+    "mtime": 1798149458.7445877,
+    "seen": 1798151164.2246375,
+    "ast_hash": "2c9b9792855d3c56357f2cf5e040fe42",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/sq/bench.png": {
@@ -1866,9 +1866,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Bridge.tsx": {
-    "mtime": 1798099737.3374937,
-    "seen": 1798099826.7959309,
-    "ast_hash": "a18b1cd53aa19723bd07996aa7db4cb5",
+    "mtime": 1798149144.5690587,
+    "seen": 1798151164.2202444,
+    "ast_hash": "79fba052a93366d05f0e8abf06e6722a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeBg.tsx": {
@@ -1890,9 +1890,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeKit.tsx": {
-    "mtime": 1798099569.8149364,
-    "seen": 1798099826.7959373,
-    "ast_hash": "6479d86df751be88edaa1ae45a3b99a3",
+    "mtime": 1798149144.543269,
+    "seen": 1798151164.2202523,
+    "ast_hash": "7f6c5a6705bdb13b855296ed53c18bb3",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeParts.tsx": {
@@ -1914,15 +1914,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeScenes3.tsx": {
-    "mtime": 1798099970.2656848,
-    "seen": 1798100010.812198,
-    "ast_hash": "679a21c9860c5736b3ef1841b99cce50",
+    "mtime": 1798151000.0476756,
+    "seen": 1798151164.2202585,
+    "ast_hash": "c733afd0ad037bc9fc690a747d3edafc",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/BridgeWide.tsx": {
-    "mtime": 1798099569.815726,
-    "seen": 1798099826.795944,
-    "ast_hash": "7ec8c1b602e7611043c2e977035d719a",
+    "mtime": 1798149144.5606773,
+    "seen": 1798151164.2202609,
+    "ast_hash": "fa18bd5409c92a91f88c9014728264a5",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/suspension-bridge/_ledger.md": {
@@ -2139,6 +2139,198 @@
     "mtime": 1798099916.4076576,
     "seen": 1798100010.8122807,
     "ast_hash": "3a3fc92cdfdb4c349133ae5c0d1fc410",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/suspension-bridge/fx_bl.json": {
+    "mtime": 1798149163.2521787,
+    "seen": 1798151164.2201467,
+    "ast_hash": "27a5105ce91ca81810d04fd4318bffcc",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/blender-bg/bridge.py": {
+    "mtime": 1798150834.5571842,
+    "seen": 1798151164.2201767,
+    "ast_hash": "f9832579acd68569592717f343461d47",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/blender-bg/bridge_cams.json": {
+    "mtime": 1798148698.5795388,
+    "seen": 1798151164.2201784,
+    "ast_hash": "ed88c6bb412ceda7b540b260497cbb2a",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/blender-bg/bridge_render.sh": {
+    "mtime": 1798149116.4789777,
+    "seen": 1798151164.2201796,
+    "ast_hash": "afd53157cd645848f3258628beb7a808",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/suspension-bridge/_plan-v11.md": {
+    "mtime": 1798148678.6846247,
+    "seen": 1798151164.2205286,
+    "ast_hash": "9989523d7f439e30f4a6a52513b89822",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/b1_day.jpg": {
+    "mtime": 1798150661.7396555,
+    "seen": 1798151164.2246926,
+    "ast_hash": "de6dd92d8ce94a978867de3a3897b6d0",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/b1_gale.jpg": {
+    "mtime": 1798150744.9796605,
+    "seen": 1798151164.2246947,
+    "ast_hash": "b8812e2f103ef3a3472ccc627464295f",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/b1_night.jpg": {
+    "mtime": 1798150918.1556706,
+    "seen": 1798151164.2246964,
+    "ast_hash": "29df6e03cacff265e09be8fa0af5b4e7",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/b2_gale.jpg": {
+    "mtime": 1798150134.831624,
+    "seen": 1798151164.224698,
+    "ast_hash": "2538da970ee113ec738a8e5c30c0c8ba",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/b2_gale_link.png": {
+    "mtime": 1798150158.7116256,
+    "seen": 1798151164.2247,
+    "ast_hash": "32fbe5d910b49972010d61ada0b043a8",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/b2_gale_nolink.jpg": {
+    "mtime": 1798150233.59963,
+    "seen": 1798151164.2247012,
+    "ast_hash": "9dbebe368d69af4644ca5043a1c5d75e",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/cb_day.jpg": {
+    "mtime": 1798150296.7756338,
+    "seen": 1798151164.2247028,
+    "ast_hash": "36781747e0d0f0b54a7a8be777cd740f",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/k1_day.jpg": {
+    "mtime": 1798149204.0875688,
+    "seen": 1798151164.2247043,
+    "ast_hash": "c4dcf35ce43e37bbac7c128829cfbcd5",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/k2_day.jpg": {
+    "mtime": 1798149490.367586,
+    "seen": 1798151164.2247057,
+    "ast_hash": "532a383bbc50052686f3d39a077198c7",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/k2_day_fg.png": {
+    "mtime": 1798149514.2995872,
+    "seen": 1798151164.2247074,
+    "ast_hash": "7ce4d1159c6141f358637dae54e621f4",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/l1_dawn.jpg": {
+    "mtime": 1798150487.547645,
+    "seen": 1798151164.2247086,
+    "ast_hash": "919fa61c51ab811415f5846dd50aa8fe",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/l1_dawn_launch.png": {
+    "mtime": 1798150521.2596471,
+    "seen": 1798151164.2247102,
+    "ast_hash": "9b61cbd418c98c21ae184fcabe892ebf",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/m_day.jpg": {
+    "mtime": 1798149563.11959,
+    "seen": 1798151164.2247114,
+    "ast_hash": "5fb9133706ae0771df1ff33413d991e1",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w1_day_bg.jpg": {
+    "mtime": 1798149266.3252006,
+    "seen": 1798151164.2247126,
+    "ast_hash": "d585aec84c18a6fa4af3789297304f52",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w1_day_twH.png": {
+    "mtime": 1798149290.591574,
+    "seen": 1798151164.2247143,
+    "ast_hash": "a3e817a82111c0e45358f0da01f3a26f",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w1_gale_bg.jpg": {
+    "mtime": 1798149715.4755993,
+    "seen": 1798151164.2247155,
+    "ast_hash": "857ea1a6dfb51aba6e2a58336372dca8",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w1_gale_twH.png": {
+    "mtime": 1798149737.1676004,
+    "seen": 1798151164.2247174,
+    "ast_hash": "0ce2c0463ab3e856a21a910bc0da9cae",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w2_day_bg.jpg": {
+    "mtime": 1798149353.4155777,
+    "seen": 1798151164.2247186,
+    "ast_hash": "71e3ec4b86b51d58401afce0e41c44a7",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w2_day_twH.png": {
+    "mtime": 1798149372.0075788,
+    "seen": 1798151164.2247202,
+    "ast_hash": "d93a32be2c66c16e71846a0b03fa88bd",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w2_day_twR.png": {
+    "mtime": 1798149397.2715802,
+    "seen": 1798151164.2247217,
+    "ast_hash": "5e25a9e080850545a804d99ad4009127",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w2_gale_bg.jpg": {
+    "mtime": 1798149784.7356033,
+    "seen": 1798151164.2247229,
+    "ast_hash": "3b4552b2be6b479a06289b8d40ba1ebd",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w2_gale_twH.png": {
+    "mtime": 1798149800.2036042,
+    "seen": 1798151164.2247243,
+    "ast_hash": "8726a4fd3624325048e3ab5d64fceffb",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w2_gale_twR.png": {
+    "mtime": 1798149820.9076054,
+    "seen": 1798151164.2247257,
+    "ast_hash": "855062e4e1f28686be7b9d201a4631e2",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w3_gale_bg.jpg": {
+    "mtime": 1798149863.231608,
+    "seen": 1798151164.2247272,
+    "ast_hash": "d8be78792f7c0cc9d6648beac892529c",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w3_gale_twH.png": {
+    "mtime": 1798149885.2436092,
+    "seen": 1798151164.2247283,
+    "ast_hash": "90d5265b0fb24fe7372ce6b77967934d",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w4_dawn_bg.jpg": {
+    "mtime": 1798150361.5836377,
+    "seen": 1798151164.2247295,
+    "ast_hash": "c8abb89ed0600dd65ee9b89b6cf1957b",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/public/br_bl/w4_dawn_twH.png": {
+    "mtime": 1798150380.8836389,
+    "seen": 1798151164.2247312,
+    "ast_hash": "a8f0fa6591ef845055f7d9415627d44b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/package-lock.json": {

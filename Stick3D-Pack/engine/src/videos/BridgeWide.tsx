@@ -3,7 +3,7 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { proj } from "../style/flat2d";
 import { TOWER_H, H1, R1 } from "./BridgeCams";
-import { CAM, IM, Svg, Fx } from "./BridgeKit";
+import { CAM, IM, Svg, Fx, BgDir } from "./BridgeKit";
 import { Cables, DeckSegs, HS, RS } from "./BridgeParts";
 
 type Fall = (y: number) => { dz: number; dx?: number };
@@ -18,7 +18,8 @@ export const swaySkew = (cam: string, dx: number) => {
 };
 export const Wide: React.FC<WideProps> = ({ cam, tod, t, showR = false, showH = true, rFall, rCut, hSway = 0, hSection = null, hDeck = true, hStrands = 1, hHangers = true, reflect = true, rDeckTo = 150 }) => {
   const c = CAM[cam], sk = swaySkew(cam, hSway), fx = React.useContext(Fx);
-  const mir = (n: string, tx: boolean, ox: number, oy: number, skew = 0) => reflect ? <AbsoluteFill style={{ transform: `scaleY(-1) ${tx ? `skewX(${skew}deg)` : ""}`, transformOrigin: `${ox}px ${oy}px`, opacity: 0.22, filter: "blur(3px)", clipPath: `inset(0 0 ${1280 - oy}px 0)` }}><IM n={n} /></AbsoluteFill> : null;
+  const real = React.useContext(BgDir); // Blender stills carry ray-traced water reflections
+  const mir = (n: string, tx: boolean, ox: number, oy: number, skew = 0) => reflect && !real ? <AbsoluteFill style={{ transform: `scaleY(-1) ${tx ? `skewX(${skew}deg)` : ""}`, transformOrigin: `${ox}px ${oy}px`, opacity: 0.22, filter: "blur(3px)", clipPath: `inset(0 0 ${1280 - oy}px 0)` }}><IM n={n} /></AbsoluteFill> : null;
   const baseH = proj(c, [HS.x, HS.y1, 0]), baseR = proj(c, [RS.x, RS.y1, 0]);
   void ZT; void H1; void R1;
   return <>

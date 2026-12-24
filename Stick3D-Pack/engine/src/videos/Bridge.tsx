@@ -1,11 +1,12 @@
 // "He refused to cast a solid steel cable" — suspension-bridge cable Short. Stickman Animation Style V2.2, 720x1280 30fps on Arghya's voiceover (69.15 s).
+// V1.1 version (BridgeBl): same scenes, look="v1.1", backgrounds rendered by ../../../blender-bg/bridge.py -> public/br_bl -> still_fx -> br_blfx.
 // Backgrounds: BridgeBg.tsx (three.js + Poly Haven) -> public/br/*; cameras shared via BridgeCams.ts; 2D parts BridgeParts.tsx; cast BridgeCast.ts; scenes BridgeScenes{1,2,3}.tsx.
 // In-world text (proofread): gauge dial KNOTS 0-80, chalkboard 12 / 9,988 / labels.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, Audio, staticFile } from "remotion";
-import { StickLook, InkScale, V2_INK } from "../style/flat2d";
+import { StickLook, InkScale, V2_INK, Look } from "../style/flat2d";
 import { Captions } from "../Main";
-import { k, Fx } from "./BridgeKit";
+import { k, Fx, BgDir } from "./BridgeKit";
 import { Beams, Flare, Pollen } from "../style/filmfx";
 import { S1a, S1b, S2, S3, S4, S5, S6a, S6b, S7, S8 } from "./BridgeScenes1";
 import { S9a, S9b, S9c, S10, S11, S12, S13, S14 } from "./BridgeScenes2";
@@ -26,17 +27,17 @@ const fxLayer = (i: number, t: number) => {
   if (i >= 24) { const up = k(t, 61.9, 62.7); return <><Beams t={t} x={60} y={180} ang={42} a={0.2 * up} />{sun(96, 300, 0.7 * up)}{dust(24, 5)}</>; } // dawn, fading in with the sunrise
   return null;
 };
-export const Bridge: React.FC<{ noCaps?: boolean; at?: number; fx?: boolean }> = ({ noCaps, at, fx }) => {
+export const Bridge: React.FC<{ noCaps?: boolean; at?: number; fx?: boolean; look?: Look; bg?: string }> = ({ noCaps, at, fx, look = "v2.2", bg = "" }) => {
   const f = useCurrentFrame(), t = at ?? f / 30, i = Math.max(0, CUTS.findIndex((c, j) => t >= c && t < CUTS[j + 1])), Sc = SC[Math.min(i, SC.length - 1)];
   const punch = i ? 1 - k(t, CUTS[i], CUTS[i] + 0.2) : 0;
   return (
-    <Fx.Provider value={!!fx}><StickLook.Provider value="v2.2"><InkScale.Provider value={V2_INK}>
+    <Fx.Provider value={!!fx}><BgDir.Provider value={bg}><StickLook.Provider value={look}><InkScale.Provider value={V2_INK}>
       <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
         {at === undefined ? <Audio src={staticFile("mix.wav")} /> : null}
         <AbsoluteFill style={{ transform: `scale(${1 + punch * 0.05})`, filter: "contrast(1.05) saturate(1.08)" }}><Sc t={t} />{fx ? fxLayer(i, t) : null}</AbsoluteFill>
         <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.35) 100%)" }} />
         {noCaps ? null : <Captions />}
       </AbsoluteFill>
-    </InkScale.Provider></StickLook.Provider></Fx.Provider>
+    </InkScale.Provider></StickLook.Provider></BgDir.Provider></Fx.Provider>
   );
 };
