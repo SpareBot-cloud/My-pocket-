@@ -1,6 +1,6 @@
 // "He refused to burn fuel hauling iron down a mountain" — ore-train Short. Stickman Animation Style V1.1 on Arghya's voiceover.
 // Cuts are found by spoken phrase in public/words.json, so re-running tools/prep_voice.py on a new recording re-times the whole video.
-// In-world text (proofread): POWER, km/h, 8,600 t, 68 WAGONS, PORT & BACK / CHEAPEST TRIP WINS, REGEN, map names.
+// In-world text (proofread): POWER, km/h, 68 WAGONS, PORT & BACK / CHEAPEST TRIP WINS, REGEN, map names.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, Audio, Img, staticFile, Easing, random } from "remotion";
 import words from "../../public/words.json";
@@ -37,9 +37,6 @@ const TOWN: Outfit[] = [
 type S = React.FC<{ t: number; a: number; b: number }>;
 const Txt: React.FC<{ x: number; y: number; s: number; c?: string; o?: number; children: React.ReactNode; font?: string; ls?: number }> = ({ x, y, s, c = "#141210", o = 1, children, font = "Arial Black, Arial", ls = 0 }) =>
   <text x={x} y={y} textAnchor="middle" fontFamily={font} fontWeight={900} fontSize={s} fill={c} opacity={o} letterSpacing={ls}>{children}</text>;
-/** in-world white plate on a train */
-const Plate: React.FC<{ x: number; y: number; ang: number; text: string; s?: number }> = ({ x, y, ang, text, s = 1 }) =>
-  <Svg><g transform={`translate(${x} ${y}) rotate(${ang}) scale(${s})`}><rect x={-66} y={-23} width={132} height={46} rx={8} fill="#f6f2e6" stroke={INK} strokeWidth={4} /><Txt x={0} y={11} s={30}>{text}</Txt></g></Svg>;
 const Coin: React.FC<{ x: number; y: number; r?: number; spin: number }> = ({ x, y, r = 24, spin }) =>
   <g transform={`translate(${x} ${y}) scale(${Math.max(0.18, Math.abs(Math.cos(spin)))} 1)`}><circle r={r} fill="#ffcf3a" stroke={INK} strokeWidth={4} /><circle r={r * 0.68} fill="none" stroke="#c8901a" strokeWidth={3} /><Txt x={0} y={r * 0.34} s={r * 0.9} c="#9a6a0a">kr</Txt></g>;
 /** dial face drawn over speedo.jpg */
@@ -69,9 +66,10 @@ const Flow: React.FC<{ t: number; pts: [number, number][]; speed?: number; n?: n
     {Array.from({ length: n }, (_, i) => { const [x, y] = at((t * speed + i / n) % 1); return <g key={i}><circle cx={x} cy={y} r={17} fill={col} opacity={0.45} style={{ filter: "blur(5px)" }} /><circle cx={x} cy={y} r={7} fill="#fff" /></g>; })}</g></Svg>;
 };
 
-/** the mountain sliding past the cab window */
-const View: React.FC<{ t: number; v: number }> = ({ t, v }) =>
-  <Img src={staticFile("ore3dfx/a.jpg")} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280, transform: `translate(${((t * v) % 160) - 80}px, -150px) scale(1.6)` }} />;
+/** the line rushing at the cab window: the photo-real track view, zoomed from its vanishing point in two overlapping turns */
+const View: React.FC<{ t: number; v: number }> = ({ t, v }) => <>{[0, 0.5].map((o, i) => { const ph = ((t * v) / 260 + o) % 1;
+  return <Img key={i} src={staticFile("ore3dfx/d.jpg")} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280, transformOrigin: "309px 593px",
+    transform: `translate(49px, -20px) scale(${1.25 + ph * 0.45})`, opacity: i ? 1 - Math.abs(2 * ph - 1) : 1 }} />; })}</>;
 /** reflections on the windscreen: clear straight on, a pale sheen across it (effect 6) */
 const Glass: React.FC<{ w: { w0: number[]; w1: number[] }; t: number }> = ({ w: { w0, w1 }, t }) =>
   <Svg><clipPath id="glass"><rect x={w0[0]} y={w0[1]} width={w1[0] - w0[0]} height={w1[1] - w0[1]} /></clipPath>
@@ -165,12 +163,8 @@ const CabDials: React.FC<{ t: number; v: number }> = ({ t, v }) => <Svg><clipPat
       <line x1={0} y1={5} x2={0} y2={-24} stroke="#d8362a" strokeWidth={4} strokeLinecap="round" transform={`rotate(${an})`} /><circle r={5} fill="#222" /></g>; })}</g></Svg>;
 const Dawn: S = ({ t, a, b }) => <Z t={t} a={a} b={b} z0={1.45} z1={1.36} fx={352} fy={600}>
   <Run3D s="b" i={(t - a) * 30} t={t} /></Z>;
-const Tip: S = ({ t, a, b }) => { // two giant trains, 8,600 tons each, tip over the top
-  const f = 34 + (t - a) * 29, show = t > cue("8600") - 0.1; // starts closer so the trains read as giants
-  return <Z t={t} a={a} b={b} z0={1.38} z1={1.04} fx={360} fy={610}><Run3D s="b" i={f} t={t} />
-    {show ? trainsAt("b", f).map((tr, i) => { const [x, y, d] = tr.panto, sc = Math.max(0.8, Math.min(1.25, 46 / d));
-      return <Plate key={i} x={Math.max(150, Math.min(590, x + (i ? -92 : 46)))} y={y - 40 - i * 14} ang={0} text="8,600 t" s={sc} />; }) : null}</Z>;
-};
+const Tip: S = ({ t, a, b }) => // two giant trains tip over the top; starts closer so they read as giants
+  <Z t={t} a={a} b={b} z0={1.38} z1={1.04} fx={360} fy={610}><Run3D s="b" i={34 + (t - a) * 29} t={t} /></Z>;
 const Speed: S = ({ t, a, b }) => { // twenty, forty, sixty
   const t2 = cue("Forty", a), t3 = cue("Sixty", a), v = L(L(L(4, 20, k(t, a, a + 0.25, out)), 40, k(t, t2 - 0.05, t2 + 0.2, out)), 60, k(t, t3 - 0.05, t3 + 0.2, out));
   return <AbsoluteFill style={{ transform: shake(t, k(t, a, b) * 6) }}><Z t={t} a={a} b={b} z0={1.02} z1={1.16} fx={360} fy={580}><Bg n="speedo.jpg" /><Dial t={t} v={v} label="SPEED" unit="km/h" /></Z></AbsoluteFill>;
