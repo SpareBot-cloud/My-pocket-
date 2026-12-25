@@ -6,7 +6,6 @@ import { AbsoluteFill, useCurrentFrame, Audio, Img, staticFile, Easing, random }
 import words from "../../public/words.json";
 import { StickLook, InkScale, V2_INK, INK, Outfit, Pose, Hand } from "../style/flat2d";
 import { Captions } from "../Main";
-import { Beams } from "../style/filmfx";
 import { Run3D, trainsAt } from "./Ore3D";
 import { FilmLook, Look } from "./OreFx";
 import { AN, BG, Bg, Svg, Z, Who, arm, person, talk, blink, Snow, Streaks, Smoke, Sparks, shake, lin, out, inOut, k, L } from "./OreKit";
@@ -95,7 +94,7 @@ const Hook1: S = ({ t, a, b }) => { // refused to burn fuel: a jerrycan is pushe
     </Svg>
   </Z>;
 };
-const Hook2: S = ({ t, a, b }) => <Z t={t} a={a} b={b} z0={1.55} z1={1.3} fx={250} fy={640}><Run3D s="a" i={t * 30} t={t} /></Z>; // hauling iron down a mountain
+const Hook2: S = ({ t, a, b }) => <Z t={t} a={a} b={b} z0={1.12} z1={1.0} fx={430} fy={820}><Run3D s="d" i={12 + (t - a) * 30} t={t} spray={0.8} /></Z>; // hauling iron down a mountain: the view along the line
 const Hook3: S = ({ t, a, b }) => { // made the mountain pay him: coins fly from the train's pantograph into his hands
   const p: Who = { x: 200, y: 1225, h: 570 }, u = p.h / 100, f = t * 30, [px, py] = trainsAt("a", f)[0].panto;
   const hx = p.x + 2 * u, hy = p.y - 47 * u, pose: Pose = { la: arm(p, "l", hx - 9 * u, hy), ra: arm(p, "r", hx + 11 * u, hy), lh: "open", rh: "open", mood: t > a + 0.6 ? "grin" : "o", look: [0.7, -0.4], bob: Math.abs(Math.sin(t * 10)) * 0.6, blink: blink(t, 9) };
@@ -165,7 +164,7 @@ const CabDials: React.FC<{ t: number; v: number }> = ({ t, v }) => <Svg><clipPat
       {Array.from({ length: 9 }, (_, j) => <line key={j} x1={0} y1={-29} x2={0} y2={-23} stroke={j > 6 ? "#d8362a" : "#222"} strokeWidth={2.6} transform={`rotate(${-120 + j * 30})`} />)}
       <line x1={0} y1={5} x2={0} y2={-24} stroke="#d8362a" strokeWidth={4} strokeLinecap="round" transform={`rotate(${an})`} /><circle r={5} fill="#222" /></g>; })}</g></Svg>;
 const Dawn: S = ({ t, a, b }) => <Z t={t} a={a} b={b} z0={1.45} z1={1.36} fx={352} fy={600}>
-  <Run3D s="b" i={(t - a) * 30} t={t} /><Beams t={t} x={354} y={486} ang={-14} a={0.2 * k(t, a, b)} /></Z>;
+  <Run3D s="b" i={(t - a) * 30} t={t} /></Z>;
 const Tip: S = ({ t, a, b }) => { // two giant trains, 8,600 tons each, tip over the top
   const f = 34 + (t - a) * 29, show = t > cue("8600") - 0.1; // starts closer so the trains read as giants
   return <Z t={t} a={a} b={b} z0={1.38} z1={1.04} fx={360} fy={610}><Run3D s="b" i={f} t={t} />
@@ -215,11 +214,10 @@ const Relax: S = ({ t, a, b }) => { // our man never touches his brakes
     <AbsoluteFill style={{ clipPath: `polygon(${w0[0]}px ${w0[1]}px, ${w1[0]}px ${w0[1]}px, ${w1[0]}px ${w1[1]}px, ${w0[0]}px ${w1[1]}px)` }}><View t={t} v={120} /><Snow t={t} n={120} seed={8} wind={500} /></AbsoluteFill>
     <Glass w={AN.cab} t={t} /><Bg n="cab.png" style={{ filter: "brightness(1.35)" }} /><CabDials t={t} v={0.45} /><Svg><Lever x={lv[0]} y={lv[1]} ang={-32} s={1.2} cob={k(t, a + 0.3, a + 0.9)} />{person(p, HERO, pose)}<Mug x={mx} y={my} t={t} /></Svg></Z>;
 };
-const Faster: S = ({ t, a, b }) => {
-  const v = L(62, 94, k(t, a, b, lin));
-  return <AbsoluteFill style={{ transform: shake(t, 3 + 9 * k(t, a, b)) }}><Z t={t} a={a} b={b} z0={1.06} z1={1.2} fx={360} fy={580}><Bg n="speedo.jpg" /><Dial t={t} v={v} label="SPEED" unit="km/h" />
-    <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, transparent 35%, rgba(220,30,20,.45) 100%)", opacity: k(t, a + 0.3, b) * (0.6 + 0.4 * Math.sin(t * 14)) }} /></Z></AbsoluteFill>;
-};
+const Faster: S = ({ t, a, b }) => // his train keeps speeding up: riding behind the engine as the line rushes past
+  <AbsoluteFill style={{ transform: shake(t, 2 + 7 * k(t, a, b)) }}><Z t={t} a={a} b={b} z0={1.0} z1={1.16} fx={380} fy={720}><Run3D s="d" i={14 + (t - a) * 30 * L(1, 1.6, k(t, a, b, lin))} t={t} spray={1.5} />
+    <Streaks t={t} a={0.35} y0={700} y1={1150} /></Z><Snow t={t} n={70} seed={11} wind={380} />
+    <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, transparent 40%, rgba(220,30,20,.4) 100%)", opacity: k(t, a + 0.3, b) * (0.6 + 0.4 * Math.sin(t * 14)) }} /></AbsoluteFill>;
 const Crowd: S = ({ t, a, b }) => { // everyone waits for the crash
   const hz = AN.yard_a.horizon[1], spot: [number, number, number, number][] = [[120, hz + 450, 480, 0], [365, hz + 360, 390, 1], [600, hz + 460, 500, 2]];
   return <AbsoluteFill style={{ transform: shake(t, 2 + 5 * k(t, a, b)) }}><Z t={t} a={a} b={b} z0={1.02} z1={1.12} fx={360} fy={760}><Bg n="yard_a.jpg" />
@@ -335,12 +333,13 @@ const Home: S = ({ t, a, b }) => { // loaded train goes down, its power hauls th
 };
 /* ---------- the edit ---------- */
 // [phrase that starts the shot, shot, optional sun flare x, y, strength]
-const SUN: Look = { sun: [10, 430], streak: 0.6 }, LOW: Look = { sun: [20, 560], streak: 0.45 }, PEAK: Look = { sun: [354, 486], streak: 0.85 }, NIGHT: Look = { night: true, motes: 26 };
+// no painted-on sun flare: in the photo-real shots the sun stands behind the camera
+const SUN: Look = { motes: 28 }, LOW: Look = { motes: 24 }, PEAK: Look = { motes: 28 }, NIGHT: Look = { night: true, motes: 26 };
 const SHOTS: [string, S, Look?][] = [
   ["", Hook1, SUN], ["hauling", Hook2, SUN], ["and instead", Hook3, SUN], ["Everyone calls", Dreamer, LOW], ["Heavy trains", Power], ["Sixtyeight", Wagons, LOW], ["Buy", Buy, LOW], ["Port and", Bet, LOW],
   ["Dawn", Dawn, PEAK], ["Two giant", Tip, PEAK], ["Twenty", Speed], ["All that", Runaway, SUN], ["The rival slams", RivalBrake], ["Hiss", Hiss], ["The whole", Gone], ["Our man never", Relax],
   ["His train", Faster], ["Everyone waits", Crowd, LOW], ["Then", Switch], ["Hum", Hum], ["Ever ride", Bike, NIGHT], ["It drags", Dynamo, NIGHT], ["His motors", Motors, SUN], ["They slow", Regen, SUN],
-  ["Our man gets", Paid, LOW], ["That part", MapShot, { motes: 14 }], ["Swedens", Home, { sun: [354, 452], streak: 0.6 }],
+  ["Our man gets", Paid, LOW], ["That part", MapShot, { motes: 14 }], ["Swedens", Home, SUN],
 ];
 export const CUTS = SHOTS.map(([p]) => (p ? cue(p) - 0.04 : 0)).concat(ORE_FRAMES / 30);
 
@@ -351,7 +350,7 @@ export const Ore: React.FC<{ noCaps?: boolean; at?: number; bg?: string }> = ({ 
     <BG.Provider value={bg}><StickLook.Provider value="v1.1"><InkScale.Provider value={V2_INK}>
       <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
         {at === undefined ? <Audio src={staticFile("mix.wav")} /> : null}
-        <AbsoluteFill style={{ transform: `scale(${1 + punch * 0.05})`, filter: "contrast(1.05) saturate(1.1)", ["--rim" as string]: look?.night ? "rgba(150,190,255,.85)" : undefined }}><Sc t={t} a={CUTS[idx]} b={CUTS[idx + 1]} /></AbsoluteFill>
+        <AbsoluteFill style={{ transform: `scale(${1 + punch * 0.05})`, filter: "contrast(1.05) saturate(1.02)", ["--rim" as string]: look?.night ? "rgba(150,190,255,.85)" : undefined }}><Sc t={t} a={CUTS[idx]} b={CUTS[idx + 1]} /></AbsoluteFill>
         <FilmLook t={t} {...look} />
         {noCaps ? null : <Captions />}
       </AbsoluteFill>

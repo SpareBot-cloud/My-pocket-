@@ -2,16 +2,16 @@
 # the same grade on every train frame, and faint shadow-catcher noise cleared from the alpha.
 import os, sys, glob, json, shutil
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import still_fx
 
 def clean(a):
     """drop catcher noise, and make the caught shadows blue like real shadows on snow (they come out plain black)"""
-    a[..., 3] = np.clip((a[..., 3] - .10) / .90, 0, 1)
     shade = (a[..., 3] < .9) & (a[..., :3].max(axis=-1) < .12)
+    soft = np.asarray(Image.fromarray((a[..., 3] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
+    a[shade, 3] = np.clip((soft[shade] - .22) / .78, 0, 1) * .9  # the sky photo leaves a faint grain round the train
     a[shade, :3] = (.13, .19, .36)
-    a[shade, 3] *= .85
     return a
 
 if __name__ != "__main__":

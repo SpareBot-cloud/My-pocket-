@@ -3,13 +3,16 @@
 # Each job writes <job>.jpg|png and <job>.json (screen anchors in 720x1280 composition px) so the 2D animation lines up exactly.
 # Train sprites are side-on orthographic alpha renders: rail top at z=0, so the TSX can slide them along any drawn rail line.
 import sys, os, json, math, random
-import bpy
+import bpy, bmesh
 from mathutils import Vector, noise
 from bpy_extras.object_utils import world_to_camera_view
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bridge as B
 from bridge import lin, flat, box, cyl, prism, obj, sun, _n, _mix, _math, _range, _noise, _new, _fog
+from oretrain import loco, wagon, rod, ring, _truck, _coupler, M
+from orereal import paint as sheet
+import orereal as R
 
 SPRITE_PPM = 48  # sprite pixels per metre at 100%
 
@@ -48,10 +51,6 @@ def glass(): return flat("#14202e", 0.04, 0.8, vary=0)
 def glow(c, s): return flat(c, 0.4, 0.0, emit=c, strength=s, vary=0)
 
 # ---------- small helpers ----------
-def rod(a, b, r, m, n=8):
-    a, b = Vector(a), Vector(b); d = b - a
-    o = cyl(tuple((a + b) / 2), r, d.length, m, n=n); o.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); return o
-
 def wheel(x, y, r, z=None):
     z = r if z is None else z
     for rr, depth, m, off in ((r, 0.14, dark("#3a3c42", 0.4), 0), (r * 0.86, 0.16, steel("#5d6066", 0.45), 0), (r * 0.72, 0.18, dark("#24262b"), 0), (r * 0.22, 0.26, steel(), 0)):
@@ -92,49 +91,8 @@ def pines(spots):
     for p, s in spots: inst(c, p, (0, 0, r.uniform(0, 6.28)), s)
 
 # ---------- rail vehicles (length along x, rail top z=0, camera side -y) ----------
-def _bogie(cx, offs, r):
-    box((cx, 0, r + 0.22), (max(offs) - min(offs) + 1.5, 2.1, 0.34), dark(), bevel=0.08)
-    for o in offs:
-        for y in (-0.76, 0.76): wheel(cx + o, y, r)  # on the rails (gauge 1.44 m)
-    for o in ((-0.95, 0.95) if len(offs) == 3 else (0,)):  # springs between the axles
-        cyl((cx + o, -1.14, r + 0.16), 0.17, 0.42, steel("#6a6d73"), n=10)
-    box((cx, -1.12, r - 0.05), (0.55, 0.16, 0.34), dark("#2c2e33"), bevel=0.05)
-    return [(cx + o, r, r) for o in offs]
-
-def loco():
-    red = paint("#96271f", 0.38, 0.25, z=2.0); yel = paint("#e9b23c", 0.45, 0.1, k=0.3)
-    box((0, 0, 1.32), (21.6, 2.7, 0.3), dark())
-    prism([(-11, 1.45), (11, 1.45), (11, 3.95), (-9.5, 3.95), (-11, 2.75)], 2.9, red, bevel=0.14)
-    box((0.02, 0, 1.78), (22.02, 2.93, 0.2), yel, bevel=0.02)
-    n = Vector((-1.2, 0, 1.5)).normalized() * 0.04
-    prism([(-10.86 + n.x, 2.93 + n.z), (-9.72 + n.x, 3.84 + n.z), (-9.62, 3.77), (-10.76, 2.86)], 2.45, glass())
-    box((-8.75, -1.46, 3.2), (1.15, 0.05, 0.75), glass(), bevel=0.02)
-    for x in (-7.3, 9.9):  # cab / machine-room doors with hand rails
-        box((x, -1.455, 2.55), (0.85, 0.04, 1.95), paint("#7c1f19"), bevel=0.02)
-        for dx in (-0.55, 0.55): rod((x + dx, -1.55, 1.6), (x + dx, -1.55, 3.3), 0.03, steel("#d8d9dc"))
-        box((x, -1.48, 3.1), (0.45, 0.03, 0.42), glass())
-    for i in range(5):
-        x = -5.0 + i * 3.05
-        box((x, -1.455, 2.95), (2.3, 0.05, 1.2), dark("#3a3032"), bevel=0.02)
-        for k in range(6): box((x, -1.5, 2.45 + k * 0.2), (2.2, 0.06, 0.06), steel("#8d5550", 0.5))
-    box((0.6, 0, 4.06), (19.0, 2.45, 0.22), flat("#565a62", 0.5, 0.5), bevel=0.08)
-    for x in (-1.5, 1.4, 4.3):  # braking resistors
-        box((x, 0, 4.42), (2.4, 2.1, 0.5), dark("#34373d"), bevel=0.08)
-        for k in range(8): box((x - 1.0 + k * 0.28, -1.07, 4.42), (0.08, 0.04, 0.34), steel())
-    for x in (-6.6, 7.4):  # pantographs
-        for y in (-0.7, 0.7): cyl((x, y, 4.3), 0.09, 0.26, flat("#c9b08c", 0.3), n=10)
-        rod((x - 0.9, 0, 4.35), (x + 0.75, 0, 5.05), 0.06, steel("#b9bcc2")); rod((x + 0.75, 0, 5.05), (x - 0.45, 0, 5.78), 0.045, steel("#b9bcc2"))
-        box((x - 0.45, 0, 5.82), (0.32, 2.0, 0.07), dark("#202226"), bevel=0.02)
-    for x in (-11.35, 11.35): box((x, 0, 1.15), (0.75, 0.34, 0.3), dark("#141519"), bevel=0.05)
-    prism([(-11.55, 0.16), (-10.55, 0.16), (-10.55, 1.2), (-11.05, 1.2)], 2.75, dark("#22242a"), bevel=0.04)
-    for y in (-0.95, 0.95):
-        o = cyl((-11.03, y, 2.25), 0.16, 0.1, glow("#fff2c4", 14), n=16); o.rotation_euler.y = math.pi / 2
-    box((0, -0.2, 0.95), (5.4, 2.2, 0.62), dark("#2a2c32"), bevel=0.22)
-    w = _bogie(-7.2, (-1.75, 0, 1.75), 0.62) + _bogie(7.2, (-1.75, 0, 1.75), 0.62)
-    return {"wheels": w, "panto": (-7.05, 0, 5.85), "cab": (-8.75, -1.5, 3.2)}
-
 def diesel():
-    yel = paint("#d99a14", 0.42, 0.2, z=2.6, k=0.8); blk = dark("#17181c")
+    yel = sheet("#c98b16", rough=0.42, metal=0.2, coat=0.25, dirt=1.25, low=(1.3, 2.9)); blk = sheet("#1b1c1f", rough=0.55, metal=0.35, coat=0.0, low=(0.4, 1.8)); m = M()
     box((0, 0, 1.38), (20.4, 2.95, 0.3), blk, bevel=0.03)
     box((2.6, 0, 2.55), (13.6, 2.15, 2.05), yel, bevel=0.14)
     prism([(-8.1, 1.52), (-4.2, 1.52), (-4.2, 4.15), (-4.7, 4.35), (-7.6, 4.35), (-8.1, 4.05)], 2.95, yel, bevel=0.08)
@@ -144,18 +102,19 @@ def diesel():
     for k in range(4): prism([(-10.25 + k * 0.55, 1.55), (-9.97 + k * 0.55, 1.55), (-9.57 + k * 0.55, 2.0), (-9.85 + k * 0.55, 2.0)], 0.04, blk, p=(0, -1.18, 0))
     for i in range(7):
         x = -3.0 + i * 1.82
-        box((x, -1.09, 2.6), (1.5, 0.05, 1.5), paint("#c2850d"), bevel=0.03)
+        box((x, -1.09, 2.6), (1.5, 0.05, 1.5), sheet("#b67c10", rough=0.45, coat=0.2, dirt=1.3), bevel=0.03)
         if i >= 3:
             for k in range(7): box((x, -1.14, 2.0 + k * 0.2), (1.3, 0.05, 0.07), blk)
     box((2.6, -1.1, 1.62), (13.6, 0.04, 0.16), blk)
     for x in (4.6, 6.9):
         cyl((x, 0, 3.68), 0.85, 0.22, flat("#55585e", 0.5, 0.6), n=28); cyl((x, 0, 3.8), 0.68, 0.06, blk, n=28)
+        for R_ in (0.66, 0.42, 0.18): ring((x, 0, 3.86), R_, 0.02, m["iron"], nu=28)
     cyl((0.6, 0, 3.85), 0.32, 0.75, blk, n=18); cyl((0.6, 0, 4.25), 0.38, 0.14, flat("#3a302a", 0.6, 0.6), n=18)
     for k in range(10):
         x = -3.6 + k * 1.45; rod((x, -1.46, 1.5), (x, -1.46, 2.55), 0.028, steel("#e6e6e6"))
     rod((-3.6, -1.46, 2.55), (9.45, -1.46, 2.55), 0.035, steel("#e6e6e6"))
     box((0, 0, 0.82), (6.4, 2.55, 0.8), dark("#24262b"), bevel=0.32)
-    for x in (-10.55, 10.55): box((x, 0, 1.2), (0.6, 0.34, 0.3), blk, bevel=0.05)
+    for s_ in (-1, 1): _coupler(s_ * 10.5, s_, m)
     # nose details: warning stripes, grille, hand rail, number board, horns, wipers
     box((-10.21, 0, 1.78), (0.03, 2.3, 0.34), flat("#e8e4d8", 0.5))
     for i in range(7): o = box((-10.235, -0.96 + i * 0.32, 1.78), (0.02, 0.13, 0.44), blk); o.rotation_euler.x = 0.7
@@ -168,35 +127,8 @@ def diesel():
     for y in (-0.55, 0.55): rod((-8.17, y - 0.3, 3.2), (-8.17, y + 0.25, 3.75), 0.018, blk)
     for y in (-0.6, 0.6):
         o = cyl((-10.22, y, 2.45), 0.14, 0.1, glow("#fff2c4", 12), n=16); o.rotation_euler.y = math.pi / 2
-    w = _bogie(-6.9, (-1.65, 0, 1.65), 0.55) + _bogie(6.9, (-1.65, 0, 1.65), 0.55)
+    w = _truck(-6.9, (-1.65, 0, 1.65), 0.55, m) + _truck(6.9, (-1.65, 0, 1.65), 0.55, m)
     return {"wheels": w, "stack": (0.6, 0, 4.4), "cab": (-6.2, -1.5, 3.55)}
-
-def wagon(load=True, pellets=260, seed=1):
-    body = paint("#4a2c22", 0.6, 0.45, grime="#7a3a1c", k=0.9, z=2.8); rib = paint("#35211b", 0.55, 0.5)
-    prism([(-4.95, 3.3), (-4.78, 2.05), (-3.15, 1.2), (3.15, 1.2), (4.78, 2.05), (4.95, 3.3)], 3.05, body, bevel=0.06)
-    for y in (-1.56, 1.56):
-        for x in (-3.9, -2.0, 0.0, 2.0, 3.9):
-            z0 = 2.05 if abs(x) > 3 else 1.3
-            box((x, y, (z0 + 3.3) / 2), (0.16, 0.07, 3.3 - z0), rib, bevel=0.02)
-        box((0, y, 3.32), (10.0, 0.12, 0.14), rib, bevel=0.02)
-    box((0, 0, 1.1), (10.1, 1.9, 0.2), dark())
-    r = random.Random(seed)
-    ore = flat("#35231f", 0.42, 0.65, vary=0.45)
-    if load:
-        def h(x, y):
-            a = max(0.0, 1 - (x / 4.8) ** 2) ** 0.6 * max(0.0, 1 - (y / 1.45) ** 2) ** 0.7
-            return 3.28 + a * (0.72 + fbm(x, y, 1.6, seed) * 0.18)
-        grid(-4.8, 4.8, -1.45, 1.45, 60, 20, h, ore, smooth=False)
-        pm = [ore, flat("#6a3c2c", 0.4, 0.6, vary=0.3), flat("#1d1518", 0.35, 0.7)]
-        for i in range(pellets):
-            x, y = r.uniform(-4.6, 4.6), r.uniform(-1.4, 1.2)
-            o = cyl((x, y, h(x, y) + 0.03), r.uniform(0.06, 0.13), r.uniform(0.08, 0.14), pm[i % 3], n=6)
-            o.rotation_euler = (r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(0, 3))
-    else:
-        box((0, 0, 3.31), (9.7, 2.8, 0.03), dark("#120c0b", 0.9))
-    for x in (-5.25, 5.25): box((x, 0, 1.05), (0.65, 0.3, 0.26), dark("#141519"), bevel=0.04)
-    w = _bogie(-3.55, (-0.75, 0.75), 0.46) + _bogie(3.55, (-0.75, 0.75), 0.46)
-    return {"wheels": w}
 
 # ---------- track, catenary ----------
 def track(L, x0=None, rails=True, sleeper_gap=0.65, snowy=True):
@@ -211,7 +143,7 @@ def track(L, x0=None, rails=True, sleeper_gap=0.65, snowy=True):
         box((x0 + L / 2, y, -0.09), (L, 0.02, 0.12), rm)
         box((x0 + L / 2, y, -0.16), (L, 0.15, 0.025), rm)
     o = obj([(x0, -2.1, -0.75), (x0 + L, -2.1, -0.75), (x0 + L, -1.45, -0.3), (x0, -1.45, -0.3), (x0, 1.45, -0.3), (x0 + L, 1.45, -0.3), (x0 + L, 2.1, -0.75), (x0, 2.1, -0.75)],
-            [(0, 1, 2, 3), (3, 2, 5, 4), (4, 5, 6, 7)], gravel())
+            [(0, 1, 2, 3), (3, 2, 5, 4), (4, 5, 6, 7)], R.gravel_mat())
 
 def catenary(x0, x1, gap=28.0, side=1, h=7.2, wire_z=5.9, m=None):
     m = m or flat("#34383e", 0.5, 0.7); x = x0
@@ -353,7 +285,7 @@ def scene_twin(sunrise=False):
     return {"A": px((-30, 0, -30 * K)), "B": px((30, 0, 30 * K)), "C": px((-30, 40, 30 - 30 * K)), "D": px((30, 40, 30 + 30 * K)), "sun": px((-0.14 * 2000, 2000 - D, 6 + 0.19 * 2000))}
 
 def _ground_snow(x0=-60, x1=60, y0=-20, y1=420, z=-0.78, seed=11):
-    m = snow("ground", bump=0.35, scale=1.0)
+    m = R.ground_mat()
     def h(x, y): return z + fbm(x, y, 0.16, seed) * 0.16 + fbm(x, y, 0.02, seed + 3) * 0.8 * min(1, max(0, (abs(x) - 14) / 16))
     grid(x0, x1, y0, y1, 200, 330, h, m)
 
@@ -390,17 +322,21 @@ def _mine(y=700):
         box((x, y + 60 + i * 30, z), (24, 10, 14), flat("#5a3a34", 0.8)); rod((x, y + 55 + i * 30, z + 7), (x + 2, y + 55 + i * 30, z + 34), 1.6, flat("#4a4c55", 0.6, 0.6))
         for k in range(6): box((x - 9 + k * 3.6, y + 54.8 + i * 30, z - 1), (1.2, 0.3, 2.4), glow("#ffc87a", 3))
 
+def _scan_pines(spots):
+    kinds = R.trees(); r = random.Random(5)
+    for p, s in spots: inst(r.choice(kinds), p, (0, 0, r.uniform(0, 6.28)), s * 0.62)
+
 def _yard_base(wag=True, station=True):
-    B.ST["fog"] = ("#b4a8c4", 120.0, 1500.0)
+    import ore3d
+    B.ST["fog"] = (R.FOG, 150.0, 2400.0); R.sky((-0.55, -0.7))
     _ground_snow(); _ytrack(0, mast=None); _ytrack(4.6, mast=1); _ytrack(-4.6, mast=-1)
     for x in (0, 4.6, -4.6): _pebbles(x - 1.6, x + 1.6, -14, 24, 2400, int(x * 10) + 60)
     if wag:
-        c = collect("wg", lambda: wagon(True, 220, 3))
+        c = collect("wg", lambda: wagon(True, 1500, 3))
         for i in range(34): inst(c, (4.6, 6.0 + i * 10.9, 0), (0, 0, math.pi / 2))
     if station: _station((-11.5, 22))
-    pines([((s * (14 + (i * 7 % 11)), 14 + i * 9.0, -0.8), 1.0 + (i % 3) * 0.3) for i in range(20) for s in (-1, 1) if not (s < 0 and 12 < 14 + i * 9 < 34)])
-    mountains(900, 1700, -20, 260, 11.0); _mine(520)
-    dawn((-0.45, 1, 0.2)); keylight(3.0)
+    _scan_pines([((s * (14 + (i * 7 % 11)), 14 + i * 9.0, -0.8), 1.0 + (i % 3) * 0.3) for i in range(20) for s in (-1, 1) if not (s < 0 and 12 < 14 + i * 9 < 34)])
+    _mine(520); ore3d.backdrop(900, 1700, 260, 11.0, floor=-12.0, base=-20)
 
 def scene_yard_a():
     """townsfolk: eye-level camera beside the tracks, station left, wagons right"""
@@ -419,17 +355,18 @@ def scene_yard_b():
             "f1": px((-3.2, 3.0, -0.6))}
 
 def scene_diesel():
-    B.ST["fog"] = ("#b4a8c4", 120.0, 1500.0)
+    import ore3d
+    B.ST["fog"] = (R.FOG, 150.0, 2400.0); R.sky((-0.6, -0.65))
     _ground_snow(y1=300); ang = math.radians(62)
     c = collect("dz", lambda: (diesel(), track(70)))
     O = Vector((4.2, 11.0, 0))
     inst(c, tuple(O), (0, 0, ang))
     _ytrack(-7.5, mast=-1)
-    pines([((-16 - (i % 4) * 3, 10 + i * 8.0, -0.8), 1.1 + (i % 3) * 0.3) for i in range(14)] + [((16 + (i % 3) * 4, 6 + i * 8.0, -0.8), 1.2) for i in range(14)])
-    mountains(700, 1500, -20, 250, 21.0); dawn((-0.5, 1, 0.14)); keylight(3.2)
+    _scan_pines([((-16 - (i % 4) * 3, 10 + i * 8.0, -0.8), 1.1 + (i % 3) * 0.3) for i in range(14)] + [((16 + (i % 3) * 4, 6 + i * 8.0, -0.8), 1.2) for i in range(14)])
+    ore3d.backdrop(700, 1500, 250, 21.0, floor=-12.0, base=-20)
     cam((-1.2, -6.5, 0.95), (0.3, 6, 0.95), 32, shift=(0, 0.047), dof=(10.0, 2.4))
-    R = lambda p: tuple(O + Vector((p[0] * math.cos(ang) - p[1] * math.sin(ang), p[0] * math.sin(ang) + p[1] * math.cos(ang), p[2])))
-    return {"stack": px(R((0.6, 0, 4.45))), "hit": px(R((-7.6, -1.5, 1.9))), "nose": px(R((-10.3, 0, 2.2)))}
+    at = lambda p: tuple(O + Vector((p[0] * math.cos(ang) - p[1] * math.sin(ang), p[0] * math.sin(ang) + p[1] * math.cos(ang), p[2])))
+    return {"stack": px(at((0.6, 0, 4.45))), "hit": px(at((-7.6, -1.5, 1.9))), "nose": px(at((-10.3, 0, 2.2)))}
 
 def scene_board():
     _yard_base(station=True)
@@ -599,7 +536,7 @@ SCENES = {"slope": scene_slope, "twin": scene_twin, "yard_a": scene_yard_a, "yar
           "switch": scene_switch, "bike": scene_bike, "map": scene_map}
 SPRITES = {"s_loco_hi": "loco", "s_loco": "loco", "s_diesel": "diesel", "s_wagon": "wagon", "s_wagon_e": "wagon_e"}
 ALPHA = {"cab"}
-EXPOSURE = {"slope": -0.1, "twin": -0.1, "bike": 0.3, "speedo": 0.0, "switch": 0.45, "cab": 0.6, "brake_hot": -0.15, "map": -0.1}
+EXPOSURE = {"yard_a": 0.55, "yard_b": 0.4, "board": 0.55, "diesel": 0.35, "slope": -0.1, "twin": -0.1, "bike": 0.3, "speedo": 0.0, "switch": 0.45, "cab": 0.6, "brake_hot": -0.15, "map": -0.1}
 
 def render(out, job, samples):
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -611,7 +548,6 @@ def render(out, job, samples):
         import ore3d
         for m in list(bpy.data.materials):
             if m.name.startswith("f"): ore3d._weathering(m)
-        sun((-0.75, 0.65, 0.3), "#ff9a50", 4.0, 1.0)
     r = sc.render; r.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = samples; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
     sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"; sc.cycles.max_bounces = 6; sc.cycles.transparent_max_bounces = 8
     r.resolution_x, r.resolution_y, r.resolution_percentage = size[0], size[1], pct
