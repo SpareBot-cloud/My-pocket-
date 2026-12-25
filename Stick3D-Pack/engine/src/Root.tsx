@@ -26,6 +26,7 @@ import { Tungsten, TungstenStick, TungstenPH, TG_FRAMES } from "./videos/Tungste
 import { Sucralose, SQ_FRAMES } from "./videos/Sucralose";
 import { TungstenPHBg } from "./videos/TungstenPH";
 import { HandshakeSheet, CastSheet } from "./videos/StickSheet";
+import { VersionSheet } from "./videos/VersionSheet";
 import { LacquerBg } from "./videos/LacquerBg";
 import { Lacquer, LQ_FRAMES } from "./videos/Lacquer";
 import { SkyBg } from "./videos/SkyBg";
@@ -69,6 +70,7 @@ export const Root: React.FC = () => <>
   <Composition id="LacquerBg" component={LacquerBg} width={720} height={1280} fps={30} durationInFrames={1} defaultProps={{ shot: "room" }} />
   <Composition id="HandshakeSheet" component={HandshakeSheet} width={2160} height={1280} fps={30} durationInFrames={1} />
   <Composition id="CastSheet" component={CastSheet} width={2160} height={1000} fps={30} durationInFrames={1} />
+  <Composition id="VersionSheet" component={VersionSheet} width={1080} height={1280} fps={30} durationInFrames={1} />
   <Composition id="TungstenPHBg" component={TungstenPHBg} width={720} height={1280} fps={30} durationInFrames={1} defaultProps={{ shot: "shop" }} />
   <Composition id="TungstenStick" component={TungstenStick} width={720} height={1280} fps={30} durationInFrames={TG_FRAMES} />
   <Composition id="Alkemade" component={Alkemade} width={720} height={1280} fps={30} durationInFrames={NA_FRAMES} />

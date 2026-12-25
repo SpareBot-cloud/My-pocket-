@@ -1,14 +1,22 @@
-# Character styles: V1.2 (default), V1.1, V2, V2.1 and V2.2
-Both use the same realistic Blender 3D backgrounds (`blender-bg/`, e.g. `tungsten.py` + `oa.py`) with flat 2D outlined characters drawn on top (`engine/src/style/flat2d.tsx`, `Stick2D`). Only the character body differs.
+# Character styles: two families, V1.x and V2.x
+All versions and what changed are listed in `rules/versions.json` (diagram: `tools/version_graph.py`).
 
-## Default for every new video (owner, 2026-12-25; do not ask which style)
-- Characters: V1.2 (Sheet) = V1.1 with the body drawn from the owner's character sheet: big round cream head, dot eyes, thin black stick arms with dark gloves, filled trousers, laced boots, story-fit outfit. Code: `engine/src/style/sheet2d.tsx` (`Sheet2D`, same placement as `Stick2D`; arms via `sheetReach`). Example: `engine/src/videos/OreKit.tsx`.
-- Scenes look filmed in real life: real sky photo (HDRI) as the light, photo textures, scanned trees (CC0 Poly Haven, `tools/ore_fetch.py`), moving vehicles as true 3D (never flat sprites sliding on 2D lines). Example: `blender-bg/orereal.py`, `ore3d.py`; it adds hours of rendering.
+## Before every new video (owner, 2026-12-25)
+After the script + voiceover arrive, ask with a choice card: "V1.2 or V2.2?" (the latest of each family, each with its one-line `card` text from `rules/versions.json`) and wait for the answer. Offer only the latest of each family; an older one only if the owner names it.
+
+## Changing a style
+When the owner asks to change anything in a style, ask them to confirm it as the next number (V1.2 -> V1.3), then add it to `rules/versions.json` and `engine/src/videos/VersionSheet.tsx`, rebuild the diagram and update the owner's versions page. Older versions stay as they are. Exception: when the owner says which version a rule belongs to, add it there.
+
+## Stickman Animation Style V1.2 (2026-12-25): V1.1 + the owner's character sheet
+- Character: big round cream head, dot eyes, thin black stick arms with dark gloves, filled trousers, laced boots, story-fit outfit. Code: `engine/src/style/sheet2d.tsx` (`Sheet2D`, same placement as `Stick2D`; arms via `sheetReach`). Example: `engine/src/videos/OreKit.tsx`.
+- 3D scenes in Blender that look filmed: real sky photo (HDRI) as the light, photo textures, scanned trees (CC0 Poly Haven, `tools/ore_fetch.py`), moving vehicles as true 3D (never flat sprites sliding on 2D lines). Example: `blender-bg/orereal.py`, `ore3d.py`; it adds hours of rendering.
+- Real shapes, never boxes (owner, 2026-12-25): before modelling a plane, helicopter, bus, train or other thing, search the web for photos and ready 3D models of it. Use a free-licensed model (CC0, or CC BY with credit) when one fits, otherwise build it from the photos until it reads as the real thing.
+- Save every new model for reuse (`blender-bg/oretrain.py` is the first) and check saved ones before modelling.
+
+## Every version
 - Film effects on every shot while rendering: every effect in `rules/FILM-EFFECTS.md` that fits the scene. No floating label tags.
-- Save new 3D models for reuse (`blender-bg/oretrain.py` is the first).
-- Use V1.1, V2, V2.1 or V2.2 below only when the owner names one.
 
-## Stickman Animation Style V1.1 (Arghya, 2026-12-24): V1 updated with the V2 to V2.2 additions. Offer it in place of V1.
+## Stickman Animation Style V1.1 (Arghya, 2026-12-24): V1 updated with the V2 to V2.2 additions.
 - `<StickLook.Provider value="v1.1">`. Body, head and clothed thick limbs are V1's (legs 40u, plain `walk()`). Added: real hands (`pose.lh`/`rh`), story-fit shoes (`shoeStyle`, never round feet), reaction brows and eyes (laugh arcs, wide shock, angry lid), blush, cel shading, peach skin, custom outfits (uniforms, caps/hats, jackets, blindfold), age details (white hair and mustache for old men only). Shoulders match V2.2, so `arm()`/`handAt()` scenes work unchanged.
 - Drawing rules: skin forearm under short or rolled sleeves; an elbow never bends inward across the chest (real folded arms excepted); no round stub under a shoe; thin eye and glasses lines.
 - Backgrounds: realistic Blender (Cycles) stills rendered once, characters overlaid. Film effects (`rules/FILM-EFFECTS.md`) are applied before the video render: soft shadows, ambient occlusion, water reflections, real depth of field, rim light, normal/roughness maps, clouds, haze, weathering and clutter come from Blender; bloom, halation and grade from `tools/still_fx.py`; dust, beams and flare as overlays.

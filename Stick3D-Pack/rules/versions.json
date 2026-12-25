@@ -1,0 +1,19 @@
+{
+  "note": "Single list of character style versions. After adding a version run: python3 tools/version_graph.py <out_dir>, then update STYLE-V1-V2.md, VersionSheet.tsx and the owner's versions page.",
+  "versions": [
+    {"id": "V1", "family": 1, "date": "2026-12-20", "change": "first version", "short": "cartoon person",
+     "what": "Round white head, thick clothed arms and legs, on realistic 3D backgrounds."},
+    {"id": "V1.1", "family": 1, "from": "V1", "date": "2026-12-24", "change": "added hands, shoes, hats", "short": "cartoon person with real hands",
+     "what": "V1 plus real hands, story-fit shoes, emotions, custom outfits and hats, age details."},
+    {"id": "V1.2", "family": 1, "from": "V1.1", "date": "2026-12-25", "change": "got your character sheet", "short": "your character sheet", "latest": true,
+     "card": "Your character sheet: gloves and laced boots, in real-looking Blender scenes with real-shaped models. Used in the ore train.",
+     "what": "V1.1 with the body from your character sheet: round cream head, dot eyes, black stick arms with dark gloves, filled trousers, laced boots. Blender scenes that look filmed, models built to match the real thing (never boxes) and saved for reuse."},
+    {"id": "V2", "family": 2, "from": "V1", "date": "2026-12-20", "change": "became a stickman", "short": "true stickman",
+     "what": "Egg-shaped head, thin neck, small body with real clothes, long thin black arms and legs."},
+    {"id": "V2.1", "family": 2, "from": "V2", "date": "2026-12-22", "change": "added hands and shoes", "short": "stickman with real hands",
+     "what": "V2 plus real hands that can point, hold and shake, and shoes that fit the story."},
+    {"id": "V2.2", "family": 2, "from": "V2.1", "date": "2026-12-22", "change": "got the round figure", "short": "round stickman", "latest": true,
+     "card": "Round stickman: big egg head, round body, thin arms and legs, strong reactions. Used in the cable and tower videos.",
+     "what": "V2.1 plus the round figure from your TalesInMotionTv screenshot: big egg head, round body, dot eyes, thick brows, strong reactions."}
+  ]
+}

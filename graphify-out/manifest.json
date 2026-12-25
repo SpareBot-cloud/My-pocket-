@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/Root.tsx": {
-    "mtime": 1798171284.4979622,
-    "seen": 1798171948.3321016,
-    "ast_hash": "683e9d6ba56ba6187900d676cbcd35e7",
+    "mtime": 1798203218.149565,
+    "seen": 1798203428.8019981,
+    "ast_hash": "b3a6e39d5868b8e7b4e7bcbacaababa1",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/examples/NvidiaDemo.tsx": {
@@ -258,15 +258,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/CLAUDE.md": {
-    "mtime": 1798169989.9142075,
-    "seen": 1798171948.3323033,
-    "ast_hash": "b0e6b057a4aca961ccb80b11aee03f30",
+    "mtime": 1798203424.399946,
+    "seen": 1798203428.8022678,
+    "ast_hash": "27b3755c216cbd0b3d31cc2f7fb180e0",
     "semantic_hash": ""
   },
   "Stick3D-Pack/MASTER-PROMPT.md": {
-    "mtime": 1798169989.913805,
-    "seen": 1798171948.3323047,
-    "ast_hash": "4bfa2f050ab41638700c7942c2741cfb",
+    "mtime": 1798203424.4005244,
+    "seen": 1798203428.8022692,
+    "ast_hash": "16810e02d9659b9b5093cc94deddf409",
     "semantic_hash": ""
   },
   "Stick3D-Pack/START-HERE.md": {
@@ -1488,9 +1488,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/STYLE-V1-V2.md": {
-    "mtime": 1798149458.7445877,
-    "seen": 1798151164.2246375,
-    "ast_hash": "2c9b9792855d3c56357f2cf5e040fe42",
+    "mtime": 1798203424.4011748,
+    "seen": 1798203428.8022828,
+    "ast_hash": "5a7d0a960c3451b0ce3e4f4ff0f41a64",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/sq/bench.png": {
@@ -2703,6 +2703,24 @@
     "mtime": 1798184928.3650515,
     "seen": 1798186262.2509115,
     "ast_hash": "df5a7ef6c512c58529466945e9943d86",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/src/videos/VersionSheet.tsx": {
+    "mtime": 1798203281.8337338,
+    "seen": 1798203428.8021336,
+    "ast_hash": "81b18d20c82518bc931a9743e6f323b7",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/rules/versions.json": {
+    "mtime": 1798203327.014297,
+    "seen": 1798203428.8021548,
+    "ast_hash": "dbb2683cd69617fe120425f21340c471",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/tools/version_graph.py": {
+    "mtime": 1798203390.652493,
+    "seen": 1798203428.8021815,
+    "ast_hash": "069456189ff3866773aa47035a1237fe",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/package-lock.json": {
