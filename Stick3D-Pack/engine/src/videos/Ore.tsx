@@ -2,12 +2,14 @@
 // Cuts are found by spoken phrase in public/words.json, so re-running tools/prep_voice.py on a new recording re-times the whole video.
 // In-world text (proofread): POWER, km/h, 8,600 t, 68 WAGONS, PORT & BACK / CHEAPEST TRIP WINS, REGEN, map names.
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, Audio, staticFile, Easing, random } from "remotion";
+import { AbsoluteFill, useCurrentFrame, Audio, Img, staticFile, Easing, random } from "remotion";
 import words from "../../public/words.json";
 import { StickLook, InkScale, V2_INK, INK, Outfit, Pose, Hand } from "../style/flat2d";
 import { Captions } from "../Main";
-import { Flare, Beams } from "../style/filmfx";
-import { AN, BG, Bg, Svg, Z, Who, arm, person, talk, blink, rail, Car, Train, Snow, Streaks, Smoke, Sparks, shake, lin, out, inOut, k, L } from "./OreKit";
+import { Beams } from "../style/filmfx";
+import { Run3D, trainsAt } from "./Ore3D";
+import { FilmLook, Look } from "./OreFx";
+import { AN, BG, Bg, Svg, Z, Who, arm, person, talk, blink, Snow, Streaks, Smoke, Sparks, shake, lin, out, inOut, k, L } from "./OreKit";
 
 /* ---------- timing ---------- */
 const W = words as { word: string; start: number; end: number }[];
@@ -34,7 +36,6 @@ const TOWN: Outfit[] = [
 
 /* ---------- shared bits ---------- */
 type S = React.FC<{ t: number; a: number; b: number }>;
-const slopeLn = () => rail(AN.slope.A, AN.slope.B), twinLo = () => rail(AN.twin.A, AN.twin.B), twinHi = () => rail(AN.twin.C, AN.twin.D);
 const Txt: React.FC<{ x: number; y: number; s: number; c?: string; o?: number; children: React.ReactNode; font?: string; ls?: number }> = ({ x, y, s, c = "#141210", o = 1, children, font = "Arial Black, Arial", ls = 0 }) =>
   <text x={x} y={y} textAnchor="middle" fontFamily={font} fontWeight={900} fontSize={s} fill={c} opacity={o} letterSpacing={ls}>{children}</text>;
 /** in-world white plate on a train */
@@ -68,43 +69,45 @@ const Flow: React.FC<{ t: number; pts: [number, number][]; speed?: number; n?: n
   return <Svg><g opacity={a}>{wire ? <><path d={d} stroke={col} strokeWidth={13} fill="none" opacity={0.28} style={{ filter: "blur(6px)" }} /><path d={d} stroke="#e8fbff" strokeWidth={3} fill="none" /></> : null}
     {Array.from({ length: n }, (_, i) => { const [x, y] = at((t * speed + i / n) % 1); return <g key={i}><circle cx={x} cy={y} r={17} fill={col} opacity={0.45} style={{ filter: "blur(5px)" }} /><circle cx={x} cy={y} r={7} fill="#fff" /></g>; })}</g></Svg>;
 };
-/** contact-wire height above the rail, in screen px, for a drawn line */
-const wireUp = (ln: ReturnType<typeof rail>) => 5.9 * ln.s / ln.cos;
+
+/** the mountain sliding past the cab window */
+const View: React.FC<{ t: number; v: number }> = ({ t, v }) =>
+  <Img src={staticFile("ore3dfx/a.jpg")} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280, transform: `translate(${((t * v) % 160) - 80}px, -150px) scale(1.6)` }} />;
+/** reflections on the windscreen: clear straight on, a pale sheen across it (effect 6) */
+const Glass: React.FC<{ w: { w0: number[]; w1: number[] }; t: number }> = ({ w: { w0, w1 }, t }) =>
+  <Svg><clipPath id="glass"><rect x={w0[0]} y={w0[1]} width={w1[0] - w0[0]} height={w1[1] - w0[1]} /></clipPath>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.3} /><stop offset="0.35" stopColor="#bcd4ff" stopOpacity={0.05} /><stop offset="1" stopColor="#ffd9a8" stopOpacity={0.22} /></linearGradient>
+    <g clipPath="url(#glass)"><rect x={w0[0]} y={w0[1]} width={w1[0] - w0[0]} height={w1[1] - w0[1]} fill="url(#sheen)" />
+      {[0, 1].map((i) => <rect key={i} x={w0[0] + 90 + i * 190 + Math.sin(t * 1.3 + i) * 14} y={w0[1] - 80} width={i ? 16 : 46} height={700} fill="#fff" opacity={0.09} transform={`rotate(24 ${w0[0] + 200 + i * 190} ${w0[1] + 150})`} />)}</g></Svg>;
 
 /* ================= 1. hook ================= */
 const Hook1: S = ({ t, a, b }) => { // refused to burn fuel: a jerrycan is pushed away
-  const ln = slopeLn(), p: Who = { x: 330, y: 1240, h: 620 }, u = p.h / 100, push = k(t, a + 0.45, a + 0.95, out), canX = L(530, 900, k(t, a + 0.62, b, Easing.in(Easing.quad)));
+  const p: Who = { x: 290, y: 1278, h: 590 }, u = p.h / 100, push = k(t, a + 0.45, a + 0.95, out), canX = L(490, 900, k(t, a + 0.62, b, Easing.in(Easing.quad)));
   const no = Math.sin(t * 13) * k(t, a + 0.2, a + 0.35) * (1 - k(t, b - 0.25, b));
   const pose: Pose = { la: arm(p, "l", p.x - 17 * u, p.y - 45 * u), ra: arm(p, "r", L(p.x + 18 * u, p.x + 29 * u, push), L(p.y - 46 * u, p.y - 58 * u, push)), rh: push > 0.3 ? "flat" : "relaxed", mood: "flat", look: [no, 0.1], lean: no * 1.5, blink: blink(t) };
   return <Z t={t} a={a} b={b} z0={1.02} z1={1.09} fx={360} fy={700}>
-    <Bg n="slope.jpg" /><Train ln={ln} x={L(14, 9, k(t, a, b, lin))} n={4} />
+    <Run3D s="a" i={t * 30} t={t} />
     <Svg>{person(p, HERO, pose)}
-      <g transform={`translate(${canX} 870) rotate(${(canX - 530) * 0.12})`}>
+      <g transform={`translate(${canX} 920) rotate(${(canX - 490) * 0.12})`}>
         <path d="M-70,-86 h96 l44,40 v150 a14,14 0 0 1 -14,14 h-126 a14,14 0 0 1 -14,-14 v-176 a14,14 0 0 1 14,-14 z" fill="#cc3a2c" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
         <rect x={-62} y={-116} width={64} height={24} rx={8} fill="#2a2a2e" stroke={INK} strokeWidth={6} /><path d="M28,-86 l30,-28 20,20 -26,32" fill="#2a2a2e" stroke={INK} strokeWidth={6} />
         <path d="M-4,-40 c34,40 44,58 30,84 c-10,20 -46,22 -58,2 c-12,-22 2,-40 12,-52 c2,14 8,20 14,20 c-4,-20 -4,-36 2,-54 z" fill="#ffd23a" stroke={INK} strokeWidth={5} /></g>
     </Svg>
   </Z>;
 };
-const Hook2: S = ({ t, a, b }) => { // hauling iron down a mountain
-  const ln = slopeLn();
-  return <Z t={t} a={a} b={b} z0={1.12} z1={1.02} fx={260} fy={720}><Bg n="slope.jpg" /><Train ln={ln} x={L(2, -15, k(t, a, b, lin))} n={6} />
-    <Smoke t={t} x={ln.at(L(2, -15, k(t, a, b, lin)) + 6)[0]} y={ln.at(-6)[1] + 4} col="#fff" size={22} rise={60} a={0.35} wind={190} /></Z>;
-};
-const Hook3: S = ({ t, a, b }) => { // made the mountain pay him: coins run down the wire into his hands
-  const ln = slopeLn(), x = L(4, -4, k(t, a, b, lin)), h = wireUp(ln), p: Who = { x: 205, y: 1225, h: 600 }, u = p.h / 100;
+const Hook2: S = ({ t, a, b }) => <Z t={t} a={a} b={b} z0={1.55} z1={1.3} fx={250} fy={640}><Run3D s="a" i={t * 30} t={t} /></Z>; // hauling iron down a mountain
+const Hook3: S = ({ t, a, b }) => { // made the mountain pay him: coins fly from the train's pantograph into his hands
+  const p: Who = { x: 200, y: 1225, h: 570 }, u = p.h / 100, f = t * 30, [px, py] = trainsAt("a", f)[0].panto;
   const hx = p.x + 2 * u, hy = p.y - 47 * u, pose: Pose = { la: arm(p, "l", hx - 9 * u, hy), ra: arm(p, "r", hx + 11 * u, hy), lh: "open", rh: "open", mood: t > a + 0.6 ? "grin" : "o", look: [0.7, -0.4], bob: Math.abs(Math.sin(t * 10)) * 0.6, blink: blink(t, 9) };
-  const from = ln.at(x - 6), top: [number, number] = [from[0], from[1] - h];
-  return <Z t={t} a={a} b={b} z0={1.0} z1={1.08} fx={300} fy={820}><Bg n="slope.jpg" /><Train ln={ln} x={x} n={5} />
-    <Flow t={t} pts={[[760, ln.at(30)[1] - h - 8], top]} speed={-1.1} n={6} col="#ffd86a" />
+  return <Z t={t} a={a} b={b} z0={1.0} z1={1.07} fx={340} fy={700}>
+    <Run3D s="a" i={f} t={t} />
     <Svg>{person(p, HERO, pose)}
       {Array.from({ length: 16 }, (_, i) => { const q = k(t, a + 0.1 + i * 0.095, a + 0.75 + i * 0.095, Easing.in(Easing.quad)); if (q <= 0 || q >= 1) return null;
-        const sx = top[0], sy = top[1], ex = hx + (random(`c${i}`) - 0.5) * 80, ey = hy - 6;
-        return <Coin key={i} x={L(sx, ex, q)} y={L(sy, ey, q) - Math.sin(q * Math.PI) * 190} spin={t * 12 + i} />; })}
+        const ex = hx + (random(`c${i}`) - 0.5) * 80, ey = hy - 6;
+        return <Coin key={i} x={L(px, ex, q)} y={L(py, ey, q) - Math.sin(q * Math.PI) * 170} spin={t * 12 + i} />; })}
       {Array.from({ length: Math.min(7, Math.floor(k(t, a + 0.75, b, lin) * 9)) }, (_, i) => <Coin key={"h" + i} x={hx - 42 + (i % 4) * 28} y={hy - 8 - Math.floor(i / 4) * 17} r={17} spin={0.2 * i} />)}
     </Svg></Z>;
 };
-
 /* ================= 2. the doubters ================= */
 const Dreamer: S = ({ t, a, b }) => {
   const laugh = k(t, a + 0.25, a + 0.5), hz = AN.yard_a.horizon[1];
@@ -155,37 +158,28 @@ const Bet: S = ({ t, a, b }) => { // "Port and back. Cheapest trip wins."
 };
 
 /* ================= 4. the descent ================= */
-const Dawn: S = ({ t, a, b }) => {
-  const [sx, sy] = AN.twin.sun, lo = twinLo(), hi = twinHi(), rise = k(t, a, b, out);
-  return <Z t={t} a={a} b={b} z0={1.18} z1={1.04} fx={sx + 120} fy={sy + 200}><Bg n="twin.jpg" />
-    <Train ln={hi} x={L(40, 28, rise)} n={5} kind="diesel" /><Train ln={lo} x={L(42, 30, rise)} n={5} />
-    <Flare x={sx} y={sy} a={0.5 + 0.5 * rise} /><Beams t={t} x={sx} y={sy} ang={-38} a={0.16 * rise} /></Z>;
-};
+const Dawn: S = ({ t, a, b }) => <Z t={t} a={a} b={b} z0={1.3} z1={1.12} fx={354} fy={580}>
+  <Run3D s="b" i={(t - a) * 30} t={t} /><Beams t={t} x={354} y={486} ang={-14} a={0.2 * k(t, a, b)} /></Z>;
 const Tip: S = ({ t, a, b }) => { // two giant trains, 8,600 tons each, tip over the top
-  const lo = twinLo(), hi = twinHi(), q = k(t, a, b, Easing.in(Easing.quad)), xl = L(25, -14, q), xh = L(23, -16, q);
-  const plate = (ln: typeof lo, x: number) => { const p = ln.at(x + 1.5); return <Plate x={p[0] + Math.sin((ln.ang * Math.PI) / 180) * -2.6 * ln.s} y={p[1] - 7.6 * ln.s} ang={ln.ang} text="8,600 t" s={0.95} />; };
-  const show = t > cue("8600") - 0.1;
-  return <Z t={t} a={a} b={b} z0={1.16} z1={1.3} fx={300} fy={600}><Bg n="twin.jpg" />
-    <Train ln={hi} x={xh} n={5} kind="diesel" /><Train ln={lo} x={xl} n={5} />
-    <Smoke t={t} x={hi.at(xh + 1)[0]} y={hi.at(xh + 1)[1] - 4.6 * hi.s} size={24} rise={130} wind={120} a={0.6} />
-    {show ? <>{plate(hi, xh)}{plate(lo, xl)}</> : null}<Snow t={t} n={45} seed={6} /></Z>;
+  const f = (t - cue("Dawn") + 0.04) * 30, show = t > cue("8600") - 0.1;
+  return <Z t={t} a={a} b={b} z0={1.14} z1={1.04} fx={380} fy={640}><Run3D s="b" i={f} t={t} />
+    {show ? trainsAt("b", f).map((tr, i) => { const [x, y, d] = tr.panto, sc = Math.max(0.8, Math.min(1.25, 46 / d));
+      return <Plate key={i} x={Math.max(95, Math.min(625, x + (i ? -36 : 46)))} y={y - 40 - i * 34} ang={0} text="8,600 t" s={sc} />; }) : null}</Z>;
 };
 const Speed: S = ({ t, a, b }) => { // twenty, forty, sixty
   const t2 = cue("Forty", a), t3 = cue("Sixty", a), v = L(L(L(4, 20, k(t, a, a + 0.25, out)), 40, k(t, t2 - 0.05, t2 + 0.2, out)), 60, k(t, t3 - 0.05, t3 + 0.2, out));
   return <AbsoluteFill style={{ transform: shake(t, k(t, a, b) * 6) }}><Z t={t} a={a} b={b} z0={1.02} z1={1.16} fx={360} fy={580}><Bg n="speedo.jpg" /><Dial t={t} v={v} label="SPEED" unit="km/h" /></Z></AbsoluteFill>;
 };
-const Runaway: S = ({ t, a, b }) => { // all that weight wants to run away: wagons shove into the loco
-  const ln = slopeLn(), x = L(8, -18, k(t, a, b, Easing.in(Easing.quad))), gap = -Math.abs(Math.sin((t - a) * 9)) * 0.45 * k(t, a, a + 0.4);
-  return <AbsoluteFill style={{ transform: shake(t, 3 + 5 * k(t, a, b)) }}><Z t={t} a={a} b={b} z0={1.14} z1={1.24} fx={360} fy={680}><Bg n="slope.jpg" /><Train ln={ln} x={x} n={6} gap={gap} />
-    <Streaks t={t} a={0.55} y0={330} y1={760} /></Z><Snow t={t} n={90} seed={7} wind={420} /></AbsoluteFill>;
-};
+const Runaway: S = ({ t, a, b }) => // all that weight wants to run away
+  <AbsoluteFill style={{ transform: shake(t, 3 + 6 * k(t, a, b)) }}><Z t={t} a={a} b={b} z0={1.12} z1={1.3} fx={450} fy={620}><Run3D s="a" i={50 + (t - a) * 45} t={t} spray={1.6} />
+    <Streaks t={t} a={0.45} y0={330} y1={900} /></Z><Snow t={t} n={90} seed={7} wind={420} /></AbsoluteFill>;
 const RivalBrake: S = ({ t, a, b }) => { // the rival slams on his brakes
   const [w0, w1] = [AN.cab.w0, AN.cab.w1], lv = AN.cab.lever, pull = k(t, a + 0.35, a + 0.6, Easing.in(Easing.cubic)), ang = L(-40, 20, pull);
   const p: Who = { x: 360, y: 1190, h: 560 }, u = p.h / 100, kx = lv[0] + Math.sin((ang * Math.PI) / 180) * 150, ky = lv[1] - Math.cos((ang * Math.PI) / 180) * 150;
   const pose: Pose = { ra: arm(p, "r", kx - 6, ky + 6), rh: "fist", la: arm(p, "l", p.x - 20 * u, p.y - 48 * u), mood: pull > 0.6 ? "shock" : "worry", look: [0.6, 0.1], lean: L(0, 7, pull), sweat: true };
   return <AbsoluteFill style={{ transform: shake(t, t > a + 0.55 ? 9 * (1 - k(t, a + 0.55, b)) + 2 : 2) }}><Z t={t} a={a} b={b} z0={1.02} z1={1.1} fx={440} fy={700}>
-    <AbsoluteFill style={{ clipPath: `polygon(${w0[0]}px ${w0[1]}px, ${w1[0]}px ${w0[1]}px, ${w1[0]}px ${w1[1]}px, ${w0[0]}px ${w1[1]}px)` }}><Bg n="slope.jpg" style={{ transform: `translate(${((t * 190) % 160) - 80}px, -120px) scale(1.35)` }} /><Streaks t={t} a={0.7} y0={w0[1]} y1={w1[1]} ang={0} /></AbsoluteFill>
-    <Bg n="cab.png" style={{ filter: "brightness(1.35)" }} /><Svg>{person(p, RIVAL, pose)}<Lever x={lv[0]} y={lv[1]} ang={ang} s={1.2} /></Svg></Z></AbsoluteFill>;
+    <AbsoluteFill style={{ clipPath: `polygon(${w0[0]}px ${w0[1]}px, ${w1[0]}px ${w0[1]}px, ${w1[0]}px ${w1[1]}px, ${w0[0]}px ${w1[1]}px)` }}><View t={t} v={190} /><Streaks t={t} a={0.7} y0={w0[1]} y1={w1[1]} ang={0} /></AbsoluteFill>
+    <Glass w={AN.cab} t={t} /><Bg n="cab.png" style={{ filter: "brightness(1.35)" }} /><Svg>{person(p, RIVAL, pose)}<Lever x={lv[0]} y={lv[1]} ang={ang} s={1.2} /></Svg></Z></AbsoluteFill>;
 };
 const Hiss: S = ({ t, a, b }) => { // ...Hiss.
   const c = AN.brake_cold.c, r = AN.brake_cold.r[0] - c[0], bite = k(t, a + 0.05, a + 0.3, out), shoe = AN.brake_cold.shoe;
@@ -212,8 +206,8 @@ const Relax: S = ({ t, a, b }) => { // our man never touches his brakes
   const sip = k(t, a + 0.9, a + 1.25, inOut) * (1 - k(t, b - 0.35, b - 0.05, inOut)), mx = L(p.x - 22 * u, p.x - 6 * u, sip), my = L(p.y - 50 * u, p.y - 73 * u, sip);
   const pose: Pose = { la: arm(p, "l", mx - 8, my + 6), lh: "fist", ra: arm(p, "r", p.x + 19 * u, p.y - 47 * u), mood: "smile", look: [sip > 0.5 ? -0.5 : 0.4, 0], lean: -3, blink: sip > 0.6 || blink(t, 3), bob: Math.sin(t * 2.4) * 0.35 };
   return <Z t={t} a={a} b={b} z0={1.0} z1={1.09} fx={360} fy={700}>
-    <AbsoluteFill style={{ clipPath: `polygon(${w0[0]}px ${w0[1]}px, ${w1[0]}px ${w0[1]}px, ${w1[0]}px ${w1[1]}px, ${w0[0]}px ${w1[1]}px)` }}><Bg n="slope.jpg" style={{ transform: `translate(${((t * 120) % 140) - 70}px, -120px) scale(1.35)` }} /><Snow t={t} n={120} seed={8} wind={500} /></AbsoluteFill>
-    <Bg n="cab.png" style={{ filter: "brightness(1.35)" }} /><Svg><Lever x={lv[0]} y={lv[1]} ang={-32} s={1.2} cob={k(t, a + 0.3, a + 0.9)} />{person(p, HERO, pose)}<Mug x={mx} y={my} t={t} /></Svg></Z>;
+    <AbsoluteFill style={{ clipPath: `polygon(${w0[0]}px ${w0[1]}px, ${w1[0]}px ${w0[1]}px, ${w1[0]}px ${w1[1]}px, ${w0[0]}px ${w1[1]}px)` }}><View t={t} v={120} /><Snow t={t} n={120} seed={8} wind={500} /></AbsoluteFill>
+    <Glass w={AN.cab} t={t} /><Bg n="cab.png" style={{ filter: "brightness(1.35)" }} /><Svg><Lever x={lv[0]} y={lv[1]} ang={-32} s={1.2} cob={k(t, a + 0.3, a + 0.9)} />{person(p, HERO, pose)}<Mug x={mx} y={my} t={t} /></Svg></Z>;
 };
 const Faster: S = ({ t, a, b }) => {
   const v = L(62, 94, k(t, a, b, lin));
@@ -240,10 +234,11 @@ const Switch: S = ({ t, a, b }) => { // then he flips one switch
         <Hand x={44} y={72} ang={212} side="r" u={15} ink={6} skin="#f4d8bc" grip="point" /></g></Svg></Z>;
 };
 const Hum: S = ({ t, a, b }) => { // ...Hum.
-  const ln = slopeLn(), x = L(-2, -8, k(t, a, b, lin)), h = wireUp(ln), c = ln.at(x), on = k(t, a, a + 0.25);
-  return <Z t={t} a={a} b={b} z0={1.25} z1={1.34} fx={c[0]} fy={c[1] - 60}><Bg n="slope.jpg" /><Train ln={ln} x={x} n={5} />
-    <Flow t={t} pts={[[c[0] - 40, c[1] - h + 14], [760, ln.at(30)[1] - h - 4]]} speed={0.9} a={on} />
-    <Svg>{[0, 1, 2].map((i) => { const q = ((t - a) * 1.7 + i / 3) % 1; return <ellipse key={i} cx={c[0]} cy={c[1] - 3 * ln.s} rx={90 + q * 190} ry={40 + q * 90} transform={`rotate(${ln.ang} ${c[0]} ${c[1] - 3 * ln.s})`} fill="none" stroke="#bff2ff" strokeWidth={7 * (1 - q)} opacity={(1 - q) * on} />; })}</Svg>
+  const f = 112 + (t - a) * 14, tr = trainsAt("a", f)[0], [x, y] = tr.lamps[0], cx = (tr.panto[0] + x) / 2, cy = (tr.panto[1] + y) / 2, on = k(t, a, a + 0.25);
+  const up = tr.wire.filter((q) => q[2] > tr.panto[2] + 3).sort((p, q) => p[2] - q[2]);
+  return <Z t={t} a={a} b={b} z0={1.45} z1={1.6} fx={cx + 40} fy={cy}><Run3D s="a" i={f} t={t} spray={0.7} />
+    <Flow t={t} pts={[[tr.panto[0], tr.panto[1]], ...up.map((q) => [q[0], q[1]] as [number, number])]} speed={0.9} a={on} />
+    <Svg>{[0, 1, 2].map((i) => { const q = ((t - a) * 1.7 + i / 3) % 1; return <ellipse key={i} cx={cx} cy={cy} rx={90 + q * 170} ry={50 + q * 100} fill="none" stroke="#bff2ff" strokeWidth={6 * (1 - q)} opacity={(1 - q) * on} />; })}</Svg>
   </Z>;
 };
 
@@ -262,7 +257,7 @@ const Bike: S = ({ t, a, b }) => { // ever ride a bike with a dynamo lamp?
   return <Z t={t} a={a} b={b} z0={1.0} z1={1.08} fx={360} fy={620}><Bg n="bike.jpg" />
     <Svg><Wheel x={back} y={gy - r} r={r} a={spin} /><Wheel x={front} y={gy - r} r={r} a={spin} />
       <path d={frame} stroke={INK} strokeWidth={22} fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d={frame} stroke="#2f8a6a" strokeWidth={13} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      {person(rider, TOWN[1], pose)}
+      {person(rider, TOWN[1], pose, 1, false)}
       <BulbGlow x={front + 24} y={gy - 2 * r - 6} a={on} r={22} />
       <path d={`M${front - 62},${gy - 2 * r + 20} q40,-40 86,-26`} stroke={INK} strokeWidth={4} fill="none" /><rect x={front - 82} y={gy - 2 * r + 12} width={26} height={52} rx={11} fill="#b9bec8" stroke={INK} strokeWidth={5} transform={`rotate(-30 ${front - 69} ${gy - 2 * r + 38})`} /></Svg><Snow t={t} n={70} seed={10} /></Z>;
 };
@@ -281,27 +276,23 @@ const Dynamo: S = ({ t, a, b }) => { // it drags on the wheel and lights the bul
 
 /* ================= 7. motors become generators ================= */
 const Motors: S = ({ t, a, b }) => { // his motors do the same
-  const s = 92, m = AN.s_loco_hi, q = s / m.ppm, oy = 740, axle = m.wheels[1], xray = k(t, a + 0.25, a + 0.6);
-  const locoX = 360 - (axle[0] - m.origin[0]) * q, wx = 360, wy = oy + (axle[1] - m.origin[1]) * q;
-  const spin = (t - a) * 420;
-  return <Z t={t} a={a} b={b} z0={1.0} z1={1.12} fx={360} fy={wy}><Bg n="slope.jpg" style={{ transform: "scale(1.4)", filter: "blur(9px) brightness(.62)" }} />
-    <Svg><rect x={0} y={oy + 4} width={720} height={16} fill="#c9c2b8" stroke={INK} strokeWidth={4} /></Svg>
-    <Car kind="loco_hi" x={locoX} y={oy} s={s} dist={(t - a) * 6} />
-    <Svg><g opacity={xray}><circle cx={wx} cy={wy} r={150} fill="rgba(10,30,54,.9)" stroke="#8fe8ff" strokeWidth={7} />
-      <circle cx={wx} cy={wy} r={104} fill="none" stroke="#e0a04a" strokeWidth={26} strokeDasharray="26 14" />
-      <g transform={`translate(${wx} ${wy}) rotate(${spin})`}><circle r={76} fill="#b9c0cc" stroke={INK} strokeWidth={6} />{[0, 45, 90, 135].map((d) => <rect key={d} x={-70} y={-9} width={140} height={18} rx={9} fill="#6a7280" transform={`rotate(${d})`} />)}<circle r={24} fill="#e8ecf2" stroke={INK} strokeWidth={5} /></g>
-      {[0, 1, 2, 3].map((i) => { const an = i * 1.57 + t * 7; const x = wx + Math.cos(an) * 126, y = wy + Math.sin(an) * 126; return <path key={i} d={`M${x - 8},${y - 26} l20,0 l-12,22 l15,0 l-30,34 l9,-25 l-13,0 z`} fill="#ffe25a" stroke={INK} strokeWidth={3.5} opacity={k(t, a + 0.6, a + 0.8) * (0.55 + 0.45 * Math.sin(t * 19 + i * 2))} />; })}</g></Svg>
+  const f = 124 + (t - a) * 6, tr = trainsAt("a", f)[0], [wx, wy] = tr.wheels[0], cx = 300, cy = 735, spin = (t - a) * 420, xray = k(t, a + 0.2, a + 0.55);
+  return <Z t={t} a={a} b={b} z0={1.12} z1={1.22} fx={wx - 60} fy={wy}><Run3D s="a" i={f} t={t} spray={0.6} />
+    <Svg><g opacity={xray}><path d={`M${wx},${wy} L${cx + 92},${cy - 92}`} stroke="#8fe8ff" strokeWidth={6} /><circle cx={wx} cy={wy} r={24} fill="none" stroke="#8fe8ff" strokeWidth={6} />
+      <circle cx={cx} cy={cy} r={130} fill="rgba(10,30,54,.92)" stroke="#8fe8ff" strokeWidth={7} />
+      <circle cx={cx} cy={cy} r={90} fill="none" stroke="#e0a04a" strokeWidth={23} strokeDasharray="23 12" />
+      <g transform={`translate(${cx} ${cy}) rotate(${spin})`}><circle r={66} fill="#b9c0cc" stroke={INK} strokeWidth={6} />{[0, 45, 90, 135].map((d) => <rect key={d} x={-61} y={-8} width={122} height={16} rx={8} fill="#6a7280" transform={`rotate(${d})`} />)}<circle r={21} fill="#e8ecf2" stroke={INK} strokeWidth={5} /></g>
+      {[0, 1, 2, 3].map((i) => { const an = i * 1.57 + t * 7; const x = cx + Math.cos(an) * 110, y = cy + Math.sin(an) * 110; return <path key={i} d={`M${x - 8},${y - 26} l20,0 l-12,22 l15,0 l-30,34 l9,-25 l-13,0 z`} fill="#ffe25a" stroke={INK} strokeWidth={3.5} opacity={k(t, a + 0.55, a + 0.75) * (0.55 + 0.45 * Math.sin(t * 19 + i * 2))} />; })}</g></Svg>
   </Z>;
 };
 const Regen: S = ({ t, a, b }) => { // they slow the train and make electricity
-  const ln = slopeLn(), q = k(t, a, b, out), x = L(6, -9, q), h = wireUp(ln), pan = ln.at(x - 7.05), top: [number, number] = [pan[0], pan[1] - h], on = k(t, cue("make", a) - 0.1, cue("make", a) + 0.2), v = Math.round(L(78, 48, k(t, a, b, lin)));
-  return <Z t={t} a={a} b={b} z0={1.06} z1={1.14} fx={360} fy={620}><Bg n="slope.jpg" /><Train ln={ln} x={x} n={5} />
-    <Flow t={t} pts={[top, [760, ln.at(30)[1] - h - 4]]} speed={0.8} a={on} />
-    <Flow t={t} pts={[ln.at(x + 26), ln.at(x), [ln.at(x - 4)[0], ln.at(x - 4)[1] - 2 * ln.s], top]} speed={0.9} a={on * 0.9} n={7} wire={false} />
+  const f = 40 + (t - a) * 20, tr = trainsAt("a", f)[0], on = k(t, cue("make", a) - 0.1, cue("make", a) + 0.2), v = Math.round(L(78, 48, k(t, a, b, lin)));
+  const up = tr.wire.filter((q) => q[2] > tr.panto[2] + 3).sort((p, q) => p[2] - q[2]);
+  return <Z t={t} a={a} b={b} z0={1.05} z1={1.13} fx={360} fy={600}><Run3D s="a" i={f} t={t} />
+    <Flow t={t} pts={[[tr.panto[0], tr.panto[1]], ...up.map((q) => [q[0], q[1]] as [number, number])]} speed={0.8} a={on} />
     <Svg><g transform="translate(150 230)"><rect x={-110} y={-62} width={220} height={132} rx={22} fill="#1c222c" stroke={INK} strokeWidth={6} /><Txt x={0} y={20} s={74} c={v < 60 ? "#7fe6a0" : "#f2f4f6"}>{v}</Txt><Txt x={0} y={54} s={27} c="#9aa4b4">km/h</Txt></g></Svg>
   </Z>;
 };
-
 /* ================= 8. payday ================= */
 const Paid: S = ({ t, a, b }) => { // our man gets paid to brake
   const hz = AN.yard_a.horizon[1], p: Who = { x: 225, y: hz + 520, h: 560 }, u = p.h / 100, r: Who = { x: 575, y: hz + 455, h: 500 }, ru = r.h / 100;
@@ -328,37 +319,34 @@ const MapShot: S = ({ t, a, b }) => { // that part is real
       <circle cx={head[0]} cy={head[1]} r={15} fill="#fff" stroke={INK} strokeWidth={5} /></Svg></Z>;
 };
 const Home: S = ({ t, a, b }) => { // loaded train goes down, its power hauls the empty one back up
-  const lo = twinLo(), hi = twinHi(), q = k(t, a, b, lin), xl = L(12, -30, q), xh = L(-34, 18, q), hl = wireUp(lo), hh = wireUp(hi), pl = lo.at(xl - 7.05), ph = hi.at(xh + 7.05);
-  const on = k(t, a + 0.35, a + 0.7), mast = 620, ml = lo.at((mast - AN.twin.A[0]) / (AN.twin.B[0] - AN.twin.A[0]) * 60 - 30), mh = hi.at((mast - AN.twin.C[0]) / (AN.twin.D[0] - AN.twin.C[0]) * 60 - 30);
+  const f = (t - a) * 30, [down, climb] = trainsAt("c", f), on = k(t, a + 0.35, a + 0.7);
+  const far = (tr: typeof down) => tr.wire.filter((q) => q[2] > tr.panto[2] + 3 && q[2] < 62).sort((p, q) => p[2] - q[2]).map((q) => [q[0], q[1]] as [number, number]);
   const wave = k(t, b - 1.5, b - 1.1, out), p: Who = { x: 175, y: L(1900, 1275, wave), h: 600 }, u = p.h / 100;
-  return <Z t={t} a={a} b={b} z0={1.08} z1={1.0} fx={360} fy={600}><Bg n="twin.jpg" />
-    <Train ln={hi} x={xh} n={4} load={false} up /><Train ln={lo} x={xl} n={5} />
-    <Flow t={t} pts={[[pl[0], pl[1] - hl], [mast, ml[1] - hl], [mast, mh[1] - hh], [ph[0], ph[1] - hh]]} speed={0.55} n={13} a={on} />
+  return <Z t={t} a={a} b={b} z0={1.1} z1={1.0} fx={360} fy={700}><Run3D s="c" i={f} t={t} />
+    <Flow t={t} pts={[[down.panto[0], down.panto[1]], ...far(down), ...far(climb).reverse(), [climb.panto[0], climb.panto[1]]]} speed={0.55} n={15} a={on} />
     <Svg>{wave > 0 ? person(p, HERO, { ra: arm(p, "r", p.x + 30 * u + Math.sin(t * 9) * 26, p.y - 92 * u, 0, "down"), la: arm(p, "l", p.x - 17 * u, p.y - 45 * u), rh: "open", mood: "grin", look: [0.5, -0.3] }) : null}</Svg>
     <Snow t={t} n={45} seed={12} /></Z>;
 };
-
 /* ---------- the edit ---------- */
 // [phrase that starts the shot, shot, optional sun flare x, y, strength]
-type Fl = [number, number, number];
-const SUN: Fl = [40, 150, 0.6], LOW: Fl = [20, 560, 0.45], PEAK: Fl = [122, 331, 0.55];
-const SHOTS: [string, S, Fl?][] = [
-  ["", Hook1, SUN], ["hauling", Hook2, SUN], ["and instead", Hook3, SUN], ["Everyone calls", Dreamer, LOW], ["Heavy trains", Power], ["Sixtyeight", Wagons, LOW], ["Buy", Buy], ["Port and", Bet],
-  ["Dawn", Dawn], ["Two giant", Tip, PEAK], ["Twenty", Speed], ["All that", Runaway], ["The rival slams", RivalBrake], ["Hiss", Hiss], ["The whole", Gone], ["Our man never", Relax],
-  ["His train", Faster], ["Everyone waits", Crowd], ["Then", Switch], ["Hum", Hum], ["Ever ride", Bike], ["It drags", Dynamo], ["His motors", Motors], ["They slow", Regen],
-  ["Our man gets", Paid, LOW], ["That part", MapShot], ["Swedens", Home, PEAK],
+const SUN: Look = { sun: [10, 430], streak: 0.6 }, LOW: Look = { sun: [20, 560], streak: 0.45 }, PEAK: Look = { sun: [354, 486], streak: 0.85 }, NIGHT: Look = { night: true, motes: 26 };
+const SHOTS: [string, S, Look?][] = [
+  ["", Hook1, SUN], ["hauling", Hook2, SUN], ["and instead", Hook3, SUN], ["Everyone calls", Dreamer, LOW], ["Heavy trains", Power], ["Sixtyeight", Wagons, LOW], ["Buy", Buy, LOW], ["Port and", Bet, LOW],
+  ["Dawn", Dawn, PEAK], ["Two giant", Tip, PEAK], ["Twenty", Speed], ["All that", Runaway, SUN], ["The rival slams", RivalBrake], ["Hiss", Hiss], ["The whole", Gone], ["Our man never", Relax],
+  ["His train", Faster], ["Everyone waits", Crowd, LOW], ["Then", Switch], ["Hum", Hum], ["Ever ride", Bike, NIGHT], ["It drags", Dynamo, NIGHT], ["His motors", Motors, SUN], ["They slow", Regen, SUN],
+  ["Our man gets", Paid, LOW], ["That part", MapShot, { motes: 14 }], ["Swedens", Home, { sun: [354, 452], streak: 0.6 }],
 ];
 export const CUTS = SHOTS.map(([p]) => (p ? cue(p) - 0.04 : 0)).concat(ORE_FRAMES / 30);
 
 export const Ore: React.FC<{ noCaps?: boolean; at?: number; bg?: string }> = ({ noCaps, at, bg = "orefx" }) => {
-  const f = useCurrentFrame(), t = at ?? f / 30, i = Math.max(0, CUTS.findIndex((c, j) => t >= c && t < CUTS[j + 1])), idx = Math.min(i, SHOTS.length - 1), [, Sc, fl] = SHOTS[idx];
+  const f = useCurrentFrame(), t = at ?? f / 30, i = Math.max(0, CUTS.findIndex((c, j) => t >= c && t < CUTS[j + 1])), idx = Math.min(i, SHOTS.length - 1), [, Sc, look] = SHOTS[idx];
   const punch = idx ? 1 - k(t, CUTS[idx], CUTS[idx] + 0.2) : 0;
   return (
     <BG.Provider value={bg}><StickLook.Provider value="v1.1"><InkScale.Provider value={V2_INK}>
       <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
         {at === undefined ? <Audio src={staticFile("mix.wav")} /> : null}
-        <AbsoluteFill style={{ transform: `scale(${1 + punch * 0.05})`, filter: "contrast(1.05) saturate(1.1)" }}><Sc t={t} a={CUTS[idx]} b={CUTS[idx + 1]} />{fl ? <Flare x={fl[0]} y={fl[1]} a={fl[2]} /> : null}</AbsoluteFill>
-        <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.36) 100%)" }} />
+        <AbsoluteFill style={{ transform: `scale(${1 + punch * 0.05})`, filter: "contrast(1.05) saturate(1.1)", ["--rim" as string]: look?.night ? "rgba(150,190,255,.85)" : undefined }}><Sc t={t} a={CUTS[idx]} b={CUTS[idx + 1]} /></AbsoluteFill>
+        <FilmLook t={t} {...look} />
         {noCaps ? null : <Captions />}
       </AbsoluteFill>
     </InkScale.Provider></StickLook.Provider></BG.Provider>

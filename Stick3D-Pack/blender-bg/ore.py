@@ -156,6 +156,16 @@ def diesel():
     rod((-3.6, -1.46, 2.55), (9.45, -1.46, 2.55), 0.035, steel("#e6e6e6"))
     box((0, 0, 0.82), (6.4, 2.55, 0.8), dark("#24262b"), bevel=0.32)
     for x in (-10.55, 10.55): box((x, 0, 1.2), (0.6, 0.34, 0.3), blk, bevel=0.05)
+    # nose details: warning stripes, grille, hand rail, number board, horns, wipers
+    box((-10.21, 0, 1.78), (0.03, 2.3, 0.34), flat("#e8e4d8", 0.5))
+    for i in range(7): o = box((-10.235, -0.96 + i * 0.32, 1.78), (0.02, 0.13, 0.44), blk); o.rotation_euler.x = 0.7
+    for k in range(5): box((-10.23, 0, 2.08 + k * 0.1), (0.03, 0.72, 0.035), blk)
+    rail_m = steel("#e6e6e6")
+    for y in (-1.12, -0.4, 0.4, 1.12): rod((-10.42, y, 1.55), (-10.42, y, 2.92), 0.028, rail_m)
+    rod((-10.42, -1.14, 2.92), (-10.42, 1.14, 2.92), 0.032, rail_m)
+    box((-10.23, 0, 2.66), (0.03, 0.62, 0.24), flat("#f2f0e8", 0.4)); box((-10.25, 0, 2.66), (0.01, 0.46, 0.1), blk)
+    for y, L in ((-0.35, 0.55), (-0.15, 0.4)): rod((-7.2 - L, y, 4.5), (-7.2, y, 4.5), 0.05, steel("#8a6a2a", 0.3))
+    for y in (-0.55, 0.55): rod((-8.17, y - 0.3, 3.2), (-8.17, y + 0.25, 3.75), 0.018, blk)
     for y in (-0.6, 0.6):
         o = cyl((-10.22, y, 2.45), 0.14, 0.1, glow("#fff2c4", 12), n=16); o.rotation_euler.y = math.pi / 2
     w = _bogie(-6.9, (-1.65, 0, 1.65), 0.55) + _bogie(6.9, (-1.65, 0, 1.65), 0.55)
@@ -597,6 +607,11 @@ def render(out, job, samples):
     sc.render.resolution_x, sc.render.resolution_y = size  # before the scene: anchor projection needs the real aspect
     if job in SPRITES: meta, size = sprite(SPRITES[job], 112 if job.endswith("_hi") else SPRITE_PPM); pct = round(pct / 1.5)
     else: meta = SCENES[job]()
+    if job in ("yard_a", "yard_b", "diesel", "board"):  # same weathering, settled snow and rim light as the 3D trains
+        import ore3d
+        for m in list(bpy.data.materials):
+            if m.name.startswith("f"): ore3d._weathering(m)
+        sun((-0.75, 0.65, 0.3), "#ff9a50", 4.0, 1.0)
     r = sc.render; r.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = samples; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
     sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"; sc.cycles.max_bounces = 6; sc.cycles.transparent_max_bounces = 8
     r.resolution_x, r.resolution_y, r.resolution_percentage = size[0], size[1], pct

@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/script.json": {
-    "mtime": 1798170384.4065897,
-    "seen": 1798171948.3320925,
-    "ast_hash": "a1ce6684dab3001c154ec473c5e9ccee",
+    "mtime": 1798175521.5138967,
+    "seen": 1798177460.929218,
+    "ast_hash": "7499dd46bd018e95e51cedd12bfe56e8",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/words.json": {
@@ -2334,8 +2334,8 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/ore-train/sfx-events.json": {
-    "mtime": 1798171490.3779144,
-    "seen": 1798171948.331987,
+    "mtime": 1798175521.7497845,
+    "seen": 1798177460.9290266,
     "ast_hash": "746f55543bda879feb8ef5f736364d67",
     "semantic_hash": ""
   },
@@ -2358,9 +2358,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/ore.py": {
-    "mtime": 1798172580.794017,
-    "seen": 1798172772.9321547,
-    "ast_hash": "d5c3c83e59d581f311fc38cbc0529384",
+    "mtime": 1798177253.8276515,
+    "seen": 1798177460.9291623,
+    "ast_hash": "c92ab5c2a9bc4c9957bd741f7aba911c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/ore_render.sh": {
@@ -2394,8 +2394,8 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/ore/diesel.json": {
-    "mtime": 1798172583.687951,
-    "seen": 1798172772.9321668,
+    "mtime": 1798176744.7305973,
+    "seen": 1798177460.9291914,
     "ast_hash": "2550a1ad5946ccd25a7a5f24ecb488cc",
     "semantic_hash": ""
   },
@@ -2460,27 +2460,27 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/ore/yard_a.json": {
-    "mtime": 1798172527.559742,
-    "seen": 1798172772.9321792,
+    "mtime": 1798176900.7907288,
+    "seen": 1798177460.929214,
     "ast_hash": "046b23637775dd2affa699e005c985e1",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/ore/yard_b.json": {
-    "mtime": 1798172530.990497,
-    "seen": 1798172772.9321804,
+    "mtime": 1798177072.5839386,
+    "seen": 1798177460.9292157,
     "ast_hash": "3f3822e3b34342dca5bd1bebd6b878b3",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Ore.tsx": {
-    "mtime": 1798172762.7241936,
-    "seen": 1798172772.9322562,
-    "ast_hash": "4ea77b541b4fa13ba467b680030cb16f",
+    "mtime": 1798177286.7677338,
+    "seen": 1798177460.9293654,
+    "ast_hash": "fe4ced1751216fc9a42785187c371d13",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/OreKit.tsx": {
-    "mtime": 1798171445.674757,
-    "seen": 1798171948.3321683,
-    "ast_hash": "b551507c6352b028e345d008084fb271",
+    "mtime": 1798176657.4471772,
+    "seen": 1798177460.929373,
+    "ast_hash": "18b11a6244a5bed37e69f28d62b03380",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/ore_anchors.json": {
@@ -2526,9 +2526,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/ore/diesel.jpg": {
-    "mtime": 1798172655.9358428,
-    "seen": 1798172772.932486,
-    "ast_hash": "a319ef7694507384ada3949b94eab063",
+    "mtime": 1798176896.331635,
+    "seen": 1798177460.9297757,
+    "ast_hash": "d778b7eb3a1933955943411e91a924d8",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/ore/map.jpg": {
@@ -2592,15 +2592,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/ore/yard_a.jpg": {
-    "mtime": 1798171974.8838024,
-    "seen": 1798172772.9324992,
-    "ast_hash": "135e38f3ce6dcc3fca16a91461c64c62",
+    "mtime": 1798177068.147645,
+    "seen": 1798177460.9297976,
+    "ast_hash": "40a9638e0229b7d54a6ea02d39ab4380",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/ore/yard_b.jpg": {
-    "mtime": 1798172064.5078077,
-    "seen": 1798172772.9325001,
-    "ast_hash": "c57698e78c9e975cd01a33246ca25bcd",
+    "mtime": 1798177232.9596548,
+    "seen": 1798177460.9297993,
+    "ast_hash": "43d92addd215c9a3d886e895013ac517",
     "semantic_hash": ""
   },
   "Stick3D-Pack/02-videos/ore-train/fx.json": {
@@ -2625,6 +2625,54 @@
     "mtime": 1798172339.775824,
     "seen": 1798172772.9324849,
     "ast_hash": "e35f726b77f4200a496233fbd6ec980f",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/blender-bg/ore3d.py": {
+    "mtime": 1798176370.698158,
+    "seen": 1798177460.929165,
+    "ast_hash": "bebcceee29beb995cce03dde4beab22a",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/blender-bg/ore3d_post.py": {
+    "mtime": 1798176243.6062274,
+    "seen": 1798177460.9291673,
+    "ast_hash": "fb7dfd4308d6d9c58d5a2aedcfe53b49",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/blender-bg/ore3d_render.sh": {
+    "mtime": 1798176086.4770246,
+    "seen": 1798177460.9291692,
+    "ast_hash": "62868daa0fbddfb7c79cd2f629738b69",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/src/videos/Ore3D.tsx": {
+    "mtime": 1798176657.1996207,
+    "seen": 1798177460.9293685,
+    "ast_hash": "ce7445557f6d7d1c6ea1598c11db6cd5",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/src/videos/OreFx.tsx": {
+    "mtime": 1798177286.763684,
+    "seen": 1798177460.9293706,
+    "ast_hash": "4cdfddc32ff3711d801d38f78f607153",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/src/videos/ore3d_a.json": {
+    "mtime": 1798176592.3582382,
+    "seen": 1798177460.9294152,
+    "ast_hash": "34033cd828411ba36aa626ba5c22b1f0",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/src/videos/ore3d_b.json": {
+    "mtime": 1798176600.8799064,
+    "seen": 1798177460.929417,
+    "ast_hash": "a9d4bb83e94b93adc8061a9e190f3c75",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/engine/src/videos/ore3d_c.json": {
+    "mtime": 1798176607.9008918,
+    "seen": 1798177460.9294186,
+    "ast_hash": "37b66f70da8a5d2ac67f0d27a8c0b83a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/package-lock.json": {

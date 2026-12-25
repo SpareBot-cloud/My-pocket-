@@ -21,7 +21,9 @@ export const shake = (t: number, amp: number) => `translate(${Math.sin(t * 61) *
 /* ---------- characters ---------- */
 export type Who = { x: number; y: number; h: number };
 export const arm = (p: Who, side: "l" | "r", tx: number, ty: number, bob = 0, elbow: "down" | "up" = "down") => reachArm(p, side, tx, ty, "v1.1", bob, elbow);
-export const person = (p: Who, o: Outfit, pose: Pose, key?: React.Key) => <Stick2D key={key} x={p.x} y={p.y} h={p.h} o={o} pose={pose} shadow={false} />;
+export const person = (p: Who, o: Outfit, pose: Pose, key?: React.Key, ground = true) => <g key={key}>
+  {ground ? <ellipse cx={p.x + p.h * 0.05} cy={p.y + p.h * 0.004} rx={p.h * 0.19} ry={p.h * 0.03} fill="rgba(16,20,48,.45)" style={{ filter: "blur(7px)" }} /> : null}
+  <g style={{ filter: "drop-shadow(-4px -3px 0 var(--rim, rgba(255,190,112,.9))) drop-shadow(10px 8px 12px rgba(10,12,34,.4))" }}><Stick2D x={p.x} y={p.y} h={p.h} o={o} pose={pose} shadow={false} /></g></g>;
 export const talk = (t: number, a: number, b: number, hz = 7) => t > a && t < b && Math.floor(t * hz * 2) % 2 === 0;
 export const blink = (t: number, o = 0) => Math.floor(t * 30 + o) % 83 < 3;
 
