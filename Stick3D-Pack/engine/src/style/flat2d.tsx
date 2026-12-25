@@ -41,7 +41,7 @@ export type Outfit = {
   vest?: string; jacket?: string; coat?: string; lapel?: boolean; buttons?: number;
   pants: string; belt?: string; shoes: string;
   hair?: "whiteSides" | "slick" | "none"; hairColor?: string; mustache?: string; glasses?: boolean; brows?: string;
-  hat?: "fedora" | "cap" | "hard" | "none"; hatColor?: string; collarUp?: boolean; shade?: number;
+  hat?: "fedora" | "cap" | "hard" | "beanie" | "none"; hatColor?: string; /** reflective band across a vest/jacket (hi-vis) */ stripe?: string; collarUp?: boolean; shade?: number;
   /** V2.1+: story-fit footwear (default leather) + accent colour (laces/stripe/strap) */
   shoeStyle?: ShoeStyle; shoeAccent?: string;
   /** V2.2: closed high-collar jacket (gakuran) instead of the V opening */
@@ -233,7 +233,7 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
           {o.lapel || o.coat ? [-1, 1].map((s) => <path key={s} d={`M${x + s * 4 * u},${tTop + 0.5 * u} L${x + s * 7.5 * u},${tTop + 6 * u} L${x + s * 4.5 * u},${tTop + 8 * u} L${x + s * 1 * u},${tTop + v * 18 * u}`} fill="rgba(0,0,0,.18)" stroke={INK} strokeWidth={ink * 0.7} strokeLinejoin="round" />) : null}
           {Array.from({ length: btn }, (_, i) => <circle key={i} cx={x + (outer ? 1.6 : 0) * u} cy={tTop + v * 18 * u + 3 * u + i * ((bot - tTop - v * 18 * u - 6 * u) / Math.max(1, btn - 1))} r={0.95 * u} fill={outer ? (o.buttonColor ?? "#222") : "#d8c080"} stroke={INK} strokeWidth={0.4 * u} />)}
           {o.vest && !outer ? <path d={`M${x + 4 * u},${tTop + 12 * u} q${2 * u},${3 * u} ${5 * u},${2 * u}`} stroke="#d8b040" strokeWidth={0.6 * u} fill="none" /> : null}
-          {o.coat && o.belt ? null : null}
+          {o.stripe ? <rect x={x - gw * 1.4} y={tTop + 0.62 * TH} width={gw * 2.8} height={2.6 * u} fill={o.stripe} stroke={INK} strokeWidth={ink * 0.45} /> : null}
         </g>;
       })() : null}
       {emo ? <><path d={egg} fill={`url(#tg${gid})`} stroke="none" /><path d={egg} fill="none" stroke={INK} strokeWidth={ink * 1.3} strokeLinejoin="round" /></> : null}
@@ -269,6 +269,10 @@ export const Stick2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
         {pose.sweat ? <path d={`M${x + hx * 0.78},${headY - 10 * u} q${2.6 * u},${3.8 * u} 0,${5.4 * u} q${-2.6 * u},${-1.6 * u} 0,${-5.4 * u} Z`} fill="#9fd8ff" stroke={INK} strokeWidth={ink * 0.6} /> : null}
         {o.mustache ? <path d={`M${x},${my - 2.2 * u} c${-2 * u},${-1.6 * u} ${-6 * u},${-1.2 * u} ${-7 * u},${1.8 * u} c${2 * u},${-0.8 * u} ${4 * u},${0.4 * u} ${7 * u},${-0.2 * u} c${3 * u},${0.6 * u} ${5 * u},${-0.6 * u} ${7 * u},${0.2 * u} c${-1 * u},${-3 * u} ${-5 * u},${-3.4 * u} ${-7 * u},${-1.8 * u} Z`} fill={o.mustache} stroke={INK} strokeWidth={ink * 0.8} strokeLinejoin="round" /> : null}
         {o.hat === "cap" ? <g><path d={`M${x - hx * 1.12},${headY - hr * 0.3} C${x - hx * 1.3},${headY - hr * 1.35} ${x + hx * 1.3},${headY - hr * 1.35} ${x + hx * 1.12},${headY - hr * 0.3} Q${x},${headY - hr * 0.5} ${x - hx * 1.12},${headY - hr * 0.3} Z`} fill={o.hatColor ?? "#5a4a3a"} stroke={INK} strokeWidth={ink} strokeLinejoin="round" /><path d={`M${x - hx * 0.85},${headY - hr * 0.42} Q${x},${headY - hr * 0.62} ${x + hx * 0.85},${headY - hr * 0.42} Q${x},${headY - hr * 0.05} ${x - hx * 0.85},${headY - hr * 0.42} Z`} fill={o.hatColor ?? "#5a4a3a"} stroke={INK} strokeWidth={ink} strokeLinejoin="round" /><path d={`M${x - hx * 0.7},${headY - hr * 0.9} Q${x},${headY - hr * 1.1} ${x + hx * 0.7},${headY - hr * 0.9}`} stroke="rgba(0,0,0,.25)" strokeWidth={ink * 0.8} fill="none" /></g> : null}
+        {o.hat === "beanie" ? <g><path d={`M${x - hx * 1.04},${headY - hr * 0.42} C${x - hx * 1.08},${headY - hr * 1.5} ${x + hx * 1.08},${headY - hr * 1.5} ${x + hx * 1.04},${headY - hr * 0.42} Z`} fill={o.hatColor ?? "#d89a20"} stroke={INK} strokeWidth={ink} strokeLinejoin="round" />
+          <circle cx={x} cy={headY - hr * 1.26} r={3.4 * u} fill={mix(o.hatColor ?? "#d89a20", 0.3)} stroke={INK} strokeWidth={ink} />
+          <path d={`M${x - hx * 1.1},${headY - hr * 0.66} Q${x},${headY - hr * 0.86} ${x + hx * 1.1},${headY - hr * 0.66} L${x + hx * 1.08},${headY - hr * 0.34} Q${x},${headY - hr * 0.54} ${x - hx * 1.08},${headY - hr * 0.34} Z`} fill={mix(o.hatColor ?? "#d89a20", -0.2)} stroke={INK} strokeWidth={ink} strokeLinejoin="round" />
+          {[-0.75, -0.45, -0.15, 0.15, 0.45, 0.75].map((k) => <path key={k} d={`M${x + hx * k},${headY - hr * (0.76 - k * k * 0.18)} l0,${hr * 0.22}`} stroke="rgba(0,0,0,.35)" strokeWidth={ink * 0.6} />)}</g> : null}
         {o.hat === "hard" ? <g><path d={`M${x - hx * 1.1},${headY - hr * 0.36} C${x - hx * 1.2},${headY - hr * 1.62} ${x + hx * 1.2},${headY - hr * 1.62} ${x + hx * 1.1},${headY - hr * 0.36} Z`} fill={o.hatColor ?? "#f2c230"} stroke={INK} strokeWidth={ink} strokeLinejoin="round" />
           <path d={`M${x - hx * 0.18},${headY - hr * 1.36} C${x - hx * 0.16},${headY - hr * 1.12} ${x - hx * 0.16},${headY - hr * 0.7} ${x - hx * 0.18},${headY - hr * 0.42} L${x + hx * 0.18},${headY - hr * 0.42} C${x + hx * 0.16},${headY - hr * 0.7} ${x + hx * 0.16},${headY - hr * 1.12} ${x + hx * 0.18},${headY - hr * 1.36} Z`} fill="rgba(0,0,0,.14)" stroke={INK} strokeWidth={ink * 0.6} strokeLinejoin="round" />
           <path d={`M${x - hx * 1.42},${headY - hr * 0.34} Q${x},${headY - hr * 0.1} ${x + hx * 1.42},${headY - hr * 0.34} Q${x + hx * 0.2},${headY - hr * 0.5} ${x - hx * 1.42},${headY - hr * 0.34} Z`} fill={o.hatColor ?? "#f2c230"} stroke={INK} strokeWidth={ink} strokeLinejoin="round" />

@@ -32,6 +32,7 @@ import { SkyBg } from "./videos/SkyBg";
 import { Skyscraper, SKY_FRAMES } from "./videos/Skyscraper";
 import { BridgeBg } from "./videos/BridgeBg";
 import { Bridge, BRIDGE_FRAMES } from "./videos/Bridge";
+import { Ore, ORE_FRAMES } from "./videos/Ore";
 // DURATION: set durationInFrames = ceil(voiceover_seconds * 30). Use --props or edit per video.
 export const Root: React.FC = () => <>
   <Composition id="Main" component={Main} width={720} height={1280} fps={30} durationInFrames={60} />
@@ -62,6 +63,7 @@ export const Root: React.FC = () => <>
   <Composition id="BridgeBg" component={BridgeBg} width={720} height={1280} fps={30} durationInFrames={1} defaultProps={{ shot: "w2", tod: "day", layer: "all" }} />
   <Composition id="Bridge" component={Bridge} width={720} height={1280} fps={30} durationInFrames={BRIDGE_FRAMES} />
   <Composition id="BridgeFx" component={Bridge} width={720} height={1280} fps={30} durationInFrames={BRIDGE_FRAMES} defaultProps={{ fx: true }} />
+  <Composition id="Ore" component={Ore} width={720} height={1280} fps={30} durationInFrames={ORE_FRAMES} />
   <Composition id="BridgeBl" component={Bridge} width={720} height={1280} fps={30} durationInFrames={BRIDGE_FRAMES} defaultProps={{ fx: true, look: "v1.1" as const, bg: "br_blfx" }} />
   <Composition id="Skyscraper" component={Skyscraper} width={720} height={1280} fps={30} durationInFrames={SKY_FRAMES} />
   <Composition id="LacquerBg" component={LacquerBg} width={720} height={1280} fps={30} durationInFrames={1} defaultProps={{ shot: "room" }} />
