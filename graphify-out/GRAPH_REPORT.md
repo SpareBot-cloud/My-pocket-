@@ -1,7 +1,7 @@
 # Graph Report - My-pocket-  (2026-12-25)
 
 ## Corpus Check
-- 280 files · ~308,111 words
+- 282 files · ~308,321 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8968d88f`
+- Built from commit: `e14fdfd2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -130,22 +130,22 @@
 4. `Person()` - 232 edges
 5. `seg()` - 228 edges
 6. `lerp()` - 208 edges
-7. `Glow()` - 174 edges
-8. `Ball()` - 174 edges
+7. `Ball()` - 174 edges
+8. `Glow()` - 174 edges
 9. `CanvasPlane()` - 147 edges
 10. `Floor()` - 134 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Stickman Animation Style V1 (named by Arghya, 2026-12-20; replaced by V1.1, kept for old videos)` --references--> `Stick2D()`  [INFERRED]
   Stick3D-Pack/rules/STYLE-V1-V2.md → Stick3D-Pack/engine/src/style/flat2d.tsx
-- `Stickman Animation Style V2.1 (Arghya, 2026-12-22): V2 + real hands + shoes that fit the story` --references--> `Hand()`  [INFERRED]
-  Stick3D-Pack/rules/STYLE-V1-V2.md → Stick3D-Pack/engine/src/style/flat2d.tsx
-- `Stickman Animation Style V1.1 (Arghya, 2026-12-24): V1 updated with the V2 to V2.2 additions. Offer it in place of V1.` --references--> `handAt()`  [INFERRED]
-  Stick3D-Pack/rules/STYLE-V1-V2.md → Stick3D-Pack/engine/src/style/flat2d.tsx
-- `Character styles: V1.1, V2, V2.1 and V2.2 (ask the user which, per video)` --references--> `Stick2D()`  [INFERRED]
-  Stick3D-Pack/rules/STYLE-V1-V2.md → Stick3D-Pack/engine/src/style/flat2d.tsx
-- `Walk + outline (Arghya, 2026-12-20, first used on the sucralose video; applies to ALL future videos, both styles)` --references--> `walkPose()`  [INFERRED]
-  Stick3D-Pack/rules/STYLE-V1-V2.md → Stick3D-Pack/engine/src/style/flat2d.tsx
+- `Film effects (owner, 2026-12-24: use them as they fit, on EVERY video)` --references--> `Light()`  [INFERRED]
+  Stick3D-Pack/rules/FILM-EFFECTS.md → Stick3D-Pack/engine/src/videos/BridgeBg.tsx
+- `Film effects (owner, 2026-12-24: use them as they fit, on EVERY video)` --references--> `Rim()`  [INFERRED]
+  Stick3D-Pack/rules/FILM-EFFECTS.md → Stick3D-Pack/engine/src/videos/BridgeBg.tsx
+- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `hand()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
+- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `FaceGroup()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
 
 ## Import Cycles
 - None detected.
@@ -399,11 +399,11 @@ Nodes (54): Bear(), BEAR_GROUND, BearO, Boulder(), Bush(), Campfire(), Canister(
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `k` to `Sucralose.tsx`, `TungstenPH.tsx`, `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `Skyscraper.tsx`, `BridgeBg.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Dust`, `Vasa.tsx`, `NvidiaV4.tsx`, `Scotchgard.tsx`, `Stockholm.tsx`, `videos/Lacquer.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `SkyBg.tsx`, `Alkemade.tsx`, `CanvasPlane`, `Didius.tsx`, `RichardIII.tsx`, `Ore.tsx`, `EagleKiller.tsx`, `style/flat2d.tsx`, `package.json`, `FakeWine.tsx`, `Tungsten.tsx`, `zeigarnik.tsx`, `Root.tsx`, `NvidiaV4.tsx`, `LacquerLeaves.tsx`, `scotch.tsx`, `steel.tsx`, `kit.tsx`, `stratton.tsx`, `Main.tsx`, `YellowYellow.tsx`?**
-  _High betweenness centrality (0.146) - this node is a cross-community bridge._
+  _High betweenness centrality (0.136) - this node is a cross-community bridge._
 - **Should `k` be split into smaller, more focused modules?**
   _Cohesion score 0.06167741935483871 - nodes in this community are weakly interconnected._
 - **Why does `remotion` connect `k` to `Sucralose.tsx`, `TungstenPH.tsx`, `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `Skyscraper.tsx`, `BridgeBg.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Dust`, `Vasa.tsx`, `NvidiaV4.tsx`, `Scotchgard.tsx`, `Stockholm.tsx`, `videos/Lacquer.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `SkyBg.tsx`, `Alkemade.tsx`, `CanvasPlane`, `Didius.tsx`, `RichardIII.tsx`, `Ore.tsx`, `EagleKiller.tsx`, `style/flat2d.tsx`, `package.json`, `FakeWine.tsx`, `Tungsten.tsx`, `Root.tsx`, `NvidiaV4.tsx`, `kit.tsx`, `Main.tsx`, `YellowYellow.tsx`?**
-  _High betweenness centrality (0.093) - this node is a cross-community bridge._
+  _High betweenness centrality (0.091) - this node is a cross-community bridge._
 - **Should `Sucralose.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.11809923130677848 - nodes in this community are weakly interconnected._
 - **Why does `Box()` connect `Stockholm.tsx` to `MitBlackjack.tsx`, `Box`, `Zeigarnik.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Dust`, `Vasa.tsx`, `NvidiaV4.tsx`, `Scotchgard.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `Alkemade.tsx`, `CanvasPlane`, `Didius.tsx`, `Cam`, `RichardIII.tsx`, `EagleKiller.tsx`, `Cafe`, `FakeWine.tsx`, `CafeChair`, `Study`, `zeigarnik.tsx`, `S15`, `NvidiaV4.tsx`, `S12`, `scotch.tsx`, `steel.tsx`, `Scotchgard`, `VaultSet`, `kit.tsx`, `Lab`, `stratton.tsx`, `YellowYellow.tsx`?**

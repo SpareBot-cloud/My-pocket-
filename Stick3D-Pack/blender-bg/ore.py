@@ -95,7 +95,7 @@ def pines(spots):
 def _bogie(cx, offs, r):
     box((cx, 0, r + 0.22), (max(offs) - min(offs) + 1.5, 2.1, 0.34), dark(), bevel=0.08)
     for o in offs:
-        for y in (-0.92, 0.92): wheel(cx + o, y, r)
+        for y in (-0.76, 0.76): wheel(cx + o, y, r)  # on the rails (gauge 1.44 m)
     for o in ((-0.95, 0.95) if len(offs) == 3 else (0,)):  # springs between the axles
         cyl((cx + o, -1.14, r + 0.16), 0.17, 0.42, steel("#6a6d73"), n=10)
     box((cx, -1.12, r - 0.05), (0.55, 0.16, 0.34), dark("#2c2e33"), bevel=0.05)

@@ -253,7 +253,7 @@ const Wheel: React.FC<{ x: number; y: number; r: number; a: number }> = ({ x, y,
     <g transform={`rotate(${a})`} stroke="#c4c8d0" strokeWidth={Math.max(1.5, r * 0.018)}>{Array.from({ length: 12 }, (_, i) => <line key={i} x1={0} y1={0} x2={r * 0.86 * Math.cos(i * Math.PI / 6)} y2={r * 0.86 * Math.sin(i * Math.PI / 6)} />)}</g><circle r={r * 0.1} fill="#8a8e96" stroke={INK} strokeWidth={4} /></g>;
 const BulbGlow: React.FC<{ x: number; y: number; a: number; r?: number; dir?: number }> = ({ x, y, a, r = 26, dir = 1 }) =>
   <g><path d={`M${x},${y - r * 0.6} L${x + dir * r * 12},${y - r * 3.4} L${x + dir * r * 12},${y + r * 5} L${x},${y + r * 0.6} Z`} fill="#ffe9a0" opacity={0.22 * a} style={{ filter: "blur(10px)" }} /><circle cx={x} cy={y} r={r * 3} fill="#ffe27a" opacity={0.35 * a} style={{ filter: "blur(16px)" }} />
-    <path d={`M${x - dir * r * 1.3},${y - r} h${dir * r * 1.3} v${r * 2} h${-dir * r * 1.3} z`} fill="#4a4e58" stroke={INK} strokeWidth={4} /><circle cx={x} cy={y} r={r} fill={a > 0.5 ? "#fff6c0" : "#6a6e78"} stroke={INK} strokeWidth={4} /></g>;
+    <path d={`M${x},${y - r} C${x - dir * r * 2},${y - r} ${x - dir * r * 2},${y + r} ${x},${y + r} Z`} fill="#c2c7d0" stroke={INK} strokeWidth={5} /><ellipse cx={x} cy={y} rx={r * 0.48} ry={r} fill={a > 0.5 ? "#fff6c0" : "#8fa0b8"} stroke={INK} strokeWidth={5} /></g>;
 const Bike: S = ({ t, a, b }) => { // ever ride a bike with a dynamo lamp?
   const gy = AN.bike.g0[1] + 30, q = k(t, a, b, lin), x = L(150, 430, q), r = 112, back = x - 150, front = x + 165, spin = ((x - 150) / r) * 57.3, on = k(t, cue("dynamo", a), cue("dynamo", a) + 0.25);
   const rider: Who = { x: x - 20, y: gy - 66, h: 420 }, u = rider.h / 100, ped = (x / 40) % (Math.PI * 2), bar: [number, number] = [front - 38, gy - 2 * r - 46];
@@ -281,7 +281,7 @@ const Dynamo: S = ({ t, a, b }) => { // it drags on the wheel and lights the bul
 
 /* ================= 7. motors become generators ================= */
 const Motors: S = ({ t, a, b }) => { // his motors do the same
-  const s = 92, m = AN.s_loco_hi, q = s / m.ppm, oy = 800, axle = m.wheels[1], xray = k(t, a + 0.25, a + 0.6);
+  const s = 92, m = AN.s_loco_hi, q = s / m.ppm, oy = 740, axle = m.wheels[1], xray = k(t, a + 0.25, a + 0.6);
   const locoX = 360 - (axle[0] - m.origin[0]) * q, wx = 360, wy = oy + (axle[1] - m.origin[1]) * q;
   const spin = (t - a) * 420;
   return <Z t={t} a={a} b={b} z0={1.0} z1={1.12} fx={360} fy={wy}><Bg n="slope.jpg" style={{ transform: "scale(1.4)", filter: "blur(9px) brightness(.62)" }} />
@@ -298,7 +298,7 @@ const Regen: S = ({ t, a, b }) => { // they slow the train and make electricity
   return <Z t={t} a={a} b={b} z0={1.06} z1={1.14} fx={360} fy={620}><Bg n="slope.jpg" /><Train ln={ln} x={x} n={5} />
     <Flow t={t} pts={[top, [760, ln.at(30)[1] - h - 4]]} speed={0.8} a={on} />
     <Flow t={t} pts={[ln.at(x + 26), ln.at(x), [ln.at(x - 4)[0], ln.at(x - 4)[1] - 2 * ln.s], top]} speed={0.9} a={on * 0.9} n={7} wire={false} />
-    <Svg><g transform="translate(150 190)"><rect x={-110} y={-62} width={220} height={132} rx={22} fill="#1c222c" stroke={INK} strokeWidth={6} /><Txt x={0} y={20} s={74} c={v < 60 ? "#7fe6a0" : "#f2f4f6"}>{v}</Txt><Txt x={0} y={54} s={27} c="#9aa4b4">km/h</Txt></g></Svg>
+    <Svg><g transform="translate(150 230)"><rect x={-110} y={-62} width={220} height={132} rx={22} fill="#1c222c" stroke={INK} strokeWidth={6} /><Txt x={0} y={20} s={74} c={v < 60 ? "#7fe6a0" : "#f2f4f6"}>{v}</Txt><Txt x={0} y={54} s={27} c="#9aa4b4">km/h</Txt></g></Svg>
   </Z>;
 };
 
@@ -322,14 +322,15 @@ const MapShot: S = ({ t, a, b }) => { // that part is real
   const country = (x: number, y: number, name: string, o: number) => <text x={x} y={y} textAnchor="middle" fontFamily="Arial Black, Arial" fontWeight={900} fontSize={54} letterSpacing={8} fill="#fff" stroke={INK} strokeWidth={9} paintOrder="stroke" opacity={o}>{name}</text>;
   return <Z t={t} a={a} b={b} z0={1.0} z1={1.1} fx={360} fy={640}><Bg n="map.jpg" />
     <Svg><path d={d} stroke={INK} strokeWidth={22} fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d={d} stroke="#ffd23a" strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      {country(515, 330, "SWEDEN", k(t, a, a + 0.25))}{country(190, 800, "NORWAY", k(t, a + 0.25, a + 0.5))}
-      {pin(pts[0], "KIRUNA", 1, 55, -64)}{q > 0.93 ? pin(pts[pts.length - 1], "NARVIK", k(q, 0.93, 1), 55, 26) : null}
+      <path d="M135,690 C220,610 340,490 650,200" stroke="#fff" strokeWidth={5} strokeDasharray="18 16" fill="none" opacity={0.75} />
+      {country(500, 545, "SWEDEN", k(t, a, a + 0.25))}{country(205, 290, "NORWAY", k(t, a + 0.25, a + 0.5))}
+      {pin(pts[0], "KIRUNA", 1, -100, -130)}{q > 0.93 ? pin(pts[pts.length - 1], "NARVIK", k(q, 0.93, 1), 55, 26) : null}
       <circle cx={head[0]} cy={head[1]} r={15} fill="#fff" stroke={INK} strokeWidth={5} /></Svg></Z>;
 };
 const Home: S = ({ t, a, b }) => { // loaded train goes down, its power hauls the empty one back up
   const lo = twinLo(), hi = twinHi(), q = k(t, a, b, lin), xl = L(12, -30, q), xh = L(-34, 18, q), hl = wireUp(lo), hh = wireUp(hi), pl = lo.at(xl - 7.05), ph = hi.at(xh + 7.05);
   const on = k(t, a + 0.35, a + 0.7), mast = 620, ml = lo.at((mast - AN.twin.A[0]) / (AN.twin.B[0] - AN.twin.A[0]) * 60 - 30), mh = hi.at((mast - AN.twin.C[0]) / (AN.twin.D[0] - AN.twin.C[0]) * 60 - 30);
-  const wave = k(t, b - 1.5, b - 1.1, out), p: Who = { x: 150, y: L(1620, 1262, wave), h: 430 }, u = p.h / 100;
+  const wave = k(t, b - 1.5, b - 1.1, out), p: Who = { x: 175, y: L(1900, 1275, wave), h: 600 }, u = p.h / 100;
   return <Z t={t} a={a} b={b} z0={1.08} z1={1.0} fx={360} fy={600}><Bg n="twin.jpg" />
     <Train ln={hi} x={xh} n={4} load={false} up /><Train ln={lo} x={xl} n={5} />
     <Flow t={t} pts={[[pl[0], pl[1] - hl], [mast, ml[1] - hl], [mast, mh[1] - hh], [ph[0], ph[1] - hh]]} speed={0.55} n={13} a={on} />
