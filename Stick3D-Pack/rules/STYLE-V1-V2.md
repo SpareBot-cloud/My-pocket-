@@ -1,10 +1,10 @@
-# Character styles: Sheet (default), V1.1, V2, V2.1 and V2.2
+# Character styles: V1.2 (default), V1.1, V2, V2.1 and V2.2
 Both use the same realistic Blender 3D backgrounds (`blender-bg/`, e.g. `tungsten.py` + `oa.py`) with flat 2D outlined characters drawn on top (`engine/src/style/flat2d.tsx`, `Stick2D`). Only the character body differs.
 
 ## Default for every new video (owner, 2026-12-25; do not ask which style)
-- Characters: Sheet style, drawn from the owner's character sheet: big round cream head, dot eyes, thin black stick arms with dark gloves, filled trousers, laced boots, story-fit outfit. Code: `engine/src/style/sheet2d.tsx` (`Sheet2D`, same placement as `Stick2D`; arms via `sheetReach`). Example: `engine/src/videos/OreKit.tsx`.
+- Characters: V1.2 (Sheet) = V1.1 with the body drawn from the owner's character sheet: big round cream head, dot eyes, thin black stick arms with dark gloves, filled trousers, laced boots, story-fit outfit. Code: `engine/src/style/sheet2d.tsx` (`Sheet2D`, same placement as `Stick2D`; arms via `sheetReach`). Example: `engine/src/videos/OreKit.tsx`.
 - Scenes look filmed in real life: real sky photo (HDRI) as the light, photo textures, scanned trees (CC0 Poly Haven, `tools/ore_fetch.py`), moving vehicles as true 3D (never flat sprites sliding on 2D lines). Example: `blender-bg/orereal.py`, `ore3d.py`; it adds hours of rendering.
-- Film effects on every shot (`rules/FILM-EFFECTS.md`). No floating label tags.
+- Film effects on every shot while rendering: every effect in `rules/FILM-EFFECTS.md` that fits the scene. No floating label tags.
 - Save new 3D models for reuse (`blender-bg/oretrain.py` is the first).
 - Use V1.1, V2, V2.1 or V2.2 below only when the owner names one.
 
