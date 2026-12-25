@@ -25,7 +25,7 @@ export const ORE_FRAMES = Math.ceil(W[W.length - 1].end * 30) + 12;
 
 /* ---------- cast ---------- */
 // our man (electric): 40s, mustard beanie, navy work shirt, orange hi-vis vest, brown boots
-const HERO: Outfit = { shirt: "#2c4266", collar: true, sleeve: "long", vest: "#f07a1a", stripe: "#eef2f4", buttons: 0, pants: "#2a2e36", belt: "#17171a", shoes: "#6a4424", shoeStyle: "boot", hair: "slick", hairColor: "#5a3a22", hat: "beanie", hatColor: "#d99a1e" };
+const HERO: Outfit = { shirt: "#2f4668", collar: true, sleeve: "long", vest: "#f5821f", stripe: "#d6dbe0", buttons: 0, pants: "#314a6c", shoes: "#8a5a2c", shoeStyle: "boot", hair: "none", hat: "beanie", hatColor: "#e9a737" };
 // rival (diesel): 60s, white hair + big white mustache, brown flat cap, red flannel, green bib overalls
 const RIVAL: Outfit = { shirt: "#a8382c", collar: true, sleeve: "rolled", vest: "#34503a", buttons: 2, pants: "#34503a", belt: "#241a10", shoes: "#2a1c12", shoeStyle: "boot", hair: "whiteSides", hairColor: "#e8e8e4", mustache: "#f0f0ec", hat: "cap", hatColor: "#6a4a2e", brows: "#8a8a84" };
 const TOWN: Outfit[] = [
@@ -104,7 +104,7 @@ const Hook3: S = ({ t, a, b }) => { // made the mountain pay him: coins fly from
     <Svg>{person(p, HERO, pose)}
       {Array.from({ length: 16 }, (_, i) => { const q = k(t, a + 0.1 + i * 0.095, a + 0.75 + i * 0.095, Easing.in(Easing.quad)); if (q <= 0 || q >= 1) return null;
         const ex = hx + (random(`c${i}`) - 0.5) * 80, ey = hy - 6;
-        return <Coin key={i} x={L(px, ex, q)} y={L(py, ey, q) - Math.sin(q * Math.PI) * 170} spin={t * 12 + i} />; })}
+        return <Coin key={i} x={L(px, ex, q) + Math.sin(q * Math.PI) * 120} y={L(py, ey, q) - Math.sin(q * Math.PI) * 40} spin={t * 12 + i} />; })} {/* round the right of his face */}
       {Array.from({ length: Math.min(7, Math.floor(k(t, a + 0.75, b, lin) * 9)) }, (_, i) => <Coin key={"h" + i} x={hx - 42 + (i % 4) * 28} y={hy - 8 - Math.floor(i / 4) * 17} r={17} spin={0.2 * i} />)}
     </Svg></Z>;
 };
@@ -116,7 +116,7 @@ const Dreamer: S = ({ t, a, b }) => {
   const hp: Pose = { la: arm(hero, "l", hero.x - 22 * hu, hero.y - 56 * hu), ra: arm(hero, "r", hero.x + 22 * hu, hero.y - 56 * hu), lh: "open", rh: "open", mood: "smirk", look: [-0.6, 0], blink: blink(t, 4), bob: Math.sin(t * 3) * 0.3 };
   return <Z t={t} a={a} b={b} z0={1.0} z1={1.07} fx={360} fy={760}><Bg n="yard_a.jpg" />
     <Svg>{spot.map(([x, y, h, i]) => { const p: Who = { x, y, h }, u = h / 100, bob = laugh * Math.abs(Math.sin(t * 11 + i * 2)) * 1.2, d = x < 450 ? 1 : -1, pt = d > 0 ? "r" : "l", ot = d > 0 ? "l" : "r";
-      const pose: Pose = { [pt === "r" ? "ra" : "la"]: arm(p, pt as "l" | "r", x + d * 27 * u, y - 58 * u, bob), [ot === "l" ? "la" : "ra"]: arm(p, ot as "l" | "r", x - d * 8 * u, y - 44 * u, bob), [pt === "r" ? "rh" : "lh"]: "point", mood: laugh > 0.3 ? "laugh" : "smirk", look: [d * 0.7, 0], bob, lean: laugh * Math.sin(t * 9 + i) * 2.5, talk: talk(t + i * 0.13, a, b, 5) };
+      const pose: Pose = { [pt === "r" ? "ra" : "la"]: arm(p, pt as "l" | "r", x + d * 27 * u, y - 58 * u, bob), [ot === "l" ? "la" : "ra"]: arm(p, ot as "l" | "r", x - d * 8 * u, y - 44 * u, bob), [pt === "r" ? "rh" : "lh"]: "point", mood: laugh > 0.3 ? "laugh" : "smirk", look: [d * 0.7, 0], bob, lean: laugh * Math.sin(t * 9 + i) * 2.5, talk: talk(t + i * 0.13, a, b, 4) };
       return person(p, TOWN[i], pose, i); })}
       {person(hero, HERO, hp)}</Svg>
     <Snow t={t} n={50} seed={2} /></Z>;
@@ -137,7 +137,7 @@ const Wagons: S = ({ t, a, b }) => {
 const Buy: S = ({ t, a, b }) => { // "Buy a real engine," his diesel rival laughs.
   const hz = AN.diesel.horizon?.[1] ?? AN.yard_a.horizon[1], p: Who = { x: 185, y: hz + 455, h: 520 }, u = p.h / 100, hit = AN.diesel.hit, slap = Math.max(0, Math.sin((t - a) * 9)) * (t < cue("his diesel") ? 1 : 0);
   const lau = k(t, cue("laughs") - 0.1, cue("laughs") + 0.1);
-  const pose: Pose = { ra: arm(p, "r", hit[0] - 40 - slap * 26, hit[1] + 40 - slap * 14), rh: "flat", la: lau > 0.5 ? arm(p, "l", p.x - 5 * u, p.y - 43 * u) : arm(p, "l", p.x - 21 * u, p.y - 50 * u), mood: lau > 0.5 ? "laugh" : "smirk", talk: talk(t, a, cue("his diesel")), look: [0.5, -0.2], bob: lau * Math.abs(Math.sin(t * 12)) * 1.1, lean: -lau * 3 };
+  const pose: Pose = { ra: arm(p, "r", hit[0] - 40 - slap * 26, hit[1] + 40 - slap * 14), rh: "flat", la: lau > 0.5 ? arm(p, "l", p.x - 5 * u, p.y - 43 * u) : arm(p, "l", p.x - 21 * u, p.y - 50 * u), mood: lau > 0.5 ? "laugh" : "smirk", talk: talk(t, a, cue("his diesel"), 4.5), look: [0.5, -0.2], bob: lau * Math.abs(Math.sin(t * 12)) * 1.1, lean: -lau * 3 };
   const hero: Who = { x: 580, y: hz + 505, h: 500 }, hu = hero.h / 100;
   const hp: Pose = { la: arm(hero, "l", hero.x + 8 * hu, hero.y - 50 * hu), ra: arm(hero, "r", hero.x - 8 * hu, hero.y - 52 * hu), lh: "fist", rh: "fist", mood: "flat", look: [-0.9, 0], blink: blink(t, 12) };
   return <Z t={t} a={a} b={b} z0={1.0} z1={1.08} fx={320} fy={640}><Bg n="diesel.jpg" />
@@ -158,13 +158,19 @@ const Bet: S = ({ t, a, b }) => { // "Port and back. Cheapest trip wins."
 };
 
 /* ================= 4. the descent ================= */
-const Dawn: S = ({ t, a, b }) => <Z t={t} a={a} b={b} z0={1.3} z1={1.12} fx={354} fy={580}>
+/** flat gauge faces over the three dome gauges of the cab render (they read as bowls) */
+const CabDials: React.FC<{ t: number; v: number }> = ({ t, v }) => <Svg><clipPath id="cabdials"><rect x={167} y={700} width={300} height={100} /></clipPath><g clipPath="url(#cabdials)">
+  {[170, 270, 368].map((x, i) => { const an = -120 + 240 * Math.min(1, v + i * 0.07) + Math.sin(t * 9 + i * 2) * 3;
+    return <g key={x} transform={`translate(${x} 757)`}><circle r={39} fill="#1b1d24" stroke="#5a5f6c" strokeWidth={5} /><circle r={31} fill="#e9e4d4" />
+      {Array.from({ length: 9 }, (_, j) => <line key={j} x1={0} y1={-29} x2={0} y2={-23} stroke={j > 6 ? "#d8362a" : "#222"} strokeWidth={2.6} transform={`rotate(${-120 + j * 30})`} />)}
+      <line x1={0} y1={5} x2={0} y2={-24} stroke="#d8362a" strokeWidth={4} strokeLinecap="round" transform={`rotate(${an})`} /><circle r={5} fill="#222" /></g>; })}</g></Svg>;
+const Dawn: S = ({ t, a, b }) => <Z t={t} a={a} b={b} z0={1.45} z1={1.36} fx={352} fy={600}>
   <Run3D s="b" i={(t - a) * 30} t={t} /><Beams t={t} x={354} y={486} ang={-14} a={0.2 * k(t, a, b)} /></Z>;
 const Tip: S = ({ t, a, b }) => { // two giant trains, 8,600 tons each, tip over the top
-  const f = (t - cue("Dawn") + 0.04) * 30, show = t > cue("8600") - 0.1;
-  return <Z t={t} a={a} b={b} z0={1.14} z1={1.04} fx={380} fy={640}><Run3D s="b" i={f} t={t} />
+  const f = 34 + (t - a) * 29, show = t > cue("8600") - 0.1; // starts closer so the trains read as giants
+  return <Z t={t} a={a} b={b} z0={1.38} z1={1.04} fx={360} fy={610}><Run3D s="b" i={f} t={t} />
     {show ? trainsAt("b", f).map((tr, i) => { const [x, y, d] = tr.panto, sc = Math.max(0.8, Math.min(1.25, 46 / d));
-      return <Plate key={i} x={Math.max(95, Math.min(625, x + (i ? -36 : 46)))} y={y - 40 - i * 34} ang={0} text="8,600 t" s={sc} />; }) : null}</Z>;
+      return <Plate key={i} x={Math.max(150, Math.min(590, x + (i ? -92 : 46)))} y={y - 40 - i * 14} ang={0} text="8,600 t" s={sc} />; }) : null}</Z>;
 };
 const Speed: S = ({ t, a, b }) => { // twenty, forty, sixty
   const t2 = cue("Forty", a), t3 = cue("Sixty", a), v = L(L(L(4, 20, k(t, a, a + 0.25, out)), 40, k(t, t2 - 0.05, t2 + 0.2, out)), 60, k(t, t3 - 0.05, t3 + 0.2, out));
@@ -179,7 +185,7 @@ const RivalBrake: S = ({ t, a, b }) => { // the rival slams on his brakes
   const pose: Pose = { ra: arm(p, "r", kx - 6, ky + 6), rh: "fist", la: arm(p, "l", p.x - 20 * u, p.y - 48 * u), mood: pull > 0.6 ? "shock" : "worry", look: [0.6, 0.1], lean: L(0, 7, pull), sweat: true };
   return <AbsoluteFill style={{ transform: shake(t, t > a + 0.55 ? 9 * (1 - k(t, a + 0.55, b)) + 2 : 2) }}><Z t={t} a={a} b={b} z0={1.02} z1={1.1} fx={440} fy={700}>
     <AbsoluteFill style={{ clipPath: `polygon(${w0[0]}px ${w0[1]}px, ${w1[0]}px ${w0[1]}px, ${w1[0]}px ${w1[1]}px, ${w0[0]}px ${w1[1]}px)` }}><View t={t} v={190} /><Streaks t={t} a={0.7} y0={w0[1]} y1={w1[1]} ang={0} /></AbsoluteFill>
-    <Glass w={AN.cab} t={t} /><Bg n="cab.png" style={{ filter: "brightness(1.35)" }} /><Svg>{person(p, RIVAL, pose)}<Lever x={lv[0]} y={lv[1]} ang={ang} s={1.2} /></Svg></Z></AbsoluteFill>;
+    <Glass w={AN.cab} t={t} /><Bg n="cab.png" style={{ filter: "brightness(1.35)" }} /><CabDials t={t} v={k(t, a, b)} /><Svg>{person(p, RIVAL, pose)}<Lever x={lv[0]} y={lv[1]} ang={ang} s={1.2} /></Svg></Z></AbsoluteFill>;
 };
 const Hiss: S = ({ t, a, b }) => { // ...Hiss.
   const c = AN.brake_cold.c, r = AN.brake_cold.r[0] - c[0], bite = k(t, a + 0.05, a + 0.3, out), shoe = AN.brake_cold.shoe;
@@ -207,7 +213,7 @@ const Relax: S = ({ t, a, b }) => { // our man never touches his brakes
   const pose: Pose = { la: arm(p, "l", mx - 8, my + 6), lh: "fist", ra: arm(p, "r", p.x + 19 * u, p.y - 47 * u), mood: "smile", look: [sip > 0.5 ? -0.5 : 0.4, 0], lean: -3, blink: sip > 0.6 || blink(t, 3), bob: Math.sin(t * 2.4) * 0.35 };
   return <Z t={t} a={a} b={b} z0={1.0} z1={1.09} fx={360} fy={700}>
     <AbsoluteFill style={{ clipPath: `polygon(${w0[0]}px ${w0[1]}px, ${w1[0]}px ${w0[1]}px, ${w1[0]}px ${w1[1]}px, ${w0[0]}px ${w1[1]}px)` }}><View t={t} v={120} /><Snow t={t} n={120} seed={8} wind={500} /></AbsoluteFill>
-    <Glass w={AN.cab} t={t} /><Bg n="cab.png" style={{ filter: "brightness(1.35)" }} /><Svg><Lever x={lv[0]} y={lv[1]} ang={-32} s={1.2} cob={k(t, a + 0.3, a + 0.9)} />{person(p, HERO, pose)}<Mug x={mx} y={my} t={t} /></Svg></Z>;
+    <Glass w={AN.cab} t={t} /><Bg n="cab.png" style={{ filter: "brightness(1.35)" }} /><CabDials t={t} v={0.45} /><Svg><Lever x={lv[0]} y={lv[1]} ang={-32} s={1.2} cob={k(t, a + 0.3, a + 0.9)} />{person(p, HERO, pose)}<Mug x={mx} y={my} t={t} /></Svg></Z>;
 };
 const Faster: S = ({ t, a, b }) => {
   const v = L(62, 94, k(t, a, b, lin));
@@ -218,7 +224,7 @@ const Crowd: S = ({ t, a, b }) => { // everyone waits for the crash
   const hz = AN.yard_a.horizon[1], spot: [number, number, number, number][] = [[120, hz + 450, 480, 0], [365, hz + 360, 390, 1], [600, hz + 460, 500, 2]];
   return <AbsoluteFill style={{ transform: shake(t, 2 + 5 * k(t, a, b)) }}><Z t={t} a={a} b={b} z0={1.02} z1={1.12} fx={360} fy={760}><Bg n="yard_a.jpg" />
     <Svg>{spot.map(([x, y, h, i]) => { const p: Who = { x, y, h }, u = h / 100, up = k(t, a + 0.15 + i * 0.1, a + 0.45 + i * 0.1, out);
-      const hand = (s: -1 | 1) => arm(p, s < 0 ? "l" : "r", L(x + s * 16 * u, x + s * (i === 1 ? 7 : 12) * u, up), L(y - 44 * u, y - (i === 1 ? 86 : 70) * u, up), 0, "down");
+      const hand = (s: -1 | 1) => arm(p, s < 0 ? "l" : "r", L(x + s * 16 * u, x + s * (i === 1 ? 19 : 13) * u, up), L(y - 44 * u, y - (i === 1 ? 82 : 68) * u, up), 0, "down");
       const pose: Pose = { la: hand(-1), ra: hand(1), lh: "open", rh: "open", mood: "scared", look: [Math.sin(t * 5 + i) * 0.4, -0.2], sweat: true, lean: Math.sin(t * 17 + i) * 0.8 };
       return person(p, TOWN[i], pose, i); })}</Svg><Snow t={t} n={50} seed={9} /></Z></AbsoluteFill>;
 };
@@ -230,8 +236,8 @@ const Switch: S = ({ t, a, b }) => { // then he flips one switch
       <path d={`M${base[0]},${base[1]} L${kx},${ky}`} stroke={INK} strokeWidth={46} strokeLinecap="round" /><path d={`M${base[0]},${base[1]} L${kx},${ky}`} stroke="#d4d8de" strokeWidth={34} strokeLinecap="round" /><circle cx={kx} cy={ky} r={40} fill={on > 0.5 ? "#2fae5a" : "#d8362a"} stroke={INK} strokeWidth={6} /><circle cx={kx - 12} cy={ky - 12} r={10} fill="#fff" opacity={0.6} />
       <circle cx={lamp[0]} cy={lamp[1]} r={26} fill={on > 0.5 ? "#5aff8a" : "#2a3a2e"} stroke={INK} strokeWidth={4} />{on > 0.5 ? <circle cx={lamp[0]} cy={lamp[1]} r={70} fill="#5aff8a" opacity={0.3} style={{ filter: "blur(14px)" }} /> : null}
       {/* his arm comes in from the lower right */}
-      <g transform={`translate(${L(760, kx + 24, come)} ${L(1300, ky + 34, come)})`}><path d="M24,40 L330,520" stroke={INK} strokeWidth={128} strokeLinecap="round" /><path d="M24,40 L330,520" stroke="#2c4266" strokeWidth={114} strokeLinecap="round" />
-        <Hand x={44} y={72} ang={212} side="r" u={15} ink={6} skin="#f4d8bc" grip="point" /></g></Svg></Z>;
+      <g transform={`translate(${L(760, kx + 24, come)} ${L(1300, ky + 34, come)})`}><path d="M24,40 L330,520" stroke="#19171a" strokeWidth={46} strokeLinecap="round" />
+        <Hand x={44} y={72} ang={212} side="r" u={17} ink={7} skin="#38383e" grip="point" /></g></Svg></Z>;
 };
 const Hum: S = ({ t, a, b }) => { // ...Hum.
   const f = 112 + (t - a) * 14, tr = trainsAt("a", f)[0], [x, y] = tr.lamps[0], cx = (tr.panto[0] + x) / 2, cy = (tr.panto[1] + y) / 2, on = k(t, a, a + 0.25);
@@ -306,12 +312,12 @@ const Paid: S = ({ t, a, b }) => { // our man gets paid to brake
     <Snow t={t} n={30} seed={11} /></Z>;
 };
 const MapShot: S = ({ t, a, b }) => { // that part is real
-  const pts: [number, number][] = AN.map.route, q = k(t, a + 0.1, b - 0.15, inOut), n = q * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(n)), f = n - i;
+  const pts: [number, number][] = AN.map.route, q = k(t, a + 0.05, b - 0.45, inOut), n = q * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(n)), f = n - i;
   const head: [number, number] = [L(pts[i][0], pts[i + 1][0], f), L(pts[i][1], pts[i + 1][1], f)], d = "M" + [...pts.slice(0, i + 1), head].map((p) => p.join(",")).join(" L");
   const pin = (p: number[], name: string, s: number, dy: number, dx = 0) => <g transform={`translate(${p[0]} ${p[1]}) scale(${s})`}><path d="M0,0 C-26,-34 -26,-62 0,-62 C26,-62 26,-34 0,0 Z" fill="#d8362a" stroke={INK} strokeWidth={5} /><circle cy={-42} r={10} fill="#fff" />
     <g transform={`translate(${dx} ${dy})`}><rect x={-98} y={-30} width={196} height={52} rx={10} fill="#fff" stroke={INK} strokeWidth={5} /><Txt x={0} y={9} s={32}>{name}</Txt></g></g>;
   const country = (x: number, y: number, name: string, o: number) => <text x={x} y={y} textAnchor="middle" fontFamily="Arial Black, Arial" fontWeight={900} fontSize={54} letterSpacing={8} fill="#fff" stroke={INK} strokeWidth={9} paintOrder="stroke" opacity={o}>{name}</text>;
-  return <Z t={t} a={a} b={b} z0={1.0} z1={1.1} fx={360} fy={640}><Bg n="map.jpg" />
+  return <Z t={t} a={a} b={b} z0={1.05} z1={1.0} fx={360} fy={640}><Bg n="map.jpg" />
     <Svg><path d={d} stroke={INK} strokeWidth={22} fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d={d} stroke="#ffd23a" strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M135,690 C220,610 340,490 650,200" stroke="#fff" strokeWidth={5} strokeDasharray="18 16" fill="none" opacity={0.75} />
       {country(500, 545, "SWEDEN", k(t, a, a + 0.25))}{country(205, 290, "NORWAY", k(t, a + 0.25, a + 0.5))}

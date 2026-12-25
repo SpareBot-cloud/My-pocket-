@@ -1,0 +1,182 @@
+// "Sheet" character (Arghya's character sheet, 2026-12-25): big round cream head, solid dot eyes, thin black stick
+// arms with dark gloves, filled trousers, laced boots, hi-vis vest and ribbed bobble beanie.
+// Same placement as Stick2D: feet point (x,y), pixel height h (top of head, hat not counted).
+import React from "react";
+import { Hand, INK, Outfit, Pose } from "./flat2d";
+
+type P = [number, number];
+type Seg = [number, number];
+export const SHEET_SHX = 8.5, SHEET_SHY = 66, ARM_A = 15, ARM_B = 14;
+const GLOVE = "#38383e", ARM = "#19171a", SKIN = "#f8d9b9";
+const rad = (d: number) => (d * Math.PI) / 180;
+const pt = (x: number, y: number, a: number, l: number): P => [x + Math.sin(rad(a)) * l, y + Math.cos(rad(a)) * l];
+export const mixHex = (hex: string, k: number) => { // k>0 toward white, k<0 toward black
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(k >= 0 ? v + (255 - v) * k : v * (1 + k)));
+  return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+};
+
+/** arm angles that put the WRIST at screen point (tx,ty) on a sheet character */
+export const sheetReach = (p: { x: number; y: number; h: number }, side: "l" | "r", tx: number, ty: number, bob = 0, elbow: "down" | "up" = "down"): Seg => {
+  const u = p.h / 100, sd = side === "l" ? -1 : 1, sx = p.x + sd * SHEET_SHX * u, sy = p.y - SHEET_SHY * u + bob * u;
+  const len = (ARM_A + ARM_B) * u, dx = tx - sx, dy = ty - sy, d = Math.hypot(dx, dy), a = (Math.atan2(dx, dy) * 180) / Math.PI;
+  const b = (d >= len ? 0 : (Math.acos(Math.min(1, d / len)) * 180) / Math.PI) * (elbow === "down" ? -(Math.sign(a) || 1) : 1);
+  return [sd * (a + b), sd * (a - b)];
+};
+
+export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pose?: Pose }> = ({ x, y, h, o, pose = {} }) => {
+  const u = h / 100, bob = pose.bob ?? 0, ink = Math.max(1.6, 0.95 * u), id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
+  const Y = (v: number) => y - v * u + bob * u; // height above the feet, in u
+  const X = (v: number) => x + v * u;
+  const R = 13.8 * u, hy = Y(86), lean = pose.lean ?? 0;
+  const S = { stroke: INK, strokeWidth: ink, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+  const mood = pose.mood ?? "smile", [lx, ly] = pose.look ?? [0, 0];
+
+  /* ---------- legs + boots ---------- */
+  const ll = pose.ll ?? [2, 0], rl = pose.rl ?? [2, 0], LG = 20.5 * u;
+  const lh: P = [X(-4.6), Y(41)], rh: P = [X(4.6), Y(41)];
+  const lk = pt(lh[0], lh[1], -ll[0], LG), lf = pt(lk[0], lk[1], -ll[1], LG - bob * u * 0.5);
+  const rk = pt(rh[0], rh[1], rl[0], LG), rf = pt(rk[0], rk[1], rl[1], LG - bob * u * 0.5);
+  const leg = (a: P, b: P, c: P) => { const d = `M${a[0]},${a[1]} L${b[0]},${b[1]} L${c[0]},${c[1] - 5 * u}`;
+    return <><path d={d} stroke={INK} strokeWidth={6.6 * u + ink * 1.6} fill="none" strokeLinejoin="round" /><path d={d} stroke={o.pants} strokeWidth={6.6 * u} fill="none" strokeLinejoin="round" />
+      <path d={d} stroke="rgba(0,0,0,.16)" strokeWidth={1.8 * u} fill="none" transform={`translate(${2 * u} 0)`} /></>; };
+  const boot = (f: P, dir: number) => <g transform={`translate(${f[0]} ${f[1] - 2.4 * u}) scale(${(dir < 0 ? -1 : 1) * u} ${u})`} strokeLinejoin="round" strokeLinecap="round">
+    <path d="M-4,2 L-3.8,-8.8 Q-3.8,-10 -2.6,-10 L2.6,-10 Q3.8,-10 3.8,-8.8 L3.9,-4.4 Q8,-3.6 8.4,-0.2 L8.4,2 Z" fill={o.shoes} stroke={INK} strokeWidth={ink / u} />
+    <path d="M-4.3,1.4 L8.6,1.4 Q9.2,1.6 9.1,2.6 Q9,3.6 8,3.6 L-3.6,3.6 Q-4.6,3.6 -4.3,1.4 Z" fill={mixHex(o.shoes, -0.45)} stroke={INK} strokeWidth={ink / u} />
+    <path d="M-3.6,-8 L3.6,-8" stroke={mixHex(o.shoes, -0.4)} strokeWidth={0.8} fill="none" />
+    {[-6.4, -4.6, -2.8, -1].map((v) => <path key={v} d={`M-0.6,${v} L3.4,${v - 0.3}`} stroke={INK} strokeWidth={0.65} />)}
+    <path d="M-2.5,-6.8 L-2.5,-0.8" stroke="rgba(255,255,255,.25)" strokeWidth={1.1} />
+    <path d="M5,-3 Q3.8,-0.8 5.6,1.2" stroke={mixHex(o.shoes, -0.4)} strokeWidth={0.6} fill="none" /></g>;
+
+  /* ---------- torso ---------- */
+  const coat = o.coat ?? o.jacket, hiVis = !!o.stripe && !!o.vest, overall = !!o.vest && !o.stripe && !coat;
+  const botU = o.coat ? 29 : 40, wb = o.coat ? 12.5 : 10.6;
+  const torso = `M${X(-4.8)},${Y(71.5)} Q${X(-8.8)},${Y(70.6)} ${X(-9.1)},${Y(65.5)} L${X(-wb)},${Y(botU)} Q${x},${Y(botU - 1.6)} ${X(wb)},${Y(botU)} L${X(9.1)},${Y(65.5)} Q${X(8.8)},${Y(70.6)} ${X(4.8)},${Y(71.5)} Z`;
+  const base = coat ?? o.shirt;
+  const clothes = <g>
+    <path d={torso} fill={base} stroke="none" />
+    <g clipPath={`url(#t${id})`}>
+      {hiVis ? <>
+        <rect x={X(-14)} y={Y(73)} width={28 * u} height={18 * u} fill={o.vest} />
+        <rect x={X(-14)} y={Y(55.5)} width={28 * u} height={18 * u} fill={mixHex(o.shirt, 0.04)} />
+        {[-6.6, 4.7].map((v) => <rect key={v} x={X(v)} y={Y(73)} width={1.9 * u} height={18 * u} fill={o.stripe} stroke={INK} strokeWidth={ink * 0.4} />)}
+        <rect x={X(-14)} y={Y(56.8)} width={28 * u} height={2.7 * u} fill={o.stripe} stroke={INK} strokeWidth={ink * 0.45} />
+        {/* open front: the dark shirt shows between the two halves */}
+        <path d={`M${X(-3.8)},${Y(72)} L${X(3.8)},${Y(72)} L${X(1.7)},${Y(61)} L${X(2.1)},${Y(37)} L${X(-2.1)},${Y(37)} L${X(-1.7)},${Y(61)} Z`} fill={o.shirt} {...S} strokeWidth={ink * 0.7} />
+      </> : null}
+      {overall ? <>
+        <path d={`M${X(-6.4)},${Y(60)} L${X(6.4)},${Y(60)} L${X(6.8)},${Y(52)} L${X(14)},${Y(51)} L${X(14)},${Y(36)} L${X(-14)},${Y(36)} L${X(-14)},${Y(51)} L${X(-6.8)},${Y(52)} Z`} fill={o.vest} {...S} strokeWidth={ink * 0.7} />
+        {[-1, 1].map((s) => <g key={s}><path d={`M${X(s * 5.6)},${Y(60)} L${X(s * 6.6)},${Y(72)}`} stroke={o.vest} strokeWidth={2.4 * u} /><circle cx={X(s * 5.4)} cy={Y(58)} r={1 * u} fill="#d8b860" stroke={INK} strokeWidth={ink * 0.4} /></g>)}
+        <path d={`M${x},${Y(71)} L${x},${Y(61)}`} stroke="rgba(0,0,0,.3)" strokeWidth={ink * 0.7} />
+      </> : null}
+      {coat ? <>
+        <path d={`M${X(-4)},${Y(72)} L${x},${Y(65)} L${X(4)},${Y(72)} Z`} fill={o.shirt} {...S} strokeWidth={ink * 0.7} />
+        <path d={`M${x},${Y(65)} L${x},${Y(botU - 2)}`} stroke="rgba(0,0,0,.45)" strokeWidth={ink * 0.7} />
+        {[59, 51, 43].map((v) => <circle key={v} cx={X(1.8)} cy={Y(v)} r={1 * u} fill="#e8e2d4" stroke={INK} strokeWidth={ink * 0.4} />)}
+      </> : null}
+      <path d={`M${X(5.6)},${Y(73)} L${X(14)},${Y(73)} L${X(14)},${Y(botU - 3)} L${X(7.4)},${Y(botU - 3)} Z`} fill="rgba(0,0,0,.14)" />
+    </g>
+    <path d={torso} fill="none" {...S} strokeWidth={ink * 1.15} />
+  </g>;
+
+  /* ---------- arms ---------- */
+  const la = pose.la ?? [9, 4], ra = pose.ra ?? [9, 4];
+  const armParts = ([["l", -1, la, pose.lh], ["r", 1, ra, pose.rh]] as const).map(([side, d, seg, grip]) => {
+    const s: P = [X(d * SHEET_SHX), Y(SHEET_SHY)];
+    let e = pt(s[0], s[1], d * seg[0], ARM_A * u);
+    const w = pt(e[0], e[1], d * seg[1], ARM_B * u);
+    // an elbow that bends in across the chest reads as a broken arm: bend it outward instead
+    if ((e[0] - s[0]) * d < -u && (e[0] - w[0]) * d < -u) e = [(s[0] + w[0]) / 2 + d * 5 * u, (s[1] + w[1]) / 2 + 3 * u];
+    const m1: P = [s[0] + (e[0] - s[0]) * 0.7, s[1] + (e[1] - s[1]) * 0.7], m2: P = [e[0] + (w[0] - e[0]) * 0.3, e[1] + (w[1] - e[1]) * 0.3];
+    const ang = (Math.atan2(w[0] - e[0], w[1] - e[1]) * 180) / Math.PI;
+    const node = <g key={side}>
+      <path d={`M${s[0]},${s[1]} L${m1[0]},${m1[1]} Q${e[0]},${e[1]} ${m2[0]},${m2[1]} L${w[0]},${w[1]}`} stroke={ARM} strokeWidth={2.9 * u} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <Hand x={w[0]} y={w[1]} ang={ang} side={side} u={u * 1.2} ink={ink} skin={GLOVE} grip={grip ?? "relaxed"} />
+    </g>;
+    // hanging or stretched-out arms start behind the vest; arms reaching across the body or up go in front
+    return { node, front: (e[0] - w[0]) * d > u || (w[0] - x) * d < 9 * u || w[1] < Y(72) };
+  });
+
+  /* ---------- face ---------- */
+  const ex = R * 0.37, ey = hy + R * 0.06, my = hy + R * (o.mustache ? 0.57 : 0.48); // mouth sits below a moustache
+  const wide = mood === "shock" || mood === "scared";
+  const eyes = [-1, 1].map((s) => {
+    const cx = x + s * ex;
+    if (pose.blink) return <path key={s} d={`M${cx - R * 0.12},${ey} Q${cx},${ey + R * 0.08} ${cx + R * 0.12},${ey}`} {...S} fill="none" />;
+    if (mood === "laugh") return <path key={s} d={`M${cx - R * 0.15},${ey + R * 0.05} Q${cx},${ey - R * 0.15} ${cx + R * 0.15},${ey + R * 0.05}`} {...S} fill="none" />;
+    if (wide) return <g key={s}><circle cx={cx} cy={ey} r={R * 0.22} fill="#fff" {...S} /><circle cx={cx + lx * R * 0.08} cy={ey + ly * R * 0.08} r={R * 0.085} fill={INK} />
+      <path d={`M${cx - R * 0.16},${ey + R * 0.27} Q${cx},${ey + R * 0.33} ${cx + R * 0.16},${ey + R * 0.27}`} stroke="rgba(120,60,30,.55)" strokeWidth={ink * 0.6} fill="none" /></g>;
+    return <ellipse key={s} cx={cx + lx * R * 0.09} cy={ey + ly * R * 0.08} rx={R * 0.095} ry={R * (mood === "angry" ? 0.11 : 0.14)} fill={INK} />;
+  });
+  // brows: [inner lift, outer lift, arch] in head radii; positive = lower
+  const BR: Record<string, Seg | [number, number, number]> = { smile: [0, 0, -0.08], grin: [-0.04, -0.04, -0.1], laugh: [-0.08, -0.06, -0.12], o: [-0.12, -0.12, -0.1], shock: [-0.2, -0.19, -0.1], scared: [-0.22, -0.13, -0.06], frown: [0.08, -0.03, 0], angry: [0.15, -0.07, 0], worry: [-0.13, 0.04, 0], sad: [-0.13, 0.06, -0.02], smirk: [0, 0, -0.06], flat: [0, 0, 0] };
+  const brows = [-1, 1].map((s) => {
+    let [bi, bo, ar] = BR[mood] as [number, number, number];
+    if (mood === "smirk" && s > 0) { bi = -0.1; bo = -0.1; }
+    const by = ey - R * (wide ? 0.38 : 0.3), ix = x + s * (ex - R * 0.14), ox = x + s * (ex + R * 0.15);
+    return <path key={s} d={`M${ix},${by + bi * R} Q${(ix + ox) / 2},${by + ((bi + bo) / 2 + ar) * R} ${ox},${by + bo * R}`} stroke={o.brows ?? INK} strokeWidth={ink * (mood === "angry" ? 1.5 : 1.05)} fill="none" strokeLinecap="round" />;
+  });
+  const openMouth = (w: number, d: number, key = "m") => <g key={key}>
+    <clipPath id={`m${id}`}><path d={`M${x - w * R},${my - R * 0.08} Q${x},${my - R * 0.02} ${x + w * R},${my - R * 0.08} Q${x + w * R * 0.7},${my + d * R} ${x},${my + d * R} Q${x - w * R * 0.7},${my + d * R} ${x - w * R},${my - R * 0.08} Z`} /></clipPath>
+    <g clipPath={`url(#m${id})`}><rect x={x - R} y={my - R * 0.3} width={2 * R} height={R * 1.2} fill="#4a1614" />
+      <rect x={x - R} y={my - R * 0.3} width={2 * R} height={R * 0.33} fill="#fff" /><ellipse cx={x} cy={my + d * R * 0.95} rx={w * R * 0.72} ry={d * R * 0.45} fill="#e0665c" /></g>
+    <path d={`M${x - w * R},${my - R * 0.08} Q${x},${my - R * 0.02} ${x + w * R},${my - R * 0.08} Q${x + w * R * 0.7},${my + d * R} ${x},${my + d * R} Q${x - w * R * 0.7},${my + d * R} ${x - w * R},${my - R * 0.08} Z`} fill="none" {...S} /></g>;
+  const line = (d: string) => <path d={d} {...S} fill="none" />;
+  // a laughing or grinning mouth only narrows a little when "talking": swapping shapes reads as a jumping face
+  const mouth = pose.talk && (mood === "laugh" || mood === "grin") ? openMouth(0.3, 0.25)
+    : pose.talk ? <g><ellipse cx={x} cy={my + R * 0.05} rx={R * 0.14} ry={R * 0.09} fill="#4a1614" {...S} /><ellipse cx={x} cy={my + R * 0.09} rx={R * 0.08} ry={R * 0.035} fill="#e0665c" /></g>
+    : mood === "grin" ? openMouth(0.3, 0.26)
+    : mood === "laugh" ? openMouth(0.36, 0.34)
+    : wide ? openMouth(0.2, 0.3)
+    : mood === "o" ? <ellipse cx={x} cy={my + R * 0.03} rx={R * 0.11} ry={R * 0.14} fill="#4a1614" {...S} />
+    : mood === "frown" || mood === "angry" || mood === "sad" ? line(`M${x - R * 0.24},${my + R * 0.1} Q${x},${my - R * 0.1} ${x + R * 0.24},${my + R * 0.1}`)
+    : mood === "worry" ? line(`M${x - R * 0.24},${my + R * 0.06} q${R * 0.12},${-R * 0.1} ${R * 0.24},0 t${R * 0.24},0`)
+    : mood === "smirk" ? line(`M${x - R * 0.2},${my + R * 0.04} Q${x + R * 0.08},${my + R * 0.1} ${x + R * 0.3},${my - R * 0.09}`)
+    : mood === "flat" ? line(`M${x - R * 0.2},${my} L${x + R * 0.2},${my}`)
+    : line(`M${x - R * 0.25},${my - R * 0.03} Q${x},${my + R * 0.19} ${x + R * 0.25},${my - R * 0.03}`);
+
+  /* ---------- hats ---------- */
+  const hc = o.hatColor ?? "#e8a836";
+  const beanie = <g>
+    <path d={`M${x - R * 1.03},${hy - R * 0.76} C${x - R * 1.0},${hy - R * 1.66} ${x + R * 1.0},${hy - R * 1.66} ${x + R * 1.03},${hy - R * 0.76} Z`} fill={hc} {...S} />
+    {[-0.62, -0.31, 0, 0.31, 0.62].map((k) => <path key={k} d={`M${x + R * k * 0.45},${hy - R * (1.42 - k * k * 0.25)} Q${x + R * k * 0.95},${hy - R * (1.22 - k * k * 0.15)} ${x + R * k * 1.05},${hy - R * (0.97 - k * k * 0.12)}`} stroke={mixHex(hc, -0.35)} strokeWidth={ink * 0.6} fill="none" strokeLinecap="round" />)}
+    {[0, 1].map((pass) => <g key={pass} fill={pass ? mixHex(hc, 0.06) : INK} stroke={pass ? "none" : INK} strokeWidth={pass ? 0 : ink * 1.8}>
+      <circle cx={x} cy={hy - R * 1.55} r={R * 0.19} />{[0, 1, 2, 3, 4, 5, 6].map((i) => <circle key={i} cx={x + Math.cos(i * 0.9) * R * 0.16} cy={hy - R * 1.55 + Math.sin(i * 0.9) * R * 0.13} r={R * 0.085} />)}</g>)}
+    <path d={`M${x - R * 1.1},${hy - R * 0.83} Q${x},${hy - R * 1.17} ${x + R * 1.1},${hy - R * 0.83} L${x + R * 1.08},${hy - R * 0.34} Q${x},${hy - R * 0.68} ${x - R * 1.08},${hy - R * 0.34} Z`} fill={mixHex(hc, -0.08)} {...S} />
+    {[-0.86, -0.62, -0.38, -0.14, 0.36, 0.62, 0.86].map((k) => <path key={k} d={`M${x + R * k},${hy - R * (0.99 - k * k * 0.16)} l${R * k * 0.04},${R * 0.42}`} stroke={mixHex(hc, -0.35)} strokeWidth={ink * 0.6} strokeLinecap="round" />)}
+    <ellipse cx={x + R * 0.12} cy={hy - R * 0.76} rx={R * 0.17} ry={R * 0.11} fill="#ffcf45" {...S} strokeWidth={ink * 0.55} />
+  </g>;
+  const cap = <g><path d={`M${x - R * 1.08},${hy - R * 0.4} C${x - R * 1.25},${hy - R * 1.45} ${x + R * 1.25},${hy - R * 1.45} ${x + R * 1.08},${hy - R * 0.4} Q${x},${hy - R * 0.62} ${x - R * 1.08},${hy - R * 0.4} Z`} fill={hc} {...S} />
+    <path d={`M${x - R * 0.85},${hy - R * 0.52} Q${x},${hy - R * 0.74} ${x + R * 0.85},${hy - R * 0.52} Q${x},${hy - R * 0.22} ${x - R * 0.85},${hy - R * 0.52} Z`} fill={mixHex(hc, -0.12)} {...S} />
+    <path d={`M${x - R * 0.68},${hy - R * 0.98} Q${x},${hy - R * 1.18} ${x + R * 0.68},${hy - R * 0.98}`} stroke="rgba(0,0,0,.25)" strokeWidth={ink * 0.8} fill="none" /></g>;
+  const fedora = <g><ellipse cx={x} cy={hy - R * 0.68} rx={R * 1.45} ry={R * 0.22} fill={hc} {...S} />
+    <path d={`M${x - R * 0.86},${hy - R * 0.72} L${x - R * 0.74},${hy - R * 1.45} Q${x},${hy - R * 1.24} ${x + R * 0.74},${hy - R * 1.45} L${x + R * 0.86},${hy - R * 0.72} Z`} fill={hc} {...S} />
+    <path d={`M${x - R * 0.83},${hy - R * 0.9} L${x + R * 0.83},${hy - R * 0.9}`} stroke="#7a1a1a" strokeWidth={2.2 * u} /></g>;
+
+  return (
+    <g transform={lean ? `rotate(${lean} ${x} ${y})` : undefined}>
+      <defs><clipPath id={`t${id}`}><path d={torso} /></clipPath><clipPath id={`h${id}`}><circle cx={x} cy={hy} r={R} /></clipPath></defs>
+      {armParts.map((a) => (a.front ? null : a.node))}
+      {leg(lh, lk, lf)}{leg(rh, rk, rf)}
+      {/* waist: joins the two legs */}
+      <path d={`M${X(-7.9)},${Y(44)} L${X(7.9)},${Y(44)} L${X(7.9)},${Y(38.6)} L${x},${Y(37.6)} L${X(-7.9)},${Y(38.6)} Z`} fill={o.pants} />
+      <path d={`M${x},${Y(40.5)} L${x},${Y(37)}`} stroke={INK} strokeWidth={ink * 0.8} />
+      {boot(lf, pose.feet ?? -1)}{boot(rf, pose.feet ?? 1)}
+      {/* neck */}
+      <rect x={X(-2.1)} y={hy + R * 0.82} width={4.2 * u} height={Y(69.5) - (hy + R * 0.82)} fill={mixHex(SKIN, -0.1)} {...S} />
+      {clothes}
+      <g transform={lean ? `rotate(${-lean * 0.3} ${x} ${hy})` : undefined}>
+        {o.hair === "whiteSides" || o.hair === "slick" ? [-1, 1].map((s) => <path key={s} d={`M${x + s * R * 0.88},${hy - R * 0.5} q${s * R * 0.38},${R * 0.3} ${s * R * 0.24},${R * 0.74} q${s * -R * 0.12},${R * 0.12} ${s * -R * 0.26},${R * 0.06} Z`} fill={o.hairColor ?? "#e8e8e4"} {...S} />) : null}
+        {/* head with the soft shadow down one side */}
+        <circle cx={x} cy={hy} r={R} fill={mixHex(SKIN, -0.13)} />
+        <g clipPath={`url(#h${id})`}><circle cx={x - R * 0.17} cy={hy - R * 0.09} r={R} fill={SKIN} /></g>
+        <circle cx={x} cy={hy} r={R} fill="none" {...S} strokeWidth={ink * 1.2} />
+        {eyes}{mouth}
+        {o.mustache ? <path d={`M${x},${my - R * 0.24} c${-R * 0.14},${-R * 0.12} ${-R * 0.42},${-R * 0.09} ${-R * 0.5},${R * 0.13} c${R * 0.14},${-R * 0.06} ${R * 0.28},${R * 0.03} ${R * 0.5},${-R * 0.01} c${R * 0.22},${R * 0.04} ${R * 0.36},${-R * 0.05} ${R * 0.5},${R * 0.01} c${-R * 0.08},${-R * 0.22} ${-R * 0.36},${-R * 0.25} ${-R * 0.5},${-R * 0.13} Z`} fill={o.mustache} {...S} strokeWidth={ink * 0.75} /> : null}
+        {o.hat === "beanie" ? beanie : o.hat === "cap" ? cap : o.hat === "fedora" ? fedora : null}
+        {brows}
+        {pose.sweat ? <path d={`M${x + R * 0.8},${hy - R * 0.45} q${R * 0.18},${R * 0.27} 0,${R * 0.38} q${-R * 0.18},${-R * 0.11} 0,${-R * 0.38} Z`} fill="#9fd8ff" {...S} strokeWidth={ink * 0.6} /> : null}
+      </g>
+      {armParts.map((a) => (a.front ? a.node : null))}
+    </g>
+  );
+};
