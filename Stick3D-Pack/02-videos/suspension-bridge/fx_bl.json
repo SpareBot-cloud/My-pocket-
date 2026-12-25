@@ -1,0 +1,103 @@
+{
+ "src": "engine/public/br_bl",
+ "out": "engine/public/br_blfx",
+ "files": {
+  "w1_day_bg.jpg": {
+   "mood": "day",
+   "bloom": 0.6
+  },
+  "w1_gale_bg.jpg": {
+   "mood": "gale",
+   "bloom": 0.25
+  },
+  "w2_day_bg.jpg": {
+   "mood": "day",
+   "bloom": 0.6
+  },
+  "w2_gale_bg.jpg": {
+   "mood": "gale",
+   "bloom": 0.25
+  },
+  "w3_gale_bg.jpg": {
+   "mood": "gale",
+   "bloom": 0.25
+  },
+  "w4_dawn_bg.jpg": {
+   "mood": "dawn",
+   "bloom": 0.55
+  },
+  "b1_day.jpg": {
+   "mood": "day",
+   "bloom": 0.6
+  },
+  "b1_gale.jpg": {
+   "mood": "gale",
+   "bloom": 0.3
+  },
+  "b1_night.jpg": {
+   "mood": "night",
+   "bloom": 0.7
+  },
+  "b2_gale.jpg": {
+   "mood": "gale",
+   "bloom": 0.3
+  },
+  "b2_gale_nolink.jpg": {
+   "mood": "gale",
+   "bloom": 0.3
+  },
+  "cb_day.jpg": {
+   "mood": "day",
+   "bloom": 0.25
+  },
+  "m_day.jpg": {
+   "mood": "day",
+   "bloom": 0.35
+  },
+  "l1_dawn.jpg": {
+   "mood": "dawn",
+   "bloom": 0.5
+  },
+  "k1_day.jpg": {
+   "mood": "day",
+   "bloom": 0.6
+  },
+  "k2_day.jpg": {
+   "mood": "day",
+   "bloom": 0.6
+  },
+  "w1_day_twH.png": {
+   "mood": "day"
+  },
+  "w1_gale_twH.png": {
+   "mood": "gale"
+  },
+  "w2_day_twH.png": {
+   "mood": "day"
+  },
+  "w2_day_twR.png": {
+   "mood": "day"
+  },
+  "w2_gale_twH.png": {
+   "mood": "gale"
+  },
+  "w2_gale_twR.png": {
+   "mood": "gale"
+  },
+  "w3_gale_twH.png": {
+   "mood": "gale"
+  },
+  "w4_dawn_twH.png": {
+   "mood": "dawn"
+  },
+  "k2_day_fg.png": {
+   "mood": "day"
+  },
+  "l1_dawn_launch.png": {
+   "mood": "dawn"
+  },
+  "b2_gale_link.png": {
+   "mood": "gale"
+  }
+ }
+}

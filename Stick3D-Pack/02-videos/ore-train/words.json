@@ -1,0 +1,802 @@
+[
+ {
+  "word": "He",
+  "start": 0.0,
+  "end": 0.12
+ },
+ {
+  "word": "refused",
+  "start": 0.12,
+  "end": 0.55
+ },
+ {
+  "word": "to",
+  "start": 0.55,
+  "end": 0.64
+ },
+ {
+  "word": "burn",
+  "start": 0.64,
+  "end": 0.91
+ },
+ {
+  "word": "fuel",
+  "start": 0.91,
+  "end": 1.22
+ },
+ {
+  "word": "hauling",
+  "start": 1.22,
+  "end": 1.54
+ },
+ {
+  "word": "iron",
+  "start": 1.54,
+  "end": 1.84
+ },
+ {
+  "word": "down",
+  "start": 1.84,
+  "end": 2.05
+ },
+ {
+  "word": "a",
+  "start": 2.05,
+  "end": 2.1
+ },
+ {
+  "word": "mountain",
+  "start": 2.1,
+  "end": 2.54
+ },
+ {
+  "word": "and",
+  "start": 2.54,
+  "end": 2.75
+ },
+ {
+  "word": "instead",
+  "start": 2.75,
+  "end": 3.15
+ },
+ {
+  "word": "made",
+  "start": 3.15,
+  "end": 3.36
+ },
+ {
+  "word": "the",
+  "start": 3.36,
+  "end": 3.43
+ },
+ {
+  "word": "mountain",
+  "start": 3.43,
+  "end": 3.82
+ },
+ {
+  "word": "pay",
+  "start": 3.82,
+  "end": 4.0
+ },
+ {
+  "word": "him",
+  "start": 4.0,
+  "end": 4.25
+ },
+ {
+  "word": "Everyone",
+  "start": 4.54,
+  "end": 5.03
+ },
+ {
+  "word": "calls",
+  "start": 5.03,
+  "end": 5.39
+ },
+ {
+  "word": "him",
+  "start": 5.39,
+  "end": 5.53
+ },
+ {
+  "word": "a",
+  "start": 5.53,
+  "end": 5.58
+ },
+ {
+  "word": "dreamer",
+  "start": 5.58,
+  "end": 6.1
+ },
+ {
+  "word": "Heavy",
+  "start": 6.4,
+  "end": 6.69
+ },
+ {
+  "word": "trains",
+  "start": 6.69,
+  "end": 7.07
+ },
+ {
+  "word": "eat",
+  "start": 7.07,
+  "end": 7.22
+ },
+ {
+  "word": "power",
+  "start": 7.22,
+  "end": 7.68
+ },
+ {
+  "word": "Sixty-eight",
+  "start": 7.98,
+  "end": 8.55
+ },
+ {
+  "word": "loaded",
+  "start": 8.55,
+  "end": 8.92
+ },
+ {
+  "word": "wagons",
+  "start": 8.92,
+  "end": 9.43
+ },
+ {
+  "word": "eat",
+  "start": 9.43,
+  "end": 9.6
+ },
+ {
+  "word": "mountains",
+  "start": 9.6,
+  "end": 10.07
+ },
+ {
+  "word": "of",
+  "start": 10.07,
+  "end": 10.21
+ },
+ {
+  "word": "it",
+  "start": 10.21,
+  "end": 10.4
+ },
+ {
+  "word": "Buy",
+  "start": 10.69,
+  "end": 10.82
+ },
+ {
+  "word": "a",
+  "start": 10.82,
+  "end": 10.91
+ },
+ {
+  "word": "real",
+  "start": 10.91,
+  "end": 11.23
+ },
+ {
+  "word": "engine",
+  "start": 11.23,
+  "end": 11.68
+ },
+ {
+  "word": "his",
+  "start": 11.68,
+  "end": 11.89
+ },
+ {
+  "word": "diesel",
+  "start": 11.89,
+  "end": 12.24
+ },
+ {
+  "word": "rival",
+  "start": 12.24,
+  "end": 12.59
+ },
+ {
+  "word": "laughs",
+  "start": 12.59,
+  "end": 13.07
+ },
+ {
+  "word": "Port",
+  "start": 13.34,
+  "end": 13.65
+ },
+ {
+  "word": "and",
+  "start": 13.65,
+  "end": 13.81
+ },
+ {
+  "word": "back",
+  "start": 13.81,
+  "end": 14.19
+ },
+ {
+  "word": "Cheapest",
+  "start": 14.48,
+  "end": 14.99
+ },
+ {
+  "word": "trip",
+  "start": 14.99,
+  "end": 15.27
+ },
+ {
+  "word": "wins",
+  "start": 15.27,
+  "end": 15.77
+ },
+ {
+  "word": "Dawn",
+  "start": 16.07,
+  "end": 16.59
+ },
+ {
+  "word": "Two",
+  "start": 16.86,
+  "end": 17.04
+ },
+ {
+  "word": "giant",
+  "start": 17.04,
+  "end": 17.41
+ },
+ {
+  "word": "trains",
+  "start": 17.41,
+  "end": 17.89
+ },
+ {
+  "word": "8600",
+  "start": 18.0,
+  "end": 19.18
+ },
+ {
+  "word": "tons",
+  "start": 19.18,
+  "end": 19.46
+ },
+ {
+  "word": "each",
+  "start": 19.46,
+  "end": 19.85
+ },
+ {
+  "word": "tip",
+  "start": 19.85,
+  "end": 20.09
+ },
+ {
+  "word": "over",
+  "start": 20.09,
+  "end": 20.29
+ },
+ {
+  "word": "the",
+  "start": 20.29,
+  "end": 20.39
+ },
+ {
+  "word": "top",
+  "start": 20.39,
+  "end": 20.73
+ },
+ {
+  "word": "Twenty",
+  "start": 21.06,
+  "end": 21.68
+ },
+ {
+  "word": "Forty",
+  "start": 21.98,
+  "end": 22.61
+ },
+ {
+  "word": "Sixty",
+  "start": 22.87,
+  "end": 23.62
+ },
+ {
+  "word": "All",
+  "start": 23.89,
+  "end": 24.13
+ },
+ {
+  "word": "that",
+  "start": 24.13,
+  "end": 24.3
+ },
+ {
+  "word": "weight",
+  "start": 24.3,
+  "end": 24.54
+ },
+ {
+  "word": "wants",
+  "start": 24.54,
+  "end": 24.84
+ },
+ {
+  "word": "to",
+  "start": 24.84,
+  "end": 24.92
+ },
+ {
+  "word": "run",
+  "start": 24.92,
+  "end": 25.15
+ },
+ {
+  "word": "away",
+  "start": 25.15,
+  "end": 25.64
+ },
+ {
+  "word": "The",
+  "start": 25.9,
+  "end": 25.99
+ },
+ {
+  "word": "rival",
+  "start": 25.99,
+  "end": 26.38
+ },
+ {
+  "word": "slams",
+  "start": 26.38,
+  "end": 26.89
+ },
+ {
+  "word": "on",
+  "start": 26.89,
+  "end": 27.01
+ },
+ {
+  "word": "his",
+  "start": 27.01,
+  "end": 27.17
+ },
+ {
+  "word": "brakes",
+  "start": 27.17,
+  "end": 27.65
+ },
+ {
+  "word": "Hiss",
+  "start": 27.97,
+  "end": 28.46
+ },
+ {
+  "word": "The",
+  "start": 28.76,
+  "end": 28.89
+ },
+ {
+  "word": "whole",
+  "start": 28.89,
+  "end": 29.17
+ },
+ {
+  "word": "drop",
+  "start": 29.17,
+  "end": 29.5
+ },
+ {
+  "word": "turns",
+  "start": 29.5,
+  "end": 29.86
+ },
+ {
+  "word": "into",
+  "start": 29.86,
+  "end": 30.07
+ },
+ {
+  "word": "heat",
+  "start": 30.07,
+  "end": 30.48
+ },
+ {
+  "word": "Gone",
+  "start": 30.8,
+  "end": 31.31
+ },
+ {
+  "word": "Our",
+  "start": 31.62,
+  "end": 31.78
+ },
+ {
+  "word": "man",
+  "start": 31.78,
+  "end": 32.06
+ },
+ {
+  "word": "never",
+  "start": 32.06,
+  "end": 32.36
+ },
+ {
+  "word": "touches",
+  "start": 32.36,
+  "end": 32.75
+ },
+ {
+  "word": "his",
+  "start": 32.75,
+  "end": 32.93
+ },
+ {
+  "word": "brake",
+  "start": 32.93,
+  "end": 33.21
+ },
+ {
+  "word": "pads",
+  "start": 33.21,
+  "end": 33.67
+ },
+ {
+  "word": "His",
+  "start": 33.95,
+  "end": 34.18
+ },
+ {
+  "word": "train",
+  "start": 34.18,
+  "end": 34.56
+ },
+ {
+  "word": "keeps",
+  "start": 34.56,
+  "end": 34.83
+ },
+ {
+  "word": "speeding",
+  "start": 34.83,
+  "end": 35.26
+ },
+ {
+  "word": "up",
+  "start": 35.26,
+  "end": 35.53
+ },
+ {
+  "word": "Everyone",
+  "start": 35.85,
+  "end": 36.34
+ },
+ {
+  "word": "waits",
+  "start": 36.34,
+  "end": 36.65
+ },
+ {
+  "word": "for",
+  "start": 36.65,
+  "end": 36.77
+ },
+ {
+  "word": "the",
+  "start": 36.77,
+  "end": 36.87
+ },
+ {
+  "word": "crash",
+  "start": 36.87,
+  "end": 37.37
+ },
+ {
+  "word": "Then",
+  "start": 37.73,
+  "end": 37.94
+ },
+ {
+  "word": "he",
+  "start": 37.94,
+  "end": 38.07
+ },
+ {
+  "word": "flips",
+  "start": 38.07,
+  "end": 38.44
+ },
+ {
+  "word": "one",
+  "start": 38.44,
+  "end": 38.69
+ },
+ {
+  "word": "switch",
+  "start": 38.69,
+  "end": 39.18
+ },
+ {
+  "word": "Hum",
+  "start": 39.51,
+  "end": 39.88
+ },
+ {
+  "word": "Ever",
+  "start": 40.21,
+  "end": 40.47
+ },
+ {
+  "word": "ride",
+  "start": 40.47,
+  "end": 40.69
+ },
+ {
+  "word": "a",
+  "start": 40.69,
+  "end": 40.76
+ },
+ {
+  "word": "bike",
+  "start": 40.76,
+  "end": 41.09
+ },
+ {
+  "word": "with",
+  "start": 41.09,
+  "end": 41.27
+ },
+ {
+  "word": "a",
+  "start": 41.27,
+  "end": 41.32
+ },
+ {
+  "word": "dynamo",
+  "start": 41.32,
+  "end": 41.76
+ },
+ {
+  "word": "lamp",
+  "start": 41.76,
+  "end": 42.12
+ },
+ {
+  "word": "It",
+  "start": 42.47,
+  "end": 42.62
+ },
+ {
+  "word": "drags",
+  "start": 42.62,
+  "end": 43.01
+ },
+ {
+  "word": "on",
+  "start": 43.01,
+  "end": 43.16
+ },
+ {
+  "word": "the",
+  "start": 43.16,
+  "end": 43.25
+ },
+ {
+  "word": "wheel",
+  "start": 43.25,
+  "end": 43.63
+ },
+ {
+  "word": "and",
+  "start": 43.63,
+  "end": 43.78
+ },
+ {
+  "word": "lights",
+  "start": 43.78,
+  "end": 44.09
+ },
+ {
+  "word": "the",
+  "start": 44.09,
+  "end": 44.19
+ },
+ {
+  "word": "bulb",
+  "start": 44.19,
+  "end": 44.57
+ },
+ {
+  "word": "His",
+  "start": 44.88,
+  "end": 45.08
+ },
+ {
+  "word": "motors",
+  "start": 45.08,
+  "end": 45.52
+ },
+ {
+  "word": "do",
+  "start": 45.52,
+  "end": 45.67
+ },
+ {
+  "word": "the",
+  "start": 45.67,
+  "end": 45.77
+ },
+ {
+  "word": "same",
+  "start": 45.77,
+  "end": 46.24
+ },
+ {
+  "word": "They",
+  "start": 46.55,
+  "end": 46.69
+ },
+ {
+  "word": "slow",
+  "start": 46.69,
+  "end": 47.02
+ },
+ {
+  "word": "the",
+  "start": 47.02,
+  "end": 47.14
+ },
+ {
+  "word": "train",
+  "start": 47.14,
+  "end": 47.53
+ },
+ {
+  "word": "and",
+  "start": 47.53,
+  "end": 47.69
+ },
+ {
+  "word": "make",
+  "start": 47.69,
+  "end": 47.93
+ },
+ {
+  "word": "electricity",
+  "start": 47.93,
+  "end": 48.79
+ },
+ {
+  "word": "Our",
+  "start": 49.07,
+  "end": 49.26
+ },
+ {
+  "word": "man",
+  "start": 49.26,
+  "end": 49.58
+ },
+ {
+  "word": "gets",
+  "start": 49.58,
+  "end": 49.81
+ },
+ {
+  "word": "paid",
+  "start": 49.81,
+  "end": 50.12
+ },
+ {
+  "word": "to",
+  "start": 50.12,
+  "end": 50.22
+ },
+ {
+  "word": "stop",
+  "start": 50.22,
+  "end": 50.66
+ },
+ {
+  "word": "That",
+  "start": 50.99,
+  "end": 51.22
+ },
+ {
+  "word": "part",
+  "start": 51.22,
+  "end": 51.49
+ },
+ {
+  "word": "is",
+  "start": 51.49,
+  "end": 51.64
+ },
+ {
+  "word": "real",
+  "start": 51.64,
+  "end": 52.11
+ },
+ {
+  "word": "Sweden's",
+  "start": 52.4,
+  "end": 52.88
+ },
+ {
+  "word": "ore",
+  "start": 52.88,
+  "end": 52.95
+ },
+ {
+  "word": "trains",
+  "start": 52.95,
+  "end": 53.35
+ },
+ {
+  "word": "make",
+  "start": 53.35,
+  "end": 53.55
+ },
+ {
+  "word": "about",
+  "start": 53.55,
+  "end": 53.8
+ },
+ {
+  "word": "five",
+  "start": 53.8,
+  "end": 54.1
+ },
+ {
+  "word": "times",
+  "start": 54.1,
+  "end": 54.44
+ },
+ {
+  "word": "the",
+  "start": 54.44,
+  "end": 54.53
+ },
+ {
+  "word": "power",
+  "start": 54.53,
+  "end": 54.87
+ },
+ {
+  "word": "they",
+  "start": 54.87,
+  "end": 54.99
+ },
+ {
+  "word": "need",
+  "start": 54.99,
+  "end": 55.17
+ },
+ {
+  "word": "to",
+  "start": 55.17,
+  "end": 55.26
+ },
+ {
+  "word": "climb",
+  "start": 55.26,
+  "end": 55.59
+ },
+ {
+  "word": "back",
+  "start": 55.59,
+  "end": 55.83
+ },
+ {
+  "word": "from",
+  "start": 55.83,
+  "end": 56.01
+ },
+ {
+  "word": "Norway",
+  "start": 56.01,
+  "end": 56.55
+ }
+]

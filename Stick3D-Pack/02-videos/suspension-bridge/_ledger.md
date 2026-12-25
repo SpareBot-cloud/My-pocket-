@@ -1,0 +1,8 @@
+# Suspension bridge: 10,000 thin wires vs one solid cable (Style V2.2, 69.2 s) — made 2026-12-24 on Arghya's own voiceover
+Plan first: `_plan.md` (scale per shot: tiny characters on wide bridge shots, medium on dock/tug/barge, hands-only macros, chalkboard diagrams).
+Sets (videos/BridgeBg.tsx, three.js + Poly Haven; cams in videos/BridgeCams.ts shared with the 2D projection): w1-w4 strait (sea, hills, stone gothic towers as alpha layers), k1/k2 dock + tug, b1/b2 barge + big forged link (`link`/`nolink` layers), m bench, cb chalkboard, l1 launch beside the tug (`launch` layer). Light moods day / gale / night / dawn.
+Bridges are 2D SVG projected from 3D numbers (videos/BridgeParts.tsx: Cables, DeckSegs, Gauge, Rope, Spool, chalk helpers, MacroArm). Layer order for occlusion: sky -> far 2D -> tower layer -> near 2D (videos/BridgeWide.tsx).
+Scenes: BridgeScenes1 (S1-S8 dock, macros, tug, barge, gale), BridgeScenes2 (S9-S14 gauge, flawed link, magnifier crack, collapse, sway, broomstick/reeds), BridgeScenes3 (S15-S23 chalkboard, night fishing, dawn deck, tug finale).
+Voice: spoken.json overrides for hyphenated words (fifty-five, sixty-five, one-piece, eighty-eight, wire-spun). SFX: 20 sparse events. Music: Kevin MacLeod "Industrial Revolution" (incompetech, CC BY 4.0).
+Notes: in-world numbers only on the gauge dial and chalkboard (12, 9,988). The rival's span falls with the crew already clear; no injuries shown.
+Fix (2026-12-24, Arghya's note): the opening tower shot had cables but no deck or hangers. A wide bridge shot must always show the whole bridge (deck + hangers); cables are one smooth tapered strip with wire lines and cable bands (WireStrip), never per-segment lines.

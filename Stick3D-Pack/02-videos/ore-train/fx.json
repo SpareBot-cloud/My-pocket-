@@ -1,0 +1,72 @@
+{
+ "src": "engine/public/ore",
+ "out": "engine/public/orefx",
+ "files": {
+  "slope.jpg": {
+   "mood": "dawn",
+   "bloom": 0.45
+  },
+  "twin.jpg": {
+   "mood": "dawn",
+   "bloom": 0.7
+  },
+  "yard_a.jpg": {
+   "mood": "dawn",
+   "bloom": 0.55
+  },
+  "yard_b.jpg": {
+   "mood": "dawn",
+   "bloom": 0.55
+  },
+  "diesel.jpg": {
+   "mood": "dawn",
+   "bloom": 0.6
+  },
+  "board.jpg": {
+   "mood": "dawn",
+   "bloom": 0.5
+  },
+  "speedo.jpg": {
+   "mood": "day",
+   "bloom": 0.35
+  },
+  "switch.jpg": {
+   "mood": "day",
+   "bloom": 0.35
+  },
+  "brake_cold.jpg": {
+   "mood": "dawn",
+   "bloom": 0.45
+  },
+  "brake_hot.jpg": {
+   "mood": "dawn",
+   "bloom": 0.9
+  },
+  "bike.jpg": {
+   "mood": "night",
+   "bloom": 0.8
+  },
+  "map.jpg": {
+   "mood": "day",
+   "bloom": 0.3
+  },
+  "cab.png": {
+   "mood": "dawn"
+  },
+  "s_loco.png": {
+   "mood": "dawn"
+  },
+  "s_loco_hi.png": {
+   "mood": "dawn"
+  },
+  "s_diesel.png": {
+   "mood": "dawn"
+  },
+  "s_wagon.png": {
+   "mood": "dawn"
+  },
+  "s_wagon_e.png": {
+   "mood": "dawn"
+  }
+ }
+}
