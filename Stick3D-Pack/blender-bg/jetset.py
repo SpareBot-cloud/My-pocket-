@@ -22,18 +22,20 @@ def hangar_floor(rough=0.3):
     m.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0.35; m.node_tree.nodes["Principled BSDF"].inputs["Coat Roughness"].default_value = 0.12
     return S.plane("floor", 90, 90, m)
 
+def area(loc, tgt, e, size=3.0, col=(1, 1, 1)):
+    bpy.ops.object.light_add(type="AREA", location=loc); a = bpy.context.object; a.data.energy = e; a.data.size = size; a.data.color = col; a.rotation_euler = (V(tgt) - V(loc)).to_track_quat("-Z", "Y").to_euler(); a.visible_camera = False; return a
+
+DOOR_N = 8
 def shot_hangar_a():
+    """he slides something into the belly: low camera beside the jet, the near door hides the bay; frames d00..d08 = doors closing (windmill never seen)"""
     S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "48")))
-    d = S.world("hangar_interior", 20, 1.15); hangar_floor()
-    j = hero(); bx = j.spec["bay_x"]; place(j, -bx, 0.0, 0); J.set_bay(j, 1); J.set_rat(j, 1.0, fold=1.0)  # belly bay now at world x = 0, windmill out
-    # racks of batteries stacked off to the right of the frame, a cart with one pack
-    S.battery_rack((-3.0, -4.6, 0), math.radians(-12), cols=2, shelves=3, tag="rackA")
-    S.battery_rack((-5.7, -4.9, 0), math.radians(-6), cols=2, shelves=3, tag="rackB")
-    S.chocks(-bx + 7.6, -0.0)
-    for loc, e in (((1, -3, 7), 1800), ((-5, -2, 6), 900)):
-        bpy.ops.object.light_add(type="AREA", location=loc); a = bpy.context.object; a.data.energy = e; a.data.size = 3.0; a.rotation_euler = (V((0, 0, 1)) - V(loc)).to_track_quat("-Z", "Y").to_euler()
-    S.camera((2.5, -0.55, 0.16), (0.0, 0.0, 0.85), 24, fstop=4.0, focus=2.5)
-    return dict(n=1)
+    d = S.world("hangar_interior", 200, 0.9); hangar_floor()
+    j = hero(); bx = j.spec["bay_x"]; place(j, -bx, 0.0, 0); J.set_bay(j, 1); J.set_rat(j, 0.0, fold=0.0)
+    S.battery_rack((4.6, 6.5, 0), math.radians(176), cols=2, shelves=3, tag="rackA"); S.step_ladder((-4.4, 4.5, 0), 2.6)
+    area((-1.5, -4.5, 5.0), (0, 0, 1), 900, 3.0, (1.0, 0.92, 0.8)); area((3.5, -2.0, 0.6), (0, 0, 0.9), 60, 1.2, (0.7, 0.85, 1.0))
+    S.camera((0.35, -4.7, 0.62), (0.1, 0.0, 1.12), 32, fstop=2.8, focus=3.6)
+    def pose(f): k = f / DOOR_N; J.set_bay(j, 1 - k * k * (3 - 2 * k))
+    return dict(n=DOOR_N + 1, pose=pose, tag="d")
 
 def shot_hangar_b():
     S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "48")))
@@ -105,15 +107,35 @@ def shot_ramp_air():
     S.camera((-2.5, -9.0, 1.1), (1.2, 12, 4.0), 30)
     return dict(n=1)
 
-def shot_hangar_c():
-    """S1: the batteries he refuses to add: three racks behind him, the jet beyond"""
+def _hangar_c(board):
     S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "48")))
-    d = S.world("hangar_interior", 200, 1.1); hangar_floor()
-    j = hero(); place(j, 8.5, 15.0, -24)
-    for q, (x, y, r) in enumerate(((-2.7, 6.2, 0.08), (0.2, 6.6, 0.0), (3.0, 6.2, -0.08))): S.battery_rack((x, y, 0), math.pi + r, cols=2, shelves=3, tag="rk%d" % q)
-    for loc, e in (((0, -1, 7), 1800), ((4, 6, 6), 900)):
-        bpy.ops.object.light_add(type="AREA", location=loc); a = bpy.context.object; a.data.energy = e; a.data.size = 3.5; a.rotation_euler = (V((0, 4, 1)) - V(loc)).to_track_quat("-Z", "Y").to_euler()
-    S.camera((0.0, -3.4, 1.15), (0.1, 6.0, 1.45), 26, fstop=3.2, focus=7.0)
+    d = S.world("hangar_interior", 200, 1.0); hangar_floor()
+    j = hero(); place(j, 9.5, 16.0, -24)
+    rk = ((-1.75, 2.6, 0.12), (1.9, 3.0, -0.1), (0.1, 4.6, 0.0)) if not board else ((2.3, 5.2, -0.1), (0.2, 6.4, 0.0))
+    for q, (x, y, r) in enumerate(rk): S.battery_rack((x, y, 0), math.pi + r, cols=2, shelves=3, tag="rk%d" % q)
+    if board: S.easel((-0.78, 0.55, 0), 0.1, w=1.95, z=1.62)
+    area((0, -1, 7), (0, 4, 1), 1500, 3.5, (1.0, 0.93, 0.82)); area((4, 6, 6), (0, 4, 1), 900, 3.5)
+    S.camera((0.0, -3.4, 1.2), (0.0, 6.0, 1.05), 31, fstop=3.2, focus=2.9 if not board else 3.4)
+    return dict(n=1)
+def shot_hangar_c():
+    """S1: the batteries he refuses to add, racked right behind him, the jet beyond"""
+    return _hangar_c(False)
+def shot_hangar_e():
+    """S3: the rival laughs at the blueprint with the '?' hole"""
+    return _hangar_c(True)
+
+def shot_desk():
+    """the blueprint lying on the bench, seen from straight above (the lines and the missing piece are drawn on top, live)"""
+    S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "48"))); S.sc.view_settings.exposure = 0.1
+    S.world("hangar_interior", 200, 0.55); m = S.tex_mat("bench", "wood_table_001", scale=1.1) if os.path.isdir(os.path.join(S.PH, "wood_table_001")) else mat("bench", "#6d4a2c", 0.5, grime=0.4)
+    S.plane("bench", 3, 3, m); blue = mat("bluep", "#1d4f96", 0.7); pp = S.sheet("paper", 1.6, 1.0, blue, curl=0.03); pp.location = (0, 0, 0.004)
+    yel = mat("pencil", "#e8b030", 0.4, coat=0.4); steel = mat("st", "#b8bec6", 0.25, metal=1.0); dk = mat("dk", "#22252a", 0.4); red = mat("rd", "#b8322a", 0.45)
+    tube("pencil", (-0.36, -0.68, 0.016), (-0.08, -0.6, 0.016), 0.012, yel); tube("tip", (-0.08, -0.6, 0.016), (-0.05, -0.591, 0.016), 0.006, dk)
+    box("rule", (0.0, 0.66, 0.008), (0.8, 0.07, 0.006), steel, rot=(0, 0, 0.12), bevel=0.002)
+    tube("mug", (0.3, -0.78, 0.0), (0.3, -0.78, 0.12), 0.055, red); tube("coffee", (0.3, -0.78, 0.118), (0.3, -0.78, 0.1215), 0.047, mat("cof", "#2a1508", 0.1, coat=1.0))
+    for x, y, r in ((-0.3, 0.76, 0.3), (-0.22, 0.84, 1.1)): tube("bolt", (x, y, 0.012), (x + 0.07 * math.cos(r), y + 0.07 * math.sin(r), 0.012), 0.009, steel); tube("bhead", (x, y, 0.012), (x - 0.014 * math.cos(r), y - 0.014 * math.sin(r), 0.012), 0.017, steel, n=6)
+    area((-1.2, 1.0, 1.4), (0, 0, 0), 26, 0.5, (1.0, 0.86, 0.66)); area((1.4, -0.6, 1.2), (0, 0, 0), 7, 0.8, (0.7, 0.85, 1.0))
+    S.camera((0, 0, 1.72), (0, 0.0001, 0), 36, fstop=None, focus=1.72)
     return dict(n=1)
 
 def shot_cock_screens():
@@ -148,9 +170,17 @@ def shot_ramp_b():
 SHOTS = {"hangar_a": shot_hangar_a, "hangar_b": shot_hangar_b, "ramp": shot_ramp}
 # ------------------------------------------------------------------ cockpit (interior of the hero / rival jet)
 def soft(name, c, s, m, rot=(0, 0, 0), r=0.45):
-    """upholstered cushion: a rounded, slightly puffed block (never a hard box)"""
-    k = min(s) * r; o = box(name, c, s, m, rot=rot, bevel=k); md = o.modifiers.new("sub", "SUBSURF"); md.levels = md.render_levels = 2
-    for p in o.data.polygons: p.use_smooth = True
+    """upholstered / moulded part: a superellipsoid that fills its full size (r 0 = square corners, 0.5 = egg)"""
+    e = 0.12 + r * 0.75; nu, nv = 40, 24; f = lambda t: math.copysign(abs(t) ** e, t); vs, fs = [], []
+    for j in range(nv + 1):
+        v = -math.pi / 2 + math.pi * j / nv
+        for i in range(nu):
+            u = 2 * math.pi * i / nu; vs.append((s[0] / 2 * f(math.cos(v)) * f(math.cos(u)), s[1] / 2 * f(math.cos(v)) * f(math.sin(u)), s[2] / 2 * f(math.sin(v))))
+    for j in range(nv):
+        for i in range(nu): k = (i + 1) % nu; fs.append((j * nu + i, j * nu + k, (j + 1) * nu + k, (j + 1) * nu + i))
+    me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.update(); o = bpy.data.objects.new(name, me); S.sc.collection.objects.link(o)
+    o.location = c; o.rotation_euler = rot; me.materials.append(m)
+    for p in me.polygons: p.use_smooth = True
     return o
 def capsule(name, a, b, r, m):
     o = tube(name, a, b, r, m, n=20)
@@ -218,14 +248,17 @@ def cockpit(accent="#2f6fb3"):
     # seats: puffed cushions with side bolsters, stitched seams, headrest on two posts, harness
     for sd in (1, -1):
         yc = sd * SEAT_Y; t = math.radians(-10)
-        soft("seatbase", (SEAT_X, yc, 0.24), (0.46, 0.4, 0.26), dark, r=0.25)
-        soft("cush", (SEAT_X + 0.04, yc, 0.45), (0.56, 0.4, 0.17), leather, r=0.48)
+        soft("seatbase", (SEAT_X, yc, 0.22), (0.5, 0.42, 0.3), dark, r=0.2)
+        soft("cush", (SEAT_X + 0.04, yc, 0.45), (0.58, 0.44, 0.17), leather, r=0.3)
+        soft("backshell", (SEAT_X - 0.34, yc, 0.93), (0.1, 0.52, 0.86), dark, rot=(0, t, 0), r=0.3)
+        for q in range(3): soft("back", (SEAT_X - 0.235 - q * 0.043, yc, 0.67 + q * 0.245), (0.15, 0.4, 0.252), leather, rot=(0, t, 0), r=0.3)
         for k in (-1, 1):
-            soft("bolst", (SEAT_X + 0.02, yc + k * 0.22, 0.47), (0.52, 0.11, 0.19), leather, r=0.48); soft("backbol", (SEAT_X - 0.3, yc + k * 0.215, 0.92), (0.17, 0.11, 0.74), leather, rot=(0, t, 0), r=0.48)
-            capsule("post", (SEAT_X - 0.39, yc + k * 0.07, 1.25), (SEAT_X - 0.42, yc + k * 0.07, 1.42), 0.011, steel)
-            capsule("armrest", (SEAT_X - 0.22, yc + k * 0.32, 0.7), (SEAT_X + 0.16, yc + k * 0.32, 0.7), 0.036, dark)
-        for q in range(3): soft("back", (SEAT_X - 0.27 - q * 0.043, yc, 0.68 + q * 0.245), (0.15, 0.35, 0.25), leather, rot=(0, t, 0), r=0.48)
-        soft("head", (SEAT_X - 0.42, yc, 1.5), (0.12, 0.3, 0.2), leather, rot=(0, t, 0), r=0.48)
+            soft("bolst", (SEAT_X + 0.03, yc + k * 0.215, 0.48), (0.56, 0.12, 0.2), leather, r=0.4); soft("backbol", (SEAT_X - 0.27, yc + k * 0.215, 0.92), (0.2, 0.12, 0.8), leather, rot=(0, t, 0), r=0.4)
+            capsule("post", (SEAT_X - 0.38, yc + k * 0.07, 1.25), (SEAT_X - 0.41, yc + k * 0.07, 1.42), 0.011, steel)
+            soft("armrest", (SEAT_X - 0.02, yc + k * 0.33, 0.71), (0.44, 0.075, 0.07), dark, r=0.4)
+            a_ = [(SEAT_X - 0.27, yc + k * 0.07, 1.3), (SEAT_X - 0.2, yc + k * 0.075, 1.18), (SEAT_X - 0.15, yc + k * 0.06, 0.9), (SEAT_X - 0.09, yc + k * 0.03, 0.62), (SEAT_X - 0.05, yc, 0.55)]; curve_tube("belt", a_, 0.016, belt)
+        soft("buckle", (SEAT_X - 0.05, yc, 0.57), (0.04, 0.07, 0.07), steel, r=0.3)
+        soft("head", (SEAT_X - 0.4, yc, 1.5), (0.13, 0.32, 0.22), leather, rot=(0, t, 0), r=0.35)
 
 def cock_lights():
     """daylight falls in through the windshield (behind the camera); a small warm lamp and the panel glow fill the cabin"""
@@ -238,6 +271,10 @@ def shot_cock_pilot():
     S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "48"))); S.sc.view_settings.exposure = 0.0
     d = S.world("kloofendal_43d_clear_puresky", sun_az=70, strength=0.35)
     cockpit(os.environ.get("ACC", "#2f6fb3")); K.cloud_deck(z=-2000.0); cock_lights()
+    if os.environ.get("TAPE", "0") == "1":  # the torn blueprint, taped back together, stuck on the cabin door
+        o = S.sheet("tp", 0.58, 0.3625, S.blueprint_mat(), curl=0.008); o.rotation_euler = (math.radians(90), math.radians(3), math.radians(90)); o.location = (-0.895, 0, 1.34)
+        tp = mat("tape", "#e6dcb0", 0.5)
+        for y, z, r in ((0.27, 1.52, 40), (-0.27, 1.5, -40), (0.27, 1.17, -40), (-0.27, 1.16, 40), (0.03, 1.5, 88), (-0.02, 1.36, 84), (0.02, 1.2, 92)): box("tape", (-0.887, y, z), (0.002, 0.11, 0.032), tp, rot=(math.radians(r), 0, 0))
     S.camera((1.45, 0.0, 1.3), (-0.4, 0.0, 1.02), 25, fstop=4.0, focus=1.6)
     return dict(n=1)
 
@@ -248,8 +285,13 @@ def shot_cock_panel():
     cockpit(os.environ.get("ACC", "#2f6fb3")); K.cloud_deck(z=-2000.0); cock_lights()
     S.camera((-0.12, 0.42, 1.36), (1.1, 0.12, 0.88), 22)
     return dict(n=1)
-SHOTS.update({"cock_pilot": shot_cock_pilot, "cock_panel": shot_cock_panel, "hill": shot_hill, "hangar_c": shot_hangar_c, "hangar_d": shot_hangar_d, "ramp_b": shot_ramp_b, "cock_screens": shot_cock_screens, "ramp_air": shot_ramp_air})
+SHOTS.update({"hangar_e": shot_hangar_e, "desk": shot_desk, "cock_pilot": shot_cock_pilot, "cock_panel": shot_cock_panel, "hill": shot_hill, "hangar_c": shot_hangar_c, "hangar_d": shot_hangar_d, "ramp_b": shot_ramp_b, "cock_screens": shot_cock_screens, "ramp_air": shot_ramp_air})
 if __name__ == "__main__":
     out, name = os.path.abspath(sys.argv[1]), sys.argv[2]; os.makedirs(out, exist_ok=True); t0 = time.time()
-    meta = SHOTS[name]()
-    S.cam_json(os.path.join(out, name + ".json")); S.sc.render.filepath = os.path.join(out, name + ".jpg"); bpy.ops.render.render(write_still=True); print("DONE", name, f"{time.time() - t0:.0f}s")
+    meta = SHOTS[name](); S.cam_json(os.path.join(out, name + ".json")); r = S.sc.render; r.filepath = os.path.join(out, name + ".jpg")
+    if meta.get("pose") and len(sys.argv) > 3:  # moving set: <shot>_<tag>NN.jpg for every frame
+        for f in range(meta["n"]):
+            p = os.path.join(out, f"{name}_{meta['tag']}{f:02d}.jpg")
+            if not os.path.exists(p): meta["pose"](f); r.filepath = p; bpy.ops.render.render(write_still=True)
+    else: bpy.ops.render.render(write_still=True)
+    print("DONE", name, f"{time.time() - t0:.0f}s")

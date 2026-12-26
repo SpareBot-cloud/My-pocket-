@@ -447,6 +447,7 @@ def build(spec=None, livery=None, tag="", gear=True):
     keep(tube("pitot", F.pt(F.tx(0.075), 62, 0.0), F.pt(F.tx(0.075), 62, 0.28) + V((0.35, 0, 0)), 0.012, alu)); keep(tube("pitot", F.pt(F.tx(0.075), -62, 0.0), F.pt(F.tx(0.075), -62, 0.28) + V((0.35, 0, 0)), 0.012, alu))
     keep(box("ant1", F.pt(F.tx(0.3), 0, 0.12) + V((0, 0, 0.05)), (0.28, 0.025, 0.2), dark, bevel=0.01)); keep(box("ant2", F.pt(F.tx(0.62), 180, 0.1) + V((0, 0, -0.04)), (0.5, 0.03, 0.12), dark, bevel=0.01))
     keep(box("beacon", F.pt(F.tx(0.5), 180, 0.03), (0.2, 0.1, 0.05), M("beacon", "#ff2a22", 0.2, emit="#ff1a10", estr=0.0)))
+    set_bay(j, 0); set_rat(j, 0.0, 0.0)  # windmill stowed, doors shut until a shot says otherwise
     return j
 
 # ---------- poses ----------

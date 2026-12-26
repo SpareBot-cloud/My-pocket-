@@ -128,18 +128,52 @@ def battery_rack(c, rot=0.0, cols=2, shelves=3, tag="rack"):
     for p in ps: p.parent = e
     return e
 
+def blueprint_mat():
+    """the hero's blueprint (jet with the '?' hole): drawn by Remotion comp JetBlueprint -> engine/public/jet_blueprint.jpg"""
+    if "blueprint" in bpy.data.materials: return bpy.data.materials["blueprint"]
+    m = bpy.data.materials.new("blueprint"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    im = nt.nodes.new("ShaderNodeTexImage"); im.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine", "public", "jet_blueprint.jpg")); im.extension = "EXTEND"
+    nt.links.new(im.outputs["Color"], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.65; b.inputs["Specular IOR Level"].default_value = 0.25
+    return m
+
+def sheet(name, w, h, m, curl=0.0, n=24):
+    """paper lying in its own xy plane, uv 0..1, edges lifted by `curl` metres"""
+    vs, fs, uv = [], [], []
+    for j in range(n + 1):
+        for i in range(n + 1):
+            u, v = i / n, j / n; vs.append(((u - 0.5) * w, (v - 0.5) * h, curl * (abs(2 * u - 1) ** 6 + 0.5 * abs(2 * v - 1) ** 8)))
+    for j in range(n):
+        for i in range(n): k = j * (n + 1) + i; fs.append((k, k + 1, k + n + 2, k + n + 1))
+    me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); l = me.uv_layers.new(name="UVMap")
+    for f in me.polygons:
+        f.use_smooth = True
+        for li in f.loop_indices: vi = me.loops[li].vertex_index; l.data[li].uv = ((vi % (n + 1)) / n, (vi // (n + 1)) / n)
+    me.materials.append(m); o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); return o
+
+def easel(c, rot=0.0, w=1.9, z=1.5):
+    """big pin board on an A-frame with the blueprint on it; its face looks towards -y"""
+    wood = tex_mat("easelw", "wood_table_001", scale=0.8) if os.path.isdir(os.path.join(PH, "wood_table_001")) else mat("easelw", "#8a6238", 0.55, grime=0.25)
+    cork = mat("cork", "#b48a58", 0.9, grime=0.2); steel = mat("pin", "#c8322a", 0.35); h = w * 0.625
+    e = bpy.data.objects.new("easel", None); sc.collection.objects.link(e); ps = []
+    ps.append(box("bk", (0, 0.03, z), (w + 0.16, 0.04, h + 0.16), cork, bevel=0.008))
+    for sx in (-1, 1):
+        ps.append(box("fr", (sx * (w / 2 + 0.1), 0.02, z), (0.07, 0.07, h + 0.27), wood, bevel=0.012)); ps.append(box("fr", (0, 0.02, z + sx * (h / 2 + 0.1)), (w + 0.27, 0.07, 0.07), wood, bevel=0.012))
+        ps.append(tube("leg", (sx * w * 0.4, 0.05, z - h * 0.5), (sx * w * 0.47, -0.12, 0.0), 0.028, wood)); ps.append(tube("legb", (sx * w * 0.3, 0.08, z + h * 0.4), (sx * w * 0.36, 0.75, 0.0), 0.024, wood))
+    pp = sheet("bpaper", w, h, blueprint_mat(), curl=0.02); pp.location = (0, 0.0, z); pp.rotation_euler = (math.radians(90), 0, 0); ps.append(pp)
+    for sx in (-1, 1):
+        for sz in (-1, 1): ps.append(tube("pin", (sx * (w / 2 - 0.05), 0.0, z + sz * (h / 2 - 0.05)), (sx * (w / 2 - 0.05), -0.035, z + sz * (h / 2 - 0.05)), 0.016, steel))
+    for q in ps: q.parent = e
+    e.location = V(c); e.rotation_euler = (0, 0, rot); return e
+
 def drafting_table(c, rot=0.0):
     wood = mat("dtwood", "#8a6a44", 0.55, grime=0.3); steel = mat("dtsteel", "#6c737b", 0.4, metal=1.0)
-    paper = bpy.data.materials.new("blueprint"); paper.use_nodes = True; nt = paper.node_tree; b = nt.nodes["Principled BSDF"]
-    tc = nt.nodes.new("ShaderNodeTexCoord"); br = nt.nodes.new("ShaderNodeTexBrick"); br.inputs["Scale"].default_value = 28; br.inputs["Mortar Size"].default_value = 0.012; br.inputs["Color1"].default_value = lin("#1f5fae"); br.inputs["Color2"].default_value = lin("#1f5fae"); br.inputs["Mortar"].default_value = lin("#8fc0f0")
-    br.offset = 0.0; br.inputs["Brick Width"].default_value = 1.0; br.inputs["Row Height"].default_value = 1.0
-    nt.links.new(tc.outputs["UV"], br.inputs["Vector"]); nt.links.new(br.outputs["Color"], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.7
+    paper = blueprint_mat()
     e = bpy.data.objects.new("dtable", None); sc.collection.objects.link(e); e.location = V(c); e.rotation_euler = (0, 0, rot)
     parts = []
     for sx in (-1, 1):
         parts.append(box("leg", (sx * 0.75, 0.0, 0.5), (0.07, 0.6, 1.0), steel, bevel=0.01)); parts.append(box("foot", (sx * 0.75, 0.0, 0.03), (0.09, 0.9, 0.06), steel, bevel=0.01))
     top = box("board", (0, 0.0, 1.0), (1.7, 0.95, 0.05), wood, rot=(math.radians(-14), 0, 0), bevel=0.01)
-    pap = box("paper", (0, -0.015, 1.03), (1.55, 0.85, 0.004), paper, rot=(math.radians(-14), 0, 0))
+    pap = sheet("paper", 1.36, 0.85, paper); pap.location = (0, -0.015, 1.034); pap.rotation_euler = (math.radians(14), 0, 0); top.rotation_euler = (math.radians(14), 0, 0)
     ps = parts + [top, pap]
     for p in ps: p.parent = e
     return e, pap
