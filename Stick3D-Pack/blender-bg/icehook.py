@@ -35,6 +35,24 @@ def spruces(name, n, xr, yr, hr, seed, color="#1d3a30"):
     me = bpy.data.meshes.new(name); me.from_pydata(V_.tolist(), [], [[v + i * len(vs) for v in f] for i in range(n) for f in fs]); me.materials.append(mat(name, color, 0.9))
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
 
+def alt_node(nt):
+    """0 near the ground (the opening shot and the loop's last frame), 1 high above: what only the overhead should change"""
+    v = nt.nodes.new("ShaderNodeValue"); v.outputs[0].default_value = 0.0; C.alts.append(v); return v.outputs[0]
+
+def mixf(nt, k, a, b):
+    m = nt.nodes.new("ShaderNodeMix"); nt.links.new(k, m.inputs[0])
+    for i, v in ((2, a), (3, b)):
+        if isinstance(v, (int, float)): m.inputs[i].default_value = v
+        else: nt.links.new(v, m.inputs[i])
+    return m.outputs[0]
+
+def noise_at(nt, vec, scale, detail=4, rot=0.0, stretch=(1, 1, 1)):
+    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0, 0, rot); mp.inputs["Scale"].default_value = stretch; nt.links.new(vec, mp.inputs["Vector"])
+    n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = scale; n.inputs["Detail"].default_value = detail; nt.links.new(mp.outputs[0], n.inputs["Vector"]); return n
+
+def span(nt, src, lo, hi, a=0.0, b=1.0):
+    r = nt.nodes.new("ShaderNodeMapRange"); r.inputs["From Min"].default_value = lo; r.inputs["From Max"].default_value = hi; r.inputs["To Min"].default_value = a; r.inputs["To Max"].default_value = b; nt.links.new(src, r.inputs["Value"]); return r.outputs[0]
+
 def lake_mat():
     m = bpy.data.materials.new("lake"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     g = nt.nodes.new("ShaderNodeNewGeometry")
@@ -49,19 +67,44 @@ def lake_mat():
     # snow dust
     n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 0.5; n2.inputs["Detail"].default_value = 9; nt.links.new(g.outputs["Position"], n2.inputs["Vector"])
     sn = nt.nodes.new("ShaderNodeMapRange"); sn.inputs["From Min"].default_value = 0.56; sn.inputs["From Max"].default_value = 0.66; nt.links.new(n2.outputs["Fac"], sn.inputs["Value"])
-    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; nt.links.new(sn.outputs[0], mx.inputs[0]); nt.links.new(cc.outputs[2], mx.inputs[6]); mx.inputs[7].default_value = lin("#f3f7fb"); nt.links.new(mx.outputs[2], b.inputs["Base Color"])
-    rr = nt.nodes.new("ShaderNodeMath"); rr.operation = "MULTIPLY_ADD"; nt.links.new(sn.outputs[0], rr.inputs[0]); rr.inputs[1].default_value = 0.7; rr.inputs[2].default_value = 0.10; nt.links.new(rr.outputs[0], b.inputs["Roughness"])
+    k = alt_node(nt); pos = g.outputs["Position"]
+    drift = nt.nodes.new("ShaderNodeMath"); drift.operation = "MULTIPLY"
+    nt.links.new(span(nt, noise_at(nt, pos, 1.0, 6, math.radians(-38), (0.018, 0.16, 1)).outputs["Fac"], 0.50, 0.72), drift.inputs[0]); nt.links.new(span(nt, noise_at(nt, pos, 0.022, 3).outputs["Fac"], 0.40, 0.62, 0.1, 1.0), drift.inputs[1])
+    snow = mixf(nt, k, sn.outputs[0], drift.outputs[0])
+    deep = nt.nodes.new("ShaderNodeValToRGB"); e = deep.color_ramp.elements; e[0].position = 0.40; e[0].color = lin("#2d628a"); e[1].position = 0.64; e[1].color = lin("#86b4d0"); nt.links.new(noise_at(nt, pos, 0.035, 8).outputs["Fac"], deep.inputs["Fac"])
+    far = nt.nodes.new("ShaderNodeMix"); far.data_type = "RGBA"; nt.links.new(k, far.inputs[0]); nt.links.new(cc.outputs[2], far.inputs[6]); nt.links.new(deep.outputs[0], far.inputs[7])
+    # long pressure cracks, seen only from high up
+    wob = noise_at(nt, pos, 0.11, 5); wv = nt.nodes.new("ShaderNodeVectorMath"); wv.operation = "MULTIPLY_ADD"; nt.links.new(wob.outputs["Color"], wv.inputs[0]); wv.inputs[1].default_value = (9, 9, 0); nt.links.new(pos, wv.inputs[2])
+    pc = nt.nodes.new("ShaderNodeTexVoronoi"); pc.feature = "DISTANCE_TO_EDGE"; pc.inputs["Scale"].default_value = 0.032; nt.links.new(wv.outputs[0], pc.inputs["Vector"])
+    pl = nt.nodes.new("ShaderNodeMath"); pl.operation = "MULTIPLY"; nt.links.new(span(nt, pc.outputs["Distance"], 0.003, 0.008, 0.7, 0.0), pl.inputs[0]); nt.links.new(k, pl.inputs[1])
+    cr = nt.nodes.new("ShaderNodeMix"); cr.data_type = "RGBA"; nt.links.new(pl.outputs[0], cr.inputs[0]); nt.links.new(far.outputs[2], cr.inputs[6]); cr.inputs[7].default_value = lin("#e4f4fc")
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; nt.links.new(snow, mx.inputs[0]); nt.links.new(cr.outputs[2], mx.inputs[6]); mx.inputs[7].default_value = lin("#f3f7fb"); nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+    rr = nt.nodes.new("ShaderNodeMath"); rr.operation = "MULTIPLY_ADD"; nt.links.new(snow, rr.inputs[0]); rr.inputs[1].default_value = 0.7; nt.links.new(mixf(nt, k, 0.10, 0.28), rr.inputs[2]); nt.links.new(rr.outputs[0], b.inputs["Roughness"])
     bn = nt.nodes.new("ShaderNodeTexNoise"); bn.inputs["Scale"].default_value = 55; bn.inputs["Detail"].default_value = 9; nt.links.new(g.outputs["Position"], bn.inputs["Vector"])
     ba = nt.nodes.new("ShaderNodeMath"); ba.operation = "ADD"; nt.links.new(bn.outputs["Fac"], ba.inputs[0]); nt.links.new(ls.outputs[0], ba.inputs[1]); ba.inputs[1].default_value = 0.0
     bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35; bp.inputs["Distance"].default_value = 0.01; nt.links.new(bn.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
-    b.inputs["Coat Weight"].default_value = 0.8; b.inputs["Coat Roughness"].default_value = 0.04; b.inputs["Subsurface Weight"].default_value = 0.2; b.inputs["Subsurface Radius"].default_value = (0.3, 0.7, 1.0)
+    b.inputs["Coat Weight"].default_value = 0.8; nt.links.new(mixf(nt, k, 0.04, 0.30), b.inputs["Coat Roughness"]); b.inputs["Subsurface Weight"].default_value = 0.2; b.inputs["Subsurface Radius"].default_value = (0.3, 0.7, 1.0)
     return m
 
 def snow_mat():
     m = bpy.data.materials.new("snow"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = lin("#cbd8e4"); b.inputs["Roughness"].default_value = 0.85; b.inputs["Subsurface Weight"].default_value = 0.4; b.inputs["Subsurface Radius"].default_value = (0.5, 0.7, 1.0)
     g = nt.nodes.new("ShaderNodeNewGeometry"); n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 18; n.inputs["Detail"].default_value = 9; nt.links.new(g.outputs["Position"], n.inputs["Vector"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.3; bp.inputs["Distance"].default_value = 0.02; nt.links.new(n.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.3; bp.inputs["Distance"].default_value = 0.02; nt.links.new(n.outputs["Fac"], bp.inputs["Height"])
+    k = alt_node(nt); pos = g.outputs["Position"]
+    lump = nt.nodes.new("ShaderNodeBump"); lump.inputs["Distance"].default_value = 0.9; nt.links.new(noise_at(nt, pos, 0.55, 5).outputs["Fac"], lump.inputs["Height"]); nt.links.new(bp.outputs["Normal"], lump.inputs["Normal"]); nt.links.new(k, lump.inputs["Strength"]); nt.links.new(lump.outputs["Normal"], b.inputs["Normal"])
+    tone = nt.nodes.new("ShaderNodeValToRGB"); e = tone.color_ramp.elements; e[0].position = 0.38; e[0].color = lin("#a9bfd4"); e[1].position = 0.62; e[1].color = lin("#dfe8f0"); nt.links.new(noise_at(nt, pos, 0.16, 7).outputs["Fac"], tone.inputs["Fac"])
+    col = nt.nodes.new("ShaderNodeMix"); col.data_type = "RGBA"; nt.links.new(k, col.inputs[0]); col.inputs[6].default_value = lin("#cbd8e4"); nt.links.new(tone.outputs[0], col.inputs[7]); nt.links.new(col.outputs[2], b.inputs["Base Color"])
+    # ragged edge: distance from the middle of either bank (y = +-11.5), jittered, fades the flat skirt away
+    sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(pos, sp.inputs[0])
+    ay = nt.nodes.new("ShaderNodeMath"); ay.operation = "ABSOLUTE"; nt.links.new(sp.outputs["Y"], ay.inputs[0])
+    dy = nt.nodes.new("ShaderNodeMath"); dy.operation = "SUBTRACT"; nt.links.new(ay.outputs[0], dy.inputs[0]); dy.inputs[1].default_value = 11.5
+    ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "ABSOLUTE"; nt.links.new(dy.outputs[0], ad.inputs[0])
+    jd = nt.nodes.new("ShaderNodeMath"); jd.operation = "ADD"; nt.links.new(ad.outputs[0], jd.inputs[0]); nt.links.new(span(nt, noise_at(nt, pos, 0.42, 6).outputs["Fac"], 0.3, 0.7, -2.2, 2.2), jd.inputs[1])
+    near = nt.nodes.new("ShaderNodeMath"); near.operation = "LESS_THAN"; nt.links.new(ay.outputs[0], near.inputs[0]); near.inputs[1].default_value = 16.0      # only the two road banks, not the shore hills
+    cut = nt.nodes.new("ShaderNodeMath"); cut.operation = "MULTIPLY"; nt.links.new(span(nt, jd.outputs[0], 1.9, 3.3), cut.inputs[0]); nt.links.new(near.outputs[0], cut.inputs[1])
+    cutk = nt.nodes.new("ShaderNodeMath"); cutk.operation = "MULTIPLY"; nt.links.new(cut.outputs[0], cutk.inputs[0]); nt.links.new(k, cutk.inputs[1])
+    inv = nt.nodes.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0; nt.links.new(cutk.outputs[0], inv.inputs[1]); nt.links.new(inv.outputs[0], b.inputs["Alpha"])
     return m
 
 def terrain(name, w, d, nx, ny, hfn, m, loc=(0, 0, 0)):
@@ -73,7 +116,7 @@ def terrain(name, w, d, nx, ny, hfn, m, loc=(0, 0, 0)):
 
 def build_lake(extent=2600):
     """ice plane, plowed-road snow berms, orange road flags, far shore with spruce and lights"""
-    ice = lake_mat()
+    C.alts = []; ice = lake_mat()
     p = JS.plane("lake", extent, extent, ice, loc=(0, 0, 0))
     rng = random.Random(9); sn = snow_mat()
     # snow berms either side of the plowed road (long ridges), x from -50 to 4000
@@ -138,10 +181,11 @@ def cam_pose(shot, t, x):
     elif shot == "window":
         loc = (x - 1.05, 5.05, 2.05); tgt = (x - 2.22, 1.24, 1.86); lens = 70; fs = 1.4; foc = (Vector(tgt) - Vector(loc)).length
     elif shot == "over":
-        k = S.ss(S.W["loop"], S.W["end"] + 0.4, t); h = 150 * (1 - k) ** 1.6 + 0.30
+        k = S.ss(S.W["loop"], S.W["end"] + 0.4, t); h = 95 * (1 - k) ** 1.6 + 0.30
         loc = (x - 4.0 * (1 - k) + 22 * (1 - k) ** 2 + 2.4 * k * k, 4.0 * (1 - k) + 1.9 * k + 6 * (1 - k) ** 2, h)   # ends on the opening frame (loop)
         tgt = (x + 12 * (1 - k) + 0.25 * k - 14 * k * (1 - k), 0.5 * (1 - k) + 0.9 * k, 0.72 * k); lens = 30 + 14 * (1 - k); fs = 4.0; foc = (Vector(tgt) - Vector(loc)).length
     else: raise SystemExit("shot?")
+    for v in C.alts: v.outputs[0].default_value = min(1.0, max(0.0, (loc[2] - 1.0) / 22.0)) if shot == "over" else 0.0
     C.sc.view_settings.exposure = -0.8 * min(1.0, loc[2] / 12.0) if shot == "over" else 0.0   # looking down on bright ice clips; ease back for the loop
     c = C.cam; c.location = Vector(loc); c.rotation_euler = (Vector(tgt) - c.location).to_track_quat("-Z", "Y").to_euler(); c.data.lens = lens
     c.data.dof.use_dof = True; c.data.dof.aperture_fstop = fs; c.data.dof.focus_distance = max(0.3, foc)
