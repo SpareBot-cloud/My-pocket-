@@ -42,17 +42,6 @@ def scroll_coords(nt):
     g = nt.nodes.new("ShaderNodeNewGeometry"); mp = nt.nodes.new("ShaderNodeMapping"); mp.vector_type = "POINT"
     mp.name = "scroll"; C.scrolls.append(mp)
     nt.links.new(g.outputs["Position"], mp.inputs["Vector"]); return mp.outputs["Vector"], g
-def reveal_wrap(nt, shader, pos_socket_geo, out):
-    """X-ray scan: a bright cyan line sweeps down the cut at the (animated) scan height (surfaces stay solid: see-through showed a flat dark hole in daylight)"""
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(pos_socket_geo.outputs["Position"], sep.inputs[0])
-    rv = val(nt, 5.0, "reveal"); C.reveals.append(rv)
-    sub = nt.nodes.new("ShaderNodeMath"); sub.operation = "SUBTRACT"; nt.links.new(sep.outputs["Z"], sub.inputs[0]); nt.links.new(rv.outputs[0], sub.inputs[1])
-    ab = nt.nodes.new("ShaderNodeMath"); ab.operation = "ABSOLUTE"; nt.links.new(sub.outputs[0], ab.inputs[0])
-    ed = nt.nodes.new("ShaderNodeMath"); ed.operation = "LESS_THAN"; nt.links.new(ab.outputs[0], ed.inputs[0]); ed.inputs[1].default_value = 0.07
-    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.2, 0.95, 1.0, 1); em.inputs["Strength"].default_value = 14.0
-    m2 = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(ed.outputs[0], m2.inputs[0]); nt.links.new(shader, m2.inputs[1]); nt.links.new(em.outputs[0], m2.inputs[2])
-    nt.links.new(m2.outputs[0], out.inputs["Surface"])
-
 def img_node(nt, path, cs="Non-Color", ext="CLIP"):
     n = nt.nodes.new("ShaderNodeTexImage"); n.image = bpy.data.images.load(path, check_existing=True); n.image.colorspace_settings.name = cs; n.extension = ext; return n
 
@@ -97,7 +86,7 @@ def ice_face_mat():
     ra = nt.nodes.new("ShaderNodeMath"); ra.operation = "ADD"; nt.links.new(rim.outputs[0], ra.inputs[0]); nt.links.new(rim2.outputs[0], ra.inputs[1])
     re = nt.nodes.new("ShaderNodeEmission"); re.inputs["Color"].default_value = (0.35, 0.95, 1.0, 1); re.inputs["Strength"].default_value = 7.0
     mr = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(ra.outputs[0], mr.inputs[0]); nt.links.new(mh.outputs[0], mr.inputs[1]); nt.links.new(re.outputs[0], mr.inputs[2])
-    reveal_wrap(nt, mr.outputs[0], geo, out); return m
+    nt.links.new(mr.outputs[0], out.inputs["Surface"]); return m
 
 def water_face_mat():
     """cut face of the water: near-black navy, animated ripples in the normal, the pressure wave glow picture as emission"""
@@ -123,7 +112,7 @@ def water_face_mat():
     sh = nt.nodes.new("ShaderNodeMix"); sh.data_type = "RGBA"; sh.blend_type = "MULTIPLY"; sh.inputs[0].default_value = 1.0; nt.links.new(day.outputs[0], sh.inputs[6]); nt.links.new(sr.outputs[0], sh.inputs[7])
     ad = nt.nodes.new("ShaderNodeMix"); ad.data_type = "RGBA"; ad.blend_type = "ADD"; ad.inputs[0].default_value = 1.0; nt.links.new(sh.outputs[2], ad.inputs[6]); nt.links.new(im.outputs["Color"], ad.inputs[7])
     nt.links.new(ad.outputs[2], bs.inputs["Emission Color"]); bs.inputs["Emission Strength"].default_value = 1.6
-    reveal_wrap(nt, bs.outputs[0], geo, out); return m
+    nt.links.new(bs.outputs[0], out.inputs["Surface"]); return m
 
 def ice_top_mat():
     """top surface of the slab (seen from above in the dive): wet glossy ice, micro-cracks, snow dust, glowing web when it breaks"""
@@ -150,7 +139,7 @@ def ice_top_mat():
     sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(geo.outputs["Position"], sep.inputs[0]); ed = nt.nodes.new("ShaderNodeMath"); ed.operation = "LESS_THAN"; nt.links.new(sep.outputs["Y"], ed.inputs[0]); ed.inputs[1].default_value = -HALF_Y + 0.03
     re = nt.nodes.new("ShaderNodeEmission"); re.inputs["Color"].default_value = (0.35, 0.95, 1.0, 1); re.inputs["Strength"].default_value = 7.0
     mr = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(ed.outputs[0], mr.inputs[0]); nt.links.new(mc.outputs[0], mr.inputs[1]); nt.links.new(re.outputs[0], mr.inputs[2])
-    reveal_wrap(nt, mr.outputs[0], geo, out); return m
+    nt.links.new(mr.outputs[0], out.inputs["Surface"]); return m
 
 # ---------------------------------------------------------------- dynamic meshes
 def mesh_obj(name, nv, faces, mats, uv=None):
@@ -234,7 +223,7 @@ def hide(root, off):
     for o in (root, *root.children): o.hide_render = off
 
 def build_all():
-    C.scrolls, C.reveals, C.growths, C.noise_w = [], [], [], []
+    C.scrolls, C.growths, C.noise_w = [], [], []
     C.crack_face = FX.crack_web(os.path.join(CACHE, "crack_face.png")); C.crack_top = FX.crack_top(os.path.join(CACHE, "crack_top.png"))
     C.glow_img = bpy.data.images.new("glow", GW, GH, alpha=False); C.glow_img.colorspace_settings.name = "sRGB"
     world(); build_slab()
@@ -281,7 +270,6 @@ def pose_truck(st):
 def update(t):
     st = state(t); C.st = st
     update_slab(st); pose_truck(st)
-    for rv in C.reveals: rv.outputs[0].default_value = st["reveal"] if "reveal" in st else 99.0
     for gv in C.growths: gv.outputs[0].default_value = st["crack"] * 1.02
     for mp in C.scrolls: mp.inputs["Location"].default_value = (st["xs"], 0, 0)
     for w_ in C.noise_w: w_.default_value = st["ph"] * 0.35
@@ -346,10 +334,7 @@ def main():
     for t in ts:
         f = os.path.join(out, f"{shot}_{t:07.3f}.jpg")
         if os.path.exists(f) and not os.environ.get("REDO"): continue
-        st = state(t); st["reveal"] = 99.0
-        if shot == "mech": st["reveal"] = 1.3 - 12.0 * S.ss(S.W["dive"] + 0.2, 11.4, t) + 99.0 * (t > 11.4)
-        C.st = st; update(t)
-        for rv in C.reveals: rv.outputs[0].default_value = st["reveal"]
+        st = state(t); C.st = st; update(t)
         # water glow picture for this time
         wfn = lambda x: deflect(np.asarray(x, np.float64), 0.0, st)
         gi = FX.water_glow(GX0, GX1, GZ0, GZ1, GW, GH, wfn, ICE_H, st["A"], 1.22 + st["gap"], st["heat"], st["ph"], weight=min(1.0, st["arrows"] * 1.3))

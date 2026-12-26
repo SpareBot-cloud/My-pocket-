@@ -141,7 +141,9 @@ const Window: S = ({ t, a, b }) => <><WindowShot t={t} a={a} b={b} /><Tint t={t}
 const Face1: S = ({ t, a, b }) => <><Cab t={t} a={a} b={b} mood="worry" /><Tint t={t} /></>;
 const GaugeUp: S = ({ t, a, b }) => <><Gauge t={t} a={a} b={b} /><Tint t={t} /></>;
 const Face2: S = ({ t, a, b }) => <><Cab t={t} a={a} b={b} mood="o" sweat z1={1.12} look={[0.9, -0.1]} /><Tint t={t} /></>;
-const Mech: S = ({ t, a, b }) => <Shot n="mech" still="mech_016.400.jpg" t0={9.04} max={228} t={t} a={a} b={b} z0={1} z1={1.04} />;
+/** x-ray scan down the water during the dive (drawn here at 30 fps: baked into the 10 fps frames it broke into dashes) */
+const Scan: React.FC<{ t: number }> = ({ t }) => { const u = k(t, 9.3, 11.3, inOut); return u > 0 && u < 1 ? <div style={{ position: "absolute", left: -20, width: 760, top: L(805, 1290, u), height: 4, background: "#b8f8ff", boxShadow: "0 0 16px 5px rgba(50,230,255,.7), 0 -34px 46px 8px rgba(50,230,255,.16)", opacity: Math.min(1, u * 9, (1 - u) * 4) }} /> : null; };
+const Mech: S = ({ t, a, b }) => <Shot n="mech" still="mech_016.400.jpg" t0={9.04} max={228} t={t} a={a} b={b} z0={1} z1={1.04}><Scan t={t} /></Shot>;
 const Split: S = ({ t, a, b }) => <Shot n="split" still={t < 23.2 ? "split_021.200.jpg" : "split_024.300.jpg"} t0={16.64} max={258} t={t} a={a} b={b} z0={1} z1={1.05} />;
 const Relief: S = ({ t, a, b }) => <><Cab t={t} a={a} b={b} mood={t < 25.75 ? "o" : t < 26.1 ? "flat" : "smile"} foot={k(t, 25.45, 25.8, out)} z1={1.05} look={[0.9, 0.2]} sweat={t < 26} /><Tint t={t} /></>;
 const GaugeDown: S = ({ t, a, b }) => <><Gauge t={t} a={a} b={b} /><Tint t={t} /></>;
@@ -182,4 +184,4 @@ export const IceThumb: React.FC = () => (
     <FilmLook t={1} motes={6} sun={[640, 90]} streak={0.6} />
   </AbsoluteFill>
 );
-void Beams; void inOut;
+void Beams;
