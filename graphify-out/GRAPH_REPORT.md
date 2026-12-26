@@ -1,7 +1,7 @@
 # Graph Report - My-pocket-  (2026-12-26)
 
 ## Corpus Check
-- 318 files · ~345,762 words
+- 318 files · ~345,861 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `03dd0167`
+- Built from commit: `b0cfe031`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -145,20 +145,20 @@
 4. `Person()` - 232 edges
 5. `seg()` - 228 edges
 6. `lerp()` - 208 edges
-7. `Glow()` - 174 edges
-8. `Ball()` - 174 edges
+7. `Ball()` - 174 edges
+8. `Glow()` - 174 edges
 9. `CanvasPlane()` - 147 edges
 10. `Floor()` - 134 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Walk + outline (Arghya, 2026-12-20, first used on the sucralose video; applies to ALL future videos, both styles)` --references--> `walkPose()`  [INFERRED]
   Stick3D-Pack/rules/STYLE-V1-V2.md → Stick3D-Pack/engine/src/style/flat2d.tsx
-- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `camAt()`  [INFERRED]
-  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
+- `Added in stockholm (engine/src/style/stockholm.tsx, videos/Stockholm.tsx)` --references--> `BrainModel()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/insomnia.tsx
 - `Added in romanian-box (engine/src/style/money.tsx)` --references--> `toWorld()`  [INFERRED]
   Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/videos/NvidiaV4.tsx
-- `Fake wine additions (style/wine.tsx, videos/FakeWine.tsx)` --references--> `Bottle()`  [INFERRED]
-  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/wine.tsx
+- `2. WHAT "TOP TIER" MEANS HERE (non-negotiable quality)` --references--> `walk()`  [INFERRED]
+  Stick3D-Pack/MASTER-PROMPT.md → Stick3D-Pack/engine/src/style/flat2d.tsx
 - `Film effects (owner, 2026-12-24: use them as they fit, on EVERY video)` --references--> `Light()`  [INFERRED]
   Stick3D-Pack/rules/FILM-EFFECTS.md → Stick3D-Pack/engine/src/videos/BridgeBg.tsx
 
@@ -464,7 +464,7 @@ Nodes (4): PCT, run(), jet_stills.sh script, SMP
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `k` to `NvidiaV4.tsx`, `Sucralose.tsx`, `TungstenPH.tsx`, `Dust`, `lerp`, `Skyscraper.tsx`, `BridgeBg.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Vasa.tsx`, `Scotchgard.tsx`, `Stockholm.tsx`, `videos/Lacquer.tsx`, `Stratton.tsx`, `Cam`, `SkyBg.tsx`, `Alkemade.tsx`, `Didius.tsx`, `RichardIII.tsx`, `Root.tsx`, `EagleKiller.tsx`, `Root.tsx`, `package.json`, `scotch.tsx`, `Tungsten.tsx`, `Dust`, `Genesis.tsx`, `StainlessSteel.tsx`, `FakeWine.tsx`, `JetWindmill.tsx`, `EagleKiller.tsx`, `stratton.tsx`, `Ore.tsx`, `Box`, `FatalInsomnia.tsx`, `Z`, `Main.tsx`, `filmfx.tsx`?**
-  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+  _High betweenness centrality (0.126) - this node is a cross-community bridge._
 - **What connects `PCT`, `SMP`, `PCT` to the rest of the system?**
   _4 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `NvidiaV4.tsx` be split into smaller, more focused modules?**
@@ -473,7 +473,7 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.083) - this node is a cross-community bridge._
 - **Should `math` be split into smaller, more focused modules?**
   _Cohesion score 0.05365686944634313 - nodes in this community are weakly interconnected._
-- **Why does `Captions()` connect `Cam` to `NvidiaV4.tsx`, `Sucralose.tsx`, `Dust`, `lerp`, `Skyscraper.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Vasa.tsx`, `Scotchgard.tsx`, `Stockholm.tsx`, `videos/Lacquer.tsx`, `Stratton.tsx`, `Alkemade.tsx`, `Didius.tsx`, `Ball`, `RichardIII.tsx`, `Root.tsx`, `EagleKiller.tsx`, `Tungsten.tsx`, `Study`, `k`, `Genesis.tsx`, `Lab`, `StainlessSteel.tsx`, `FakeWine.tsx`, `EagleKiller.tsx`, `Ore.tsx`, `Box`, `FatalInsomnia.tsx`, `Main.tsx`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **Why does `Box()` connect `Box` to `NvidiaV4.tsx`, `Dust`, `lerp`, `JCom.tsx`, `Sarajevo.tsx`, `Vasa.tsx`, `Floor`, `Scotchgard.tsx`, `Stockholm.tsx`, `Stratton.tsx`, `Cam`, `Alkemade.tsx`, `Didius.tsx`, `Ball`, `RichardIII.tsx`, `EagleKiller.tsx`, `scotch.tsx`, `Study`, `Dust`, `Genesis.tsx`, `Lab`, `StainlessSteel.tsx`, `FakeWine.tsx`, `EagleKiller.tsx`, `stratton.tsx`, `FatalInsomnia.tsx`, `S12`, `ShoeMacro`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **Should `Sucralose.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.1229260935143288 - nodes in this community are weakly interconnected._

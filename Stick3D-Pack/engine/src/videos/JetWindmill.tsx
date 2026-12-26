@@ -64,8 +64,10 @@ const sit = (camName: string, y: number, x = -0.1): Who & { cut: number } => {
 };
 const Seated: React.FC<{ p: Who & { cut: number }; o: Outfit; pose: Pose; id: string; belt: string }> = ({ p, o, pose, id, belt }) => {
   const u = p.h / 100, by = p.cut - 9 * u;
-  return <Svg><defs><clipPath id={id}><rect x={0} y={0} width={720} height={p.cut} /></clipPath></defs>
+  return <Svg><defs><clipPath id={id}><rect x={0} y={0} width={720} height={p.cut - 7 * u} /></clipPath></defs>
     <ellipse cx={p.x} cy={p.cut - 2 * u} rx={17 * u} ry={3.4 * u} fill="rgba(0,0,0,.45)" style={{ filter: "blur(5px)" }} />
+    {/* thighs and knees coming towards the camera over the cushion */}
+    {[-1, 1].map((d) => [INK, o.pants, "rgba(255,255,255,.1)"].map((c, i) => <path key={`${d}${i}`} d={i === 2 ? `M${p.x + d * 6.4 * u - 2.6 * u},${p.cut + 3.4 * u} q${2.6 * u},${-2.6 * u} ${5.2 * u},0` : `M${p.x + d * 4.6 * u},${p.cut - 9 * u} L${p.x + d * 6.4 * u},${p.cut + 5 * u}`} stroke={c} strokeWidth={(i === 0 ? 12.6 : i === 1 ? 10.6 : 1.6) * u} strokeLinecap="round" fill="none" />))}
     <g clipPath={`url(#${id})`}>{person(p, o, pose, undefined, false)}</g>
     {[INK, belt].map((c, i) => <path key={i} d={`M${p.x - 5.6 * u},${p.y - 70 * u} L${p.x},${by} L${p.x + 5.6 * u},${p.y - 70 * u}`} fill="none" stroke={c} strokeWidth={(i ? 2.1 : 3.4) * u} strokeLinejoin="round" />)}
     <rect x={p.x - 2.8 * u} y={by - 2.6 * u} width={5.6 * u} height={5.2 * u} rx={1.2 * u} fill="#c9ced4" stroke={INK} strokeWidth={0.7 * u} /></Svg>;
@@ -167,15 +169,15 @@ const Sky: React.FC<{ n: string; still: number; t0: number; f0?: number; max: nu
   const on = React.useContext(SeqOn), f = Math.min(max, Math.max(f0, f0 + Math.round((t - t0) * 30)));
   return <Z t={t} a={a} b={b} z0={z0} z1={z1} fx={fx} fy={fy}>{on ? <Img src={staticFile(`jetseq/${n}/f${String(f).padStart(4, "0")}.jpg`)} style={{ position: "absolute", width: 720, height: 1280 }} /> : <Bg n={`${n}_${String(still).padStart(3, "0")}.jpg`} />}{sun ? <Flare x={sun[0]} y={sun[1]} a={0.6} /> : null}{children}</Z>;
 };
-const Climb: S = ({ t, a, b }) => <Sky n="climb" still={20} t0={13.8} max={105} t={t} a={a} b={b} z1={1.07} fy={560} />;
+const Climb: S = ({ t, a, b }) => <Sky n="climb" still={20} t0={13.8} max={104} t={t} a={a} b={b} z0={1.12} z1={1.24} fx={340} fy={610} />;
 
 const RivalCock: S = ({ t, a, b }) => {
   const c = "cock_pilot_red", pr = sit(c, 0.56), pe = sit(c, -0.56), u = pr.h / 100, g = t > T(55);
   return <Z t={t} a={a} b={b} z0={1.0} z1={1.12} fx={470} fy={640}><Bg n={`${c}.jpg`} />
-    <Seated id="s1" p={pe} o={ENG[1]} belt="#c8322a" pose={{ mood: g ? "grin" : "smile", look: [0.5, 0], la: arm(pe, "l", pe.x - 13 * u, pe.y - 44 * u), ra: arm(pe, "r", pe.x + 13 * u, pe.y - 44 * u) }} />
-    <Seated id="s2" p={pr} o={RIVAL} belt="#c8322a" pose={{ mood: g ? "grin" : "smirk", bob: g ? Math.max(0, wave(t, 3, 0.9)) : 0, la: arm(pr, "l", pr.x - 14 * u, pr.y - 45 * u), ra: arm(pr, "r", pr.x + 14 * u, pr.y - 45 * u), look: g ? [0, 0] : [-0.4, 0.4] }} /></Z>;
+    <Seated id="s1" p={pe} o={ENG[1]} belt="#c8322a" pose={{ mood: g ? "grin" : "smile", look: [0.5, 0], la: arm(pe, "l", pe.x - 11 * u, pe.y - 52 * u), ra: arm(pe, "r", pe.x + 11 * u, pe.y - 52 * u) }} />
+    <Seated id="s2" p={pr} o={RIVAL} belt="#c8322a" pose={{ mood: g ? "grin" : "smirk", bob: g ? Math.max(0, wave(t, 3, 0.9)) : 0, la: arm(pr, "l", pr.x - 11 * u, pr.y - 52 * u), ra: arm(pr, "r", pr.x + 11 * u, pr.y - 52 * u), look: g ? [0, 0] : [-0.4, 0.4] }} /></Z>;
 };
-const RivalExt: S = ({ t, a, b }) => <Sky n="rival_ext" still={36} t0={20.28} max={77} t={t} a={a} b={b} z1={1.08} fy={560} />;
+const RivalExt: S = ({ t, a, b }) => <Sky n="rival_ext" still={36} t0={20.28} max={76} t={t} a={a} b={b} z0={1.14} z1={1.28} fx={400} fy={620} />;
 const Panel: React.FC<{ t: number; a: number; b: number; red?: boolean; z1?: number; children: React.ReactNode; dim?: number }> = ({ t, a, b, red, z1 = 1.08, children, dim = 0 }) =>
   <Z t={t} a={a} b={b} z0={1.0} z1={z1} fx={360} fy={590}><Bg n={red ? "cock_panel_red.jpg" : "cock_panel.jpg"} /><AbsoluteFill style={{ background: "#02040a", opacity: dim }} />{children}</Z>;
 const RivalScreens: S = ({ t, a, b }) => {
@@ -186,7 +188,7 @@ const Lever: S = ({ t, a, b }) => {
   const c = "cock_pilot", ph = sit(c, 0.56), u = ph.h / 100, pull = k(t, T(73), T(75) + 0.15, inOut), base = proj(cam(c), [0.12, 0.1, 0.68]), top = [L(base[0] - 22, base[0] + 40, pull), L(base[1] - 118, base[1] - 72, pull)];
   return <Z t={t} a={a} b={b} z0={1.02} z1={1.2} fx={430} fy={690}><Bg n={`${c}.jpg`} />
     <Svg><rect x={base[0] - 26} y={base[1] - 9} width={52} height={20} rx={9} fill="#0c0d0f" stroke={INK} strokeWidth={3} />{[INK, "#cfd3d8"].map((q, i) => <path key={i} d={`M${base[0]},${base[1]} L${top[0]},${top[1]}`} stroke={q} strokeWidth={i ? 11 : 18} strokeLinecap="round" />)}<circle cx={top[0]} cy={top[1]} r={23} fill="#d8362a" stroke={INK} strokeWidth={5} /><circle cx={top[0] - 7} cy={top[1] - 8} r={6} fill="#fff" opacity={0.6} /></Svg>
-    <Seated id="s3" p={ph} o={HERO} belt="#3f8ae0" pose={{ mood: pull > 0.9 ? "smirk" : "frown", look: [-0.7, 0.6], ra: arm(ph, "r", ph.x + 14 * u, ph.y - 45 * u), la: arm(ph, "l", top[0] + 6, top[1] + 4, 0, "down"), lh: "fist" }} /></Z>;
+    <Seated id="s3" p={ph} o={HERO} belt="#3f8ae0" pose={{ mood: pull > 0.9 ? "smirk" : "frown", look: [-0.7, 0.6], ra: arm(ph, "r", ph.x + 11 * u, ph.y - 52 * u), la: arm(ph, "l", top[0] + 6, top[1] + 4, 0, "down"), lh: "fist" }} /></Z>;
 };
 const Whirr: S = ({ t, a, b }) => <Sky n="belly" still={50} t0={26.1} f0={0} max={43} t={t} a={a} b={b} z0={1.0} z1={1.14} fx={330} fy={600}><Air t={t} ang={-24} a={0.45} /></Sky>;
 const Wake: S = ({ t, a, b }) => {
@@ -216,7 +218,7 @@ const Bike: S = ({ t, a, b }) => {
       <g opacity={0.8}>{Array.from({ length: 5 }, (_, i) => <line key={i} x1={-0.9 * s - i * 0.1 * s} y1={-0.2 * s * (i + 1) / 3} x2={-1.5 * s - i * 0.14 * s} y2={-0.2 * s * (i + 1) / 3} stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.5} />)}</g>
     </g></Svg></Z>;
 };
-const Glide: S = ({ t, a, b }) => <Sky n="glide" still={40} t0={34.3} max={67} t={t} a={a} b={b} z0={1.02} z1={1.16} fx={430} fy={640}><Air t={t} ang={-3} n={8} a={0.4} /></Sky>;
+const Glide: S = ({ t, a, b }) => <Sky n="glide" still={40} t0={34.3} max={66} t={t} a={a} b={b} z0={1.02} z1={1.16} fx={430} fy={640}><Air t={t} ang={-3} n={8} a={0.4} /></Sky>;
 /** the answer: the missing piece clicks into the blueprint on the bench and its current wakes the wings and the tail */
 const Click: S = ({ t, a, b }) => {
   const c = cam("desk"), p0 = proj(c, [-0.8, 0.5, 0]), p1 = proj(c, [0.8, -0.5, 0]), w = p1[0] - p0[0], h = p1[1] - p0[1], hit = T(110), put = 0.02 + 0.98 * k(t, T(107), hit, Easing.in(Easing.cubic)), done = t >= hit, hx = p0[0] + (HOLE.x / 1600) * w, hy = p0[1] + (HOLE.y / 1000) * h;
@@ -232,9 +234,9 @@ const Landing: S = ({ t, a, b }) => {
     <Svg>{person(pr, RIVAL, { mood: near ? "shock" : "worry", sweat: true, look: [-0.7, 0], la: arm(pr, "l", pr.x - 12 * v, pr.y - 42 * v), ra: arm(pr, "r", pr.x + 12 * v, pr.y - 42 * v) }, "r")}
       {person(ph, HERO, { mood: near ? "smirk" : "smile", talk: sp, look: [0.6, 0], ra: arm(ph, "r", ph.x + 25 * u, ph.y - (58 + (t > T(121) ? 8 : 0)) * u + wave(t, 1.2, 4), 0, "down"), rh: t > T(121) ? "point" : "open", la: arm(ph, "l", ph.x - 13 * u, ph.y - 42 * u) }, "h")}</Svg></Z>;
 };
-const AirBelly: S = ({ t, a, b }) => <Sky n="air_belly" still={40} t0={43.0} max={77} t={t} a={a} b={b} z0={1.0} z1={1.1} fx={330} fy={740} />;
-const AirBelly2: S = ({ t, a, b }) => <Sky n="air_belly" still={40} t0={50.27} f0={14} max={77} t={t} a={a} b={b} z0={1.5} z1={1.7} fx={330} fy={800}><Air t={t} ang={-20} n={6} a={0.4} /></Sky>;
-const AirGlide: S = ({ t, a, b }) => <Sky n="air_glide" still={20} t0={45.55} max={67} t={t} a={a} b={b} z0={1.0} z1={1.1} fy={600} />;
+const AirBelly: S = ({ t, a, b }) => <Sky n="air_belly" still={40} t0={43.0} max={76} t={t} a={a} b={b} z0={1.0} z1={1.1} fx={330} fy={740} />;
+const AirBelly2: S = ({ t, a, b }) => <Sky n="air_belly" still={40} t0={50.27} f0={14} max={76} t={t} a={a} b={b} z0={1.5} z1={1.7} fx={330} fy={800}><Air t={t} ang={-20} n={6} a={0.4} /></Sky>;
+const AirGlide: S = ({ t, a, b }) => <Sky n="air_glide" still={20} t0={45.55} max={66} t={t} a={a} b={b} z0={1.0} z1={1.1} fy={600} />;
 const AirGlide2: S = ({ t, a, b }) => <Sky n="air_glide" still={20} t0={52.35} f0={100} max={138} t={t} a={a} b={b} z0={1.35} z1={1.25} fx={420} fy={640} />;
 const FuelOut: S = ({ t, a, b }) => <Panel t={t} a={a} b={b} red><Fuel t={t} f={0.16 * (1 - k(t, T(136), T(139) + 0.25))} /></Panel>;
 const AirLanded: S = ({ t, a, b }) => {
