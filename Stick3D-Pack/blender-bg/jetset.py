@@ -49,10 +49,12 @@ def shot_hangar_b():
     S.camera((0.4, -8.8, 1.45), (0.2, 0, 1.35), 36, fstop=5.0, focus=9.0)
     return dict(n=1)
 
+def ramp_sky(rot):
+    """a real airfield (photo sky, trees, hangar) around the concrete; rot turns it so each shot gets its own backdrop"""
+    S.sc.view_settings.exposure = 0.15; d = S.world("derelict_airfield_02", rot, 1.0); S.sun_light(d, 4.0, 0.35, (1.0, 0.86, 0.7)); return d
+
 def shot_ramp():
-    S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "40"))); S.sc.view_settings.exposure = 0.3
-    d = S.world("syferfontein_18d_clear_puresky", sun_az=105, strength=1.0)
-    S.sun_light(d, 4.2, 0.35, (1.0, 0.84, 0.68))
+    S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "40"))); ramp_sky(180)
     m = S.tex_mat("asph", "clean_asphalt", scale=3.0, tint="#e8e8ee"); S.plane("ramp", 800, 800, m)
     h = hero(); r = rival(); place(h, -6.5, 6.0, 52); place(r, 10.0, 22.0, 128)
     S.camera((-1.5, -17, 1.15), (0.2, 6, 3.2), 34)
@@ -100,11 +102,10 @@ def shot_hill():
 
 def shot_ramp_air():
     """outro finale: the airliner has landed, people wave"""
-    S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "40"))); S.sc.view_settings.exposure = 0.3
-    d = S.world("syferfontein_18d_clear_puresky", sun_az=105, strength=1.0); S.sun_light(d, 4.2, 0.35, (1.0, 0.84, 0.68))
+    S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "40"))); ramp_sky(270)
     m = S.tex_mat("asph", "clean_asphalt", scale=3.0, tint="#e8e8ee"); S.plane("ramp", 800, 800, m)
     a = J.build(J.SPEC_AIR, dict(stripe="#c0392b", stripe2="#e8e8e8", tail="#c0392b"), tag="a", gear=True); place(a, 0.0, 34.0, 205)
-    S.camera((-2.5, -9.0, 1.1), (1.2, 12, 4.0), 30)
+    S.camera((-2.5, -9.0, 2.05), (1.2, 12, 4.3), 30)
     return dict(n=1)
 
 def _hangar_c(board):
@@ -160,8 +161,7 @@ def shot_hangar_d():
 
 def shot_ramp_b():
     """S16: the hero jet has landed softly; the two men stand by its nose"""
-    S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "40"))); S.sc.view_settings.exposure = 0.3
-    d = S.world("syferfontein_18d_clear_puresky", sun_az=105, strength=1.0); S.sun_light(d, 4.2, 0.35, (1.0, 0.84, 0.68))
+    S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "40"))); ramp_sky(0)
     m = S.tex_mat("asph", "clean_asphalt", scale=3.0, tint="#e8e8ee"); S.plane("ramp", 800, 800, m)
     h = hero(); place(h, -4.0, 14.0, 168); r = rival(); place(r, 16.0, 30.0, 140)
     S.camera((1.5, -1.5, 1.3), (-1.0, 12, 2.2), 28)
@@ -274,16 +274,37 @@ def shot_cock_pilot():
     if os.environ.get("TAPE", "0") == "1":  # the torn blueprint, taped back together, stuck on the cabin door
         o = S.sheet("tp", 0.58, 0.3625, S.blueprint_mat(), curl=0.008); o.rotation_euler = (math.radians(90), math.radians(3), math.radians(90)); o.location = (-0.895, 0, 1.34)
         tp = mat("tape", "#e6dcb0", 0.5)
-        for y, z, r in ((0.27, 1.52, 40), (-0.27, 1.5, -40), (0.27, 1.17, -40), (-0.27, 1.16, 40), (0.03, 1.5, 88), (-0.02, 1.36, 84), (0.02, 1.2, 92)): box("tape", (-0.887, y, z), (0.002, 0.11, 0.032), tp, rot=(math.radians(r), 0, 0))
+        for y, z, r in ((0.27, 1.52, 40), (-0.27, 1.5, -40), (0.27, 1.17, -40), (-0.27, 1.16, 40), (-0.035, 1.485, 5), (-0.045, 1.37, -6), (-0.045, 1.21, 4)): box("tape", (-0.887, y, z), (0.002, 0.11, 0.032), tp, rot=(math.radians(r), 0, 0))
     S.camera((1.45, 0.0, 1.3), (-0.4, 0.0, 1.02), 25, fstop=4.0, focus=1.6)
     return dict(n=1)
 
+PK = 0.00125  # metres per 720p pixel on the instrument panel (the camera looks straight at it, so screens stay true rectangles)
 def shot_cock_panel():
-    """pilot's-eye view of the instrument panel with the sky ahead (screens are drawn on top in 2D)"""
+    """the instrument panel seen head-on with the clouds ahead; four black glass screens, their readouts are drawn on top in 2D"""
     S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "48"))); S.sc.view_settings.exposure = 0.0
-    d = S.world("kloofendal_43d_clear_puresky", sun_az=70, strength=0.35)
-    cockpit(os.environ.get("ACC", "#2f6fb3")); K.cloud_deck(z=-2000.0); cock_lights()
-    S.camera((-0.12, 0.42, 1.36), (1.1, 0.12, 0.88), 22)
+    S.world("kloofendal_43d_clear_puresky", sun_az=70, strength=0.6); K.haze_below_horizon(); K.cloud_deck(z=-1500.0)
+    P = lambda n, c, r=0.6, **k: mat("cp_" + n, c, r, **k); acc = P("acc", os.environ.get("ACC", "#2f6fb3"), 0.4, coat=0.5)
+    pan = P("pan", "#4a5058", 0.55); dk = P("dk", "#17191d", 0.6); lea = P("lea", "#22201f", 0.75); steel = P("steel", "#a9afb6", 0.25, metal=1.0); glass = P("glass", "#020304", 0.06, coat=1.0); black = P("blk", "#0b0c0e", 0.35, coat=0.4); trim = P("trim", "#6d7278", 0.7)
+    lamps = [P("la", "#ffb030", 0.4, emit="#ff9a20", estr=2.0), P("lg", "#58e078", 0.4, emit="#40e070", estr=1.4), P("lw", "#dfe6ee", 0.4, emit="#cfe0ff", estr=1.0)]
+    X = 0.8; W = lambda px, py: (-(px - 360) * PK, 0.8 - (py - 640) * PK)  # pixel -> (y, z) on the panel face
+    box("panel", (X + 0.05, 0, 0.72), (0.1, 1.5, 1.0), pan, bevel=0.01)
+    soft("shield", (X - 0.01, 0, 1.268), (0.22, 1.7, 0.07), lea, r=0.3)
+    for q in range(26): y = -0.62 + q * 0.05; capsule("st", (X - 0.1215, y, 1.27), (X - 0.1215, y + 0.022, 1.27), 0.0018, acc)
+    for px, py in ((197, 455), (523, 455), (197, 725), (523, 725)):
+        y, z = W(px, py); soft("bezel", (X - 0.004, y, z), (0.03, 316 * PK, 264 * PK), dk, r=0.06); soft("glass", (X - 0.014, y, z), (0.02, 290 * PK, 238 * PK), glass, r=0.05)
+        for q in range(7): soft("key", (X - 0.02, y + (q - 3) * 0.05, z - 125.5 * PK), (0.012, 0.026, 0.008), lamps[2] if q == 3 else trim, r=0.2)
+    for sx in (30, 690):  # screws and a brushed side strip in the jet's colour
+        y, _ = W(sx, 0); box("strip", (X - 0.003, y, W(0, 590)[1]), (0.008, 0.018, 0.66), acc, bevel=0.003)
+    # lower console with throttles and lit buttons (sits behind the captions)
+    box("cons", (X - 0.14, 0, W(0, 1010)[1]), (0.34, 0.74, 0.22), pan, rot=(0, math.radians(-24), 0), bevel=0.025)
+    for q in range(9):
+        for r in range(3): y = -0.3 + q * 0.075; soft("bt", (X - 0.2 - r * 0.055, y, W(0, 935 + r * 30)[1] + 0.028), (0.04, 0.05, 0.016), (lamps[(q + r) % 3] if (q * 2 + r) % 5 == 0 else black), rot=(0, math.radians(-24), 0), r=0.15)
+    for y in (-0.05, 0.05): capsule("thr", (X - 0.08, y, 0.38), (X - 0.15, y, 0.5), 0.009, steel); capsule("thk", (X - 0.15, y - 0.022, 0.505), (X - 0.15, y + 0.022, 0.505), 0.015, acc)
+    # windshield: posts and header, rounded
+    for y0, y1 in ((0.0, 0.0), (0.62, 0.5), (-0.62, -0.5)): capsule("post", (X + 0.25, y0, 1.15), (X - 0.05, y1, 2.0), 0.03 if y0 else 0.022, dk)
+    for sd in (1, -1): box("wall", (X - 0.2, sd * 0.78, 1.2), (1.4, 0.2, 1.6), trim, bevel=0.05)
+    area((-0.5, 0.35, 1.75), (X, 0, 0.8), 13, 0.7, (1.0, 0.93, 0.84)); area((-0.4, -0.5, 0.9), (X, 0, 0.6), 3.5, 0.5, (0.6, 0.78, 1.0))
+    S.camera((0.0, 0.0, 1.35), (1.0, 0.0, 1.35), 32, shift=(0, (0.8 - 1.35) / 0.9))
     return dict(n=1)
 SHOTS.update({"hangar_e": shot_hangar_e, "desk": shot_desk, "cock_pilot": shot_cock_pilot, "cock_panel": shot_cock_panel, "hill": shot_hill, "hangar_c": shot_hangar_c, "hangar_d": shot_hangar_d, "ramp_b": shot_ramp_b, "cock_screens": shot_cock_screens, "ramp_air": shot_ramp_air})
 if __name__ == "__main__":

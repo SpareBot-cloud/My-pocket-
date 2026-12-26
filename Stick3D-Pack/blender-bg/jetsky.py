@@ -35,10 +35,10 @@ def cloud_deck(z=-2200.0, size=100000.0, n=380, seed=3.0, bright=1.0):
     o.data.materials.append(m); m.surface_render_method = 'BLENDED' if hasattr(m, 'surface_render_method') else None
     return o
 
-def haze_below_horizon(top="#dfeafa", bot="#b9cdea", gain=1.5):
+def haze_below_horizon(top="#cfe1fb", bot="#b4cbee", gain=1.35):
     nt = S.sc.world.node_tree; bg = nt.nodes["Background"]; src = bg.inputs[0].links[0].from_socket
     tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Generated"], sep.inputs[0])
-    up = nt.nodes.new("ShaderNodeMapRange"); up.inputs["From Min"].default_value = 0.0; up.inputs["From Max"].default_value = 0.16; up.interpolation_type = "SMOOTHSTEP"; nt.links.new(sep.outputs["Z"], up.inputs["Value"])
+    up = nt.nodes.new("ShaderNodeMapRange"); up.inputs["From Min"].default_value = 0.02; up.inputs["From Max"].default_value = 0.2; up.interpolation_type = "SMOOTHSTEP"; nt.links.new(sep.outputs["Z"], up.inputs["Value"])
     dn = nt.nodes.new("ShaderNodeMapRange"); dn.inputs["From Min"].default_value = -0.35; dn.inputs["From Max"].default_value = 0.0; nt.links.new(sep.outputs["Z"], dn.inputs["Value"])
     hz = nt.nodes.new("ShaderNodeMix"); hz.data_type = "RGBA"; hz.inputs[6].default_value = [c * gain for c in lin(bot)[:3]] + [1]; hz.inputs[7].default_value = [c * gain for c in lin(top)[:3]] + [1]; nt.links.new(dn.outputs[0], hz.inputs[0])
     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; nt.links.new(up.outputs[0], mx.inputs[0]); nt.links.new(hz.outputs[2], mx.inputs[6]); nt.links.new(src, mx.inputs[7]); nt.links.new(mx.outputs[2], bg.inputs[0])
@@ -125,7 +125,6 @@ def shot_glide():
         jet_at(j, (-2.5 + 0.9 * t, 0, 0.35 * math.sin(t * 0.8)), -2.0 + 2.5 * t / 4, -2.5, -4.0 + 8 * t / 4 * 0 + 1.2 * math.sin(t * 0.6))
         prop_disc(j, 1.0, 0.6 * t)
         for nm, a in (("flapL", 12), ("flapR", 12)): J.set_surface(j, nm, a)
-        for e in j.engines: e.rotation_euler = (t * 0.9, 0, 0)
     return j, n, pose, dict(t0=t0)
 
 RIVAL = dict(L=21.6, D=2.6, span=10.0)
@@ -148,7 +147,7 @@ def shot_rival_ext():
     """S9: rival's jet, moving surfaces drink battery power: ailerons, flaps, elevators, rudder work"""
     d = sky_scene(rot=120, pct=int(os.environ.get("PCT", "100")), smp=int(os.environ.get("SMP", "14")))
     r = J.build(RIVAL, RED, tag="r", gear=False); J.set_glow(r, 0.0)
-    S.camera((-19.0, -9.5, 7.0), (0.2, -0.6, 0.3), 34)
+    S.camera((-21.0, -14.5, 7.5), (-0.6, -1.2, 0.2), 32)
     n = 78; t0 = 20.28
     def pose(f):
         t = f / FPS; w = math.sin(t * 5.0)
@@ -178,7 +177,6 @@ def shot_air_glide():
     n = 150; t0 = 50.33
     def pose(f):
         t = f / FPS; prop_disc(a, 1.0, 0.7 * t); jet_at(a, (-3 + 2.0 * t, 0, 0.5 * math.sin(t * 0.6)), -3 + 1.5 * t / 3.9, -3.0, 1.5 * math.sin(t * 0.5))
-        for e in a.engines: e.rotation_euler = (t * 0.7, 0, 0)
     return a, n, pose, dict(t0=t0)
 
 SHOTS = {"belly": shot_belly, "glide": shot_glide, "climb": shot_climb, "rival_ext": shot_rival_ext, "air_belly": shot_air_belly, "air_glide": shot_air_glide}

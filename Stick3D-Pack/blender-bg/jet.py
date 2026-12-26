@@ -408,7 +408,7 @@ def build(spec=None, livery=None, tag="", gear=True):
         fb = finish("fanblades", bm, [dmetal], crease=50.0); fb.parent = sp_o; fb.location = V((0, 0, 0)); fb.matrix_parent_inverse = Matrix.Translation(-sp_o.location); j.parts.append(fb)
         # hot core: plug cone in the nozzle with a glow ring
         plug = revolve("plug", [(-1.1 * scale, 0.0), (-1.2 * scale, 0.1 * scale), (-1.7 * scale, 0.19 * scale), (-2.05 * scale, 0.2 * scale), (-2.28 * scale, 0.1 * scale), (-2.33 * scale, 0.0)], dmetal, n=28, c=c, close=True); keep(plug)
-        gl = revolve("glow", [(-2.17 * scale, 0.205 * scale), (-2.17 * scale, 0.395 * scale)], M("glowm", "#ff9a3a", 0.5, emit="#ff7a22", estr=0.0), n=40, c=c, crease=80.0); keep(gl); j.glow.append(gl)
+        gl = revolve("glow", [(-2.17 * scale, 0.205 * scale), (-2.17 * scale, 0.395 * scale)], M("glowm", "#1c1411", 0.7, emit="#ff7a22", estr=0.0), n=40, c=c, crease=80.0); keep(gl); j.glow.append(gl)
         j.engines.append(sp_o); return o
     if not air:
         es = 1.0
