@@ -14,7 +14,8 @@ w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; nt = w.node_tree
 env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(f"{PH}/kloofendal_43d_clear_puresky.hdr"); nt.links.new(env.outputs[0], nt.nodes["Background"].inputs[0])
 t0 = time.time()
 spec = {} if kind == "biz" else J.SPEC_AIR
-j = J.build(spec)
+import jetset as JS
+j = J.build(spec, JS.BLUE if kind == "biz" else None)
 if len(sys.argv) > 4 and sys.argv[4] == "rat":
     J.set_bay(j, 1); J.set_rat(j, 1)
 cams = {"front34": ((24, -22, 5), (0, 0, 0), 30), "side": ((0, -40, 2), (0, 0, 0), 30), "belly": ((9, -9, -7), (4.9, 0, -1.8), 38), "top": ((-8, -22, 14), (0, 0, 0), 32), "ratclose": ((6.8, -3.2, -3.0), (4.9, 0, -2.3), 40)}

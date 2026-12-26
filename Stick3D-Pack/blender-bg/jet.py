@@ -30,7 +30,8 @@ def mat(name, color="#ffffff", rough=0.4, metal=0.0, coat=0.0, coat_rough=0.04, 
     if alpha < 1: b.inputs["Alpha"].default_value = alpha
     if grime > 0 and not emit:  # soft dirt that gathers in patches, so large panels are not perfectly flat colour
         geo = nt.nodes.new("ShaderNodeTexCoord"); n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 1.7; n.inputs["Detail"].default_value = 7
-        nt.links.new(geo.outputs["Object"], n.inputs["Vector"])
+        mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (0.35, 1.5, 1.5)  # streaks run along the airflow
+        nt.links.new(geo.outputs["Object"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], n.inputs["Vector"])
         mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs[6].default_value = lin(color)
         dark = [c * 0.55 for c in lin(color)[:3]] + [1.0]; mx.inputs[7].default_value = dark
         rg = nt.nodes.new("ShaderNodeMapRange"); rg.inputs["From Min"].default_value = 0.45; rg.inputs["From Max"].default_value = 0.8; rg.inputs["To Max"].default_value = grime
@@ -129,7 +130,7 @@ class Fuselage:
     def __init__(s, L, D, cz0=0.0, nose=0.125, tail0=0.58, rt=0.11, up=0.2, n=2.3, nose_drop=0.1):
         s.L, s.R, s.cz0, s.sn, s.st, s.rt, s.up, s.n, s.nd = L, D / 2, cz0, nose, tail0, rt, up, n, nose_drop
     def rs(s, t):  # radius scale at s in [0,1] from the nose
-        if t < s.sn: u = t / s.sn; return max(0.02, math.sqrt(max(0.0, 1 - (1 - u) ** 2.0)) ** 0.92)
+        if t < s.sn: u = t / s.sn; return max(0.02, max(0.0, 1 - (1 - u) ** 1.9) ** 0.68)
         if t <= s.st: return 1.0
         u = (t - s.st) / (1 - s.st); return 1 - (1 - s.rt) * u ** 1.7
     def cz(s, t):
@@ -174,15 +175,15 @@ def ellipse_patch(name, fus, x, phi, hx, hs, m, off, k=3, seg=20):
 class Jet: pass
 
 SPEC_BIZ = dict(kind="biz", L=20.7, D=2.5, span=9.6, root_chord=4.5, tip_chord=1.5, root_x=1.5, sweep=27, dihedral=3.2, wing_z=-0.62,
-                fin_h=3.4, windows=[5.2, 3.9, 2.6, 1.3, 0.0, -1.3, -2.6, -3.9, -5.2], bay_x=4.9, bay_len=1.7)
+                fin_h=3.4, windows=[5.2, 3.9, 2.6, 1.3, 0.0, -1.3, -2.6, -3.9, -5.2], bay_x=4.9, bay_len=2.35, rat_k=1.55)
 SPEC_AIR = dict(kind="air", L=48.5, D=5.0, span=23.0, root_chord=9.0, tip_chord=2.6, root_x=2.5, sweep=31, dihedral=5.0, wing_z=-1.25,
-                fin_h=7.8, windows=[16.0 - 1.45 * i for i in range(20)], bay_x=7.5, bay_len=2.6)
+                fin_h=7.8, windows=[16.0 - 1.45 * i for i in range(20)], bay_x=7.5, bay_len=3.6, rat_k=1.35)
 
 def build(spec=None, livery=None, tag="", gear=True):
     sp = dict(SPEC_BIZ); sp.update(spec or {})
-    lv = dict(top="#f2f2f0", belly="#aeb4bb", stripe="#2f6fb3", stripe2="#9fc3e6", tail="#2f6fb3", engine="#c9ced4", dark="#14181c", nose="#cfd3d6"); lv.update(livery or {})
+    lv = dict(top="#e4e6e8", belly="#aeb4bb", wing="#b9c0c8", stripe="#2f6fb3", stripe2="#9fc3e6", tail="#2f6fb3", engine="#c9ced4", dark="#14181c", nose="#cfd3d6"); lv.update(livery or {})
     M = lambda n, *a, **k: mat(n, *a, tag=tag, **k)
-    paint = M("paint", lv["top"], 0.34, coat=1.0, grime=0.5); belly = M("belly", lv["belly"], 0.36, coat=1.0, grime=0.9)
+    paint = M("paint", lv["top"], 0.3, coat=1.0, grime=0.75); wingm = M("wingm", lv["wing"], 0.32, metal=0.25, coat=0.6, grime=0.8); belly = M("belly", lv["belly"], 0.36, coat=1.0, grime=0.9)
     stripe = M("stripe", lv["stripe"], 0.3, coat=1.0); stripe2 = M("stripe2", lv["stripe2"], 0.3, coat=1.0); tailm = M("tailp", lv["tail"], 0.3, coat=1.0)
     alu = M("alu", "#c4c9cf", 0.32, metal=1.0, grime=0.6); dark = M("dark", lv["dark"], 0.5); glass = M("glass", "#0a1016", 0.04, coat=1.0, coat_rough=0.01, glass=True)
     frame = M("frame", "#22262b", 0.45); rubber = M("rubber", "#18181a", 0.85); engm = M("engine", lv["engine"], 0.3, metal=0.55, coat=0.5, grime=0.5)
@@ -194,7 +195,7 @@ def build(spec=None, livery=None, tag="", gear=True):
         if g: j.gear.append(o)
         return o
     L, D = sp["L"], sp["D"]; R = D / 2; air = sp["kind"] == "air"
-    F = Fuselage(L, D, nose=0.12 if not air else 0.09, tail0=0.58 if not air else 0.7, rt=0.1, up=0.2 if not air else 0.12, nose_drop=0.1 if not air else 0.06); j.F = F
+    F = Fuselage(L, D, nose=0.2 if not air else 0.12, tail0=0.58 if not air else 0.7, rt=0.1, up=0.2 if not air else 0.12, nose_drop=0.1 if not air else 0.06); j.F = F
 
     # fuselage skin with a belly colour change
     S = F.stations(); phis = sorted(set([i * 8.0 for i in range(46)] + [126.0, 234.0]))
@@ -243,7 +244,7 @@ def build(spec=None, livery=None, tag="", gear=True):
     # cockpit windows
     nx = F.tx(0.075 if not air else 0.045); cw = lambda xs, ps, m, o=0.005: keep(_decal("cockpit", F, [[(x, p) for x, p in zip(xs, row)] for row in ps], m, o))
     for sd in (1, -1):
-        s0, s1 = (0.07, 0.108) if not air else (0.04, 0.07)
+        s0, s1 = (0.088, 0.135) if not air else (0.05, 0.08)
         xa, xb = F.tx(s0), F.tx(s1)
         rows = [[(xa + (xb - xa) * i / 5, sd * (12 + 36 * v / 3 + 5 * (i / 5))) for i in range(6)] for v in range(4)]
         cw(None or [], [], frame) if False else None
@@ -292,9 +293,9 @@ def build(spec=None, livery=None, tag="", gear=True):
     j.bay_hinges = [d.location.copy() for d in j.bay_doors]
 
     # RAT: hinge inside the bay, strut + generator pod + 2-blade prop that folds back
-    H = V((bx - bl / 2 + 0.2, 0, bay_floor + 0.72)); hub = bpy.data.objects.new("rat_pivot", None); bpy.context.scene.collection.objects.link(hub); hub.location = H; hub.parent = root
-    j.rat = hub; arm_len = 0.72 * (R / 1.25) ** 0.8; sc = (R / 1.25) ** 0.8
-    ratm = M("ratbody", "#7e848b", 0.38, metal=1.0, grime=0.7); ratblade = M("ratblade", "#cfd3d6", 0.3, metal=1.0); ratdark = M("ratdark", "#2a2e33", 0.5, metal=0.8)
+    rk = sp.get("rat_k", 1.0); H = V((bx - bl / 2 + 0.2, 0, bay_floor + 0.72)); hub = bpy.data.objects.new("rat_pivot", None); bpy.context.scene.collection.objects.link(hub); hub.location = H; hub.parent = root
+    j.rat = hub; arm_len = 0.72 * (R / 1.25) ** 0.8 * (1.95 if rk > 1 else 1.0); sc = (R / 1.25) ** 0.8 * rk  # arm: long enough for both blades to clear the doors
+    ratm = M("ratbody", "#7e848b", 0.38, metal=1.0, grime=0.7); ratblade = M("ratblade", "#cfd3d6", 0.3, metal=1.0); ratdark = M("ratdark", "#2a2e33", 0.5, metal=0.8); rathot = M("rathot", "#f07a1a", 0.35, coat=0.8)
     strut = tube("rat_strut", (0, 0, 0), (0, 0, -arm_len), 0.05 * sc, ratdark, n=12, r2=0.07 * sc); strut.parent = hub
     # airfoil section strut fairing
     fair = box("rat_fair", (0.04 * sc, 0, -arm_len * 0.5), (0.3 * sc, 0.045 * sc, arm_len * 0.9), ratm, bevel=0.012); fair.parent = hub
@@ -303,7 +304,7 @@ def build(spec=None, livery=None, tag="", gear=True):
         ring_o = revolve("rat_band", [(jx * sc, 0.1352 * sc), (jx * sc + 0.012, 0.1352 * sc)], ratdark, n=28, c=pod_c); ring_o.parent = hub
     gen = revolve("rat_gen", [(-0.2 * sc, 0.145 * sc), (-0.08 * sc, 0.145 * sc)], ratdark, n=24, c=pod_c, close=True); gen.parent = hub
     spin = bpy.data.objects.new("rat_spin", None); bpy.context.scene.collection.objects.link(spin); spin.location = pod_c + V((0.31 * sc, 0, 0)); spin.parent = hub; j.rat_spin = spin
-    sp_nose = revolve("rat_spinner", [(0.0, 0.135 * sc), (0.06 * sc, 0.12 * sc), (0.17 * sc, 0.07 * sc), (0.23 * sc, 0.02)], ratblade, n=28, close=True); sp_nose.parent = spin
+    sp_nose = revolve("rat_spinner", [(0.0, 0.135 * sc), (0.06 * sc, 0.12 * sc), (0.17 * sc, 0.07 * sc), (0.23 * sc, 0.02)], rathot, n=28, close=True); sp_nose.parent = spin
     j.rat_blades = []
     blade_len = 0.5 * sc
     for sd in (1, -1):
@@ -311,7 +312,7 @@ def build(spec=None, livery=None, tag="", gear=True):
         def bl(eta, sd=sd):
             ch = (0.2 - 0.07 * eta) * sc; tw = math.radians(32 - 24 * eta)
             return Sec((-0.04 * sc * 0 - 0.5 * ch * math.cos(tw), 0, sd * blade_len * eta), V((math.cos(tw), -sd * 0.0 + math.sin(tw), 0)), V((-math.sin(tw), math.cos(tw), 0)), ch, 0.07 - 0.02 * eta, 0.05)
-        b = surf("rat_blade", bl, 0.0, 1.0, [ratblade], steps=5, off=(0, 0, 0)); b.parent = piv; j.rat_blades.append((piv, sd))
+        b = surf("rat_blade", bl, 0.0, 0.8, [ratblade], steps=5, off=(0, 0, 0)); b.parent = piv; b2 = surf("rat_tip", bl, 0.8, 1.0, [rathot], steps=2, off=(0, 0, 0)); b2.parent = piv; j.rat_blades.append((piv, sd))
     # keep RAT parts in the parts list
     for o in bpy.data.objects:
         if o.parent in (hub, spin) or o.parent in [p for p, _ in j.rat_blades]: j.parts.append(o)
@@ -337,18 +338,18 @@ def build(spec=None, livery=None, tag="", gear=True):
             a, b = edges[i], edges[i + 1]
             if i in (1, 3):
                 name, (e0, e1, hc) = ("flap", ctrl["flap"]) if i == 1 else ("aileron", ctrl["aileron"])
-                keep(surf("wing_" + name + side, w, a, b, [paint], c0=0.0, c1=hc - 0.004, steps=3))
+                keep(surf("wing_" + name + side, w, a, b, [wingm], c0=0.0, c1=hc - 0.004, steps=3))
                 s0, s1 = w(a), w(b); h0 = s0.at(hc, 0); h1 = s1.at(hc, 0); axis = (h1 - h0).normalized()
-                o = surf(name + side, w, a, b, [paint, tailm], c0=hc + 0.004, c1=1.0, steps=3, off=h0, n=8); keep(o)
+                o = surf(name + side, w, a, b, [wingm, tailm], c0=hc + 0.004, c1=1.0, steps=3, off=h0, n=8); keep(o)
                 o.rotation_mode = "AXIS_ANGLE"; o.rotation_axis_angle = (0.0, axis.x, axis.y, axis.z); j.surfaces[name + side] = (o, axis, sd)
-            else: keep(surf("wing" + side + str(i), w, a, b, [paint], steps=3))
+            else: keep(surf("wing" + side + str(i), w, a, b, [wingm], steps=3))
         # winglet
         tip = w(1.0); cant = math.radians(14)
         def wlt(eta, sd=sd, tip=tip, cant=cant):
             h = 1.5 * (R / 1.25) ** 0.9
             le = tip.le + V((-sw * 0.8 * h * eta - 0.15 * eta, sd * math.sin(cant) * h * eta, math.cos(cant) * h * eta)) + tip.cd * (tc * 0.35 * eta)
             return Sec(le, V((-1, 0, 0)), V((0, sd * math.cos(cant), -math.sin(cant))), tc * (0.8 - 0.55 * eta), 0.09, 0.0)
-        if not air: keep(surf("winglet" + side, wlt, 0.0, 1.0, [paint, tailm], steps=5))
+        if not air: keep(surf("winglet" + side, wlt, 0.0, 1.0, [tailm, tailm], steps=5))
         # wing tip nav light
         lgt = bpy.data.objects.new("nav", None)
     # tail: fin + rudder, T-tail stabiliser + elevators

@@ -8,6 +8,8 @@ import jetscene as S
 from jet import V, lin, mat
 
 FPS = 30
+BLUE = dict(stripe="#e8a22a", stripe2="#1f4f94", tail="#1c4a8c", belly="#1c4a8c", engine="#1c4a8c")
+RED = dict(stripe="#2b2d33", stripe2="#c02a24", tail="#b32620", belly="#b32620", engine="#b32620")
 
 def cloud_deck(z=-2200.0, size=14000.0, n=260, seed=3.0, bright=1.0):
     """sea of cumulus seen from above: displaced grid, white with blue-grey shade, hazing out to the horizon"""
@@ -59,7 +61,7 @@ def prop_disc(j, rpm01, theta):
     """spun RAT prop: real blades at low speed, a see-through disc with soft wedges at full speed (what a camera records)"""
     sp = j.rat_spin; ds = [o for o in sp.children if o.name.startswith("rat_disc")]
     if not ds:
-        R = 0.5 * (j.F.R / 1.25) ** 0.8 + 0.12; bm = bmesh.new()
+        R = (0.62 * (j.F.R / 1.25) ** 0.8) * j.spec.get("rat_k", 1.0); bm = bmesh.new()
         ring = [[V((0.0, math.cos(2 * math.pi * q / 48) * r, math.sin(2 * math.pi * q / 48) * r)) for q in range(48)] for r in (0.1, R * 0.5, R)]
         vs = [[bm.verts.new(p) for p in rr] for rr in ring]
         for i in range(2):
@@ -94,7 +96,7 @@ def cam_track(loc, tgt, lens, roll=0.0):
 def shot_belly():
     """S13/14: belly of the hero jet in flight, bay doors open, the windmill swings out and spins up"""
     d = sky_scene(rot=200, pct=int(os.environ.get("PCT", "100")), smp=int(os.environ.get("SMP", "14")))
-    j = J.build(dict(), dict(), tag="h", gear=False); J.set_glow(j, 0.0)
+    j = J.build(dict(), BLUE, tag="h", gear=False); J.set_glow(j, 0.0)
     jet_at(j, (0, 0, 0), 0, 1.5, 0)
     S.camera((j.spec["bay_x"] + 1.9, -2.4, -3.2), (j.spec["bay_x"] - 0.15, 0, -2.15), 30)
     t0 = 26.1; n = 78
@@ -112,7 +114,7 @@ def shot_belly():
 def shot_glide():
     """S17: dead-stick glide over the cloud deck with the windmill whirring under the belly (camera runs alongside)"""
     d = sky_scene(rot=130, pct=int(os.environ.get("PCT", "100")), smp=int(os.environ.get("SMP", "14")))
-    j = J.build(dict(), dict(), tag="h", gear=False); J.set_glow(j, 0.0)
+    j = J.build(dict(), BLUE, tag="h", gear=False); J.set_glow(j, 0.0)
     J.set_bay(j, 1); J.set_rat(j, 1)
     S.camera((-4.0, -17.0, -4.2), (0.6, 0, -0.2), 30, fstop=None)
     t0 = 34.3; n = 118
@@ -124,8 +126,6 @@ def shot_glide():
         for e in j.engines: e.rotation_euler = (t * 0.9, 0, 0)
     return j, n, pose, dict(t0=t0)
 
-BLUE = dict(stripe="#1f5fae", stripe2="#8fc0f0", tail="#1f5fae")
-RED = dict(stripe="#c8322a", stripe2="#f0a090", tail="#c8322a")
 RIVAL = dict(L=21.6, D=2.6, span=10.0)
 
 def shot_climb():
@@ -133,7 +133,7 @@ def shot_climb():
     d = sky_scene(rot=40, pct=int(os.environ.get("PCT", "100")), smp=int(os.environ.get("SMP", "14")))
     h = J.build(dict(), BLUE, tag="h", gear=False); r = J.build(RIVAL, RED, tag="r", gear=False)
     S.camera((-9, -26, -7.0), (3, 0, 2.0), 28)
-    n = 100; t0 = 13.8
+    n = 106; t0 = 13.8
     def pose(f):
         t = t0 + f / FPS; cut = 1.0 if t < 16.07 else 0.0
         for j in (h, r): J.set_glow(j, cut)
@@ -146,7 +146,7 @@ def shot_rival_ext():
     d = sky_scene(rot=120, pct=int(os.environ.get("PCT", "100")), smp=int(os.environ.get("SMP", "14")))
     r = J.build(RIVAL, RED, tag="r", gear=False); J.set_glow(r, 0.0)
     S.camera((13.0, -11.0, 0.6), (-0.8, 0.0, 0.3), 34)
-    n = 70; t0 = 20.28
+    n = 78; t0 = 20.28
     def pose(f):
         t = f / FPS; w = math.sin(t * 5.0)
         J.set_surface(r, "aileronL", 16 * w); J.set_surface(r, "aileronR", -16 * w); J.set_surface(r, "elevL", 14 * math.sin(t * 4.1)); J.set_surface(r, "elevR", 14 * math.sin(t * 4.1))
@@ -172,7 +172,7 @@ def shot_air_glide():
     a = J.build(J.SPEC_AIR, dict(stripe="#c0392b", stripe2="#e8e8e8", tail="#c0392b"), tag="a", gear=False); J.set_glow(a, 0.0)
     J.set_bay(a, 1); J.set_rat(a, 1)
     S.camera((-16, -48, -4.5), (0, 0, -0.8), 32)
-    n = 118; t0 = 50.33
+    n = 150; t0 = 50.33
     def pose(f):
         t = f / FPS; prop_disc(a, 1.0, 0.7 * t); jet_at(a, (-3 + 2.0 * t, 0, 0.5 * math.sin(t * 0.6)), -3 + 1.5 * t / 3.9, -3.0, 1.5 * math.sin(t * 0.5))
         for e in a.engines: e.rotation_euler = (t * 0.7, 0, 0)

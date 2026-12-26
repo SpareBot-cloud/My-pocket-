@@ -9,8 +9,8 @@ import jetscene as S
 import jetsky as K
 from jet import V, lin, mat, box, tube
 
-BLUE = dict(stripe="#1f5fae", stripe2="#8fc0f0", tail="#1f5fae")
-RED = dict(stripe="#c8322a", stripe2="#f0a090", tail="#c8322a")
+BLUE = dict(stripe="#e8a22a", stripe2="#1f4f94", tail="#1c4a8c", belly="#1c4a8c", engine="#1c4a8c")
+RED = dict(stripe="#2b2d33", stripe2="#c02a24", tail="#b32620", belly="#b32620", engine="#b32620")
 def hero(tag="h", gear=True): return J.build(dict(), BLUE, tag=tag, gear=gear)
 def rival(tag="r", gear=True): return J.build(dict(L=21.6, D=2.6, span=10.0), RED, tag=tag, gear=gear)
 
@@ -119,7 +119,7 @@ def shot_hangar_c():
 def shot_cock_screens():
     """straight at the instrument panel, three screens in frame (the readouts are drawn on them in 2D)"""
     S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "48")))
-    d = S.world("kloofendal_43d_clear_puresky", sun_az=70, strength=1.0); S.sun_light(d, 3.0, 0.5)
+    d = S.world("kloofendal_43d_clear_puresky", sun_az=70, strength=0.35)
     cockpit(os.environ.get("ACC", "#2f6fb3")); K.cloud_deck(z=-2000.0); cock_lights()
     S.camera((0.42, 0.0, 0.9), (1.1, 0.0, 0.86), 30)
     return dict(n=1)
@@ -147,80 +147,104 @@ def shot_ramp_b():
 
 SHOTS = {"hangar_a": shot_hangar_a, "hangar_b": shot_hangar_b, "ramp": shot_ramp}
 # ------------------------------------------------------------------ cockpit (interior of the hero / rival jet)
-def cockpit(accent="#2f6fb3"):
-    """x forward, y left, z up, floor at z = 0. Windows are open holes: the sky and the cloud deck show through."""
-    P = lambda n, c, r=0.6, **k: mat("ck_" + n, c, r, **k)
-    trim = P("trim", "#cfc7ba", 0.75); dark = P("dark", "#22252a", 0.65); panel = P("panel", "#2a2d33", 0.55); carpet = P("carpet", "#3c3a38", 0.95)
-    leather = P("leather", "#4e3626", 0.5, coat=0.3, coat_rough=0.3); steel = P("steel", "#a3a9b0", 0.3, metal=1.0); acc = P("acc", accent, 0.4, coat=0.5)
-    glass = P("scr", "#05070a", 0.04, coat=1.0, coat_rough=0.01); frame = P("frame", "#1c1f23", 0.5); red = P("red", "#c42a22", 0.4, coat=0.4); amber = P("amber", "#e0a020", 0.5)
-    B = lambda n, c, s, m, **k: box(n, c, s, m, **k)
-    B("floor", (0.6, 0, -0.02), (3.2, 2.4, 0.04), carpet)
-    # side walls with a window each side
-    for sd in (1, -1):
-        y = sd * 1.07
-        B("wl1", (0.6, y, 0.45), (3.0, 0.1, 0.9), trim); B("wl2", (0.6, y, 1.72), (3.0, 0.1, 0.5), P("trimE", "#cfc7ba", 0.8, emit="#cfc7ba", estr=0.45))      # below / above the window
-        B("wl3", (-0.6, y, 1.3), (0.7, 0.1, 0.8), trim); B("wl4", (1.55, y, 1.3), (0.5, 0.1, 0.8), trim)        # pillars
-        B("reveal", (0.6, y, 1.462), (3.0, 0.1, 0.012), P("rev", "#cfc7ba", 0.8, emit="#cfc7ba", estr=0.6))
-        B("pane", (0.55, sd * 1.12, 1.18), (1.75, 0.01, 0.6), P("sky", "#bcd8f2", 1.0, emit="#a8cdf0", estr=1.3))
-        B("sill", (0.7, y - sd * 0.06, 0.93), (2.2, 0.16, 0.05), trim, bevel=0.01)
-        B("winframe", (0.5, y, 1.28), (1.55, 0.06, 0.04), frame); B("winframe", (0.5, y, 1.62), (1.55, 0.06, 0.04), frame)
-    B("roof", (0.6, 0, 2.0), (3.2, 2.4, 0.12), trim); B("overhead", (0.5, 0, 1.92), (1.3, 0.7, 0.1), panel, bevel=0.02)
-    for q in range(5):
-        for r in range(7): B("sw", (0.0 + q * 0.2, -0.28 + r * 0.095, 1.86), (0.05, 0.03, 0.05), steel if (q + r) % 3 else amber, bevel=0.006)
-    # windshield frame: slanted pillars and a centre post, panes are open
-    for sd in (1, -1):
-        B("wspill", (1.62, sd * 0.78, 1.45), (0.1, 0.1, 1.0), dark, rot=(0, math.radians(-24), 0), bevel=0.02)
-    B("wspost", (1.62, 0, 1.45), (0.07, 0.07, 1.0), dark, rot=(0, math.radians(-24), 0), bevel=0.015)
-    B("wstop", (1.34, 0, 1.97), (0.2, 1.7, 0.1), dark, bevel=0.02)
-    # glareshield + instrument panel
-    B("glare", (1.32, 0, 1.07), (0.34, 1.9, 0.06), dark, rot=(0, math.radians(7), 0), bevel=0.025)
-    B("dash", (1.2, 0, 0.62), (0.2, 1.9, 0.78), panel, bevel=0.03); B("dashtop", (1.27, 0, 1.0), (0.32, 1.9, 0.06), dark, bevel=0.02)
-    scr = [(-0.62, 0.0, 0.3), (-0.3, 0.0, 0.3), (0.0, 0.0, 0.34), (0.34, 0.0, 0.3), (0.64, 0.0, 0.3)]
-    for q, (yy, _, w) in enumerate(scr):
-        B("bez", (1.085, yy, 0.86), (0.04, w + 0.04, 0.3), frame, bevel=0.01); B("screen", (1.063, yy, 0.86), (0.012, w, 0.26), glass)
-        for k in range(6): B("kn", (1.07, yy - w / 2 + 0.03 + k * (w - 0.06) / 5, 0.675), (0.03, 0.026, 0.026), steel if k % 2 else amber, bevel=0.004)
-    B("stby", (1.075, 0.0, 0.56), (0.04, 0.17, 0.12), frame, bevel=0.01); B("stbyg", (1.055, 0.0, 0.56), (0.012, 0.14, 0.1), glass)
-    for sd in (1, -1):  # side-stick/yoke columns + grips
-        yc = sd * 0.55
-        tube("col", (0.78, yc, 0.55), (0.98, yc, 0.9), 0.025, dark)
-        B("yk", (0.76, yc, 0.9), (0.05, 0.42, 0.04), frame, bevel=0.015); B("yk", (0.76, yc - 0.2, 0.84), (0.05, 0.04, 0.16), frame, bevel=0.01); B("yk", (0.76, yc + 0.2, 0.84), (0.05, 0.04, 0.16), frame, bevel=0.01)
-        B("yb", (0.74, yc, 0.9), (0.06, 0.1, 0.1), acc, bevel=0.02)
-        for k in range(-1, 2): B("pedal", (0.9, yc + k * 0.12, 0.06), (0.1, 0.1, 0.02), steel)
-    # centre pedestal: throttle levers, trim wheel, radio panels
-    B("ped", (0.55, 0, 0.35), (1.1, 0.34, 0.7), panel, bevel=0.03); B("pedtop", (0.55, 0, 0.72), (1.0, 0.36, 0.04), dark, bevel=0.015)
-    for sd in (-1, 1):
-        tube("thr", (0.7, sd * 0.07, 0.72), (0.58, sd * 0.07, 1.02), 0.012, steel); B("thrk", (0.57, sd * 0.07, 1.04), (0.06, 0.045, 0.08), frame, bevel=0.015)
-    for k in range(4): B("rad", (0.2 + k * 0.17, 0, 0.745), (0.14, 0.2, 0.01), glass)
-    B("lever_socket", (0.94, 0.0, 1.17), (0.06, 0.16, 0.05), dark, bevel=0.01)
-    # seats
-    for sd in (1, -1):
-        yc = sd * 0.55
-        B("seat", (-0.1, yc, 0.42), (0.55, 0.52, 0.12), leather, bevel=0.055); B("back", (-0.4, yc, 0.95), (0.14, 0.52, 0.85), leather, rot=(0, math.radians(-8), 0), bevel=0.065)
-        B("head", (-0.46, yc, 1.46), (0.12, 0.34, 0.24), leather, rot=(0, math.radians(-8), 0), bevel=0.055)
-        B("arm", (-0.05, yc + sd * 0.3, 0.62), (0.4, 0.08, 0.07), leather, bevel=0.025); B("seatframe", (-0.1, yc, 0.18), (0.4, 0.4, 0.3), dark, bevel=0.02)
-    B("jump", (-0.25, 0, 0.3), (0.35, 0.5, 0.5), trim)  # cabin door bulkhead behind the seats
-    B("bulk", (-0.95, 0, 1.0), (0.1, 2.2, 2.0), trim)
+def soft(name, c, s, m, rot=(0, 0, 0), r=0.45):
+    """upholstered cushion: a rounded, slightly puffed block (never a hard box)"""
+    k = min(s) * r; o = box(name, c, s, m, rot=rot, bevel=k); md = o.modifiers.new("sub", "SUBSURF"); md.levels = md.render_levels = 2
+    for p in o.data.polygons: p.use_smooth = True
+    return o
+def capsule(name, a, b, r, m):
+    o = tube(name, a, b, r, m, n=20)
+    for p in (a, b):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=r, location=p); q = bpy.context.object; q.name = name; q.data.materials.append(m); bpy.ops.object.shade_smooth()
+    return o
+def curve_tube(name, pts, r, m):
+    cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = r; cu.bevel_resolution = 5; sp = cu.splines.new("NURBS"); sp.points.add(len(pts) - 1)
+    for q, p in zip(sp.points, pts): q.co = (*p, 1.0)
+    sp.use_endpoint_u = True; sp.order_u = 3; o = bpy.data.objects.new(name, cu); S.sc.collection.objects.link(o); cu.materials.append(m); return o
 
-def sky_outside(az=60):
-    K.cloud_deck(z=-2000.0)
+SEAT_X, SEAT_Y = -0.12, 0.56
+def cockpit(accent="#2f6fb3"):
+    """x forward, y left, z up, floor at z = 0: curved cabin shell with round-cornered windows, padded seats, yokes, pedestal, overhead panel"""
+    P = lambda n, c, r=0.6, **k: mat("ck_" + n, c, r, **k)
+    trim = P("trim", "#8d8f90", 0.8); trim2 = P("trim2", "#5d6168", 0.7); dark = P("dark", "#1d2024", 0.55); panel = P("panel", "#33373d", 0.5); carpet = P("carpet", "#2b2a2c", 0.95)
+    leather = P("leather", "#5a3a26", 0.42, coat=0.25, coat_rough=0.35); seam = P("seam", "#c9a06a", 0.7); steel = P("steel", "#a3a9b0", 0.28, metal=1.0); acc = P("acc", accent, 0.4, coat=0.5)
+    belt = P("belt", accent, 0.75); black = P("black", "#0c0d0f", 0.35, coat=0.4); amber = P("amber", "#ffb030", 0.4, emit="#ff9a20", estr=2.2); green = P("green", "#58e078", 0.4, emit="#40e070", estr=1.6); white = P("white", "#dfe6ee", 0.4, emit="#cfe0ff", estr=1.2)
+    # shell: superellipse section swept along x (seen from inside), with ribs that catch the light
+    n = 56; e = 2 / 3.0
+    def ring(x, k=1.0):
+        out = []
+        for q in range(n):
+            a = 2 * math.pi * q / n; c, s_ = math.cos(a), math.sin(a); out.append(V((x, 1.12 * k * math.copysign(abs(c) ** e, c), 1.02 + 1.02 * k * math.copysign(abs(s_) ** e, s_))))
+        return out
+    J.loft("shell", [ring(x) for x in (-1.0, -0.4, 0.2, 0.8, 1.7)], [trim], closed=True, caps=(True, False), crease=60.0)
+    for x in (-0.98, -0.52, 0.98):
+        r_ = [[p + (V((0, 0, 1.02)) - V((0, p.y, p.z))).normalized() * d for p in ring(x + dx)] for dx, d in ((-0.035, 0.0), (-0.025, 0.035), (0.025, 0.035), (0.035, 0.0))]
+        J.loft("rib", r_, [trim2], closed=True, caps=(False, False), crease=60.0)
+    box("floor", (0.35, 0, 0.09), (2.8, 1.9, 0.03), carpet)
+    # rear bulkhead: door with rounded edge and window, breaker panels either side
+    soft("doorframe", (-0.955, 0, 1.02), (0.06, 0.74, 1.8), trim2, r=0.4); soft("door", (-0.93, 0, 1.0), (0.05, 0.62, 1.66), panel, r=0.4); capsule("handle", (-0.89, -0.2, 0.98), (-0.89, -0.2, 1.1), 0.014, steel)
+    for sd in (1, -1):
+        box("breakers", (-0.95, sd * 0.68, 1.25), (0.04, 0.42, 0.86), dark, bevel=0.015)
+        for q in range(7):
+            for r in range(5):
+                y, z = sd * 0.68 - 0.15 + r * 0.075, 0.92 + q * 0.11; tube("brk", (-0.93, y, z), (-0.905, y, z), 0.013, black if (q * 5 + r) % 7 else white, n=10)
+    # side windows: glowing sky behind a round-cornered dark frame
+    sky = P("pane", "#9cc6ee", 1.0, emit="#8fc0f0", estr=2.6)
+    for sd in (1, -1):
+        for x, w in ((0.42, 0.78), (-0.24, 0.34)):
+            soft("winrim", (x, sd * 1.105, 1.32), (w + 0.1, 0.09, 0.56), black, r=0.42); soft("pane", (x, sd * 1.085, 1.32), (w, 0.09, 0.46), sky, r=0.42)
+        soft("ledge", (0.25, sd * 1.0, 0.94), (1.9, 0.18, 0.07), trim2, r=0.4)
+        capsule("grab", (-0.3, sd * 1.0, 1.68), (0.05, sd * 1.0, 1.68), 0.018, black)
+    # overhead panel: small, with toggles and lit push-buttons
+    box("overhead", (0.15, 0, 1.955), (0.95, 0.56, 0.07), dark, bevel=0.03)
+    for q in range(8):
+        for r in range(6):
+            x, y = -0.24 + q * 0.112, -0.21 + r * 0.084
+            if (q + r) % 4 == 1: box("lamp", (x, y, 1.916), (0.05, 0.042, 0.014), (amber, green, white)[(q * r) % 3], bevel=0.005)
+            elif r % 2: tube("tog", (x, y, 1.92), (x + 0.012, y, 1.885), 0.006, steel, n=8)
+            else: tube("knob", (x, y, 1.92), (x, y, 1.895), 0.016, black, n=16)
+    # centre pedestal with throttles
+    soft("ped", (0.42, 0, 0.36), (1.15, 0.36, 0.62), panel, r=0.2); box("pedtop", (0.42, 0, 0.672), (1.05, 0.31, 0.02), dark, bevel=0.006)
+    for q in range(5):
+        for r in range(4):
+            x, y = -0.02 + q * 0.075, -0.11 + r * 0.073; (box("btn", (x, y, 0.69), (0.045, 0.045, 0.014), (green, black, amber, black)[(q + 2 * r) % 4], bevel=0.005) if q % 2 == 0 else tube("knob2", (x, y, 0.68), (x, y, 0.705), 0.02, black, n=16))
+    for sd in (-1, 1): capsule("thr", (0.6, sd * 0.055, 0.68), (0.5, sd * 0.055, 0.85), 0.011, steel); capsule("thrk", (0.5, sd * 0.055 - 0.028, 0.86), (0.5, sd * 0.055 + 0.028, 0.86), 0.022, black)
+    # yokes: column from the floor, ram-horn wheel
+    for sd in (1, -1):
+        yc = sd * SEAT_Y; curve_tube("col", [(0.95, yc, 0.1), (0.84, yc, 0.45), (0.74, yc, 0.8)], 0.026, black)
+        curve_tube("horn", [(0.68, yc - 0.19, 1.0), (0.70, yc - 0.2, 0.86), (0.73, yc - 0.1, 0.79), (0.735, yc, 0.8), (0.73, yc + 0.1, 0.79), (0.70, yc + 0.2, 0.86), (0.68, yc + 0.19, 1.0)], 0.021, black)
+        soft("boss", (0.72, yc, 0.8), (0.05, 0.13, 0.09), acc, r=0.4)
+        for k in (-1, 1): box("pedal", (1.0, yc + k * 0.09, 0.22), (0.03, 0.1, 0.13), steel, bevel=0.01)
+    # seats: puffed cushions with side bolsters, stitched seams, headrest on two posts, harness
+    for sd in (1, -1):
+        yc = sd * SEAT_Y; t = math.radians(-10)
+        soft("seatbase", (SEAT_X, yc, 0.24), (0.46, 0.4, 0.26), dark, r=0.25)
+        soft("cush", (SEAT_X + 0.04, yc, 0.45), (0.56, 0.4, 0.17), leather, r=0.48)
+        for k in (-1, 1):
+            soft("bolst", (SEAT_X + 0.02, yc + k * 0.22, 0.47), (0.52, 0.11, 0.19), leather, r=0.48); soft("backbol", (SEAT_X - 0.3, yc + k * 0.215, 0.92), (0.17, 0.11, 0.74), leather, rot=(0, t, 0), r=0.48)
+            capsule("post", (SEAT_X - 0.39, yc + k * 0.07, 1.25), (SEAT_X - 0.42, yc + k * 0.07, 1.42), 0.011, steel)
+            capsule("armrest", (SEAT_X - 0.22, yc + k * 0.32, 0.7), (SEAT_X + 0.16, yc + k * 0.32, 0.7), 0.036, dark)
+        for q in range(3): soft("back", (SEAT_X - 0.27 - q * 0.043, yc, 0.68 + q * 0.245), (0.15, 0.35, 0.25), leather, rot=(0, t, 0), r=0.48)
+        soft("head", (SEAT_X - 0.42, yc, 1.5), (0.12, 0.3, 0.2), leather, rot=(0, t, 0), r=0.48)
 
 def cock_lights():
-    for loc, e, sz in (((0.5, 0.0, 1.85), 260, 1.2), ((2.2, 0.0, 1.5), 140, 1.6)):
-        bpy.ops.object.light_add(type="AREA", location=loc); a = bpy.context.object; a.data.energy = e; a.data.size = sz
-        a.rotation_euler = (V((0.2, 0, 0.9)) - V(loc)).to_track_quat("-Z", "Y").to_euler()
+    """daylight falls in through the windshield (behind the camera); a small warm lamp and the panel glow fill the cabin"""
+    for loc, tgt, e, sz, col in (((2.1, 0.5, 1.75), (-0.3, -0.1, 0.9), 62, 1.1, (1.0, 0.94, 0.86)), ((0.1, 0.0, 1.86), (0.0, 0, 0), 7, 0.5, (1.0, 0.8, 0.55)), ((1.25, 0.0, 0.8), (-0.2, 0, 0.9), 9, 0.9, (0.55, 0.75, 1.0))):
+        bpy.ops.object.light_add(type="AREA", location=loc); a = bpy.context.object; a.data.energy = e; a.data.size = sz; a.data.color = col; a.visible_camera = False
+        a.rotation_euler = (V(tgt) - V(loc)).to_track_quat("-Z", "Y").to_euler()
 
 def shot_cock_pilot():
     """camera on the dash looking back at the two pilots' seats"""
     S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "48"))); S.sc.view_settings.exposure = 0.0
-    d = S.world("kloofendal_43d_clear_puresky", sun_az=70, strength=1.0); S.sun_light(d, 3.0, 0.5)
+    d = S.world("kloofendal_43d_clear_puresky", sun_az=70, strength=0.35)
     cockpit(os.environ.get("ACC", "#2f6fb3")); K.cloud_deck(z=-2000.0); cock_lights()
-    S.camera((1.25, 0.0, 1.3), (-0.3, 0.05, 1.12), 22)
+    S.camera((1.45, 0.0, 1.3), (-0.4, 0.0, 1.02), 25, fstop=4.0, focus=1.6)
     return dict(n=1)
 
 def shot_cock_panel():
     """pilot's-eye view of the instrument panel with the sky ahead (screens are drawn on top in 2D)"""
     S.setup(int(os.environ.get("PCT", "150")), int(os.environ.get("SMP", "48"))); S.sc.view_settings.exposure = 0.0
-    d = S.world("kloofendal_43d_clear_puresky", sun_az=70, strength=1.0); S.sun_light(d, 3.0, 0.5)
+    d = S.world("kloofendal_43d_clear_puresky", sun_az=70, strength=0.35)
     cockpit(os.environ.get("ACC", "#2f6fb3")); K.cloud_deck(z=-2000.0); cock_lights()
     S.camera((-0.12, 0.42, 1.36), (1.1, 0.12, 0.88), 22)
     return dict(n=1)
