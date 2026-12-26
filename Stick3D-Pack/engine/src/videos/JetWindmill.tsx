@@ -100,6 +100,11 @@ const Fuel: React.FC<{ t: number; f: number }> = ({ t, f }) => { const red = f <
 /* ---------- shots ---------- */
 const Dust: React.FC<{ t: number; seed?: number }> = ({ t }) => <Beams t={t} x={110} y={-30} ang={-8} a={0.12} />;
 
+/** soft mirror image on the polished hangar floor */
+const Mirror: React.FC<{ y: number; children: React.ReactNode }> = ({ y, children }) => <><defs><linearGradient id="mfade" gradientUnits="userSpaceOnUse" x1={0} x2={0} y1={y} y2={y + 300}><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id="mmask" maskUnits="userSpaceOnUse" x={0} y={0} width={720} height={1280}><rect x={0} y={y} width={720} height={300} fill="url(#mfade)" /></mask></defs>
+  <g mask="url(#mmask)"><g transform={`translate(0 ${2 * y}) scale(1 -1)`} opacity={0.24} style={{ filter: "blur(3.5px)" }}>{children}</g></g></>;
+/** thin lines of air rushing past (the jet flies to the right) */
+const Air: React.FC<{ t: number; ang: number; n?: number; a?: number }> = ({ t, ang, n = 9, a = 0.5 }) => <Svg><g transform={`rotate(${ang} 360 640)`} stroke="#fff" strokeLinecap="round">{Array.from({ length: n }, (_, i) => { const u = (t * (1.5 + (i % 3) * 0.35) + i * 0.381) % 1, y = 250 + ((i * 197) % 760), l = 120 + (i % 4) * 50; return <path key={i} d={`M${1000 - u * 1500},${y} h${l}`} strokeWidth={2.5 + (i % 3)} opacity={a * Math.sin(u * Math.PI)} />; })}</g></Svg>;
 /** a battery pack in someone's hands */
 const Pack: React.FC<{ x: number; y: number; w: number }> = ({ x, y, w }) => <g transform={`translate(${x} ${y}) scale(${w / 100})`} strokeLinejoin="round">
   <rect x={-50} y={-30} width={100} height={60} rx={8} fill="#24272c" stroke={INK} strokeWidth={5} /><rect x={-50} y={-30} width={100} height={16} rx={7} fill="#3a3f47" stroke={INK} strokeWidth={4} />
@@ -108,8 +113,8 @@ const Refuse: S = ({ t, a, b }) => {
   const c = "hangar_c", p = P(c, 0.5, -0.95), e = P(c, -0.62, -0.75), u = p.h / 100, v = e.h / 100, sh = wave(t, 1.7), off = k(t, a, a + 0.5, out), lean = Math.sin(t * 5) * 1.5;
   const bx = e.x + (12 + 7 * off) * v, by = e.y - (54 + 0.6 * lean) * v;
   return <Z t={t} a={a} b={b} z0={1.02} z1={1.09} fx={360} fy={760}><Bg n="hangar_c.jpg" /><Dust t={t} />
-    <Svg>{person(e, ENG[0], { mood: t > 1.2 ? "worry" : "smile", look: [0.8, 0], la: arm(e, "l", bx - 13 * v, by + 2 * v), ra: arm(e, "r", bx + 13 * v, by + 2 * v) }, "e")}<Pack x={bx} y={by} w={30 * v} />
-      {person(p, HERO, { la: arm(p, "l", p.x - (24 + 2 * sh) * u, p.y - 66 * u, 0, "down"), ra: arm(p, "r", p.x + 13 * u, p.y - 42 * u), lh: "open", mood: "frown", look: [-0.75 + sh * 0.5, 0.1] }, "h")}</Svg></Z>;
+    <Svg>{[1, 0].map((m) => { const all = <>{person(e, ENG[0], { mood: t > 1.2 ? "worry" : "smile", look: [0.8, 0], la: arm(e, "l", bx - 13 * v, by + 2 * v), ra: arm(e, "r", bx + 13 * v, by + 2 * v) }, "e")}<Pack x={bx} y={by} w={30 * v} />
+      {person(p, HERO, { la: arm(p, "l", p.x - (24 + 2 * sh) * u, p.y - 66 * u, 0, "down"), ra: arm(p, "r", p.x + 13 * u, p.y - 42 * u), lh: "open", mood: "frown", look: [-0.75 + sh * 0.5, 0.1] }, "h")}</>; return m ? <Mirror key={m} y={(p.y + e.y) / 2 + 4}>{all}</Mirror> : <g key={m}>{all}</g>; })}</Svg></Z>;
 };
 /** something wrapped in cloth: only one orange tip peeks out */
 const Bundle: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
@@ -129,9 +134,9 @@ const Laugh: S = ({ t, a, b }) => {
   const c = "hangar_e", pr = P(c, 0.42, -0.85), ph = P(c, 1.12, -0.55), ur = pr.h / 100, uh = ph.h / 100, sp = talk(t, T(21), W[28].end, 6), lau = t < T(21), q = proj(cam(c), [-0.5, 0.55, 1.48]), pul = 0.5 + 0.5 * Math.sin(t * 7);
   return <Z t={t} a={a} b={b} z0={1.0} z1={1.1} fx={300} fy={640}><Bg n="hangar_e.jpg" /><Dust t={t} />
     <Svg><circle cx={q[0]} cy={q[1]} r={46 + pul * 8} fill="none" stroke="#ffd23a" strokeWidth={5} opacity={lau ? 0 : 0.35 + 0.5 * pul} style={{ filter: "drop-shadow(0 0 10px #ffd23a)" }} />
-      {person(ph, HERO, { la: arm(ph, "l", ph.x - 12 * uh, ph.y - 42 * uh), ra: arm(ph, "r", ph.x + 12 * uh, ph.y - 42 * uh), mood: lau ? "worry" : "smirk", look: [-0.7, 0.2] }, "h")}
+      {[1, 0].map((m) => { const all = <>{person(ph, HERO, { la: arm(ph, "l", ph.x - 12 * uh, ph.y - 42 * uh), ra: arm(ph, "r", ph.x + 12 * uh, ph.y - 42 * uh), mood: lau ? "worry" : "smirk", look: [-0.7, 0.2] }, "h")}
       {person(pr, RIVAL, lau ? { bob: wave(t, 5, 1.3), la: arm(pr, "l", pr.x - 11 * ur, pr.y - 52 * ur + wave(t, 5, 3)), ra: arm(pr, "r", pr.x + 12 * ur, pr.y - 46 * ur), mood: "laugh" }
-        : { talk: sp, mood: "smirk", la: arm(pr, "l", pr.x - 30 * ur, pr.y - 74 * ur + wave(t, 1.3, 5), 0, "down"), lh: "point", ra: arm(pr, "r", pr.x + 13 * ur, pr.y - 43 * ur), look: [-0.6, 0] }, "r")}</Svg></Z>;
+        : { talk: sp, mood: "smirk", la: arm(pr, "l", pr.x - 30 * ur, pr.y - 74 * ur + wave(t, 1.3, 5), 0, "down"), lh: "point", ra: arm(pr, "r", pr.x + 13 * ur, pr.y - 43 * ur), look: [-0.6, 0] }, "r")}</>; return m ? <Mirror key={m} y={(pr.y + ph.y) / 2 + 4}>{all}</Mirror> : <g key={m}>{all}</g>; })}</Svg></Z>;
 };
 const Nod: S = ({ t, a, b }) => {
   const c = "hangar_d", ps = [P(c, -0.78, 0.35), P(c, 0.5, 0.35), P(c, -0.16, 0.75)], ph = P(c, 1.22, 0.95);
@@ -147,7 +152,7 @@ const Torn: React.FC<{ x: number; y: number; w: number; q: number }> = ({ x, y, 
 const Tear: S = ({ t, a, b }) => {
   const p = P("hangar_d", 0.05, 0.25), u = p.h / 100, q = k(t, T(33) - 0.02, T(34) + 0.35, out), w = 58 * u, y = p.y - 50 * u, jit = q > 0 && q < 1 ? Math.sin(t * 60) * 2 : 0;
   return <Z t={t} a={a} b={b} z0={1.0} z1={1.1} fx={380} fy={680}><Bg n="hangar_d.jpg" /><Dust t={t} />
-    <Svg>{person(p, HERO, { mood: q > 0 ? "sad" : "frown", look: [0.2, 0.8], la: arm(p, "l", p.x - (24 + q * 7) * u, y + 2 * u + jit), ra: arm(p, "r", p.x + (24 + q * 7) * u, y + 2 * u - jit) }, "h")}<Torn x={p.x} y={y + jit} w={w} q={q} />
+    <Svg><Mirror y={p.y + 3}>{person(p, HERO, { mood: q > 0 ? "sad" : "frown", look: [0.2, 0.8], la: arm(p, "l", p.x - (24 + q * 7) * u, y + 2 * u + jit), ra: arm(p, "r", p.x + (24 + q * 7) * u, y + 2 * u - jit) }, "h")}<Torn x={p.x} y={y} w={w} q={q} /></Mirror>{person(p, HERO, { mood: q > 0 ? "sad" : "frown", look: [0.2, 0.8], la: arm(p, "l", p.x - (24 + q * 7) * u, y + 2 * u + jit), ra: arm(p, "r", p.x + (24 + q * 7) * u, y + 2 * u - jit) }, "h")}<Torn x={p.x} y={y + jit} w={w} q={q} />
       {[-1, 1].map((d) => <g key={d} transform={`translate(${p.x + d * (28 + q * 9) * u} ${y + (1 + q * 8) * u}) rotate(${d * (8 + q * 12)})`}>{[0, 1, 2].map((i) => <rect key={i} x={-4.6 * u} y={(-4 + i * 2.9) * u} width={8 * u} height={2.7 * u} rx={1.3 * u} fill="#3b3b40" stroke={INK} strokeWidth={0.6 * u} />)}</g>)}
       {[0, 1, 2, 3, 4, 5, 6].map((i) => { const f = t - T(34) - i * 0.07; return f > 0 && f < 1.3 ? <path key={i} transform={`translate(${p.x + (i - 3) * 9 * u + Math.sin(i * 2 + t * 4) * 9} ${y + f * f * 160 + f * 60}) rotate(${i * 40 + f * 260})`} d={`M-${3 * u},-${2 * u} L${2.4 * u},-${2.6 * u} L${3 * u},${1.6 * u} L-${1.6 * u},${2.6 * u} Z`} fill="#2a5fae" stroke="#fff" strokeWidth={2} /> : null; })}</Svg></Z>;
 };
@@ -183,7 +188,7 @@ const Lever: S = ({ t, a, b }) => {
     <Svg><rect x={base[0] - 26} y={base[1] - 9} width={52} height={20} rx={9} fill="#0c0d0f" stroke={INK} strokeWidth={3} />{[INK, "#cfd3d8"].map((q, i) => <path key={i} d={`M${base[0]},${base[1]} L${top[0]},${top[1]}`} stroke={q} strokeWidth={i ? 11 : 18} strokeLinecap="round" />)}<circle cx={top[0]} cy={top[1]} r={23} fill="#d8362a" stroke={INK} strokeWidth={5} /><circle cx={top[0] - 7} cy={top[1] - 8} r={6} fill="#fff" opacity={0.6} /></Svg>
     <Seated id="s3" p={ph} o={HERO} belt="#3f8ae0" pose={{ mood: pull > 0.9 ? "smirk" : "frown", look: [-0.7, 0.6], ra: arm(ph, "r", ph.x + 14 * u, ph.y - 45 * u), la: arm(ph, "l", top[0] + 6, top[1] + 4, 0, "down"), lh: "fist" }} /></Z>;
 };
-const Whirr: S = ({ t, a, b }) => <Sky n="belly" still={50} t0={26.1} max={77} t={t} a={a} b={b} z0={1.0} z1={1.14} fx={330} fy={600} />;
+const Whirr: S = ({ t, a, b }) => <Sky n="belly" still={50} t0={26.1} f0={0} max={43} t={t} a={a} b={b} z0={1.0} z1={1.14} fx={330} fy={600}><Air t={t} ang={-24} a={0.45} /></Sky>;
 const Wake: S = ({ t, a, b }) => {
   const on = k(t, T(79) - 0.35, T(79) + 0.05), lit = t < T(78) - 0.05 ? 0 : on > 0.99 ? 1 : Math.sin(t * 50) > 0 ? 0.9 : 0.25;
   return <Panel t={t} a={a} b={b} dim={0.35 * (1 - on)}><Gauges t={t} on={lit} batt={0.62} ctrl={1} ras /></Panel>;
@@ -211,7 +216,7 @@ const Bike: S = ({ t, a, b }) => {
       <g opacity={0.8}>{Array.from({ length: 5 }, (_, i) => <line key={i} x1={-0.9 * s - i * 0.1 * s} y1={-0.2 * s * (i + 1) / 3} x2={-1.5 * s - i * 0.14 * s} y2={-0.2 * s * (i + 1) / 3} stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.5} />)}</g>
     </g></Svg></Z>;
 };
-const Glide: S = ({ t, a, b }) => <Sky n="glide" still={40} t0={34.3} max={67} t={t} a={a} b={b} z0={1.02} z1={1.16} fx={430} fy={640} />;
+const Glide: S = ({ t, a, b }) => <Sky n="glide" still={40} t0={34.3} max={67} t={t} a={a} b={b} z0={1.02} z1={1.16} fx={430} fy={640}><Air t={t} ang={-3} n={8} a={0.4} /></Sky>;
 /** the answer: the missing piece clicks into the blueprint on the bench and its current wakes the wings and the tail */
 const Click: S = ({ t, a, b }) => {
   const c = cam("desk"), p0 = proj(c, [-0.8, 0.5, 0]), p1 = proj(c, [0.8, -0.5, 0]), w = p1[0] - p0[0], h = p1[1] - p0[1], hit = T(110), put = 0.02 + 0.98 * k(t, T(107), hit, Easing.in(Easing.cubic)), done = t >= hit, hx = p0[0] + (HOLE.x / 1600) * w, hy = p0[1] + (HOLE.y / 1000) * h;
@@ -228,7 +233,7 @@ const Landing: S = ({ t, a, b }) => {
       {person(ph, HERO, { mood: near ? "smirk" : "smile", talk: sp, look: [0.6, 0], ra: arm(ph, "r", ph.x + 25 * u, ph.y - (58 + (t > T(121) ? 8 : 0)) * u + wave(t, 1.2, 4), 0, "down"), rh: t > T(121) ? "point" : "open", la: arm(ph, "l", ph.x - 13 * u, ph.y - 42 * u) }, "h")}</Svg></Z>;
 };
 const AirBelly: S = ({ t, a, b }) => <Sky n="air_belly" still={40} t0={43.0} max={77} t={t} a={a} b={b} z0={1.0} z1={1.1} fx={330} fy={740} />;
-const AirBelly2: S = ({ t, a, b }) => <Sky n="air_belly" still={40} t0={50.27} f0={14} max={77} t={t} a={a} b={b} z0={1.5} z1={1.7} fx={330} fy={800} />;
+const AirBelly2: S = ({ t, a, b }) => <Sky n="air_belly" still={40} t0={50.27} f0={14} max={77} t={t} a={a} b={b} z0={1.5} z1={1.7} fx={330} fy={800}><Air t={t} ang={-20} n={6} a={0.4} /></Sky>;
 const AirGlide: S = ({ t, a, b }) => <Sky n="air_glide" still={20} t0={45.55} max={67} t={t} a={a} b={b} z0={1.0} z1={1.1} fy={600} />;
 const AirGlide2: S = ({ t, a, b }) => <Sky n="air_glide" still={20} t0={52.35} f0={100} max={138} t={t} a={a} b={b} z0={1.35} z1={1.25} fx={420} fy={640} />;
 const FuelOut: S = ({ t, a, b }) => <Panel t={t} a={a} b={b} red><Fuel t={t} f={0.16 * (1 - k(t, T(136), T(139) + 0.25))} /></Panel>;

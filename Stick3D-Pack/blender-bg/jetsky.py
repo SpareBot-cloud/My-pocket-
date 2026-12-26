@@ -133,14 +133,14 @@ def shot_climb():
     """S6: both jets climb into the sun, then cut their engines (glow off at t=16.07)"""
     d = sky_scene(rot=40, pct=int(os.environ.get("PCT", "100")), smp=int(os.environ.get("SMP", "14")))
     h = J.build(dict(), BLUE, tag="h", gear=False); r = J.build(RIVAL, RED, tag="r", gear=False)
-    S.camera((-27, -17, -5.5), (4, 0, 2.6), 30)
+    S.camera((-27, -17, -5.5), (4, 0, 2.6), 31)
     n = 106; t0 = 13.8
     def pose(f):
         t = t0 + f / FPS; u = f / FPS; cut = 1.0 if t < 16.07 else max(0.0, 1 - (t - 16.07) / 0.35) * (0.4 + 0.6 * (math.sin(t * 70) > 0))
         for j in (h, r): J.set_glow(j, cut)
         nose = 13 - 11 * min(1.0, max(0.0, (t - 16.07) / 1.1)) ** 1.5
-        jet_at(h, (-1 + 2.6 * u, -3.0, -3.6 + 0.5 * u), 8, nose, -6 + 1.5 * math.sin(t))
-        jet_at(r, (3 + 2.2 * u, 5.0, 6.6 + 0.4 * u), 8, nose, 4 - 1.0 * math.sin(t * 0.8))
+        jet_at(h, (-1 + 2.0 * u, -3.0, -4.6 - 0.15 * u), 8, nose, -6 + 1.5 * math.sin(t))
+        jet_at(r, (3 + 2.2 * u, 5.0, 7.0 + 0.9 * u), 8, nose, 4 - 1.0 * math.sin(t * 0.8))
     return h, n, pose, dict(t0=t0)
 
 def shot_rival_ext():
