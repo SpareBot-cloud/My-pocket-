@@ -43,16 +43,14 @@ def scroll_coords(nt):
     mp.name = "scroll"; C.scrolls.append(mp)
     nt.links.new(g.outputs["Position"], mp.inputs["Vector"]); return mp.outputs["Vector"], g
 def reveal_wrap(nt, shader, pos_socket_geo, out):
-    """X-ray scan reveal: above the (animated) scan height the surface is transparent; a bright cyan line marks the scan front"""
+    """X-ray scan: a bright cyan line sweeps down the cut at the (animated) scan height (surfaces stay solid: see-through showed a flat dark hole in daylight)"""
     sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(pos_socket_geo.outputs["Position"], sep.inputs[0])
     rv = val(nt, 5.0, "reveal"); C.reveals.append(rv)
-    cmp_ = nt.nodes.new("ShaderNodeMath"); cmp_.operation = "GREATER_THAN"; nt.links.new(sep.outputs["Z"], cmp_.inputs[0]); nt.links.new(rv.outputs[0], cmp_.inputs[1])
     sub = nt.nodes.new("ShaderNodeMath"); sub.operation = "SUBTRACT"; nt.links.new(sep.outputs["Z"], sub.inputs[0]); nt.links.new(rv.outputs[0], sub.inputs[1])
     ab = nt.nodes.new("ShaderNodeMath"); ab.operation = "ABSOLUTE"; nt.links.new(sub.outputs[0], ab.inputs[0])
     ed = nt.nodes.new("ShaderNodeMath"); ed.operation = "LESS_THAN"; nt.links.new(ab.outputs[0], ed.inputs[0]); ed.inputs[1].default_value = 0.07
-    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.2, 0.95, 1.0, 1); em.inputs["Strength"].default_value = 14.0
-    m1 = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(cmp_.outputs[0], m1.inputs[0]); nt.links.new(shader, m1.inputs[1]); nt.links.new(tr.outputs[0], m1.inputs[2])
-    m2 = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(ed.outputs[0], m2.inputs[0]); nt.links.new(m1.outputs[0], m2.inputs[1]); nt.links.new(em.outputs[0], m2.inputs[2])
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.2, 0.95, 1.0, 1); em.inputs["Strength"].default_value = 14.0
+    m2 = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(ed.outputs[0], m2.inputs[0]); nt.links.new(shader, m2.inputs[1]); nt.links.new(em.outputs[0], m2.inputs[2])
     nt.links.new(m2.outputs[0], out.inputs["Surface"])
 
 def img_node(nt, path, cs="Non-Color", ext="CLIP"):
@@ -115,7 +113,7 @@ def water_face_mat():
     ux = nt.nodes.new("ShaderNodeMath"); ux.operation = "MULTIPLY_ADD"; nt.links.new(sp.outputs["X"], ux.inputs[0]); ux.inputs[1].default_value = 1 / (GX1 - GX0); ux.inputs[2].default_value = -GX0 / (GX1 - GX0)
     vz = nt.nodes.new("ShaderNodeMath"); vz.operation = "MULTIPLY_ADD"; nt.links.new(sp.outputs["Z"], vz.inputs[0]); vz.inputs[1].default_value = 1 / (GZ1 - GZ0); vz.inputs[2].default_value = -GZ0 / (GZ1 - GZ0)
     cm = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(ux.outputs[0], cm.inputs["X"]); nt.links.new(vz.outputs[0], cm.inputs["Y"])
-    im = nt.nodes.new("ShaderNodeTexImage"); im.image = C.glow_img; im.extension = "EXTEND"; nt.links.new(cm.outputs[0], im.inputs["Vector"])
+    im = nt.nodes.new("ShaderNodeTexImage"); im.image = C.glow_img; im.extension = "CLIP"   # EXTEND smeared a bottom-row speck into a vertical line; nt.links.new(cm.outputs[0], im.inputs["Vector"])
     # daylight under the ice: bright blue just below the slab fading to the deep, with slanting light shafts
     dr = nt.nodes.new("ShaderNodeMapRange"); dr.inputs["From Min"].default_value = -10.0; dr.inputs["From Max"].default_value = -1.0; nt.links.new(sp.outputs["Z"], dr.inputs["Value"])
     day = nt.nodes.new("ShaderNodeValToRGB"); cr_ = day.color_ramp; cr_.elements[0].color = lin("#010d18"); cr_.elements[1].color = lin("#1c6f92"); cr_.elements.new(0.6).color = lin("#063049"); nt.links.new(dr.outputs[0], day.inputs["Fac"])
@@ -231,6 +229,10 @@ def arrow(name, color, strength, r=0.12, L=1.0):
     for ob in (tube("shaft", (0, 0, 0), (0, 0, 0.68 * L), r * 0.42, m, n=12), tube("head", (0, 0, 0.66 * L), (0, 0, L), r, m, n=14, r2=0.0)): ob.parent = root
     return root
 
+def hide(root, off):
+    """an arrow is an empty with two children: hiding the empty alone leaves them in the render as flat slivers"""
+    for o in (root, *root.children): o.hide_render = off
+
 def build_all():
     C.scrolls, C.reveals, C.growths, C.noise_w = [], [], [], []
     C.crack_face = FX.crack_web(os.path.join(CACHE, "crack_face.png")); C.crack_top = FX.crack_top(os.path.join(CACHE, "crack_top.png"))
@@ -291,9 +293,9 @@ def update(t):
     # force arrows: weight (white-hot, pointing down into the water), water pushed forward (cyan)
     a = st["arrows"]
     for i, x in enumerate((0.0, -5.0, -6.3)):
-        zb = float(deflect(np.array([x]), 0.0, st)[0]) - ICE_H; o = C.warrows[i]; o.location = (x, -HALF_Y - 0.15, zb - 0.05); o.rotation_euler = (math.pi, 0, 0); o.scale = (1, 1, max(1e-3, a)); o.hide_render = a < 0.02
+        zb = float(deflect(np.array([x]), 0.0, st)[0]) - ICE_H; o = C.warrows[i]; o.location = (x, -HALF_Y - 0.15, zb - 0.05); o.rotation_euler = (math.pi, 0, 0); o.scale = (1, 1, max(1e-3, a)); hide(o, a < 0.02)
     for i, o in enumerate(C.farrows):
-        xx = -2.2 + i * 1.15; zz = -ICE_H - 1.3 - 0.35 * math.sin(i * 0.9); o.location = (xx + 0.3 * math.sin(st["ph"] * 2 + i), -HALF_Y - 0.15, float(deflect(np.array([xx]), 0, st)[0]) - ICE_H - 1.3 - 0.32 * i * 0.2); o.rotation_euler = (0, math.radians(90 - 8 * i), 0); o.scale = (1, 1, max(1e-3, a * (0.55 + 0.1 * i))); o.hide_render = a < 0.02
+        xx = -2.2 + i * 1.15; zz = -ICE_H - 1.3 - 0.35 * math.sin(i * 0.9); o.location = (xx + 0.3 * math.sin(st["ph"] * 2 + i), -HALF_Y - 0.15, float(deflect(np.array([xx]), 0, st)[0]) - ICE_H - 1.3 - 0.32 * i * 0.2); o.rotation_euler = (0, math.radians(90 - 8 * i), 0); o.scale = (1, 1, max(1e-3, a * (0.55 + 0.1 * i))); hide(o, a < 0.02)
     # shards
     tb = st["burst"]
     for s in C.shards:
@@ -318,11 +320,11 @@ def cam(shot, t):
         return loc, tgt, 46, 5.6, abs(loc[1])
     if shot == "split":
         p = S.ss(S.W["fast"], S.W["cut"], t); sh = 0.0
-        loc = (-3.15 + 0.25 * p, -12.6 + 1.5 * p, -1.35 + 0.1 * p); tgt = (-3.15 + 0.25 * p, 0.0, -1.35 + 0.1 * p)   # whole truck in frame for the whole shot
+        loc = (-3.3 + 0.1 * p, -13.4 + 1.4 * p, -1.35 + 0.1 * p); tgt = (-3.3 + 0.1 * p, 0.0, -1.35 + 0.1 * p)   # whole truck in frame for the whole shot
         return loc, tgt, 40, 5.6, abs(loc[1])
     if shot == "wide":
         p = S.ss(S.W["wideback"], S.W["loop"], t)
-        loc = (-1.4 - 1.6 * p, -13.0 - 3.6 * p, -1.0 - 0.4 * p); tgt = (-1.4 - 1.6 * p, 0.0, -1.0 - 0.4 * p)
+        loc = (-3.0 - 0.2 * p, -13.4 - 3.4 * p, -1.0 - 0.4 * p); tgt = (-3.0 - 0.2 * p, 0.0, -1.0 - 0.4 * p)
         return loc, tgt, 38, 5.6, abs(loc[1])
     raise SystemExit("unknown shot " + shot)
 

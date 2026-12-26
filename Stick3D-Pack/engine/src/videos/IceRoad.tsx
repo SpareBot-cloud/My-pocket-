@@ -141,11 +141,11 @@ const Window: S = ({ t, a, b }) => <><WindowShot t={t} a={a} b={b} /><Tint t={t}
 const Face1: S = ({ t, a, b }) => <><Cab t={t} a={a} b={b} mood="worry" /><Tint t={t} /></>;
 const GaugeUp: S = ({ t, a, b }) => <><Gauge t={t} a={a} b={b} /><Tint t={t} /></>;
 const Face2: S = ({ t, a, b }) => <><Cab t={t} a={a} b={b} mood="o" sweat z1={1.12} look={[0.9, -0.1]} /><Tint t={t} /></>;
-const Mech: S = ({ t, a, b }) => <Shot n="mech" still="mech_016.400.jpg" t0={9.04} max={230} t={t} a={a} b={b} z0={1} z1={1.04} />;
-const Split: S = ({ t, a, b }) => <Shot n="split" still={t < 23.2 ? "split_021.200.jpg" : "split_024.300.jpg"} t0={16.64} max={260} t={t} a={a} b={b} z0={1} z1={1.05} />;
+const Mech: S = ({ t, a, b }) => <Shot n="mech" still="mech_016.400.jpg" t0={9.04} max={228} t={t} a={a} b={b} z0={1} z1={1.04} />;
+const Split: S = ({ t, a, b }) => <Shot n="split" still={t < 23.2 ? "split_021.200.jpg" : "split_024.300.jpg"} t0={16.64} max={258} t={t} a={a} b={b} z0={1} z1={1.05} />;
 const Relief: S = ({ t, a, b }) => <><Cab t={t} a={a} b={b} mood={t < 25.75 ? "o" : t < 26.1 ? "flat" : "smile"} foot={k(t, 25.45, 25.8, out)} z1={1.05} look={[0.9, 0.2]} sweat={t < 26} /><Tint t={t} /></>;
 const GaugeDown: S = ({ t, a, b }) => <><Gauge t={t} a={a} b={b} /><Tint t={t} /></>;
-const Wide: S = ({ t, a, b }) => <Shot n="wide" still="wide_030.300.jpg" t0={27.7} max={200} t={t} a={a} b={b} z0={1} z1={1.03} />;
+const Wide: S = ({ t, a, b }) => <Shot n="wide" still="wide_030.300.jpg" t0={27.7} max={199} t={t} a={a} b={b} z0={1} z1={1.03} />;
 const Over: S = ({ t, a, b }) => <Shot n="over" still="over_036.600.jpg" t0={34.34} max={100} t={t} a={a} b={b} z0={1} z1={1.0} />;
 
 // [cut time, shot, film look]. Cuts sit 0.04 s before the first word of the beat.
