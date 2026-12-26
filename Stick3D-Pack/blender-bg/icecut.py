@@ -29,7 +29,7 @@ def world():
     d = JS.world(H.SKY, strength=1.0, sun_az=-55.0); JS.sun_light(d, energy=2.0, angle=0.02, color=(1.0, 0.92, 0.8))
     nt = C.sc.world.node_tree; bg = next(n for n in nt.nodes if n.type == "BACKGROUND"); env = next(n for n in nt.nodes if n.type == "TEX_ENVIRONMENT")
     tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Generated"], sep.inputs[0])
-    lp = nt.nodes.new("ShaderNodeLightPath"); lt = nt.nodes.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = 0.0; nt.links.new(sep.outputs["Z"], lt.inputs[0])
+    lp = nt.nodes.new("ShaderNodeLightPath"); lt = nt.nodes.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = -0.04; nt.links.new(sep.outputs["Z"], lt.inputs[0])
     both = nt.nodes.new("ShaderNodeMath"); both.operation = "MULTIPLY"; nt.links.new(lt.outputs[0], both.inputs[0]); nt.links.new(lp.outputs["Is Camera Ray"], both.inputs[1])
     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; nt.links.new(both.outputs[0], mx.inputs[0]); nt.links.new(env.outputs["Color"], mx.inputs[6]); mx.inputs[7].default_value = lin("#05304a"); nt.links.new(mx.outputs[2], bg.inputs["Color"])
 
@@ -218,7 +218,7 @@ def update_slab(st):
     for f in C.top.data.polygons:
         for li in f.loop_indices: l2[li].uv = tu[C.top.data.loops[li].vertex_index]
     # water: rows from the ice bottom downward
-    NZ = C.NZ; zb = z0 - ICE_H; depth = 12.5 * (np.arange(NZ) / (NZ - 1)) ** 1.8
+    NZ = C.NZ; zb = z0 - ICE_H; depth = 40.0 * (np.arange(NZ) / (NZ - 1)) ** 2.4
     W = np.zeros((NZ, len(xs), 3), np.float32); W[:, :, 0] = xs[None, :]; W[:, :, 1] = -HALF_Y; W[:, :, 2] = zb[None, :] - depth[:, None]
     setv(C.water, W.reshape(-1, 3))
 
@@ -240,7 +240,7 @@ def build_all():
     world(); build_slab()
     T = TR.build("a"); C.T = T
     # the frozen lake behind the slice and a far treeline, then the wave lights
-    JS.plane("farlake", 200, 100, mat("farice", "#a9cbe0", 0.25, 0.0, coat=0.8), loc=(-3, HALF_Y + 100, -0.01)).visible_shadow = False
+    JS.plane("farlake", 600, 600, mat("farice", "#a9cbe0", 0.25, 0.0, coat=0.8), loc=(-3, HALF_Y + 600, -0.01)).visible_shadow = False
     H.spruces("cuttrees", 340, (-90, 90), (50, 85), (7, 15), 4, "#3b5b5e")
     bpy.ops.object.light_add(type="AREA"); C.wave_light = bpy.context.object; C.wave_light.data.shape = "RECTANGLE"; C.wave_light.data.size = 5.0; C.wave_light.data.size_y = 1.2
     bpy.ops.object.light_add(type="AREA"); r = bpy.context.object; r.data.size = 10; r.data.energy = 1500; r.data.color = (0.3, 0.85, 1.0); r.location = (-3, 8, 5); r.rotation_euler = (math.radians(-110), 0, math.radians(8))   # cyan rim from behind (x-ray look)
