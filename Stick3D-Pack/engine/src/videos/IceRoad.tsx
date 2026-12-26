@@ -54,10 +54,10 @@ const sub = (a: P3, b: P3): P3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const Tint: React.FC<{ t: number }> = ({ t }) => {
   const r = row(t), pul = 0.55 + 0.45 * Math.max(0, Math.sin(t * Math.PI * 2 * 1.7)), red = r.red * (0.5 + 0.5 * pul);
   return <>
-    <AbsoluteFill style={{ background: `rgba(255,46,46,${0.2 * red})`, mixBlendMode: "screen" }} />
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 70% at 50% 50%, rgba(255,46,46,0) 38%, rgba(255,30,30,${0.62 * red}) 100%)` }} />
-    <AbsoluteFill style={{ background: `rgba(0,212,255,${0.3 * r.teal})`, mixBlendMode: "screen" }} />
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0,212,255,0) 40%, rgba(0,212,255,${0.5 * r.teal}) 100%)`, mixBlendMode: "screen" }} /></>;
+    <AbsoluteFill style={{ background: `rgba(255,46,46,${0.1 * red})`, mixBlendMode: "screen" }} />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 70% at 50% 50%, rgba(255,46,46,0) 38%, rgba(215,20,20,${0.55 * red}) 100%)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,212,255,${0.12 * r.teal})`, mixBlendMode: "screen" }} />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0,212,255,0) 40%, rgba(0,212,255,${0.32 * r.teal}) 100%)`, mixBlendMode: "screen" }} /></>;
 };
 
 /** speedometer needle drawn in perspective on the dial of the Blender dash */
@@ -149,11 +149,11 @@ const Wide: S = ({ t, a, b }) => <Shot n="wide" still="wide_030.300.jpg" t0={27.
 const Over: S = ({ t, a, b }) => <Shot n="over" still="over_036.600.jpg" t0={34.34} max={100} t={t} a={a} b={b} z0={1} z1={1.0} />;
 
 // [cut time, shot, film look]. Cuts sit 0.04 s before the first word of the beat.
-type LK = { motes?: number; streak?: number };
+type LK = { motes?: number; streak?: number; sun?: [number, number] };
 const SHOTS: [number, S, LK][] = [
-  [0, Hook, { motes: 40 }], [2.9, Window, { motes: 26 }], [T(25) - 0.04, Face1, { motes: 6 }], [6.5, GaugeUp, { motes: 0 }], [8.25, Face2, { motes: 6 }],
-  [T(39) - 0.04, Mech, { motes: 14 }], [T(66) - 0.04, Split, { motes: 18 }], [T(99) - 0.04, Relief, { motes: 6 }], [26.4, GaugeDown, { motes: 0 }],
-  [27.7, Wide, { motes: 16 }], [T(134) - 0.04, Over, { motes: 34 }],
+  [0, Hook, { motes: 12, sun: [640, 120], streak: 0.7 }], [2.9, Window, { motes: 8, sun: [660, 80], streak: 0.5 }], [T(25) - 0.04, Face1, { motes: 4 }], [6.5, GaugeUp, { motes: 0 }], [8.25, Face2, { motes: 4 }],
+  [T(39) - 0.04, Mech, { motes: 6 }], [T(66) - 0.04, Split, { motes: 8 }], [T(99) - 0.04, Relief, { motes: 4 }], [26.4, GaugeDown, { motes: 0 }],
+  [27.7, Wide, { motes: 6 }], [T(134) - 0.04, Over, { motes: 10, sun: [600, 140], streak: 0.5 }],
 ];
 export const ICE_CUTS = SHOTS.map(([c]) => c).concat(ICE_FRAMES / 30);
 
@@ -164,8 +164,8 @@ export const IceRoad: React.FC<{ noCaps?: boolean; at?: number; seq?: boolean }>
     <SeqOn.Provider value={seq}><StickLook.Provider value="v1.1"><InkScale.Provider value={V2_INK}>
       <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
         {at === undefined ? <Audio src={staticFile("voice.wav")} /> : null}
-        <AbsoluteFill style={{ transform: `scale(${1 + punch * 0.05})`, ["--rim" as string]: "rgba(120,190,255,.7)" }}><Sc t={t} a={ICE_CUTS[idx]} b={ICE_CUTS[idx + 1]} /></AbsoluteFill>
-        <FilmLook t={t} night {...look} />
+        <AbsoluteFill style={{ transform: `scale(${1 + punch * 0.05})`, ["--rim" as string]: "rgba(255,226,170,.75)" }}><Sc t={t} a={ICE_CUTS[idx]} b={ICE_CUTS[idx + 1]} /></AbsoluteFill>
+        <FilmLook t={t} {...look} />
         {noCaps ? null : <IceCaptions t={t} />}
       </AbsoluteFill>
     </InkScale.Provider></StickLook.Provider></SeqOn.Provider>
@@ -179,7 +179,7 @@ export const IceThumb: React.FC = () => (
     <AbsoluteFill style={{ background: "linear-gradient(rgba(4,10,24,.35), rgba(4,10,24,0) 30%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55))" }} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 720, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.4)", lineHeight: 1.08 }}>
       <div style={{ fontSize: 84, color: "#fff", whiteSpace: "nowrap" }}>HIT THE GAS?</div><div style={{ fontSize: 124, color: "#ff5a1c", whiteSpace: "nowrap" }}>YOU SINK.</div></div>
-    <FilmLook t={1} night motes={18} streak={0} />
+    <FilmLook t={1} motes={6} sun={[640, 90]} streak={0.6} />
   </AbsoluteFill>
 );
 void Beams; void inOut;

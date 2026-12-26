@@ -8,7 +8,7 @@ import still_fx
 T0 = {"hook": 0.0, "mech": 9.04, "split": 16.64, "wide": 27.7, "over": 34.34}
 def fx(a):
     src, out, fs = a; cfg = os.path.join(out, f"_{os.getpid()}_{fs[0]}.json")
-    json.dump({"src": src, "out": out, "files": {f: {"mood": "night", "bloom": 0.65} for f in fs}}, open(cfg, "w")); still_fx.main(cfg); os.remove(cfg)
+    json.dump({"src": src, "out": out, "files": {f: {"mood": "day", "bloom": 0.35} for f in fs}}, open(cfg, "w")); still_fx.main(cfg); os.remove(cfg)
 def runs_of(ids):
     """runs of frame ids with a constant step; a run starts on the last frame of the previous one"""
     runs, cur = [], [ids[0]]

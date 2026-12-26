@@ -28,7 +28,7 @@ def sun_dir(path):
     """direction (Blender world, identity mapping) of the brightest spot in an equirectangular HDRI"""
     if path in _sun_cache: return _sun_cache[path]
     img = bpy.data.images.load(path); w, h = img.size
-    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)[..., :3]; lum = px @ np.array([.2126, .7152, .0722], np.float32)
+    px = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(h, w, 4)[..., :3]; lum = px @ np.array([.2126, .7152, .0722], np.float32)
     # blur by block-averaging so a hot pixel is not mistaken for the sun
     k = 8; hh, ww = (h // k) * k, (w // k) * k; blk = lum[:hh, :ww].reshape(hh // k, k, ww // k, k).mean((1, 3))
     iy, ix = np.unravel_index(blk.argmax(), blk.shape); v = (iy + .5) / blk.shape[0]; u = (ix + .5) / blk.shape[1]

@@ -10,7 +10,7 @@ from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import jetscene as JS
 JS.PH = os.path.expanduser(os.environ.get("ICE_PH", "~/.cache/ice_ph"))
-import truck as TR, ice_state as S, icefx as FX
+import truck as TR, ice_state as S, icefx as FX, icehook as H
 from jet import mat, lin, box, tube, loft, finish, V
 
 HALF_Y = 1.6; ICE_H = S.ICE_H; EXAG = S.EXAG
@@ -25,26 +25,13 @@ C = Ctx()
 
 # ---------------------------------------------------------------- world: HDRI light, dark "diagram void" for the camera
 def world():
-    sc = C.sc; w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; nt = w.node_tree
-    for n in list(nt.nodes):
-        if n.type != "OUTPUT_WORLD": nt.nodes.remove(n)
-    out = nt.nodes["World Output"]
-    env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(os.path.join(JS.PH, "moonlit_golf.hdr"))
-    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0, 0, math.radians(200))
-    nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], env.inputs["Vector"])
-    tint = nt.nodes.new("ShaderNodeMix"); tint.data_type = "RGBA"; tint.blend_type = "MULTIPLY"; tint.inputs[0].default_value = 1.0; tint.inputs[7].default_value = (0.55, 0.78, 1.0, 1)
-    nt.links.new(env.outputs["Color"], tint.inputs[6])
-    bg1 = nt.nodes.new("ShaderNodeBackground"); bg1.inputs["Strength"].default_value = 1.5; nt.links.new(tint.outputs[2], bg1.inputs["Color"])
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sep.inputs[0])
-    rmp = nt.nodes.new("ShaderNodeValToRGB"); cr = rmp.color_ramp
-    stops = [(0.0, "#010206"), (0.40, "#02070f"), (0.49, "#0a2a48"), (0.56, "#0b3050"), (0.70, "#0a2038"), (1.0, "#050f24")]
-    for i, (p_, c_) in enumerate(stops):
-        if i >= len(cr.elements): cr.elements.new(p_)
-        cr.elements[i].position = p_; cr.elements[i].color = lin(c_)
-    m_ = nt.nodes.new("ShaderNodeMapRange"); m_.inputs["From Min"].default_value = -1; m_.inputs["From Max"].default_value = 1; nt.links.new(sep.outputs["Z"], m_.inputs["Value"]); nt.links.new(m_.outputs[0], rmp.inputs["Fac"])
-    bg2 = nt.nodes.new("ShaderNodeBackground"); bg2.inputs["Strength"].default_value = 1.0; nt.links.new(rmp.outputs["Color"], bg2.inputs["Color"])
-    lp = nt.nodes.new("ShaderNodeLightPath"); mx = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(lp.outputs["Is Camera Ray"], mx.inputs[0]); nt.links.new(bg1.outputs[0], mx.inputs[1]); nt.links.new(bg2.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
+    """sunny sky behind the truck; camera rays below the horizon see deep water (the dive shot looks down past the slab)"""
+    d = JS.world(H.SKY, strength=1.0, sun_az=-55.0); JS.sun_light(d, energy=2.0, angle=0.02, color=(1.0, 0.92, 0.8))
+    nt = C.sc.world.node_tree; bg = next(n for n in nt.nodes if n.type == "BACKGROUND"); env = next(n for n in nt.nodes if n.type == "TEX_ENVIRONMENT")
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    lp = nt.nodes.new("ShaderNodeLightPath"); lt = nt.nodes.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = 0.0; nt.links.new(sep.outputs["Z"], lt.inputs[0])
+    both = nt.nodes.new("ShaderNodeMath"); both.operation = "MULTIPLY"; nt.links.new(lt.outputs[0], both.inputs[0]); nt.links.new(lp.outputs["Is Camera Ray"], both.inputs[1])
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; nt.links.new(both.outputs[0], mx.inputs[0]); nt.links.new(env.outputs["Color"], mx.inputs[6]); mx.inputs[7].default_value = lin("#05304a"); nt.links.new(mx.outputs[2], bg.inputs["Color"])
 
 # ---------------------------------------------------------------- materials
 def _nodes(m): m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); return nt
@@ -129,7 +116,15 @@ def water_face_mat():
     vz = nt.nodes.new("ShaderNodeMath"); vz.operation = "MULTIPLY_ADD"; nt.links.new(sp.outputs["Z"], vz.inputs[0]); vz.inputs[1].default_value = 1 / (GZ1 - GZ0); vz.inputs[2].default_value = -GZ0 / (GZ1 - GZ0)
     cm = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(ux.outputs[0], cm.inputs["X"]); nt.links.new(vz.outputs[0], cm.inputs["Y"])
     im = nt.nodes.new("ShaderNodeTexImage"); im.image = C.glow_img; im.extension = "EXTEND"; nt.links.new(cm.outputs[0], im.inputs["Vector"])
-    nt.links.new(im.outputs["Color"], bs.inputs["Emission Color"]); bs.inputs["Emission Strength"].default_value = 1.9
+    # daylight under the ice: bright blue just below the slab fading to the deep, with slanting light shafts
+    dr = nt.nodes.new("ShaderNodeMapRange"); dr.inputs["From Min"].default_value = -10.0; dr.inputs["From Max"].default_value = -1.0; nt.links.new(sp.outputs["Z"], dr.inputs["Value"])
+    day = nt.nodes.new("ShaderNodeValToRGB"); cr_ = day.color_ramp; cr_.elements[0].color = lin("#010d18"); cr_.elements[1].color = lin("#1c6f92"); cr_.elements.new(0.6).color = lin("#063049"); nt.links.new(dr.outputs[0], day.inputs["Fac"])
+    sm_ = nt.nodes.new("ShaderNodeMapping"); sm_.inputs["Rotation"].default_value = (0, math.radians(24), 0); sm_.inputs["Scale"].default_value = (1.1, 1.0, 0.07); nt.links.new(pos, sm_.inputs["Vector"])
+    sn_ = nt.nodes.new("ShaderNodeTexNoise"); sn_.inputs["Scale"].default_value = 0.8; sn_.inputs["Detail"].default_value = 3; nt.links.new(sm_.outputs[0], sn_.inputs["Vector"])
+    sr = nt.nodes.new("ShaderNodeMapRange"); sr.inputs["From Min"].default_value = 0.48; sr.inputs["From Max"].default_value = 0.72; sr.inputs["To Min"].default_value = 0.8; sr.inputs["To Max"].default_value = 2.0; nt.links.new(sn_.outputs["Fac"], sr.inputs["Value"])
+    sh = nt.nodes.new("ShaderNodeMix"); sh.data_type = "RGBA"; sh.blend_type = "MULTIPLY"; sh.inputs[0].default_value = 1.0; nt.links.new(day.outputs[0], sh.inputs[6]); nt.links.new(sr.outputs[0], sh.inputs[7])
+    ad = nt.nodes.new("ShaderNodeMix"); ad.data_type = "RGBA"; ad.blend_type = "ADD"; ad.inputs[0].default_value = 1.0; nt.links.new(sh.outputs[2], ad.inputs[6]); nt.links.new(im.outputs["Color"], ad.inputs[7])
+    nt.links.new(ad.outputs[2], bs.inputs["Emission Color"]); bs.inputs["Emission Strength"].default_value = 1.6
     reveal_wrap(nt, bs.outputs[0], geo, out); return m
 
 def ice_top_mat():
@@ -242,13 +237,11 @@ def build_all():
     C.glow_img = bpy.data.images.new("glow", GW, GH, alpha=False); C.glow_img.colorspace_settings.name = "sRGB"
     world(); build_slab()
     T = TR.build("a"); C.T = T
-    # headlights + moon rim + wave light
-    for sgn_ in (-1, 1):
-        bpy.ops.object.light_add(type="SPOT", location=(1.1, sgn_ * 0.8, 1.35)); s = bpy.context.object; s.data.spot_size = math.radians(48); s.data.spot_blend = 0.7; s.data.energy = 9000; s.data.shadow_soft_size = 0.12; s.data.color = (1.0, 0.93, 0.8)
-        s.rotation_euler = (0, math.radians(90 + 6), 0); s.parent = T.root; s.location = (1.1, sgn_ * 0.8, 1.35)
+    # the frozen lake behind the slice and a far treeline, then the wave lights
+    JS.plane("farlake", 200, 100, mat("farice", "#a9cbe0", 0.25, 0.0, coat=0.8), loc=(-3, HALF_Y + 100, -0.01)).visible_shadow = False
+    H.spruces("cuttrees", 340, (-90, 90), (50, 85), (7, 15), 4, "#3b5b5e")
     bpy.ops.object.light_add(type="AREA"); C.wave_light = bpy.context.object; C.wave_light.data.shape = "RECTANGLE"; C.wave_light.data.size = 5.0; C.wave_light.data.size_y = 1.2
-    bpy.ops.object.light_add(type="AREA"); k = bpy.context.object; k.data.size = 14; k.data.energy = 5000; k.data.color = (0.55, 0.75, 1.0); k.location = (-4, -9, 9); k.rotation_euler = (math.radians(55), 0, math.radians(-12))   # cool key
-    bpy.ops.object.light_add(type="AREA"); r = bpy.context.object; r.data.size = 10; r.data.energy = 7000; r.data.color = (0.3, 0.85, 1.0); r.location = (-3, 8, 5); r.rotation_euler = (math.radians(-110), 0, math.radians(8))   # cyan rim from behind (x-ray look)
+    bpy.ops.object.light_add(type="AREA"); r = bpy.context.object; r.data.size = 10; r.data.energy = 1500; r.data.color = (0.3, 0.85, 1.0); r.location = (-3, 8, 5); r.rotation_euler = (math.radians(-110), 0, math.radians(8))   # cyan rim from behind (x-ray look)
     bpy.ops.object.light_add(type="POINT"); C.glow_up = bpy.context.object; C.glow_up.data.shadow_soft_size = 1.2; C.glow_up.data.use_shadow = False
     # arrows
     C.warrows = [arrow("w%d" % i, (1.0, 0.8, 0.45, 1), 4.2, 0.17, 1.4) for i in range(3)]

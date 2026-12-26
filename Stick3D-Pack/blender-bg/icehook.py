@@ -16,36 +16,40 @@ class Ctx: pass
 C = Ctx()
 CUT = 2.9      # hook A -> B
 
-def world(strength=1.0, rot=200.0, twilight=True):
-    sc = C.sc; w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; nt = w.node_tree
-    for n in list(nt.nodes):
-        if n.type != "OUTPUT_WORLD": nt.nodes.remove(n)
-    out = nt.nodes["World Output"]; env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(os.path.join(JS.PH, "moonlit_golf.hdr"))
-    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0, 0, math.radians(rot))
-    nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], env.inputs["Vector"])
-    tint = nt.nodes.new("ShaderNodeMix"); tint.data_type = "RGBA"; tint.blend_type = "MULTIPLY"; tint.inputs[0].default_value = 1.0; tint.inputs[7].default_value = (0.55, 0.8, 1.0, 1)
-    nt.links.new(env.outputs["Color"], tint.inputs[6])
-    # twilight band: lift the horizon with a cold glow (#0E2A47 sky)
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sep.inputs[0])
-    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.0; mr.inputs["From Max"].default_value = 0.35; mr.inputs["To Min"].default_value = 1.0; mr.inputs["To Max"].default_value = 0.0; mr.clamp = True; nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
-    glow = nt.nodes.new("ShaderNodeMix"); glow.data_type = "RGBA"; glow.blend_type = "ADD"; nt.links.new(mr.outputs[0], glow.inputs[0]); nt.links.new(tint.outputs[2], glow.inputs[6]); glow.inputs[7].default_value = (0.012, 0.055, 0.13, 1)
-    bg = nt.nodes.new("ShaderNodeBackground"); bg.inputs["Strength"].default_value = strength; nt.links.new(glow.outputs[2], bg.inputs["Color"]); nt.links.new(bg.outputs[0], out.inputs[0])
+SKY = "kloofendal_48d_partly_cloudy_puresky"
+
+def world(strength=1.0, sun_az=55.0, sun=2.2):
+    """sunny winter day (Arghya's reel): a real blue sky with clouds as the light, plus a warm sun lamp for crisp shadows"""
+    d = JS.world(SKY, strength=strength, sun_az=sun_az)
+    JS.sun_light(d, energy=sun, angle=0.02, color=(1.0, 0.92, 0.8))
+
+def spruces(name, n, xr, yr, hr, seed, color="#1d3a30"):
+    """far treeline: one tiered spruce copied n times into a single mesh (built from arrays, bmesh ops per tree are far too slow)"""
+    rng = np.random.default_rng(seed); seg = 7; ang = np.linspace(0, 2 * math.pi, seg, endpoint=False); vs, fs = [], []
+    for k in range(3):   # unit-height cones: ring of seg vertices + apex
+        r, z, d = 0.23 - 0.05 * k, 0.28 + 0.25 * k, 0.46; b = len(vs)
+        vs += [(r * math.cos(a), r * math.sin(a), z - d / 2) for a in ang] + [(0, 0, z + d / 2)]
+        fs += [(b + i, b + (i + 1) % seg, b + seg) for i in range(seg)]
+    T_ = np.array(vs); pos = np.stack([rng.uniform(*xr, n), rng.uniform(*yr, n), np.zeros(n)], 1); h = rng.uniform(*hr, n)
+    V_ = (T_[None] * h[:, None, None] + pos[:, None]).reshape(-1, 3)
+    me = bpy.data.meshes.new(name); me.from_pydata(V_.tolist(), [], [[v + i * len(vs) for v in f] for i in range(n) for f in fs]); me.materials.append(mat(name, color, 0.9))
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
 
 def lake_mat():
     m = bpy.data.materials.new("lake"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     g = nt.nodes.new("ShaderNodeNewGeometry")
     n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 0.22; n1.inputs["Detail"].default_value = 7; nt.links.new(g.outputs["Position"], n1.inputs["Vector"])
-    ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.38; ramp.color_ramp.elements[0].color = lin("#26506f"); ramp.color_ramp.elements[1].position = 0.66; ramp.color_ramp.elements[1].color = lin("#7ea5c0"); nt.links.new(n1.outputs["Fac"], ramp.inputs["Fac"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.38; ramp.color_ramp.elements[0].color = lin("#3f7ca4"); ramp.color_ramp.elements[1].position = 0.66; ramp.color_ramp.elements[1].color = lin("#b4d2e4"); nt.links.new(n1.outputs["Fac"], ramp.inputs["Fac"])
     vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 0.7; nt.links.new(g.outputs["Position"], vo.inputs["Vector"])
     vo2 = nt.nodes.new("ShaderNodeTexVoronoi"); vo2.feature = "DISTANCE_TO_EDGE"; vo2.inputs["Scale"].default_value = 3.0; nt.links.new(g.outputs["Position"], vo2.inputs["Vector"])
     l1 = nt.nodes.new("ShaderNodeMath"); l1.operation = "LESS_THAN"; nt.links.new(vo.outputs["Distance"], l1.inputs[0]); l1.inputs[1].default_value = 0.0035
-    l2 = nt.nodes.new("ShaderNodeMath"); l2.operation = "LESS_THAN"; nt.links.new(vo2.outputs["Distance"], l2.inputs[0]); l2.inputs[1].default_value = 0.005
+    l2 = nt.nodes.new("ShaderNodeMath"); l2.operation = "LESS_THAN"; nt.links.new(vo2.outputs["Distance"], l2.inputs[0]); l2.inputs[1].default_value = 0.0022
     ls = nt.nodes.new("ShaderNodeMath"); ls.operation = "ADD"; nt.links.new(l1.outputs[0], ls.inputs[0]); nt.links.new(l2.outputs[0], ls.inputs[1])
-    cc = nt.nodes.new("ShaderNodeMix"); cc.data_type = "RGBA"; nt.links.new(ls.outputs[0], cc.inputs[0]); cc.inputs[0].default_value = 0.0; nt.links.new(ramp.outputs[0], cc.inputs[6]); cc.inputs[7].default_value = lin("#8db3cc")
+    cc = nt.nodes.new("ShaderNodeMix"); cc.data_type = "RGBA"; nt.links.new(ls.outputs[0], cc.inputs[0]); cc.inputs[0].default_value = 0.0; nt.links.new(ramp.outputs[0], cc.inputs[6]); cc.inputs[7].default_value = lin("#c4dfee")
     # snow dust
     n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 0.5; n2.inputs["Detail"].default_value = 9; nt.links.new(g.outputs["Position"], n2.inputs["Vector"])
     sn = nt.nodes.new("ShaderNodeMapRange"); sn.inputs["From Min"].default_value = 0.56; sn.inputs["From Max"].default_value = 0.66; nt.links.new(n2.outputs["Fac"], sn.inputs["Value"])
-    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; nt.links.new(sn.outputs[0], mx.inputs[0]); nt.links.new(cc.outputs[2], mx.inputs[6]); mx.inputs[7].default_value = lin("#a9c3d8"); nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; nt.links.new(sn.outputs[0], mx.inputs[0]); nt.links.new(cc.outputs[2], mx.inputs[6]); mx.inputs[7].default_value = lin("#f3f7fb"); nt.links.new(mx.outputs[2], b.inputs["Base Color"])
     rr = nt.nodes.new("ShaderNodeMath"); rr.operation = "MULTIPLY_ADD"; nt.links.new(sn.outputs[0], rr.inputs[0]); rr.inputs[1].default_value = 0.7; rr.inputs[2].default_value = 0.10; nt.links.new(rr.outputs[0], b.inputs["Roughness"])
     bn = nt.nodes.new("ShaderNodeTexNoise"); bn.inputs["Scale"].default_value = 55; bn.inputs["Detail"].default_value = 9; nt.links.new(g.outputs["Position"], bn.inputs["Vector"])
     ba = nt.nodes.new("ShaderNodeMath"); ba.operation = "ADD"; nt.links.new(bn.outputs["Fac"], ba.inputs[0]); nt.links.new(ls.outputs[0], ba.inputs[1]); ba.inputs[1].default_value = 0.0
@@ -55,7 +59,7 @@ def lake_mat():
 
 def snow_mat():
     m = bpy.data.materials.new("snow"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = lin("#e9f0f6"); b.inputs["Roughness"].default_value = 0.85; b.inputs["Subsurface Weight"].default_value = 0.4; b.inputs["Subsurface Radius"].default_value = (0.5, 0.7, 1.0)
+    b.inputs["Base Color"].default_value = lin("#cbd8e4"); b.inputs["Roughness"].default_value = 0.85; b.inputs["Subsurface Weight"].default_value = 0.4; b.inputs["Subsurface Radius"].default_value = (0.5, 0.7, 1.0)
     g = nt.nodes.new("ShaderNodeNewGeometry"); n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 18; n.inputs["Detail"].default_value = 9; nt.links.new(g.outputs["Position"], n.inputs["Vector"])
     bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.3; bp.inputs["Distance"].default_value = 0.02; nt.links.new(n.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
     return m
@@ -86,41 +90,25 @@ def build_lake(extent=2600):
         bmesh.ops.create_cube(bf, size=1.0, matrix=Matrix.Translation((x, 9.2, 1.9)) @ Matrix.Diagonal((0.02, 0.5, 0.34, 1.0)))
     for bb, mm, nm in ((bm, pm, "poles"), (bf, fm, "flags")):
         me = bpy.data.meshes.new(nm); bb.to_mesh(me); bb.free(); me.materials.append(mm); bpy.context.scene.collection.objects.link(bpy.data.objects.new(nm, me))
-    # far shore
-    sh = mat("shore", "#050a0f", 0.9)
-    hf = lambda u, v: 22 * (math.sin(u * 17) * 0.3 + 0.6) * max(0.0, 1 - abs(v - 0.5) * 2) + 6
-    terrain("shore", 3600, 260, 260, 6, hf, sh, loc=(2300, 0, 0)).rotation_euler = (0, 0, math.radians(90))
-    tm = mat("spruce", "#030609", 0.9); bm = bmesh.new()
-    for i in range(380):
-        yy = rng.uniform(-1500, 1500); xx = 2200 + rng.uniform(0, 100); h = rng.uniform(14, 28)
-        bmesh.ops.create_cone(bm, cap_ends=False, segments=7, radius1=h * 0.16, radius2=0.2, depth=h, matrix=Matrix.Translation((xx, yy, h / 2 + 4)))
-    me = bpy.data.meshes.new("spruce"); bm.to_mesh(me); bm.free(); me.materials.append(tm); bpy.context.scene.collection.objects.link(bpy.data.objects.new("spruce", me))
-    lm = mat("lodge", "#ffcf80", 0.5, 0.0, emit="#ffb860", estr=40.0)
-    for yy in (-120, -95, -60, 150): box("lodge", (2195, yy, 7), (3, 5, 3), lm)
+    # both shores and both ends: snowy hills with a spruce treeline in front (the truck drives about 420 m along x)
+    ridge = lambda a: 30 * max(0.0, 0.55 + 0.3 * math.sin(a * 23) + 0.15 * math.sin(a * 61 + 2))
+    for k, sd in enumerate((-1, 1)):
+        terrain("hill", 3000, 200, 240, 8, lambda u, v: ridge(u) * max(0.0, 1 - abs(v - 0.5) * 2), sn, loc=(400, sd * 430, -0.2))
+        spruces(f"treeline{k}", 1600, (-800, 1600), (sd * 300 - 45, sd * 300 + 45), (9, 22), 11 + k)
+    for k, x in enumerate((1500, -800)):
+        terrain("endhill", 200, 1000, 8, 100, lambda u, v: ridge(v) * max(0.0, 1 - abs(u - 0.5) * 2), sn, loc=(x, 0, -0.2))
+        spruces(f"treeend{k}", 800, (x - (160 if x > 0 else -120), x - (100 if x > 0 else -180)), (-300, 300), (10, 24), 21 + k)
 
-def beam(parent, loc):
-    """volumetric headlight cone (real scattering in a closed cone mesh, lit by the lamp's spot)"""
-    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.05, radius2=7.0, depth=45.0, location=(0, 0, 0), rotation=(0, math.radians(90), 0)); o = bpy.context.object
-    o.parent = parent; o.location = (loc[0] + 22.5, loc[1], loc[2] - 0.4)
-    m = bpy.data.materials.new("beam"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); out = nt.nodes.new("ShaderNodeOutputMaterial")
-    vs = nt.nodes.new("ShaderNodeVolumeScatter"); vs.inputs["Density"].default_value = 0.05; vs.inputs["Anisotropy"].default_value = 0.55; vs.inputs["Color"].default_value = (0.85, 0.92, 1.0, 1)
-    nt.links.new(vs.outputs[0], out.inputs["Volume"]); o.data.materials.append(m); o.visible_shadow = False; return o
-
-def flurries(n=420, seed=4):
-    rng = random.Random(seed); m = mat("flake", "#ffffff", 0.9, 0.0, emit="#e8f4ff", estr=1.2); fl = []
+def flurries(n=110, seed=4):
+    rng = random.Random(seed); m = mat("flake", "#ffffff", 0.9, 0.0, emit="#e8f4ff", estr=0.5); fl = []   # wind-blown snow near the ice
     for i in range(n):
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1.0); o = bpy.context.object; o.data.materials.append(m); s = rng.uniform(0.008, 0.028); o.scale = (s, s, s)
-        fl.append(dict(o=o, p=(rng.uniform(-14, 10), rng.uniform(-6, 6), rng.uniform(0.0, 4.5)), ph=rng.random() * 6.28, fall=rng.uniform(0.3, 1.1)))
+        fl.append(dict(o=o, p=(rng.uniform(-14, 10), rng.uniform(-6, 6), rng.uniform(0.0, 1.4)), ph=rng.random() * 6.28, fall=rng.uniform(0.3, 1.1)))
     return fl
 
 def build():
     C.sc = sc = JS.setup(int(os.environ.get("PCT", "100")), int(os.environ.get("SMP", "10"))); sc.cycles.transparent_max_bounces = 16; sc.cycles.volume_max_steps = 64
-    world(1.3); C.T = T = TR.build("a"); build_lake()
-    C.lamps = []
-    for sgn_ in (-1, 1):
-        bpy.ops.object.light_add(type="SPOT"); s = bpy.context.object; s.data.spot_size = math.radians(46); s.data.spot_blend = 0.75; s.data.energy = 26000; s.data.shadow_soft_size = 0.15; s.data.color = (1.0, 0.94, 0.82)
-        s.parent = T.root; s.location = (1.12, sgn_ * 0.8, 1.33); s.rotation_euler = (0, math.radians(90 + 4), 0); C.lamps.append(s); beam(T.root, (1.1, sgn_ * 0.8, 1.33))
-    bpy.ops.object.light_add(type="AREA"); k = bpy.context.object; k.data.size = 40; k.data.energy = 14000; k.data.color = (0.5, 0.72, 1.0); k.location = (0, -30, 30); k.rotation_euler = (math.radians(30), 0, 0); k.data.use_shadow = True; C.key = k
+    world(1.0); C.T = TR.build("a"); build_lake()
     C.fl = flurries(); C.cam = JS.camera((0, 0, 1), (1, 0, 1), lens=30, fstop=2.8)
 
 def tpose(t):
@@ -154,12 +142,13 @@ def cam_pose(shot, t, x):
         loc = (x - 4.0 * (1 - k) + 22 * (1 - k) ** 2 + 2.4 * k * k, 4.0 * (1 - k) + 1.9 * k + 6 * (1 - k) ** 2, h)   # ends on the opening frame (loop)
         tgt = (x + 12 * (1 - k) + 0.25 * k - 14 * k * (1 - k), 0.5 * (1 - k) + 0.9 * k, 0.72 * k); lens = 30 + 14 * (1 - k); fs = 4.0; foc = (Vector(tgt) - Vector(loc)).length
     else: raise SystemExit("shot?")
+    C.sc.view_settings.exposure = -0.8 * min(1.0, loc[2] / 12.0) if shot == "over" else 0.0   # looking down on bright ice clips; ease back for the loop
     c = C.cam; c.location = Vector(loc); c.rotation_euler = (Vector(tgt) - c.location).to_track_quat("-Z", "Y").to_euler(); c.data.lens = lens
     c.data.dof.use_dof = True; c.data.dof.aperture_fstop = fs; c.data.dof.focus_distance = max(0.3, foc)
 
 def flakes(t, x, shot):
     for f in C.fl:
-        px, py, pz = f["p"]; z = (pz - (t * f["fall"])) % 4.5; xx = x + px + 1.5 * math.sin(t * 0.8 + f["ph"]) - (t * 0.0); f["o"].location = (xx - 4.0 * 0, py + 0.4 * math.sin(t * 1.3 + f["ph"]), z)
+        px, py, pz = f["p"]; z = (pz - (t * f["fall"])) % 1.4; xx = x + px + 1.5 * math.sin(t * 0.8 + f["ph"]) - (t * 0.0); f["o"].location = (xx - 4.0 * 0, py + 0.4 * math.sin(t * 1.3 + f["ph"]), z)
 
 import time
 def main():
@@ -173,7 +162,7 @@ def main():
         for t in ts:
             cam_pose(shot, t, 0.0); flakes(t, 0.0, shot)
             for fl_ in C.fl: fl_["o"].hide_render = (fl_["o"].location - C.cam.location).length < 3.0
-            f = os.path.join(out, "window.jpg")   # one still; Remotion animates the push-in and the driver; sc.render.filepath = f; bpy.ops.render.render(write_still=True)
+            f = os.path.join(out, "window.jpg"); sc.render.filepath = f; bpy.ops.render.render(write_still=True)   # one still; Remotion animates the push-in and the driver
             c = C.cam; bpy.context.view_layer.update(); json.dump({"M": [list(r) for r in c.matrix_world.inverted()], "f": c.data.lens / 36 * 720, "w": 720, "h": 1280}, open(f[:-4] + ".json", "w")); print("DONE", f, round(time.time() - T0, 1), "s", flush=True)
         return
     for t in ts:

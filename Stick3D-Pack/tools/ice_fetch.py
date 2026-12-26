@@ -11,6 +11,6 @@ for a in "snow_02 snow_field_aerial fabric_leather_01 polar_fleece rubberized_tr
     d = files(a)
     for k in ("Diffuse", "nor_gl", "Rough"):
         if k in d: get(d[k]["2k"]["jpg"]["url"], f"{OUT}/{a}/{k}.jpg")
-for a, r in (("winter_evening", "4k"), ("frozen_lake", "2k"), ("moonlit_golf", "2k"), ("snow_field_puresky", "2k")):
+for a, r in (("winter_evening", "4k"), ("frozen_lake", "2k"), ("moonlit_golf", "2k"), ("snow_field_puresky", "2k"), ("kloofendal_48d_partly_cloudy_puresky", "2k")):
     get(files(a)["hdri"][r]["hdr"]["url"], f"{OUT}/{a}.hdr")
 print("ok")

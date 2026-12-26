@@ -146,7 +146,7 @@ def interior():
 
 def lights():
     for loc, e, col in (((-2.4, 0.0, 2.7), 30, (0.7, 0.8, 1.0)), ((-2.3, 0.55, 2.55), 12, (0.55, 0.85, 1.0)), ((-2.5, -0.6, 2.6), 14, (0.7, 0.8, 1.0)), ((-2.3, 0.1, 1.9), 22, (1.0, 0.72, 0.45))):
-        bpy.ops.object.light_add(type="POINT", location=loc); l = bpy.context.object; l.data.energy = e; l.data.color = col; l.data.shadow_soft_size = 0.2
+        bpy.ops.object.light_add(type="POINT", location=loc); l = bpy.context.object; l.data.energy = e * 2.0; l.data.color = (1.0, 0.9, 0.78); l.data.shadow_soft_size = 0.2   # warm daylight bounce
 
 VIEWS = {   # camera location, target, lens
     "face": ((-2.4, -0.42, 2.38), (-2.4, 0.55, 2.30), 25, (0, -0.2)),
@@ -157,10 +157,7 @@ VIEWS = {   # camera location, target, lens
 def main():
     out, view = sys.argv[1], sys.argv[2]; what = sys.argv[3] if len(sys.argv) > 3 else "both"; os.makedirs(out, exist_ok=True)
     sc = JS.setup(int(os.environ.get("PCT", "100")), int(os.environ.get("SMP", "32")))
-    H.C.sc = sc; H.world(1.5); T = TR.build("a", cab=False, load=False); H.build_lake(extent=1200); lights()
-    for sgn_ in (-1, 1):
-        bpy.ops.object.light_add(type="SPOT"); s = bpy.context.object; s.data.spot_size = math.radians(46); s.data.spot_blend = 0.75; s.data.energy = 26000; s.data.color = (1.0, 0.94, 0.82)
-        s.location = (1.12, sgn_ * 0.8, 1.33); s.rotation_euler = (0, math.radians(94), 0)
+    H.C.sc = sc; H.world(1.0, sun_az=-50.0, sun=2.0); T = TR.build("a", cab=False, load=False); H.build_lake(extent=1200); lights()
     P = interior(); loc, tgt, lens, *shf = VIEWS[view]
     cam = JS.camera(loc, tgt, lens=lens, fstop=4.0 if view != "gauge" else 2.0, shift=(shf[0] if shf else (0, 0))); cam.data.dof.focus_distance = (Vector(tgt) - Vector(loc)).length
     JS.cam_json(os.path.join(out, view + ".json"))
