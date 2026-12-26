@@ -148,6 +148,10 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
   const cap = <g><path d={`M${x - R * 1.08},${hy - R * 0.4} C${x - R * 1.25},${hy - R * 1.45} ${x + R * 1.25},${hy - R * 1.45} ${x + R * 1.08},${hy - R * 0.4} Q${x},${hy - R * 0.62} ${x - R * 1.08},${hy - R * 0.4} Z`} fill={hc} {...S} />
     <path d={`M${x - R * 0.85},${hy - R * 0.52} Q${x},${hy - R * 0.74} ${x + R * 0.85},${hy - R * 0.52} Q${x},${hy - R * 0.22} ${x - R * 0.85},${hy - R * 0.52} Z`} fill={mixHex(hc, -0.12)} {...S} />
     <path d={`M${x - R * 0.68},${hy - R * 0.98} Q${x},${hy - R * 1.18} ${x + R * 0.68},${hy - R * 0.98}`} stroke="rgba(0,0,0,.25)" strokeWidth={ink * 0.8} fill="none" /></g>;
+  const hard = <g><path d={`M${x - R * 1.1},${hy - R * 0.42} C${x - R * 1.16},${hy - R * 1.5} ${x + R * 1.16},${hy - R * 1.5} ${x + R * 1.1},${hy - R * 0.42} Z`} fill={hc} {...S} />
+    <path d={`M${x - R * 0.2},${hy - R * 1.4} L${x - R * 0.2},${hy - R * 0.55} L${x + R * 0.2},${hy - R * 0.55} L${x + R * 0.2},${hy - R * 1.4}`} fill={mixHex(hc, 0.1)} {...S} strokeWidth={ink * 0.7} />
+    <path d={`M${x - R * 1.32},${hy - R * 0.4} Q${x},${hy - R * 0.72} ${x + R * 1.32},${hy - R * 0.4} Q${x},${hy - R * 0.5} ${x - R * 1.32},${hy - R * 0.4} Z`} fill={mixHex(hc, -0.12)} {...S} />
+    <path d={`M${x - R * 0.8},${hy - R * 1.1} Q${x - R * 0.7},${hy - R * 1.3} ${x - R * 0.45},${hy - R * 1.36}`} stroke="rgba(255,255,255,.5)" strokeWidth={ink * 0.9} fill="none" strokeLinecap="round" /></g>;
   const fedora = <g><ellipse cx={x} cy={hy - R * 0.68} rx={R * 1.45} ry={R * 0.22} fill={hc} {...S} />
     <path d={`M${x - R * 0.86},${hy - R * 0.72} L${x - R * 0.74},${hy - R * 1.45} Q${x},${hy - R * 1.24} ${x + R * 0.74},${hy - R * 1.45} L${x + R * 0.86},${hy - R * 0.72} Z`} fill={hc} {...S} />
     <path d={`M${x - R * 0.83},${hy - R * 0.9} L${x + R * 0.83},${hy - R * 0.9}`} stroke="#7a1a1a" strokeWidth={2.2 * u} /></g>;
@@ -172,7 +176,7 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
         <circle cx={x} cy={hy} r={R} fill="none" {...S} strokeWidth={ink * 1.2} />
         {eyes}{mouth}
         {o.mustache ? <path d={`M${x},${my - R * 0.24} c${-R * 0.14},${-R * 0.12} ${-R * 0.42},${-R * 0.09} ${-R * 0.5},${R * 0.13} c${R * 0.14},${-R * 0.06} ${R * 0.28},${R * 0.03} ${R * 0.5},${-R * 0.01} c${R * 0.22},${R * 0.04} ${R * 0.36},${-R * 0.05} ${R * 0.5},${R * 0.01} c${-R * 0.08},${-R * 0.22} ${-R * 0.36},${-R * 0.25} ${-R * 0.5},${-R * 0.13} Z`} fill={o.mustache} {...S} strokeWidth={ink * 0.75} /> : null}
-        {o.hat === "beanie" ? beanie : o.hat === "cap" ? cap : o.hat === "fedora" ? fedora : null}
+        {o.hat === "beanie" ? beanie : o.hat === "cap" ? cap : o.hat === "fedora" ? fedora : o.hat === "hard" ? hard : null}
         {brows}
         {pose.sweat ? <path d={`M${x + R * 0.8},${hy - R * 0.45} q${R * 0.18},${R * 0.27} 0,${R * 0.38} q${-R * 0.18},${-R * 0.11} 0,${-R * 0.38} Z`} fill="#9fd8ff" {...S} strokeWidth={ink * 0.6} /> : null}
       </g>
