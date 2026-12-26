@@ -25,12 +25,25 @@ def cloud_deck(z=-2200.0, size=14000.0, n=260, seed=3.0, bright=1.0):
     rg = nt.nodes.new("ShaderNodeMapRange"); rg.inputs["From Min"].default_value = z + 20; rg.inputs["From Max"].default_value = z + 200; nt.links.new(sep.outputs["Z"], rg.inputs["Value"])
     ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].color = lin("#9fb0cc"); ramp.color_ramp.elements[1].color = lin("#ffffff")
     nt.links.new(rg.outputs[0], ramp.inputs["Fac"]); nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; xy = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(sep.outputs["X"], xy.inputs["X"]); nt.links.new(sep.outputs["Y"], xy.inputs["Y"]); nt.links.new(xy.outputs[0], ln.inputs[0])
+    fd = nt.nodes.new("ShaderNodeMapRange"); fd.inputs["From Min"].default_value = size * 0.36; fd.inputs["From Max"].default_value = size * 0.5; fd.inputs["To Min"].default_value = 1.0; fd.inputs["To Max"].default_value = 0.0
+    nt.links.new(ln.outputs["Value"], fd.inputs["Value"]); nt.links.new(fd.outputs[0], b.inputs["Alpha"])
     b.inputs["Roughness"].default_value = 1.0; b.inputs["Subsurface Weight"].default_value = 0.35; b.inputs["Subsurface Radius"].default_value = (30, 30, 40); b.inputs["Subsurface Scale"].default_value = 1.0
-    o.data.materials.append(m); return o
+    o.data.materials.append(m); m.surface_render_method = 'BLENDED' if hasattr(m, 'surface_render_method') else None
+    return o
+
+def haze_below_horizon(top="#e4ecf7", bot="#c3d2e6"):
+    nt = S.sc.world.node_tree; bg = nt.nodes["Background"]; src = bg.inputs[0].links[0].from_socket
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    up = nt.nodes.new("ShaderNodeMapRange"); up.inputs["From Min"].default_value = -0.012; up.inputs["From Max"].default_value = 0.03; nt.links.new(sep.outputs["Z"], up.inputs["Value"])
+    dn = nt.nodes.new("ShaderNodeMapRange"); dn.inputs["From Min"].default_value = -0.35; dn.inputs["From Max"].default_value = 0.0; nt.links.new(sep.outputs["Z"], dn.inputs["Value"])
+    hz = nt.nodes.new("ShaderNodeMix"); hz.data_type = "RGBA"; hz.inputs[6].default_value = lin(bot); hz.inputs[7].default_value = lin(top); nt.links.new(dn.outputs[0], hz.inputs[0])
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; nt.links.new(up.outputs[0], mx.inputs[0]); nt.links.new(hz.outputs[2], mx.inputs[6]); nt.links.new(src, mx.inputs[7]); nt.links.new(mx.outputs[2], bg.inputs[0])
 
 def sky_scene(hdr="kloofendal_43d_clear_puresky", rot=0.0, strength=1.0, sun_e=3.2, deck=True, pct=100, smp=12):
     S.setup(pct, smp)
-    d = S.world(hdr, rot, strength)
+    d = S.world(hdr, rot, strength); haze_below_horizon()
     S.sun_light(d, sun_e, 0.5)
     if deck: cloud_deck()
     return d
@@ -83,7 +96,7 @@ def shot_belly():
     d = sky_scene(rot=200, pct=int(os.environ.get("PCT", "100")), smp=int(os.environ.get("SMP", "14")))
     j = J.build(dict(), dict(), tag="h", gear=False); J.set_glow(j, 0.0)
     jet_at(j, (0, 0, 0), 0, 1.5, 0)
-    S.camera((j.spec["bay_x"] + 2.2, -3.0, -3.7), (j.spec["bay_x"] - 0.2, 0, -2.2), 28)
+    S.camera((j.spec["bay_x"] + 1.9, -2.4, -3.2), (j.spec["bay_x"] - 0.15, 0, -2.15), 30)
     t0 = 26.1; n = 78
     def pose(f):
         t = t0 + f / FPS
@@ -101,7 +114,7 @@ def shot_glide():
     d = sky_scene(rot=130, pct=int(os.environ.get("PCT", "100")), smp=int(os.environ.get("SMP", "14")))
     j = J.build(dict(), dict(), tag="h", gear=False); J.set_glow(j, 0.0)
     J.set_bay(j, 1); J.set_rat(j, 1)
-    S.camera((-9, -33, -3.5), (0, 0, 0.3), 34, fstop=None)
+    S.camera((-4.0, -17.0, -4.2), (0.6, 0, -0.2), 30, fstop=None)
     t0 = 34.3; n = 118
     def pose(f):
         t = f / FPS
@@ -111,7 +124,61 @@ def shot_glide():
         for e in j.engines: e.rotation_euler = (t * 0.9, 0, 0)
     return j, n, pose, dict(t0=t0)
 
-SHOTS = {"belly": shot_belly, "glide": shot_glide}
+BLUE = dict(stripe="#1f5fae", stripe2="#8fc0f0", tail="#1f5fae")
+RED = dict(stripe="#c8322a", stripe2="#f0a090", tail="#c8322a")
+RIVAL = dict(L=21.6, D=2.6, span=10.0)
+
+def shot_climb():
+    """S6: both jets climb into the sun, then cut their engines (glow off at t=16.07)"""
+    d = sky_scene(rot=40, pct=int(os.environ.get("PCT", "100")), smp=int(os.environ.get("SMP", "14")))
+    h = J.build(dict(), BLUE, tag="h", gear=False); r = J.build(RIVAL, RED, tag="r", gear=False)
+    S.camera((-9, -26, -7.0), (3, 0, 2.0), 28)
+    n = 100; t0 = 13.8
+    def pose(f):
+        t = t0 + f / FPS; cut = 1.0 if t < 16.07 else 0.0
+        for j in (h, r): J.set_glow(j, cut)
+        jet_at(h, (0 + 6 * (f / FPS), -6.5, -1.5 + 1.2 * (f / FPS)), 0, 12, -3 + 1.5 * math.sin(t))
+        jet_at(r, (4 + 6 * (f / FPS), 9.5, 4.0 + 1.2 * (f / FPS)), 0, 12, 4 - 1.0 * math.sin(t * 0.8))
+    return h, n, pose, dict(t0=t0)
+
+def shot_rival_ext():
+    """S9: rival's jet, moving surfaces drink battery power: ailerons, flaps, elevators, rudder work"""
+    d = sky_scene(rot=120, pct=int(os.environ.get("PCT", "100")), smp=int(os.environ.get("SMP", "14")))
+    r = J.build(RIVAL, RED, tag="r", gear=False); J.set_glow(r, 0.0)
+    S.camera((13.0, -11.0, 0.6), (-0.8, 0.0, 0.3), 34)
+    n = 70; t0 = 20.28
+    def pose(f):
+        t = f / FPS; w = math.sin(t * 5.0)
+        J.set_surface(r, "aileronL", 16 * w); J.set_surface(r, "aileronR", -16 * w); J.set_surface(r, "elevL", 14 * math.sin(t * 4.1)); J.set_surface(r, "elevR", 14 * math.sin(t * 4.1))
+        J.set_surface(r, "rudder", 18 * math.sin(t * 3.3)); J.set_surface(r, "flapL", 10 + 6 * w); J.set_surface(r, "flapR", 10 + 6 * w)
+        jet_at(r, (0, 0, 0), 24, -2, -8 * w * 0.3)
+    return r, n, pose, dict(t0=t0)
+
+def shot_air_belly():
+    """outro: the same windmill drops from an airliner's belly, 69 people aboard"""
+    d = sky_scene(rot=300, pct=int(os.environ.get("PCT", "100")), smp=int(os.environ.get("SMP", "14")))
+    a = J.build(J.SPEC_AIR, dict(stripe="#c0392b", stripe2="#e8e8e8", tail="#c0392b"), tag="a", gear=False); J.set_glow(a, 0.0)
+    J.set_bay(a, 1); J.set_rat(a, 1)
+    bx = a.spec["bay_x"]
+    S.camera((bx + 7.0, -5.5, -7.0), (bx - 0.2, 0.0, -2.9), 34)
+    n = 90; t0 = 43.0
+    def pose(f):
+        t = f / FPS; prop_disc(a, 1.0, 0.7 * t); jet_at(a, (0, 0, 0), 0, 1.2, 1.0 * math.sin(t * 0.5))
+    return a, n, pose, dict(t0=t0)
+
+def shot_air_glide():
+    """outro: dead-stick glide of the airliner, engines windmilling, over the cloud deck"""
+    d = sky_scene(rot=250, pct=int(os.environ.get("PCT", "100")), smp=int(os.environ.get("SMP", "14")))
+    a = J.build(J.SPEC_AIR, dict(stripe="#c0392b", stripe2="#e8e8e8", tail="#c0392b"), tag="a", gear=False); J.set_glow(a, 0.0)
+    J.set_bay(a, 1); J.set_rat(a, 1)
+    S.camera((-16, -48, -4.5), (0, 0, -0.8), 32)
+    n = 118; t0 = 50.33
+    def pose(f):
+        t = f / FPS; prop_disc(a, 1.0, 0.7 * t); jet_at(a, (-3 + 2.0 * t, 0, 0.5 * math.sin(t * 0.6)), -3 + 1.5 * t / 3.9, -3.0, 1.5 * math.sin(t * 0.5))
+        for e in a.engines: e.rotation_euler = (t * 0.7, 0, 0)
+    return a, n, pose, dict(t0=t0)
+
+SHOTS = {"belly": shot_belly, "glide": shot_glide, "climb": shot_climb, "rival_ext": shot_rival_ext, "air_belly": shot_air_belly, "air_glide": shot_air_glide}
 
 if __name__ == "__main__":
     out, name, mode = os.path.abspath(sys.argv[1]), sys.argv[2], sys.argv[3]; os.makedirs(out, exist_ok=True); t00 = time.time()
