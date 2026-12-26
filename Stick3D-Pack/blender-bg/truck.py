@@ -348,3 +348,15 @@ def build(tag="t", body="#a81a10", cab=True, load=True):
 def spin(T, angle):
     """roll every wheel (radians; positive = rolling forward, +x)"""
     for w in T.wheels: w.rotation_euler = (0, -angle, 0)
+
+if __name__ == "__main__":   # python truck.py out.blend  -> reusable file: collection "IceRoadDumpTruck" (marked as asset), textures packed
+    import sys
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    T = build("a"); T.root.name = "IceRoadDumpTruck"
+    col = bpy.data.collections.new("IceRoadDumpTruck"); bpy.context.scene.collection.children.link(col)
+    for o in list(bpy.data.objects):
+        for c in list(o.users_collection): c.objects.unlink(o)
+        col.objects.link(o)
+    col.asset_mark(); bpy.ops.file.pack_all()
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[1]), compress=True)
+    print("SAVED", sys.argv[1], len(col.objects), "objects")

@@ -1,17 +1,17 @@
 # Graph Report - My-pocket-  (2026-12-26)
 
 ## Corpus Check
-- 338 files · ~383,558 words
+- 338 files · ~383,607 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
 ## Summary
-- 3291 nodes · 13191 edges · 139 communities (88 shown, 51 thin omitted)
+- 3291 nodes · 13192 edges · 139 communities (88 shown, 51 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 562 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b1a6e7b0`
+- Built from commit: `1f836aa1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -161,22 +161,22 @@
 4. `Person()` - 232 edges
 5. `seg()` - 228 edges
 6. `lerp()` - 208 edges
-7. `Glow()` - 174 edges
-8. `Ball()` - 174 edges
+7. `Ball()` - 174 edges
+8. `Glow()` - 174 edges
 9. `CanvasPlane()` - 147 edges
 10. `Floor()` - 134 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Walk + outline (Arghya, 2026-12-20, first used on the sucralose video; applies to ALL future videos, both styles)` --references--> `walkPose()`  [INFERRED]
   Stick3D-Pack/rules/STYLE-V1-V2.md → Stick3D-Pack/engine/src/style/flat2d.tsx
-- `Film effects (owner, 2026-12-24: use them as they fit, on EVERY video)` --references--> `Light()`  [INFERRED]
-  Stick3D-Pack/rules/FILM-EFFECTS.md → Stick3D-Pack/engine/src/videos/BridgeBg.tsx
-- `Film effects (owner, 2026-12-24: use them as they fit, on EVERY video)` --references--> `Rim()`  [INFERRED]
-  Stick3D-Pack/rules/FILM-EFFECTS.md → Stick3D-Pack/engine/src/videos/BridgeBg.tsx
-- `Stickman Animation Style V2.2 (Arghya, 2026-12-22): V2.1 + the round figure of his TalesInMotionTv reference screenshot` --references--> `armGeom()`  [INFERRED]
-  Stick3D-Pack/rules/STYLE-V1-V2.md → Stick3D-Pack/engine/src/style/flat2d.tsx
-- `Stickman Animation Style V2.1 (Arghya, 2026-12-22): V2 + real hands + shoes that fit the story` --references--> `Hand()`  [INFERRED]
-  Stick3D-Pack/rules/STYLE-V1-V2.md → Stick3D-Pack/engine/src/style/flat2d.tsx
+- `Added in stockholm (engine/src/style/stockholm.tsx, videos/Stockholm.tsx)` --references--> `BrainModel()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/insomnia.tsx
+- `Fake wine additions (style/wine.tsx, videos/FakeWine.tsx)` --references--> `Paddle()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/wine.tsx
+- `Fake wine additions (style/wine.tsx, videos/FakeWine.tsx)` --references--> `Funnel()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/wine.tsx
+- `Fake wine additions (style/wine.tsx, videos/FakeWine.tsx)` --references--> `Jug()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/wine.tsx
 
 ## Import Cycles
 - None detected.
@@ -544,16 +544,16 @@ Nodes (4): R(), Rain(), ScrapHeap(), S3()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `kit.tsx` to `IceRoad.tsx`, `Sucralose.tsx`, `TungstenPH.tsx`, `MitBlackjack.tsx`, `EagleKiller.tsx`, `Zeigarnik.tsx`, `Skyscraper.tsx`, `BridgeBg.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Vasa.tsx`, `Stockholm.tsx`, `Scotchgard.tsx`, `videos/Lacquer.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `SkyBg.tsx`, `Alkemade.tsx`, `Didius.tsx`, `RichardIII.tsx`, `Root.tsx`, `EagleKiller.tsx`, `Root.tsx`, `package.json`, `Box`, `Tungsten.tsx`, `Dust`, `k`, `Genesis.tsx`, `StainlessSteel.tsx`, `solidBox`, `zeigarnik.tsx`, `FakeWine.tsx`, `JetWindmill.tsx`, `stratton.tsx`, `Ore.tsx`, `RomanianBox.tsx`, `FatalInsomnia.tsx`, `Ore3D.tsx`, `Main.tsx`, `Ball`, `CanvasPlane`, `NvidiaV4.tsx`, `Cyl`, `genesis.tsx`, `LacquerLeaves.tsx`?**
-  _High betweenness centrality (0.136) - this node is a cross-community bridge._
+  _High betweenness centrality (0.117) - this node is a cross-community bridge._
 - **What connects `PCT`, `SMP`, `PCT` to the rest of the system?**
   _6 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `IceRoad.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.061507936507936505 - nodes in this community are weakly interconnected._
 - **Why does `remotion` connect `IceRoad.tsx` to `Sucralose.tsx`, `TungstenPH.tsx`, `MitBlackjack.tsx`, `EagleKiller.tsx`, `Zeigarnik.tsx`, `Skyscraper.tsx`, `BridgeBg.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Vasa.tsx`, `Stockholm.tsx`, `Scotchgard.tsx`, `videos/Lacquer.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `SkyBg.tsx`, `Alkemade.tsx`, `Didius.tsx`, `RichardIII.tsx`, `Root.tsx`, `EagleKiller.tsx`, `Root.tsx`, `package.json`, `Tungsten.tsx`, `Dust`, `k`, `Genesis.tsx`, `kit.tsx`, `StainlessSteel.tsx`, `FakeWine.tsx`, `JetWindmill.tsx`, `Ore.tsx`, `RomanianBox.tsx`, `FatalInsomnia.tsx`, `Ore3D.tsx`, `Main.tsx`, `NvidiaV4.tsx`?**
-  _High betweenness centrality (0.089) - this node is a cross-community bridge._
+  _High betweenness centrality (0.077) - this node is a cross-community bridge._
 - **Should `jetscene.py` be split into smaller, more focused modules?**
   _Cohesion score 0.0797979797979798 - nodes in this community are weakly interconnected._
 - **Why does `Box()` connect `Box` to `MitBlackjack.tsx`, `EagleKiller.tsx`, `Zeigarnik.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Vasa.tsx`, `Stockholm.tsx`, `Scotchgard.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `Alkemade.tsx`, `Didius.tsx`, `Cafe`, `RichardIII.tsx`, `EagleKiller.tsx`, `Study`, `Dust`, `Genesis.tsx`, `kit.tsx`, `scotch.tsx`, `StainlessSteel.tsx`, `Cam`, `solidBox`, `zeigarnik.tsx`, `FakeWine.tsx`, `stratton.tsx`, `RomanianBox.tsx`, `FatalInsomnia.tsx`, `Ball`, `CanvasPlane`, `NvidiaV4.tsx`, `lerp`, `Cyl`, `genesis.tsx`, `FakeWine`, `clamp`, `Lab`, `S14`, `S3`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Should `Sucralose.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.1229260935143288 - nodes in this community are weakly interconnected._

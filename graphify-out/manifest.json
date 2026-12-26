@@ -3090,9 +3090,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/truck.py": {
-    "mtime": 1798298941.1291184,
-    "seen": 1798299892.6591997,
-    "ast_hash": "6809e10fd66511e66d408298f696655b",
+    "mtime": 1798301800.4706683,
+    "seen": 1798301849.2952197,
+    "ast_hash": "6bbc968a9e8bff22af63cf6ea86bf8fb",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/truck_test.py": {
@@ -3197,12 +3197,6 @@
     "ast_hash": "2fd586838d11de40c398d53a974d9bd6",
     "semantic_hash": ""
   },
-  "Stick3D-Pack/engine/public/icefx/hook_004.300.jpg": {
-    "mtime": 1798293750.368967,
-    "seen": 1798293783.8411932,
-    "ast_hash": "3c98eda3dbc4f645e9de25863c74fc46",
-    "semantic_hash": ""
-  },
   "Stick3D-Pack/engine/public/icefx/mech_015.800.jpg": {
     "mtime": 1798293750.5089672,
     "seen": 1798293783.8411942,
@@ -3243,12 +3237,6 @@
     "mtime": 1798299856.2099504,
     "seen": 1798299892.6595345,
     "ast_hash": "928e5440b70023967e673ee30cd6abde",
-    "semantic_hash": ""
-  },
-  "Stick3D-Pack/engine/public/icefx/gauge_fg.png": {
-    "mtime": 1798299856.6259506,
-    "seen": 1798299892.6594973,
-    "ast_hash": "7e5e825f51884cf914d8c69be87e87a2",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/icefx/window.jpg": {
