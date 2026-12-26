@@ -7,7 +7,7 @@ from pocketsphinx import Decoder, get_model_path
 wav, scr, out = sys.argv[1:4]
 mp = get_model_path()
 d = Decoder(hmm=os.path.join(mp,'en-us/en-us'), lm=os.path.join(mp,'en-us/en-us.lm.bin'),
-            dict=os.path.join(mp,'en-us/cmudict-en-us.dict'), samprate=16000, loglevel='FATAL')
+            dict=os.path.join(mp,'en-us/cmudict-en-us.dict'), samprate=16000, loglevel='FATAL', beam=1e-80, wbeam=1e-60, pbeam=1e-80)  # wide beams: the default prunes away long (35 s+) forced alignments
 over = {}
 p = os.path.join(os.path.dirname(scr),'spoken.json')
 if os.path.exists(p): over = json.load(open(p))

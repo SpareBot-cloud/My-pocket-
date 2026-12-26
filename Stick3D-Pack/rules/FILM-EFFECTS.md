@@ -15,6 +15,7 @@ Pick per scene; subtle beats strong. Characters stay crisp. Gale, night and diag
 | Rim light | dark object that gets lost in the background | light from behind (`Rim` in `BridgeBg.tsx`) |
 | Subsurface scattering | leaves, ice, wax, ears against the sun | translucent material or warm edge glow |
 | Ambient occlusion | indoor close shots where corners look flat | contact shadows, AO pass only if needed |
+| Animated normals | water, wet ice, rain puddles, heat shimmer: the surface bumps move so still water ripples without moving geometry (added 2026-12-26 from Arghya's screenshot) | scroll or animate the normal map / bump texture (Blender: keyframe the texture mapping or noise W; SVG noise on painted water) |
 
 Skip: radial blur (except one very fast moment), strong grain (file size).
 Order: render stills, run `still_fx.py` BEFORE rendering (outputs `br_fx/`, not committed, originals kept), add the overlays under the captions.

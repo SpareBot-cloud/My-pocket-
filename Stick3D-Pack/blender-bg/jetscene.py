@@ -71,7 +71,9 @@ def camera(loc, tgt, lens=35, fstop=None, focus=None, roll=0.0, shift=(0, 0)):
 
 def cam_json(path):
     c = sc.camera; bpy.context.view_layer.update(); M = c.matrix_world.inverted()
-    json.dump({"M": [list(r) for r in M], "f": c.data.lens / 36 * 720, "w": 720, "h": 1280}, open(path, "w"))
+    d = {"M": [list(r) for r in M], "f": c.data.lens / 36 * 720, "w": 720, "h": 1280}
+    if c.data.shift_x or c.data.shift_y: d["ox"] = -c.data.shift_x * 720; d["oy"] = c.data.shift_y * 720   # lens shift (px): content moves up when shift_y < 0
+    json.dump(d, open(path, "w"))
 
 def tex_mat(name, folder, scale=1.0, rough=None, tint=None, normal=1.0):
     """Poly Haven PBR texture (diffuse, normal gl, roughness) tiled by object coordinates (metres / scale)"""
