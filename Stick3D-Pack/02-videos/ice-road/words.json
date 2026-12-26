@@ -1,0 +1,717 @@
+[
+ {
+  "word": "If",
+  "start": 0.07,
+  "end": 0.17
+ },
+ {
+  "word": "you",
+  "start": 0.17,
+  "end": 0.26
+ },
+ {
+  "word": "drive",
+  "start": 0.26,
+  "end": 0.52
+ },
+ {
+  "word": "a",
+  "start": 0.52,
+  "end": 0.55
+ },
+ {
+  "word": "40-ton",
+  "start": 0.55,
+  "end": 1.08
+ },
+ {
+  "word": "truck",
+  "start": 1.08,
+  "end": 1.32
+ },
+ {
+  "word": "across",
+  "start": 1.32,
+  "end": 1.62
+ },
+ {
+  "word": "a",
+  "start": 1.62,
+  "end": 1.66
+ },
+ {
+  "word": "frozen",
+  "start": 1.66,
+  "end": 2.07
+ },
+ {
+  "word": "lake",
+  "start": 2.07,
+  "end": 2.39
+ },
+ {
+  "word": "speeding",
+  "start": 2.39,
+  "end": 2.76
+ },
+ {
+  "word": "up",
+  "start": 2.76,
+  "end": 2.89
+ },
+ {
+  "word": "feels",
+  "start": 2.89,
+  "end": 3.19
+ },
+ {
+  "word": "safer",
+  "start": 3.19,
+  "end": 3.73
+ },
+ {
+  "word": "you",
+  "start": 3.73,
+  "end": 3.81
+ },
+ {
+  "word": "just",
+  "start": 3.81,
+  "end": 3.97
+ },
+ {
+  "word": "want",
+  "start": 3.97,
+  "end": 4.12
+ },
+ {
+  "word": "to",
+  "start": 4.12,
+  "end": 4.18
+ },
+ {
+  "word": "get",
+  "start": 4.18,
+  "end": 4.32
+ },
+ {
+  "word": "off",
+  "start": 4.32,
+  "end": 4.48
+ },
+ {
+  "word": "the",
+  "start": 4.48,
+  "end": 4.64
+ },
+ {
+  "word": "ice",
+  "start": 4.64,
+  "end": 4.84
+ },
+ {
+  "word": "before",
+  "start": 4.84,
+  "end": 5.18
+ },
+ {
+  "word": "it",
+  "start": 5.18,
+  "end": 5.24
+ },
+ {
+  "word": "breaks",
+  "start": 5.24,
+  "end": 5.65
+ },
+ {
+  "word": "But",
+  "start": 5.65,
+  "end": 5.92
+ },
+ {
+  "word": "on",
+  "start": 5.92,
+  "end": 6.05
+ },
+ {
+  "word": "real",
+  "start": 6.05,
+  "end": 6.31
+ },
+ {
+  "word": "ice",
+  "start": 6.31,
+  "end": 6.55
+ },
+ {
+  "word": "roads",
+  "start": 6.55,
+  "end": 6.99
+ },
+ {
+  "word": "hitting",
+  "start": 6.99,
+  "end": 7.23
+ },
+ {
+  "word": "the",
+  "start": 7.23,
+  "end": 7.3
+ },
+ {
+  "word": "gas",
+  "start": 7.3,
+  "end": 7.64
+ },
+ {
+  "word": "is",
+  "start": 7.64,
+  "end": 7.73
+ },
+ {
+  "word": "the",
+  "start": 7.73,
+  "end": 7.81
+ },
+ {
+  "word": "fastest",
+  "start": 7.81,
+  "end": 8.33
+ },
+ {
+  "word": "way",
+  "start": 8.33,
+  "end": 8.5
+ },
+ {
+  "word": "to",
+  "start": 8.5,
+  "end": 8.58
+ },
+ {
+  "word": "sink",
+  "start": 8.58,
+  "end": 9.08
+ },
+ {
+  "word": "Here's",
+  "start": 9.08,
+  "end": 9.28
+ },
+ {
+  "word": "what",
+  "start": 9.28,
+  "end": 9.4
+ },
+ {
+  "word": "nobody",
+  "start": 9.4,
+  "end": 9.74
+ },
+ {
+  "word": "sees",
+  "start": 9.74,
+  "end": 10.19
+ },
+ {
+  "word": "Frozen",
+  "start": 10.32,
+  "end": 10.64
+ },
+ {
+  "word": "lakes",
+  "start": 10.64,
+  "end": 10.92
+ },
+ {
+  "word": "aren't",
+  "start": 10.92,
+  "end": 11.07
+ },
+ {
+  "word": "solid",
+  "start": 11.07,
+  "end": 11.45
+ },
+ {
+  "word": "floors",
+  "start": 11.45,
+  "end": 11.95
+ },
+ {
+  "word": "they",
+  "start": 11.95,
+  "end": 12.13
+ },
+ {
+  "word": "flex",
+  "start": 12.13,
+  "end": 12.48
+ },
+ {
+  "word": "like",
+  "start": 12.48,
+  "end": 12.63
+ },
+ {
+  "word": "trampolines",
+  "start": 12.63,
+  "end": 13.32
+ },
+ {
+  "word": "The",
+  "start": 13.45,
+  "end": 13.53
+ },
+ {
+  "word": "weight",
+  "start": 13.53,
+  "end": 13.72
+ },
+ {
+  "word": "of",
+  "start": 13.72,
+  "end": 13.79
+ },
+ {
+  "word": "the",
+  "start": 13.79,
+  "end": 13.87
+ },
+ {
+  "word": "truck",
+  "start": 13.87,
+  "end": 14.15
+ },
+ {
+  "word": "pushes",
+  "start": 14.15,
+  "end": 14.44
+ },
+ {
+  "word": "the",
+  "start": 14.44,
+  "end": 14.52
+ },
+ {
+  "word": "water",
+  "start": 14.52,
+  "end": 14.82
+ },
+ {
+  "word": "below",
+  "start": 14.82,
+  "end": 15.18
+ },
+ {
+  "word": "into",
+  "start": 15.18,
+  "end": 15.4
+ },
+ {
+  "word": "a",
+  "start": 15.4,
+  "end": 15.44
+ },
+ {
+  "word": "giant",
+  "start": 15.44,
+  "end": 15.85
+ },
+ {
+  "word": "moving",
+  "start": 15.85,
+  "end": 16.19
+ },
+ {
+  "word": "wave",
+  "start": 16.19,
+  "end": 16.54
+ },
+ {
+  "word": "If",
+  "start": 16.68,
+  "end": 16.8
+ },
+ {
+  "word": "you",
+  "start": 16.8,
+  "end": 16.88
+ },
+ {
+  "word": "drive",
+  "start": 16.88,
+  "end": 17.21
+ },
+ {
+  "word": "too",
+  "start": 17.21,
+  "end": 17.39
+ },
+ {
+  "word": "fast",
+  "start": 17.39,
+  "end": 17.84
+ },
+ {
+  "word": "you",
+  "start": 17.84,
+  "end": 17.9
+ },
+ {
+  "word": "catch",
+  "start": 17.9,
+  "end": 18.13
+ },
+ {
+  "word": "up",
+  "start": 18.13,
+  "end": 18.25
+ },
+ {
+  "word": "to",
+  "start": 18.25,
+  "end": 18.34
+ },
+ {
+  "word": "your",
+  "start": 18.34,
+  "end": 18.5
+ },
+ {
+  "word": "own",
+  "start": 18.5,
+  "end": 18.61
+ },
+ {
+  "word": "wave",
+  "start": 18.61,
+  "end": 19.07
+ },
+ {
+  "word": "The",
+  "start": 19.07,
+  "end": 19.19
+ },
+ {
+  "word": "water",
+  "start": 19.19,
+  "end": 19.5
+ },
+ {
+  "word": "slams",
+  "start": 19.5,
+  "end": 20.01
+ },
+ {
+  "word": "upward",
+  "start": 20.01,
+  "end": 20.32
+ },
+ {
+  "word": "against",
+  "start": 20.32,
+  "end": 20.6
+ },
+ {
+  "word": "the",
+  "start": 20.6,
+  "end": 20.67
+ },
+ {
+  "word": "bottom",
+  "start": 20.67,
+  "end": 21.0
+ },
+ {
+  "word": "of",
+  "start": 21.0,
+  "end": 21.08
+ },
+ {
+  "word": "the",
+  "start": 21.08,
+  "end": 21.23
+ },
+ {
+  "word": "ice",
+  "start": 21.23,
+  "end": 21.65
+ },
+ {
+  "word": "multiplying",
+  "start": 21.65,
+  "end": 22.23
+ },
+ {
+  "word": "the",
+  "start": 22.23,
+  "end": 22.3
+ },
+ {
+  "word": "pressure",
+  "start": 22.3,
+  "end": 22.77
+ },
+ {
+  "word": "until",
+  "start": 22.77,
+  "end": 23.01
+ },
+ {
+  "word": "the",
+  "start": 23.01,
+  "end": 23.08
+ },
+ {
+  "word": "road",
+  "start": 23.08,
+  "end": 23.43
+ },
+ {
+  "word": "literally",
+  "start": 23.43,
+  "end": 23.77
+ },
+ {
+  "word": "explodes",
+  "start": 23.77,
+  "end": 24.38
+ },
+ {
+  "word": "from",
+  "start": 24.38,
+  "end": 24.53
+ },
+ {
+  "word": "underneath",
+  "start": 24.53,
+  "end": 24.94
+ },
+ {
+  "word": "you",
+  "start": 24.94,
+  "end": 25.12
+ },
+ {
+  "word": "That's",
+  "start": 25.29,
+  "end": 25.53
+ },
+ {
+  "word": "why",
+  "start": 25.53,
+  "end": 25.73
+ },
+ {
+  "word": "ice-road",
+  "start": 25.73,
+  "end": 26.3
+ },
+ {
+  "word": "truckers",
+  "start": 26.3,
+  "end": 26.69
+ },
+ {
+  "word": "are",
+  "start": 26.69,
+  "end": 26.74
+ },
+ {
+  "word": "banned",
+  "start": 26.74,
+  "end": 27.07
+ },
+ {
+  "word": "from",
+  "start": 27.07,
+  "end": 27.2
+ },
+ {
+  "word": "speeding",
+  "start": 27.2,
+  "end": 27.72
+ },
+ {
+  "word": "They",
+  "start": 27.72,
+  "end": 27.82
+ },
+ {
+  "word": "crawl",
+  "start": 27.82,
+  "end": 28.11
+ },
+ {
+  "word": "at",
+  "start": 28.11,
+  "end": 28.18
+ },
+ {
+  "word": "a",
+  "start": 28.18,
+  "end": 28.21
+ },
+ {
+  "word": "strict",
+  "start": 28.21,
+  "end": 28.62
+ },
+ {
+  "word": "calculated",
+  "start": 28.62,
+  "end": 29.22
+ },
+ {
+  "word": "pace",
+  "start": 29.22,
+  "end": 29.56
+ },
+ {
+  "word": "just",
+  "start": 29.7,
+  "end": 29.88
+ },
+ {
+  "word": "slow",
+  "start": 29.88,
+  "end": 30.09
+ },
+ {
+  "word": "enough",
+  "start": 30.09,
+  "end": 30.27
+ },
+ {
+  "word": "to",
+  "start": 30.27,
+  "end": 30.36
+ },
+ {
+  "word": "let",
+  "start": 30.36,
+  "end": 30.51
+ },
+ {
+  "word": "the",
+  "start": 30.51,
+  "end": 30.57
+ },
+ {
+  "word": "wave",
+  "start": 30.57,
+  "end": 30.93
+ },
+ {
+  "word": "roll",
+  "start": 30.93,
+  "end": 31.13
+ },
+ {
+  "word": "ahead",
+  "start": 31.13,
+  "end": 31.37
+ },
+ {
+  "word": "and",
+  "start": 31.37,
+  "end": 31.51
+ },
+ {
+  "word": "die",
+  "start": 31.51,
+  "end": 31.72
+ },
+ {
+  "word": "out",
+  "start": 31.72,
+  "end": 31.98
+ },
+ {
+  "word": "keeping",
+  "start": 31.98,
+  "end": 32.29
+ },
+ {
+  "word": "the",
+  "start": 32.29,
+  "end": 32.42
+ },
+ {
+  "word": "ice",
+  "start": 32.42,
+  "end": 32.64
+ },
+ {
+  "word": "solid",
+  "start": 32.64,
+  "end": 33.0
+ },
+ {
+  "word": "under",
+  "start": 33.0,
+  "end": 33.2
+ },
+ {
+  "word": "every",
+  "start": 33.2,
+  "end": 33.46
+ },
+ {
+  "word": "single",
+  "start": 33.46,
+  "end": 33.81
+ },
+ {
+  "word": "tire",
+  "start": 33.81,
+  "end": 34.2
+ },
+ {
+  "word": "On",
+  "start": 34.38,
+  "end": 34.5
+ },
+ {
+  "word": "ice",
+  "start": 34.5,
+  "end": 34.74
+ },
+ {
+  "word": "panic",
+  "start": 34.74,
+  "end": 35.06
+ },
+ {
+  "word": "makes",
+  "start": 35.06,
+  "end": 35.3
+ },
+ {
+  "word": "you",
+  "start": 35.3,
+  "end": 35.38
+ },
+ {
+  "word": "faster",
+  "start": 35.38,
+  "end": 35.93
+ },
+ {
+  "word": "Physics",
+  "start": 35.93,
+  "end": 36.25
+ },
+ {
+  "word": "rewards",
+  "start": 36.25,
+  "end": 36.67
+ },
+ {
+  "word": "patience",
+  "start": 36.67,
+  "end": 37.25
+ }
+]

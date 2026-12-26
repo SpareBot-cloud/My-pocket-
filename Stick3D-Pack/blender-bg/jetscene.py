@@ -28,7 +28,7 @@ def sun_dir(path):
     """direction (Blender world, identity mapping) of the brightest spot in an equirectangular HDRI"""
     if path in _sun_cache: return _sun_cache[path]
     img = bpy.data.images.load(path); w, h = img.size
-    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)[..., :3]; lum = px @ np.array([.2126, .7152, .0722], np.float32)
+    px = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(h, w, 4)[..., :3]; lum = px @ np.array([.2126, .7152, .0722], np.float32)
     # blur by block-averaging so a hot pixel is not mistaken for the sun
     k = 8; hh, ww = (h // k) * k, (w // k) * k; blk = lum[:hh, :ww].reshape(hh // k, k, ww // k, k).mean((1, 3))
     iy, ix = np.unravel_index(blk.argmax(), blk.shape); v = (iy + .5) / blk.shape[0]; u = (ix + .5) / blk.shape[1]
@@ -71,7 +71,9 @@ def camera(loc, tgt, lens=35, fstop=None, focus=None, roll=0.0, shift=(0, 0)):
 
 def cam_json(path):
     c = sc.camera; bpy.context.view_layer.update(); M = c.matrix_world.inverted()
-    json.dump({"M": [list(r) for r in M], "f": c.data.lens / 36 * 720, "w": 720, "h": 1280}, open(path, "w"))
+    d = {"M": [list(r) for r in M], "f": c.data.lens / 36 * 720, "w": 720, "h": 1280}
+    if c.data.shift_x or c.data.shift_y: d["ox"] = -c.data.shift_x * 720; d["oy"] = c.data.shift_y * 720   # lens shift (px): content moves up when shift_y < 0
+    json.dump(d, open(path, "w"))
 
 def tex_mat(name, folder, scale=1.0, rough=None, tint=None, normal=1.0):
     """Poly Haven PBR texture (diffuse, normal gl, roughness) tiled by object coordinates (metres / scale)"""

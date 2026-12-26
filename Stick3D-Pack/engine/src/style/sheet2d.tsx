@@ -145,6 +145,15 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
     {[-0.86, -0.62, -0.38, -0.14, 0.36, 0.62, 0.86].map((k) => <path key={k} d={`M${x + R * k},${hy - R * (0.99 - k * k * 0.16)} l${R * k * 0.04},${R * 0.42}`} stroke={mixHex(hc, -0.35)} strokeWidth={ink * 0.6} strokeLinecap="round" />)}
     <ellipse cx={x + R * 0.12} cy={hy - R * 0.76} rx={R * 0.17} ry={R * 0.11} fill="#ffcf45" {...S} strokeWidth={ink * 0.55} />
   </g>;
+  const FUR = "#e9e2d2", FURD = "#bfb6a2";
+  const trapper = <g>
+    <path d={`M${x - R * 1.05},${hy - R * 0.5} C${x - R * 1.12},${hy - R * 1.72} ${x + R * 1.12},${hy - R * 1.72} ${x + R * 1.05},${hy - R * 0.5} Z`} fill={hc} {...S} />
+    {[-0.5, 0, 0.5].map((k) => <path key={k} d={`M${x + R * k * 0.4},${hy - R * 1.36} Q${x + R * k * 0.9},${hy - R * 1.12} ${x + R * k},${hy - R * 0.8}`} stroke={mixHex(hc, -0.3)} strokeWidth={ink * 0.6} fill="none" strokeLinecap="round" />)}
+    {[-1, 1].map((sd) => <path key={sd} d={`M${x + sd * R * 0.96},${hy - R * 0.6} Q${x + sd * R * 1.36},${hy - R * 0.25} ${x + sd * R * 1.22},${hy + R * 0.5} Q${x + sd * R * 1.04},${hy + R * 0.68} ${x + sd * R * 0.9},${hy + R * 0.18} Z`} fill={FUR} {...S} />)}
+    {[-1, 1].map((sd) => [0.1, 0.3, 0.5].map((q) => <path key={`${sd}${q}`} d={`M${x + sd * R * (1.1 + q * 0.04)},${hy + R * (q - 0.35)} l${sd * R * 0.1},${R * 0.1}`} stroke={FURD} strokeWidth={ink * 0.6} strokeLinecap="round" />))}
+    <path d={`M${x - R * 1.1},${hy - R * 0.46} Q${x},${hy - R * 0.92} ${x + R * 1.1},${hy - R * 0.46} L${x + R * 1.05},${hy - R * 0.2} Q${x},${hy - R * 0.62} ${x - R * 1.05},${hy - R * 0.2} Z`} fill={FUR} {...S} />
+    {[-0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9].map((k) => <path key={k} d={`M${x + R * k},${hy - R * (0.78 - k * k * 0.2)} l${R * 0.03 * (k < 0 ? -1 : 1)},${R * 0.16}`} stroke={FURD} strokeWidth={ink * 0.6} strokeLinecap="round" />)}
+  </g>;
   const cap = <g><path d={`M${x - R * 1.08},${hy - R * 0.4} C${x - R * 1.25},${hy - R * 1.45} ${x + R * 1.25},${hy - R * 1.45} ${x + R * 1.08},${hy - R * 0.4} Q${x},${hy - R * 0.62} ${x - R * 1.08},${hy - R * 0.4} Z`} fill={hc} {...S} />
     <path d={`M${x - R * 0.85},${hy - R * 0.52} Q${x},${hy - R * 0.74} ${x + R * 0.85},${hy - R * 0.52} Q${x},${hy - R * 0.22} ${x - R * 0.85},${hy - R * 0.52} Z`} fill={mixHex(hc, -0.12)} {...S} />
     <path d={`M${x - R * 0.68},${hy - R * 0.98} Q${x},${hy - R * 1.18} ${x + R * 0.68},${hy - R * 0.98}`} stroke="rgba(0,0,0,.25)" strokeWidth={ink * 0.8} fill="none" /></g>;
@@ -176,7 +185,7 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
         <circle cx={x} cy={hy} r={R} fill="none" {...S} strokeWidth={ink * 1.2} />
         {eyes}{mouth}
         {o.mustache ? <path d={`M${x},${my - R * 0.24} c${-R * 0.14},${-R * 0.12} ${-R * 0.42},${-R * 0.09} ${-R * 0.5},${R * 0.13} c${R * 0.14},${-R * 0.06} ${R * 0.28},${R * 0.03} ${R * 0.5},${-R * 0.01} c${R * 0.22},${R * 0.04} ${R * 0.36},${-R * 0.05} ${R * 0.5},${R * 0.01} c${-R * 0.08},${-R * 0.22} ${-R * 0.36},${-R * 0.25} ${-R * 0.5},${-R * 0.13} Z`} fill={o.mustache} {...S} strokeWidth={ink * 0.75} /> : null}
-        {o.hat === "beanie" ? beanie : o.hat === "cap" ? cap : o.hat === "fedora" ? fedora : o.hat === "hard" ? hard : null}
+        {o.hat === "beanie" ? beanie : o.hat === "cap" ? cap : o.hat === "fedora" ? fedora : o.hat === "hard" ? hard : o.hat === "trapper" ? trapper : null}
         {brows}
         {pose.sweat ? <path d={`M${x + R * 0.8},${hy - R * 0.45} q${R * 0.18},${R * 0.27} 0,${R * 0.38} q${-R * 0.18},${-R * 0.11} 0,${-R * 0.38} Z`} fill="#9fd8ff" {...S} strokeWidth={ink * 0.6} /> : null}
       </g>
