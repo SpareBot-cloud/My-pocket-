@@ -148,7 +148,7 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
   const FUR = "#e9e2d2", FURD = "#bfb6a2";
   const trapper = <g>
     <path d={`M${x - R * 1.05},${hy - R * 0.5} C${x - R * 1.12},${hy - R * 1.72} ${x + R * 1.12},${hy - R * 1.72} ${x + R * 1.05},${hy - R * 0.5} Z`} fill={hc} {...S} />
-    {[-0.5, 0, 0.5].map((k) => <path key={k} d={`M${x + R * k * 0.4},${hy - R * 1.55} Q${x + R * k * 0.9},${hy - R * 1.15} ${x + R * k},${hy - R * 0.8}`} stroke={mixHex(hc, -0.3)} strokeWidth={ink * 0.6} fill="none" strokeLinecap="round" />)}
+    {[-0.5, 0, 0.5].map((k) => <path key={k} d={`M${x + R * k * 0.4},${hy - R * 1.36} Q${x + R * k * 0.9},${hy - R * 1.12} ${x + R * k},${hy - R * 0.8}`} stroke={mixHex(hc, -0.3)} strokeWidth={ink * 0.6} fill="none" strokeLinecap="round" />)}
     {[-1, 1].map((sd) => <path key={sd} d={`M${x + sd * R * 0.96},${hy - R * 0.6} Q${x + sd * R * 1.36},${hy - R * 0.25} ${x + sd * R * 1.22},${hy + R * 0.5} Q${x + sd * R * 1.04},${hy + R * 0.68} ${x + sd * R * 0.9},${hy + R * 0.18} Z`} fill={FUR} {...S} />)}
     {[-1, 1].map((sd) => [0.1, 0.3, 0.5].map((q) => <path key={`${sd}${q}`} d={`M${x + sd * R * (1.1 + q * 0.04)},${hy + R * (q - 0.35)} l${sd * R * 0.1},${R * 0.1}`} stroke={FURD} strokeWidth={ink * 0.6} strokeLinecap="round" />))}
     <path d={`M${x - R * 1.1},${hy - R * 0.46} Q${x},${hy - R * 0.92} ${x + R * 1.1},${hy - R * 0.46} L${x + R * 1.05},${hy - R * 0.2} Q${x},${hy - R * 0.62} ${x - R * 1.05},${hy - R * 0.2} Z`} fill={FUR} {...S} />

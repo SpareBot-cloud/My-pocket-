@@ -157,7 +157,7 @@ VIEWS = {   # camera location, target, lens
 def main():
     out, view = sys.argv[1], sys.argv[2]; what = sys.argv[3] if len(sys.argv) > 3 else "both"; os.makedirs(out, exist_ok=True)
     sc = JS.setup(int(os.environ.get("PCT", "100")), int(os.environ.get("SMP", "32")))
-    H.C.sc = sc; H.world(1.5); T = TR.build("a", cab=False, tanker=False); H.build_lake(extent=1200); lights()
+    H.C.sc = sc; H.world(1.5); T = TR.build("a", cab=False, load=False); H.build_lake(extent=1200); lights()
     for sgn_ in (-1, 1):
         bpy.ops.object.light_add(type="SPOT"); s = bpy.context.object; s.data.spot_size = math.radians(46); s.data.spot_blend = 0.75; s.data.energy = 26000; s.data.color = (1.0, 0.94, 0.82)
         s.location = (1.12, sgn_ * 0.8, 1.33); s.rotation_euler = (0, math.radians(94), 0)

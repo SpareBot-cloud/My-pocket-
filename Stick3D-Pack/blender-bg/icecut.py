@@ -241,7 +241,7 @@ def build_all():
     C.crack_face = FX.crack_web(os.path.join(CACHE, "crack_face.png")); C.crack_top = FX.crack_top(os.path.join(CACHE, "crack_top.png"))
     C.glow_img = bpy.data.images.new("glow", GW, GH, alpha=False); C.glow_img.colorspace_settings.name = "sRGB"
     world(); build_slab()
-    T = TR.build("a", body="#c3cad2"); C.T = T
+    T = TR.build("a"); C.T = T
     # headlights + moon rim + wave light
     for sgn_ in (-1, 1):
         bpy.ops.object.light_add(type="SPOT", location=(1.1, sgn_ * 0.8, 1.35)); s = bpy.context.object; s.data.spot_size = math.radians(48); s.data.spot_blend = 0.7; s.data.energy = 9000; s.data.shadow_soft_size = 0.12; s.data.color = (1.0, 0.93, 0.8)
@@ -294,7 +294,7 @@ def update(t):
     col = FX.ramp(np.array([st["heat"]]))[0]; xc = 1.22 + st["gap"]
     C.wave_light.location = (xc, -1.2, -1.2); C.wave_light.rotation_euler = (math.radians(90), 0, 0)
     C.wave_light.data.color = tuple(float(c) for c in col); C.wave_light.data.energy = 30000 * st["A"] ** 1.3 + 1
-    C.glow_up.location = (xc - 0.5, -1.0, 0.25); C.glow_up.data.color = tuple(float(c) for c in col); C.glow_up.data.energy = 5500 * st["A"] ** 1.5 + 1
+    C.glow_up.location = (xc - 0.5, -1.0, 0.25); C.glow_up.data.color = tuple(float(c) for c in col); C.glow_up.data.energy = 1200 * st["A"] ** 1.5 + 1
     # force arrows: weight (white-hot, pointing down into the water), water pushed forward (cyan)
     a = st["arrows"]
     for i, x in enumerate((0.0, -5.0, -6.3)):
@@ -319,17 +319,17 @@ def cam(shot, t):
     """returns (loc, target, lens, fstop, focus) for the shot at video time t"""
     if shot == "mech":
         k = S.ss(S.W["dive"], 12.4, t); k2 = S.ss(12.4, 16.68, t)
-        cx = -4.6 + 1.0 * k2   # whole truck (about 13 m) + the wave ahead of it stay in the 9:16 frame
+        cx = -2.7 + 1.0 * k2   # whole truck (about 9 m) + the wave ahead of it stay in the 9:16 frame
         loc = (cx, -26 + 5.6 * k + 1.0 * k2, 10.5 * (1 - k) - 0.6 * k - 0.4 * k2)
         tgt = (cx, 0.0, 3.0 * (1 - k) - 0.8 * k)
-        return loc, tgt, 40, 5.6, abs(loc[1])
+        return loc, tgt, 46, 5.6, abs(loc[1])
     if shot == "split":
         p = S.ss(S.W["fast"], S.W["cut"], t); sh = 0.0
-        loc = (-0.6 + 0.7 * p, -9.2 + 1.8 * p, -1.35 + 0.1 * p); tgt = (-0.6 + 0.7 * p, 0.0, -1.35 + 0.1 * p)
+        loc = (-3.15 + 0.25 * p, -12.6 + 1.5 * p, -1.35 + 0.1 * p); tgt = (-3.15 + 0.25 * p, 0.0, -1.35 + 0.1 * p)   # whole truck in frame for the whole shot
         return loc, tgt, 40, 5.6, abs(loc[1])
     if shot == "wide":
         p = S.ss(S.W["wideback"], S.W["loop"], t)
-        loc = (-1.0 - 2.4 * p, -13.0 - 5.8 * p, -1.0 - 0.4 * p); tgt = (-1.0 - 2.4 * p, 0.0, -1.0 - 0.4 * p)
+        loc = (-1.4 - 1.6 * p, -13.0 - 3.6 * p, -1.0 - 0.4 * p); tgt = (-1.4 - 1.6 * p, 0.0, -1.0 - 0.4 * p)
         return loc, tgt, 38, 5.6, abs(loc[1])
     raise SystemExit("unknown shot " + shot)
 

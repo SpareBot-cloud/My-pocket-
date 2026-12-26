@@ -74,7 +74,7 @@ const Needle: React.FC<{ c: Cam; mph: number; shake?: number }> = ({ c, mph, sha
 };
 
 /* the driver: yellow insulated parka, fur-lined trapper hat, big gloves */
-const DRIVER: Outfit = { shirt: "#5c6470", collar: false, sleeve: "long", coat: "#e9b21c", pants: "#2c3445", shoes: "#17120e", shoeStyle: "boot", hair: "none", hat: "trapper", hatColor: "#3d4a3a" };
+const DRIVER: Outfit = { shirt: "#5c6470", collar: false, sleeve: "long", coat: "#e9b21c", pants: "#2c3445", shoes: "#17120e", shoeStyle: "boot", hair: "none", hat: "trapper", hatColor: "#3d4a3a", mustache: "#3a2a1e" };
 const HIP: P3 = [-2.5, 0.55, 1.95];
 const rim = (sd: number, deg: number): P3 => { // a point on the steering-wheel rim: sd = +1 far side (driver's left), -1 near side; deg above the horizontal
   const { wheel: w } = DIAL, a = (deg * Math.PI) / 180, Y: P3 = [0, 1, 0], U: P3 = [0.423, 0, 0.906];
@@ -108,6 +108,26 @@ const Cab: React.FC<{ t: number; a: number; b: number; mood: Pose["mood"]; sweat
   </AbsoluteFill>;
 };
 
+/** exterior: the driver peeking out of the rolled-down window, arm resting on the sill (truck coords, window corners as in icehook.py) */
+const WindowShot: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) => {
+  const c = cam("window"), r = row(t), P = (x: number, z: number) => proj(c, [x, 1.265, z]).slice(0, 2) as [number, number];
+  const sf = P(-1.7, 2.08), sb = P(-2.86, 2.08), tb = P(-2.86, 2.74), tf = P(-1.7, 2.74); // screen left = front of the truck
+  const u = 5.1, bob = Math.sin(t * 27) * 0.35 + Math.sin(t * 43) * 0.3 * r.heat, cx = L(sf[0], sb[0], 0.54), sill = (x: number) => L(sf[1], sb[1], (x - sf[0]) / (sb[0] - sf[0]));
+  const p: Who = { x: cx, y: sill(cx) - 34 + 66 * u, h: 100 * u };
+  const pose: Pose = { mood: t < 5.0 ? "worry" : "o", sweat: t > 4.2, look: [-0.9, 0.15], bob: bob * 0.6, la: [2, 0], ra: [2, 0] };
+  const sh: [number, number] = [cx + 8.5 * u, p.y - 66 * u + bob], el: [number, number] = [cx + 15 * u, sill(cx + 15 * u) + 4], wr: [number, number] = [cx - 2 * u, sill(cx - 2 * u) + 2];
+  const d = `M${sh[0]},${sh[1]} L${el[0]},${el[1]} L${wr[0]},${wr[1]}`;
+  return <AbsoluteFill style={{ transform: `scale(${L(1.0, 1.09, k(t, a, b, lin))}) translate(${bob * 1.4}px, ${-bob}px)`, transformOrigin: `${cx}px ${sill(cx)}px` }}>
+    <Pic n="window.jpg" />
+    <Svg><defs><clipPath id="win"><polygon points={`${sf} ${sb} ${tb[0]},${tb[1] - 40} ${tf[0]},${tf[1] - 40}`} /></clipPath></defs>
+      <g clipPath="url(#win)">{person(p, DRIVER, pose, "win", false)}</g>
+      <path d={d} stroke="rgba(0,0,0,.45)" strokeWidth={4.6 * u} fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(3 8)" style={{ filter: "blur(4px)" }} />
+      <path d={d} stroke={INK} strokeWidth={4.4 * u + 4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} stroke={DRIVER.coat} strokeWidth={4.4 * u} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <Glove x={wr[0] - 6} y={wr[1]} r={3.6 * u} /></Svg>
+  </AbsoluteFill>;
+};
+
 const Gauge: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) => {
   const c = cam("gauge"), r = row(t), sh = (Math.sin(t * 61) + Math.sin(t * 37 + 2)) * 0.9 * Math.max(0, r.heat) * (r.mph > 28 ? 1 : 0.3);
   return <AbsoluteFill style={{ transform: `scale(${L(1.0, 1.1, k(t, a, b, lin))}) translate(${sh * 0.6}px, ${-sh * 0.5}px)`, transformOrigin: "360px 560px" }}><Pic n="gauge.jpg" /><Needle c={c} mph={r.mph} shake={sh * 0.7} /></AbsoluteFill>;
@@ -116,21 +136,22 @@ const Gauge: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) => {
 /* ---------- the edit ---------- */
 type S = React.FC<{ t: number; a: number; b: number }>;
 const T = (i: number) => W[i].start;
-const Hook: S = ({ t, a, b }) => <Shot n="hook" still={t < 2.9 ? "hook_001.200.jpg" : "hook_004.300.jpg"} t0={0} max={170} t={t} a={a} b={b} z0={1} z1={1.05} />;
+const Hook: S = ({ t, a, b }) => <Shot n="hook" still="hook_001.200.jpg" t0={0} max={87} t={t} a={a} b={b} z0={1} z1={1.05} />;
+const Window: S = ({ t, a, b }) => <><WindowShot t={t} a={a} b={b} /><Tint t={t} /></>;
 const Face1: S = ({ t, a, b }) => <><Cab t={t} a={a} b={b} mood="worry" /><Tint t={t} /></>;
 const GaugeUp: S = ({ t, a, b }) => <><Gauge t={t} a={a} b={b} /><Tint t={t} /></>;
 const Face2: S = ({ t, a, b }) => <><Cab t={t} a={a} b={b} mood="o" sweat z1={1.12} look={[0.9, -0.1]} /><Tint t={t} /></>;
-const Mech: S = ({ t, a, b }) => <Shot n="mech" still="mech_016.400.jpg" t0={9.08} max={230} t={t} a={a} b={b} z0={1} z1={1.04} />;
-const Split: S = ({ t, a, b }) => <Shot n="split" still={t < 23.2 ? "split_021.200.jpg" : "split_024.300.jpg"} t0={16.68} max={260} t={t} a={a} b={b} z0={1} z1={1.05} />;
+const Mech: S = ({ t, a, b }) => <Shot n="mech" still="mech_016.400.jpg" t0={9.04} max={230} t={t} a={a} b={b} z0={1} z1={1.04} />;
+const Split: S = ({ t, a, b }) => <Shot n="split" still={t < 23.2 ? "split_021.200.jpg" : "split_024.300.jpg"} t0={16.64} max={260} t={t} a={a} b={b} z0={1} z1={1.05} />;
 const Relief: S = ({ t, a, b }) => <><Cab t={t} a={a} b={b} mood={t < 25.75 ? "o" : t < 26.1 ? "flat" : "smile"} foot={k(t, 25.45, 25.8, out)} z1={1.05} look={[0.9, 0.2]} sweat={t < 26} /><Tint t={t} /></>;
 const GaugeDown: S = ({ t, a, b }) => <><Gauge t={t} a={a} b={b} /><Tint t={t} /></>;
-const Wide: S = ({ t, a, b }) => <Shot n="wide" still="wide_030.300.jpg" t0={27.72} max={200} t={t} a={a} b={b} z0={1} z1={1.03} />;
-const Over: S = ({ t, a, b }) => <Shot n="over" still="over_036.600.jpg" t0={34.38} max={100} t={t} a={a} b={b} z0={1} z1={1.0} />;
+const Wide: S = ({ t, a, b }) => <Shot n="wide" still="wide_030.300.jpg" t0={27.7} max={200} t={t} a={a} b={b} z0={1} z1={1.03} />;
+const Over: S = ({ t, a, b }) => <Shot n="over" still="over_036.600.jpg" t0={34.34} max={100} t={t} a={a} b={b} z0={1} z1={1.0} />;
 
 // [cut time, shot, film look]. Cuts sit 0.04 s before the first word of the beat.
 type LK = { motes?: number; streak?: number };
 const SHOTS: [number, S, LK][] = [
-  [0, Hook, { motes: 40 }], [T(25) - 0.04, Face1, { motes: 6 }], [6.5, GaugeUp, { motes: 0 }], [8.25, Face2, { motes: 6 }],
+  [0, Hook, { motes: 40 }], [2.9, Window, { motes: 26 }], [T(25) - 0.04, Face1, { motes: 6 }], [6.5, GaugeUp, { motes: 0 }], [8.25, Face2, { motes: 6 }],
   [T(39) - 0.04, Mech, { motes: 14 }], [T(66) - 0.04, Split, { motes: 18 }], [T(99) - 0.04, Relief, { motes: 6 }], [26.4, GaugeDown, { motes: 0 }],
   [27.7, Wide, { motes: 16 }], [T(134) - 0.04, Over, { motes: 34 }],
 ];
@@ -156,7 +177,7 @@ export const IceThumb: React.FC = () => (
   <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
     <AbsoluteFill style={{ transform: "scale(1.0)" }}><Pic n="split_024.300.jpg" /></AbsoluteFill>
     <AbsoluteFill style={{ background: "linear-gradient(rgba(4,10,24,.35), rgba(4,10,24,0) 30%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55))" }} />
-    <div style={{ position: "absolute", left: 0, right: 0, top: 560, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.4)", lineHeight: 1.08 }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 720, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.4)", lineHeight: 1.08 }}>
       <div style={{ fontSize: 84, color: "#fff", whiteSpace: "nowrap" }}>HIT THE GAS?</div><div style={{ fontSize: 124, color: "#ff5a1c", whiteSpace: "nowrap" }}>YOU SINK.</div></div>
     <FilmLook t={1} night motes={18} streak={0} />
   </AbsoluteFill>

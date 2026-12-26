@@ -115,7 +115,7 @@ def flurries(n=420, seed=4):
 
 def build():
     C.sc = sc = JS.setup(int(os.environ.get("PCT", "100")), int(os.environ.get("SMP", "10"))); sc.cycles.transparent_max_bounces = 16; sc.cycles.volume_max_steps = 64
-    world(1.3); C.T = T = TR.build("a", body="#c3cad2"); build_lake()
+    world(1.3); C.T = T = TR.build("a"); build_lake()
     C.lamps = []
     for sgn_ in (-1, 1):
         bpy.ops.object.light_add(type="SPOT"); s = bpy.context.object; s.data.spot_size = math.radians(46); s.data.spot_blend = 0.75; s.data.energy = 26000; s.data.shadow_soft_size = 0.15; s.data.color = (1.0, 0.94, 0.82)
@@ -128,15 +128,31 @@ def tpose(t):
     for a in C.T.front + C.T.drive + C.T.trail: a.location.z = TR.R_TIRE + 0.004 * math.sin(t * 61 + a.location.x) + 0.003 * math.sin(t * 97)   # tyre buzz over rough ice
     TR.spin(C.T, x / TR.R_TIRE); return x
 
+WIN = ((-1.70, -2.86), (2.08, 2.74), 1.25)     # driver's window: x front/back, z sill/top, y of the glass
+
+def open_window():
+    """driver's glass rolled down for the window shot: dim cab behind the opening, chrome frame; Remotion draws the driver inside"""
+    m = bpy.data.materials.new("cabinside"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].color = lin("#3a2414"); ramp.color_ramp.elements[1].color = lin("#0c0a0a"); nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
+    b.inputs["Base Color"].default_value = (0, 0, 0, 1); b.inputs["Roughness"].default_value = 1.0; nt.links.new(ramp.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 1.0
+    for o in C.T.parts:
+        if o.location.y > 0 and o.name.startswith("dglass"): o.data.materials[0] = m
+        if o.location.y > 0 and o.name.startswith("pillar"): o.hide_render = True
+    (xf, xb), (za, zb), y = WIN; ch = TR.chrome()
+    for a, c in (((xf, za), (xb, za)), ((xb, za), (xb, zb)), ((xb, zb), (xf, zb)), ((xf, zb), (xf, za))): tube("wframe", (a[0], y + 0.015, a[1]), (c[0], y + 0.015, c[1]), 0.022, ch, n=10).parent = C.T.root
+
 def cam_pose(shot, t, x):
     if shot in ("hookA",) or (shot == "hook" and t < CUT):
         u = S.ss(0, CUT, t); loc = (x + 2.4 - 0.5 * u, 1.9 + 0.1 * u, 0.30 + 0.05 * u + 0.02 * math.sin(t * 7)); tgt = (x + 0.25, 0.9, 0.72 + 0.05 * u); lens = 30; fs = 3.2; foc = (Vector(tgt) - Vector(loc)).length * 0.95
     elif shot in ("hookB",) or shot == "hook":
         u = S.ss(CUT, 5.65, t); loc = (x + 6.0 - 1.0 * u, 2.0 - 1.7 * u, 0.50 + 0.30 * u); tgt = (x + 0.9, 0.0, 1.45); lens = 32; fs = 3.5; foc = (Vector(tgt) - Vector(loc)).length * 0.9
+    elif shot == "window":
+        loc = (x - 1.05, 5.05, 2.05); tgt = (x - 2.22, 1.24, 1.86); lens = 70; fs = 1.4; foc = (Vector(tgt) - Vector(loc)).length
     elif shot == "over":
-        k = S.ss(S.W["loop"], S.W["end"] + 0.4, t); h = 150 * (1 - k) ** 1.6 + 1.2
-        loc = (x - 4.0 * (1 - k) + 22 * (1 - k) ** 2, 4.0 * (1 - k) - 1.9 * k + 6 * (1 - k) ** 2, h)
-        tgt = (x + 12 * (1 - k) + 0.25 * k, 0.5 * (1 - k) + 0.9 * k, 0.0 * (1 - k) + 0.72 * k); lens = 30 + 14 * (1 - k); fs = 4.0; foc = (Vector(tgt) - Vector(loc)).length
+        k = S.ss(S.W["loop"], S.W["end"] + 0.4, t); h = 150 * (1 - k) ** 1.6 + 0.30
+        loc = (x - 4.0 * (1 - k) + 22 * (1 - k) ** 2 + 2.4 * k * k, 4.0 * (1 - k) + 1.9 * k + 6 * (1 - k) ** 2, h)   # ends on the opening frame (loop)
+        tgt = (x + 12 * (1 - k) + 0.25 * k - 14 * k * (1 - k), 0.5 * (1 - k) + 0.9 * k, 0.72 * k); lens = 30 + 14 * (1 - k); fs = 4.0; foc = (Vector(tgt) - Vector(loc)).length
     else: raise SystemExit("shot?")
     c = C.cam; c.location = Vector(loc); c.rotation_euler = (Vector(tgt) - c.location).to_track_quat("-Z", "Y").to_euler(); c.data.lens = lens
     c.data.dof.use_dof = True; c.data.dof.aperture_fstop = fs; c.data.dof.focus_distance = max(0.3, foc)
@@ -152,6 +168,14 @@ def main():
         t0, t1 = float(args[0]), float(args[1]); fps = float(os.environ.get("FPS", "15")); ts = [t0 + i / fps for i in range(int((t1 - t0) * fps) + 1)]
     else: ts = [float(a) for a in args]
     K = int(os.environ.get("MB", "4")); sc = C.sc; fps = 15.0
+    if shot == "window":
+        open_window(); C.T.root.location = (0, 0, 0)
+        for t in ts:
+            cam_pose(shot, t, 0.0); flakes(t, 0.0, shot)
+            for fl_ in C.fl: fl_["o"].hide_render = (fl_["o"].location - C.cam.location).length < 3.0
+            f = os.path.join(out, "window.jpg")   # one still; Remotion animates the push-in and the driver; sc.render.filepath = f; bpy.ops.render.render(write_still=True)
+            c = C.cam; bpy.context.view_layer.update(); json.dump({"M": [list(r) for r in c.matrix_world.inverted()], "f": c.data.lens / 36 * 720, "w": 720, "h": 1280}, open(f[:-4] + ".json", "w")); print("DONE", f, round(time.time() - T0, 1), "s", flush=True)
+        return
     for t in ts:
         f = os.path.join(out, f"{shot}_{t:07.3f}.jpg")
         if os.path.exists(f) and not os.environ.get("REDO"): continue
