@@ -81,7 +81,7 @@ def poly(name, pts_faces, mats, crease=60.0):
 def box(name, c, s, m, rot=(0, 0, 0), bevel=0.0):
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts: v.co = V((v.co.x * s[0], v.co.y * s[1], v.co.z * s[2]))
-    if bevel: bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=2, affect="EDGES")
+    if bevel: bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=(4 if bevel >= 0.04 else 2), affect="EDGES")
     o = finish(name, bm, [m], crease=50.0); o.location = V(c); o.rotation_euler = rot; return o
 
 def tube(name, a, b, r, m, n=14, r2=None):

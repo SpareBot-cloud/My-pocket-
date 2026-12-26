@@ -195,8 +195,8 @@ def cockpit(accent="#2f6fb3"):
     # seats
     for sd in (1, -1):
         yc = sd * 0.55
-        B("seat", (-0.1, yc, 0.42), (0.55, 0.52, 0.12), leather, bevel=0.05); B("back", (-0.4, yc, 0.95), (0.14, 0.52, 0.85), leather, rot=(0, math.radians(-8), 0), bevel=0.06)
-        B("head", (-0.46, yc, 1.46), (0.12, 0.34, 0.24), leather, rot=(0, math.radians(-8), 0), bevel=0.05)
+        B("seat", (-0.1, yc, 0.42), (0.55, 0.52, 0.12), leather, bevel=0.055); B("back", (-0.4, yc, 0.95), (0.14, 0.52, 0.85), leather, rot=(0, math.radians(-8), 0), bevel=0.065)
+        B("head", (-0.46, yc, 1.46), (0.12, 0.34, 0.24), leather, rot=(0, math.radians(-8), 0), bevel=0.055)
         B("arm", (-0.05, yc + sd * 0.3, 0.62), (0.4, 0.08, 0.07), leather, bevel=0.025); B("seatframe", (-0.1, yc, 0.18), (0.4, 0.4, 0.3), dark, bevel=0.02)
     B("jump", (-0.25, 0, 0.3), (0.35, 0.5, 0.5), trim)  # cabin door bulkhead behind the seats
     B("bulk", (-0.95, 0, 1.0), (0.1, 2.2, 2.0), trim)
