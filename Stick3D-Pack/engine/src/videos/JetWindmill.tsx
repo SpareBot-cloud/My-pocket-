@@ -11,7 +11,7 @@ import { StickLook, InkScale, V2_INK, INK, Outfit, Pose, Cam, stand, proj } from
 import { FilmLook } from "./OreFx";
 import { Beams, Flare } from "../style/filmfx";
 import { BG, Bg, Svg, Z, Who, arm, person, talk, shake, lin, out, inOut, k, L } from "./OreKit";
-import { BlueprintArt, HOLE } from "./JetBlueprint";
+import { BlueprintArt, HOLE, PIECE } from "./JetBlueprint";
 import CAMS from "./jet_cams.json";
 
 const W = words as { word: string; start: number; end: number }[];
@@ -119,7 +119,7 @@ const Bundle: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => <
 const Hide: S = ({ t, a, b }) => {
   const c = "hangar_a", up = k(t, T(12), T(14) + 0.42, inOut), shut = k(t, T(15) - 0.05, T(17) + 0.1, inOut), d = Math.round(shut * 8), shh = k(t, T(17) - 0.1, T(17) + 0.2, out);
   const p0 = P(c, -0.52, -1.95), u = p0.h / 100, p = { ...p0, y: p0.y + 20.5 * u }, door = proj(cam(c), [0, -0.36, 0.46]);
-  const bx = L(p.x + 36 * u, door[0] - 20, up), by = L(p0.y - 24 * u, door[1] - 0.36 * 46 * u, up), free = up >= 1;
+  const bx = L(p.x + 44 * u, door[0] - 20, up), by = L(p0.y - 13 * u, door[1] - 0.36 * 46 * u, up), free = up >= 1;
   return <Z t={t} a={a} b={b} z0={1.0} z1={1.14} fx={270} fy={760}><Bg n={`hangar_a_d0${d}.jpg`} /><Dust t={t} />
     <Svg><defs><clipPath id="under"><rect x={0} y={door[1]} width={720} height={700} /></clipPath></defs><ellipse cx={p.x} cy={p0.y} rx={34 * u} ry={5 * u} fill="rgba(0,0,0,.4)" style={{ filter: "blur(7px)" }} />
       <g clipPath="url(#under)"><Bundle x={bx} y={by} s={u * 0.36} /></g>
@@ -263,5 +263,18 @@ export const JetWindmill: React.FC<{ noCaps?: boolean; at?: number; bg?: string;
       </AbsoluteFill>
     </InkScale.Provider></StickLook.Provider></BG.Provider></SeqOn.Provider>
   );
+};
+/** thumbnail = opening 0.5 s: what sits behind the puzzle-shaped hole in the belly? (text inside y 240-1500 of 1920) */
+export const JetThumb: React.FC = () => {
+  const c = "hangar_a", p0 = P(c, -0.5, -2.35), u = p0.h / 100, p = { ...p0, y: p0.y + 20.5 * u }, h: [number, number] = [520, 610];
+  return <BG.Provider value="jetfx"><StickLook.Provider value="v1.1"><InkScale.Provider value={V2_INK}><AbsoluteFill style={{ background: "#000", overflow: "hidden", ["--rim" as string]: "rgba(255,214,150,.8)" }}>
+    <AbsoluteFill style={{ transform: "scale(1.12)", transformOrigin: "420px 700px", filter: "saturate(1.12) contrast(1.06)" }}><Bg n="hangar_a_d08.jpg" /></AbsoluteFill>
+    <AbsoluteFill style={{ background: `radial-gradient(circle at ${h[0]}px ${h[1]}px, rgba(255,205,70,.55), rgba(0,0,0,0) 34%), linear-gradient(rgba(6,10,20,.72), rgba(6,10,20,.25) 34%, rgba(0,0,0,0) 48%, rgba(0,0,0,.35))` }} />
+    <Svg><g transform={`translate(${h[0]} ${h[1]}) rotate(-6) scale(.92)`}><path d={PIECE} fill="#0b1d3c" stroke="#ffd23a" strokeWidth={15} strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 26px #ffc21f)" }} /><text x={26} y={106} textAnchor="middle" fontFamily="Inter, Arial" fontWeight={900} fontSize={262} fill="#ffd23a">?</text></g>
+      <ellipse cx={p.x} cy={p0.y} rx={34 * u} ry={5 * u} fill="rgba(0,0,0,.45)" style={{ filter: "blur(7px)" }} />
+      {person(p, HERO, { ll: [4, 84], rl: [86, 2], ra: arm(p, "r", p.x + 31 * u, p.y - 62 * u, 0, "down"), rh: "point", la: arm(p, "l", p.x - 13 * u, p.y - 44 * u), mood: "smirk", look: [0, 0] }, "h", false)}</Svg>
+    {[["WHAT DID HE", 178, "#fff", 98], ["HIDE IN HERE?", 284, "#ffd21f", 90]].map(([s, y, col, fs]) => <div key={s as string} style={{ position: "absolute", left: 0, right: 0, top: y as number, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: fs as number, lineHeight: 1, letterSpacing: -2, color: col as string, WebkitTextStroke: "16px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.4)" }}>{s}</div>)}
+    <FilmLook t={1} motes={18} streak={0} />
+  </AbsoluteFill></InkScale.Provider></StickLook.Provider></BG.Provider>;
 };
 void shake; void lin; void inOut;

@@ -4,7 +4,7 @@
 import React from "react";
 
 export const HOLE = { x: 930, y: 660 }; // centre of the hole
-const PIECE = "M-150,-130 H-46 C-60,-150 -62,-186 0,-186 C62,-186 60,-150 46,-130 H150 V-34 C170,-48 206,-50 206,12 C206,74 170,72 150,58 V150 H-150 V58 C-130,72 -94,74 -94,12 C-94,-50 -130,-48 -150,-34 Z";
+export const PIECE = "M-150,-130 H-46 C-60,-150 -62,-186 0,-186 C62,-186 60,-150 46,-130 H150 V-34 C170,-48 206,-50 206,12 C206,74 170,72 150,58 V150 H-150 V58 C-130,72 -94,74 -94,12 C-94,-50 -130,-48 -150,-34 Z";
 const L1 = "#e6f1ff";
 /** the windmill on the piece, seen from the front so everyone reads it as a windmill */
 const Mill: React.FC<{ a: number; w?: number }> = ({ a, w = 9 }) => <g>

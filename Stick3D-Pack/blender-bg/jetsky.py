@@ -190,8 +190,23 @@ if __name__ == "__main__":
         pose(f); r.filepath = os.path.join(out, f"{name}_{f:03d}.jpg"); bpy.ops.render.render(write_still=True); print("DONE", name, f, f"{time.time() - t00:.0f}s")
     else:
         first, last, step = (int(a) for a in sys.argv[4:7]) if len(sys.argv) > 6 else (0, n, 1)
-        os.makedirs(os.path.join(out, name), exist_ok=True)
+        d = os.path.join(out, name); os.makedirs(d, exist_ok=True); r.use_persistent_data = True
+        # the camera and the clouds stand still: render them once (plate.png), then per frame only the box around the aircraft, pasted with a soft edge
+        import numpy as np; from PIL import Image, ImageFilter; from bpy_extras.object_utils import world_to_camera_view as w2c
+        fly = [o for o in bpy.data.objects if o.type == "MESH" and o.name.split(".")[0] != "clouds"]; W, H = r.resolution_x * r.resolution_percentage // 100, r.resolution_y * r.resolution_percentage // 100
+        plate = os.path.join(d, "plate.png"); fmt = r.image_settings.file_format; r.image_settings.file_format = "PNG"
+        if not os.path.exists(plate):
+            hid = [(o, o.hide_render) for o in fly]
+            for o in fly: o.hide_render = True
+            sm = sc.cycles.samples; sc.cycles.samples = max(sm, 32); r.filepath = plate; bpy.ops.render.render(write_still=True); sc.cycles.samples = sm
+            for o, h in hid: o.hide_render = h
+        bg = Image.open(plate).convert("RGB")
         for f in range(first, min(last, n), step):
-            p = os.path.join(out, name, f"f{f:04d}.jpg")
+            p = os.path.join(d, f"f{f:04d}.jpg")
             if os.path.exists(p): continue
-            pose(f); r.filepath = p; t1 = time.time(); bpy.ops.render.render(write_still=True); print("DONE", name, f, f"{time.time() - t1:.1f}s", flush=True)
+            t1 = time.time(); pose(f); bpy.context.view_layer.update(); q = [w2c(sc, sc.camera, o.matrix_world @ V(c)) for o in fly if not o.hide_render for c in o.bound_box]
+            m = 0.03; x0, x1, y0, y1 = (min(max(v, 0.0), 1.0) for v in (min(v.x for v in q) - m, max(v.x for v in q) + m, min(v.y for v in q) - m * 0.6, max(v.y for v in q) + m * 0.6))
+            r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0, x1, y0, y1
+            tmp = os.path.join(d, f"tmp{f:04d}.png"); r.filepath = tmp; bpy.ops.render.render(write_still=True); im = Image.open(tmp).convert("RGB"); X, Y = round(x0 * W), H - round(y1 * H)
+            k = Image.new("L", (W + 40, H + 40), 0); k.paste(255, (0 if X <= 0 else X + 30, 0 if Y <= 0 else Y + 30, W + 40 if X + im.width >= W else X + im.width + 10, H + 40 if Y + im.height >= H else Y + im.height + 10)); k = k.filter(ImageFilter.GaussianBlur(4)).crop((20 + X, 20 + Y, 20 + X + im.width, 20 + Y + im.height))
+            o_ = bg.copy(); o_.paste(im, (X, Y), k); o_.save(p + ".part", "JPEG", quality=95, subsampling=0); os.rename(p + ".part", p); os.remove(tmp); print("DONE", name, f, im.size, f"{time.time() - t1:.1f}s", flush=True)
