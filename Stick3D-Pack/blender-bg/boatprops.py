@@ -11,23 +11,46 @@ def iron(tag=""): return mat("castiron", "#3c4046", 0.45, metal=1.0, grime=0.6, 
 def steel(tag=""): return mat("steel", "#b9bec4", 0.2, metal=1.0, tag=tag)
 def brass(tag=""): return mat("brass", "#d1a64a", 0.16, metal=1.0, coat=0.1, tag=tag)
 
-def prop_blade(R, hub, chord_max, pitch0=58.0, pitch1=20.0, thick=0.075, rake=0.06, mats=None, n=14):
-    """one propeller blade standing along +y (shaft = x): twisted elliptical outline, cambered section, thinner toward the tip"""
+def aged_bronze(R=0.23, tag=""):
+    """dull bronze with green verdigris creeping out from the hub and settling in pits (owner's reference picture 5)"""
+    m = bpy.data.materials.new("bronze_aged" + tag); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sp.inputs[0])
+    yz = nt.nodes.new("ShaderNodeVectorMath"); yz.operation = "LENGTH"; cb = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(sp.outputs["Y"], cb.inputs["X"]); nt.links.new(sp.outputs["Z"], cb.inputs["Y"]); nt.links.new(cb.outputs[0], yz.inputs[0])
+    rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["From Min"].default_value = R * 0.25; rr.inputs["From Max"].default_value = R * 0.9; rr.inputs["To Min"].default_value = 1.0; rr.inputs["To Max"].default_value = 0.0; nt.links.new(yz.outputs["Value"], rr.inputs["Value"])
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0 / max(R, 0.05) * 0.23; nz.inputs["Detail"].default_value = 9; nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "MULTIPLY_ADD"; nt.links.new(rr.outputs[0], ad.inputs[0]); ad.inputs[1].default_value = 0.5; nt.links.new(nz.outputs["Fac"], ad.inputs[2])
+    mk = nt.nodes.new("ShaderNodeMapRange"); mk.inputs["From Min"].default_value = 0.86; mk.inputs["From Max"].default_value = 1.1; nt.links.new(ad.outputs[0], mk.inputs["Value"])
+    bn = nt.nodes.new("ShaderNodeMix"); bn.data_type = "RGBA"; nt.links.new(nz.outputs["Fac"], bn.inputs[0]); bn.inputs[6].default_value = lin("#54432a"); bn.inputs[7].default_value = lin("#77663a")
+    pt = nt.nodes.new("ShaderNodeMix"); pt.data_type = "RGBA"; nt.links.new(mk.outputs[0], pt.inputs[0]); nt.links.new(bn.outputs[2], pt.inputs[6]); pt.inputs[7].default_value = lin("#3f6e58"); nt.links.new(pt.outputs[2], b.inputs["Base Color"])
+    me = nt.nodes.new("ShaderNodeMath"); me.operation = "SUBTRACT"; me.inputs[0].default_value = 1.0; nt.links.new(mk.outputs[0], me.inputs[1]); me.inputs[1].default_value = 0.0
+    mt = nt.nodes.new("ShaderNodeMapRange"); mt.inputs["To Min"].default_value = 1.0; mt.inputs["To Max"].default_value = 0.25; nt.links.new(mk.outputs[0], mt.inputs["Value"]); nt.links.new(mt.outputs[0], b.inputs["Metallic"])
+    rg = nt.nodes.new("ShaderNodeMapRange"); rg.inputs["To Min"].default_value = 0.5; rg.inputs["To Max"].default_value = 0.8; nt.links.new(mk.outputs[0], rg.inputs["Value"]); nt.links.new(rg.outputs[0], b.inputs["Roughness"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.25; bp.inputs["Distance"].default_value = 0.01; nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+def prop_blade(R, hub, chord_max, pitch0=26.0, pitch1=15.0, thick=0.10, rake=0.04, mats=None, n=16):
+    """one broad rounded (spoon-shaped) blade standing along +y (shaft = x), like the owner's reference: narrow neck, widest at 70 %, round tip"""
     def sec(eta):                                    # eta 0 (hub) .. 1 (tip)
         r = hub + (R - hub) * eta
-        ch = chord_max * math.sqrt(max(1 - ((eta - 0.5) / 0.52) ** 2, 0.0)) * (0.55 + 0.45 * eta) + 0.012 * R
+        w = (0.34 + 0.66 * (lambda k: k * k * (3 - 2 * k))(min(eta / 0.7, 1.0))) if eta < 0.7 else math.sqrt(max(1 - ((eta - 0.7) / 0.3) ** 2, 0.0)) * 0.96 + 0.04
+        ch = chord_max * w
         phi = math.radians(pitch0 + (pitch1 - pitch0) * eta)
         cd = V((math.sin(phi), 0, math.cos(phi))); up = V((math.cos(phi), 0, -math.sin(phi)))
         le = V((rake * eta * eta * R, r, 0)) - cd * (0.5 * ch)
-        return Sec(le, cd, up, ch, thick * (1 - 0.55 * eta), 0.10 - 0.04 * eta)
-    return surf("blade", sec, 0.0, 1.0, mats, steps=n, n=12)
+        return Sec(le, cd, up, ch, thick * (1 - 0.35 * eta), 0.07 - 0.03 * eta)
+    return surf("blade", sec, 0.0, 1.0, mats, steps=n, n=14)
 
 def propeller(R=0.23, blades=3, hub_r=None, name="prop", loc=(0, 0, 0), spin=0.0, tag=""):
-    """bronze propeller: hub with nose cone, `blades` twisted blades. origin at hub centre, shaft along +x (ship forward = +x, prop turns clockwise seen from astern)"""
-    hub_r = hub_r or R * 0.19; m = bronze(tag); parts = []
-    parts.append(revolve(name + "_hub", [(-R * 0.25, hub_r * 0.55), (-R * 0.18, hub_r * 0.95), (0.0, hub_r * 1.05), (R * 0.22, hub_r * 0.95), (R * 0.36, hub_r * 0.6), (R * 0.42, 0.0)], m, n=36, close=True))
+    """bronze propeller: flanged hub (ring of domed rivets, nut cap), `blades` broad spoon blades. origin at hub centre, shaft along +x (ship forward = +x)"""
+    hub_r = hub_r or R * 0.22; m = aged_bronze(R, tag); parts = []
+    parts.append(revolve(name + "_hub", [(-R * 0.25, hub_r * 0.55), (-R * 0.18, hub_r * 0.95), (0.0, hub_r * 1.05), (R * 0.10, hub_r * 1.0), (R * 0.12, hub_r * 0.7), (R * 0.2, hub_r * 0.6), (R * 0.26, 0.0)], m, n=36, close=True))
+    parts.append(revolve(name + "_flange", [(R * 0.06, hub_r * 0.9), (R * 0.06, hub_r * 1.75), (R * 0.12, hub_r * 1.75), (R * 0.12, hub_r * 0.9)], m, n=40, close=True))
+    parts.append(revolve(name + "_cap", [(R * 0.12, 0.0), (R * 0.12, hub_r * 0.62), (R * 0.19, hub_r * 0.62), (R * 0.27, hub_r * 0.4), (R * 0.29, 0.0)], m, n=24, close=True))
+    for q in range(8):
+        a = 2 * math.pi * q / 8; rv = revolve(name + "_rivet", [(0.0, 0.0), (0.0, hub_r * 0.17), (hub_r * 0.1, hub_r * 0.15), (hub_r * 0.17, 0.0)], m, n=10, close=True)
+        rv.location = (R * 0.12, math.cos(a) * hub_r * 1.38, math.sin(a) * hub_r * 1.38); parts.append(rv)
     for i in range(blades):
-        b = prop_blade(R, hub_r * 0.8, R * 0.40, mats=[m]); b.rotation_euler = (2 * math.pi * i / blades, 0, 0); parts.append(b)
+        b = prop_blade(R, hub_r * 1.2, R * 1.02, mats=[m]); b.rotation_euler = (2 * math.pi * i / blades, 0, 0); parts.append(b)
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root); root.location = loc; root.rotation_euler = (spin, 0, 0)
     for p in parts: p.parent = root
     return root

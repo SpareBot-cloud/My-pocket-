@@ -110,7 +110,57 @@ def patrol_x(i, t):
     return x0 + v * t
 PIN_Y = (4.5, -5.0, 0.5)
 
+# ---- shot G2: after the nine propellers click on, the boat leaps away down the lane from a camera that stays put
+G_T0 = 23.2
+_GG = np.linspace(0.0, 2.0, 801)
+def v_g(e): return 3.0 + 15.0 * S.ss(0.05, 1.0, e)
+_GX = np.concatenate([[0.0], np.cumsum([(v_g(a) + v_g(b)) * 0.5 * (b - a) for a, b in zip(_GG[:-1], _GG[1:])])])
+def xg(e): return float(np.interp(e, _GG, _GX)) - 16.0 + (0.0 if e >= 0 else 3.0 * e)
+def cam_G(e): return (-26.0, -4.5 + 1.0 * S.ss(0, 1.4, e), 1.5), (14.0, 0.0, 2.2), 27.0
+
+def pose_G(shot, t):
+    e = t - G_T0; bx = xg(e); sp = v_g(max(e, 0.0)); loc, tgt, lens = cam_G(e); C.sea.set_time(e + 5.0)
+    for p in C.pin: p.hide_render = True
+    turbinia_pose(e, sp, bx, trim=0.07)
+    ships_pose(e)
+    camera(loc, tgt, lens, 5.6, (Vector(tgt) - Vector(loc)).length)
+    yaw = math.degrees(math.atan2(tgt[1] - loc[1], tgt[0] - loc[0])); C.sea.update(e + 5.0, loc, yaw)
+    x0 = -60.0; y0 = -C.size / 2
+    C.sea.map_node.inputs["Location"].default_value = (-x0 / C.size, -y0 / C.size, 0); C.sea.map_node.inputs["Scale"].default_value = (1 / C.size, 1 / C.size, 1)
+    boats = [BS.Boat(lambda tt: xg(tt), 0.0, max(sp, 4.0), 32.0, 2.7, 1.0)]
+    ships = [(x, y, L, B) for (_, x, y, L, B) in C.ships if x0 - 80 < x < x0 + C.size + 80]
+    BS.put_image(C.im, BS.wake_map(e, boats, x0, y0, C.size, 2048, ships=ships))
+    effects(e, xg, sp, loc)
+    return loc
+
+# ---- shots D1 (wide: the boat chugs) and D2 (medium on deck for the stopwatch man; camera JSON for the 2D overlay): open water, fleet far off
+D_T0 = 12.45
+def xd(e): return 3.0 * e + 0.12 * math.sin(e * 2.2)
+def cam_D(shot, e):
+    bx = xd(e)
+    if shot == "D1": return (bx * 0.55 - 8.0, -37.0, 3.4), (bx, 0.0, 2.6), 32.0
+    k = S.ss(0.0, 1.4, e - 1.5)
+    return (bx + 9.6 + 0.4 * k, -3.0 - 0.3 * k, 3.3), (bx + 6.2, 0.1, 2.3), 34.0
+
+def pose_D(shot, t):
+    e = t - D_T0; bx = xd(e); sp = 3.2 + 0.4 * math.sin(e * 2.2); loc, tgt, lens = cam_D(shot, e); C.sea.set_time(e + 9.0)
+    for p in C.pin: p.hide_render = True
+    for o, x, y, L, B in C.ships:
+        far = y > 0
+        o.hide_render = not far; o.location = (x * 0.9 + 80.0, 330.0, -0.3) if far else o.location
+    turbinia_pose(e, sp, bx, trim=0.012)
+    camera(loc, tgt, lens, 5.6, (Vector(tgt) - Vector(loc)).length)
+    yaw = math.degrees(math.atan2(tgt[1] - loc[1], tgt[0] - loc[0])); C.sea.update(e + 9.0, loc, yaw)
+    x0 = bx - C.size / 2; y0 = -C.size / 2
+    C.sea.map_node.inputs["Location"].default_value = (-x0 / C.size, -y0 / C.size, 0); C.sea.map_node.inputs["Scale"].default_value = (1 / C.size, 1 / C.size, 1)
+    boats = [BS.Boat(lambda tt: xd(tt), 0.0, 3.2, 32.0, 2.7, 0.55)]
+    BS.put_image(C.im, BS.wake_map(e, boats, x0, y0, C.size, 2048))
+    effects(e, xd, sp, loc)
+    return loc
+
 def pose_frame(shot, t):
+    if shot in ("D1", "D2"): return pose_D(shot, t)
+    if shot == "G": return pose_G(shot, t)
     """put everything where it is at story time t; returns (camera location, wake boats)"""
     ts = t - S.END if shot == "J" else t
     camf = cam_A if shot in ("A", "J") else cam_B
@@ -136,22 +186,6 @@ def pose_frame(shot, t):
 def main():
     T0 = time.time(); out, shot = sys.argv[1], sys.argv[2]; args = sys.argv[3:]; os.makedirs(out, exist_ok=True)
     common(sun_az=25.0); fleet(); turbinia(); print("BUILD", round(time.time() - T0, 1), "s", flush=True)
-    if args and args[-1] == "step":
-        t0, t1 = float(args[0]), float(args[1]); fps = float(os.environ.get("FPS", "15")); ts = [t0 + i / fps for i in range(int((t1 - t0) * fps) + 1)]
-    else: ts = [float(a) for a in args]
-    fps = float(os.environ.get("FPS", "15")); sc = C.sc
-    for t in ts:
-        f = os.path.join(out, f"{shot}_{t:07.3f}.jpg")
-        if os.path.exists(f) and not os.environ.get("REDO"): continue
-        acc = None
-        for k in range(K):
-            tt = t + ((k + 0.5) / K - 0.5) * (0.5 / fps)
-            pose_frame(shot, tt)
-            for pool in os.environ.get('HIDE', '').split(','):
-                if pool: [setattr(o, 'hide_render', True) for o in getattr(C, pool).objs]
-            tmp = f + f".{k}.png"; sc.render.image_settings.file_format = "PNG"; sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
-            from PIL import Image
-            a = (np.asarray(Image.open(tmp).convert("RGB"), np.float32) / 255.0) ** 2.2; acc = a if acc is None else acc + a; os.remove(tmp)
-        Image.fromarray((np.clip(acc / K, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)).save(f, quality=93); print("DONE", f, round(time.time() - T0, 1), "s", flush=True)
+    import boatrun; boatrun.run(out, shot, args, pose_frame, C.sc, K, T0, cam_json=(shot in ('D2',)))
 
 if __name__ == "__main__": main()

@@ -41,7 +41,7 @@ export type Outfit = {
   vest?: string; jacket?: string; coat?: string; lapel?: boolean; buttons?: number;
   pants: string; belt?: string; shoes: string;
   hair?: "whiteSides" | "slick" | "none"; hairColor?: string; mustache?: string; glasses?: boolean; brows?: string;
-  hat?: "fedora" | "cap" | "hard" | "beanie" | "trapper" | "none"; hatColor?: string; /** reflective band across a vest/jacket (hi-vis) */ stripe?: string; collarUp?: boolean; shade?: number;
+  hat?: "fedora" | "cap" | "hard" | "beanie" | "trapper" | "bowler" | "naval" | "none"; hatColor?: string; /** reflective band across a vest/jacket (hi-vis) */ stripe?: string; collarUp?: boolean; shade?: number;
   /** V2.1+: story-fit footwear (default leather) + accent colour (laces/stripe/strap) */
   shoeStyle?: ShoeStyle; shoeAccent?: string;
   /** V2.2: closed high-collar jacket (gakuran) instead of the V opening */

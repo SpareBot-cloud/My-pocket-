@@ -12,7 +12,7 @@ W = BS.Waves(height=0.8); sea = BS.Sea(W); im = BS.new_image(1024); sea.material
 tb = TU.turbinia(); tb.location = (0, 0, 0.02)
 boat = BS.Boat(lambda t: 0.0 + 18 * t, 0.0, 18.0, 32, 2.7, 1.0)
 BS.put_image(im, BS.wake_map(0.0, [boat], -60.0, -60.0, 120.0, 1024))
-for name, loc, tgt, lens in [("q3", (16, -17, 3.0), (0, 0, 2.0), 42), ("bowq", (30, -9, 1.8), (6, 0, 1.5), 36), ("close", (6, -9.5, 3.0), (2, 0, 2.2), 38)]:
+for name, loc, tgt, lens in [("top", (-3, -11, 12.0), (0, 0, 1.2), 52), ("q3", (16, -17, 3.0), (0, 0, 2.0), 42)]:
     for o in [o for o in bpy.data.objects if o.type == "CAMERA"]: bpy.data.objects.remove(o)
     JS.camera(loc, tgt, lens=lens); yaw = math.degrees(math.atan2(tgt[1] - loc[1], tgt[0] - loc[0])); sea.update(0, loc, yaw); sea.set_time(0)
     JS.render_still(f"{pre}_{name}.png")

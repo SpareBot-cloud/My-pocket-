@@ -166,14 +166,14 @@ def bunting(root, pts, rng, tag="", flags_per_m=1.2, drop=0.55, size=(0.55, 0.38
 
 # ---------- the 1890s battleship ----------
 class Spec: pass
-def battleship(spec=None, name="bb", seed=1, dress=True, tag="", ensign=True):
+def battleship(spec=None, name="bb", seed=1, dress=False, tag="", ensign=True):
     """grey Victorian battleship ~120 m: 2 twin 12-inch barbettes, 12 casemate guns a side, 2 buff funnels, 2 military masts. returns root"""
-    sp = dict(L=118.0, B=22.0, draft=7.6, fb=8.2, fm=5.8, fs=6.0, funnels=2, hull="#80868c", seed=seed)
+    sp = dict(L=118.0, B=22.0, draft=7.6, fb=8.2, fm=5.8, fs=6.0, funnels=2, hull="#686f76", seed=seed)
     if spec: sp.update(spec)
     rng = random.Random(sp["seed"]); L, B = sp["L"], sp["B"]; root = empty(name)
-    paint = plated("shipgrey", sp["hull"], 0.5, tag=tag); boot = mat("antifoul", "#6f2a22", 0.8, grime=0.6, tag=tag)
+    paint = plated("shipgrey", sp["hull"], 0.5, tag=tag); boot = mat("antifoul", "#8a2e24", 0.8, grime=0.6, tag=tag)
     belt_m = mat("beltdark", "#3b4045", 0.7, grime=0.7, tag=tag); deckm = mat("deckwood", "#a58b63", 0.8, grime=0.5, tag=tag)
-    sup = plated("supergrey", "#9aa0a5", 0.55, plate=2.6, strake=0.9, rust=0.25, seam=0.3, tag=tag); dark = mat("darkgrey", "#2f3338", 0.5, metal=0.6, tag=tag); buff = mat("funnelbuff", "#cdc3a3", 0.6, grime=0.7, tag=tag); black = mat("funnelblack", "#18191b", 0.5, tag=tag)
+    sup = plated("supergrey", "#7d848a", 0.55, plate=2.6, strake=0.9, rust=0.3, seam=0.5, tag=tag); dark = mat("darkgrey", "#2f3338", 0.5, metal=0.6, tag=tag); buff = mat("funnelbuff", "#767d84", 0.6, grime=0.7, tag=tag); black = mat("funnelblack", "#18191b", 0.5, tag=tag)
     brassm = mat("brass_s", "#c2994a", 0.25, metal=1.0, tag=tag)
     h, rings = hull(root, L, B, sp["draft"], sp["fb"], sp["fm"], sp["fs"], paint, boot, deckm, belt_m, tag=tag)
     dk = loft(name + "_deck", deck_surface(root, L, B, sp["fm"], sp["fb"], sp["fs"], deckm), [deckm], closed=True, caps=(True, True), crease=60.0); dk.parent = root
@@ -208,6 +208,25 @@ def battleship(spec=None, name="bb", seed=1, dress=True, tag="", ensign=True):
         for k in range(3):
             bx = -L * 0.06 + k * 8.0; bo = tube("boom", (bx, s * B * 0.42, zd + 0.5), (bx, s * (B * 0.5 + 3.0), zd + 1.6), 0.15, dark, n=8); bo.parent = root
             boat = pinnace(None, scale=0.62, tag=tag, root_name="launch"); boat.parent = root; boat.location = (bx - 3.0, s * (B * 0.5 + 3.5), -0.2); boat.rotation_euler = (0, 0, 0)
+    rl = mat("rail_s", "#2b2f33", 0.5, metal=0.6, tag=tag)
+    for s in (1, -1):
+        xs_ = [(-L * 0.46 + k * 2.6) for k in range(int(L * 0.9 / 2.6))]
+        def hbo(x): u = (x + L / 2) / L; pp = (math.sqrt(max(u / 0.14, 0)) if u < 0.14 else 1.0 if u < 0.52 else max(1 - (u - 0.52) / 0.48, 0) ** 0.62); return max(B / 2 * pp - 0.7, 0.2)
+        for x in xs_: st = tube("stanch", (x, s * hbo(x), sheer_z((x + L / 2) / L, sp["fm"], sp["fb"], sp["fs"])), (x, s * hbo(x), sheer_z((x + L / 2) / L, sp["fm"], sp["fb"], sp["fs"]) + 1.0), 0.04, rl, n=5); st.parent = root
+        for dzz in (0.5, 1.0):
+            for a, b2 in zip(xs_[:-1], xs_[1:]):
+                w = tube("rail", V((a, s * hbo(a), sheer_z((a + L / 2) / L, sp["fm"], sp["fb"], sp["fs"]) + dzz)), V((b2, s * hbo(b2), sheer_z((b2 + L / 2) / L, sp["fm"], sp["fb"], sp["fs"]) + dzz)), 0.02, rl, n=4); w.parent = root
+    for fxv in fxs:
+        for (dx, dy) in ((5.5, 3.6), (5.5, -3.6), (-5.5, 3.6), (-5.5, -3.6)):
+            gw = tube("guy", V((fxv, 0, zd + 4.4 + 12.5)), V((fxv + dx, dy, zd + 1.0)), 0.035, rl, n=4); gw.parent = root
+    # trumpet ventilator cowls with red mouths (owner's reference picture 2), gold scrollwork on the bow
+    redm = mat("cowl_red", "#8a2a22", 0.6, tag=tag)
+    for k, (vx, vy, yaw) in enumerate(((-L * 0.30, 3.2, 0.6), (-L * 0.30, -3.2, -0.6), (-L * 0.16, 3.6, 0.3), (-L * 0.16, -3.6, -0.3), (L * 0.18, 3.6, 2.8), (L * 0.18, -3.6, -2.8), (L * 0.36, 2.6, 3.2), (L * 0.36, -2.6, 3.0))):
+        zv = sp["fm"] if abs(vx) < L * 0.25 else (sp["fb"] if vx > 0 else sp["fs"])
+        cw = revolve("cowl", [(0.0, 0.0), (0.0, 0.45), (1.6, 0.45), (2.0, 0.6), (2.7, 1.2), (2.9, 1.25)], dark, n=20, axis="z"); cw.location = (vx, vy, zv); cw.rotation_euler = (0.0, 0.55, yaw); cw.parent = root
+        cm = revolve("cowl_mouth", [(2.85, 0.0), (2.85, 1.18), (2.6, 0.0)], redm, n=20, axis="z"); cm.location = (vx, vy, zv); cm.rotation_euler = (0.0, 0.55, yaw); cm.parent = root
+    for s in (1, -1):
+        sc_ = box("scroll", (L / 2 - 1.4, s * B * 0.07, sp["fb"] - 1.7), (2.6, 0.06, 0.28), brassm); sc_.parent = root; sc_.rotation_euler = (0, -0.25, s * 0.18)
     # gangway
     for s in (1, -1):
         ld = box("ladder", (L * 0.05, s * (B / 2 + 0.25), zd - 1.9), (7.0, 0.06, 4.4), dark, rot=(0, 0, 0)); ld.parent = root
@@ -252,7 +271,7 @@ def dreadnought(name="dread", seed=3, tag="", dress=False):
     """160 m, five twin 12-inch turrets (one forward, a pair on the wings, two aft), two big funnels, tripod foremast behind the fore funnel, flush grey hull"""
     L, B, draft = 160.0, 25.0, 8.1; fb, fm, fs = 9.4, 7.2, 6.8
     rng = random.Random(seed); root = empty(name)
-    paint = plated("dread_grey", "#757b82", 0.5, plate=4.2, strake=1.35, tag=tag); boot = mat("antifoul", "#6f2a22", 0.8, grime=0.6, tag=tag)
+    paint = plated("dread_grey", "#757b82", 0.5, plate=4.2, strake=1.35, tag=tag); boot = mat("antifoul", "#8a2e24", 0.8, grime=0.6, tag=tag)
     belt = mat("dread_belt", "#35393d", 0.65, grime=0.7, tag=tag); deckm = mat("dread_deck", "#9b8662", 0.8, grime=0.5, tag=tag)
     sup = plated("dread_sup", "#8a9097", 0.55, plate=2.8, strake=0.95, rust=0.2, seam=0.3, tag=tag); dark = mat("dread_dark", "#2b2f33", 0.5, metal=0.6, tag=tag)
     black = mat("dread_funblack", "#16171a", 0.5, tag=tag); funm = plated("dread_fun", "#9ba0a4", 0.6, plate=3.0, strake=1.0, rust=0.35, seam=0.25, tag=tag)
@@ -305,3 +324,63 @@ def flatten(root, name="flat"):
 
 def clone(obj, name, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     c = obj.copy(); c.name = name; c.hide_render = False; bpy.context.scene.collection.objects.link(c); c.location = loc; c.rotation_euler = (0, 0, yaw); c.scale = (scale,) * 3; return c
+
+
+# ---------- grey patrol boat (owner's reference picture 3: flared bow, pilothouse with windows, rails all round, life rings, searchlight, light mast) ----------
+def patrol_boat(scale=1.0, tag="", root_name="patrol"):
+    """~18 m grey patrol boat. no radar (period). +x bow, z = 0 waterline"""
+    L, B = 18.0, 4.2; root = empty(root_name)
+    grey = plated("patrolgrey", "#5f666d", 0.5, plate=1.8, strake=0.7, rust=0.35, seam=0.35, tag=tag); boot = mat("patrol_boot", "#7d2c23", 0.7, grime=0.5, tag=tag)
+    deckm = mat("patrol_deck", "#4c5258", 0.85, grime=0.5, tag=tag); dark = mat("patrol_dark", "#2d3136", 0.5, metal=0.5, grime=0.5, tag=tag); white = mat("patrol_white", "#d8d9d6", 0.5, tag=tag)
+    glass = mat("patrol_glass", "#101a21", 0.05, glass=True, tag=tag); orange = mat("patrol_ring", "#d4571f", 0.55, tag=tag); rope = mat("patrol_rope", "#1d1c1b", 0.7, tag=tag); brass = mat("patrol_brass", "#b98f45", 0.3, metal=1.0, tag=tag)
+    fb, fm, fs = 2.0, 1.25, 1.0
+    h, rings = hull(root, L, B, 0.9, fb, fm, fs, grey, boot, deckm, grey, tumble=0.22, name=root_name + "_hull", tag=tag)
+    dk = loft(root_name + "_deck", deck_surface(root, L, B, fm, fb, fs, deckm, inset=0.18), [deckm], closed=True, caps=(True, True), crease=60.0); dk.parent = root
+    def dz(x): return sheer_z((x + L / 2) / L, fm, fb, fs)
+    px = 1.6; zp = dz(px)
+    ph = box("pilothouse", (px, 0, zp + 0.8), (3.6, 2.7, 1.6), grey, bevel=0.1); ph.parent = root
+    roof = box("ph_roof", (px, 0, zp + 1.66), (3.9, 3.0, 0.1), dark, bevel=0.03); roof.parent = root
+    for k in (-1, 0, 1):
+        w = box("pwin", (px + 1.81, k * 0.82, zp + 1.0), (0.03, 0.62, 0.55), glass); w.parent = root
+        fr = box("pwinfr", (px + 1.805, k * 0.82, zp + 1.0), (0.02, 0.7, 0.63), dark); fr.parent = root
+    for s in (1, -1):
+        for k in (-0.9, 0.2, 1.1):
+            w = box("pwin", (px + k, s * 1.36, zp + 1.0), (0.55, 0.03, 0.5), glass); w.parent = root
+            fr = box("pwinfr", (px + k, s * 1.355, zp + 1.0), (0.63, 0.02, 0.58), dark); fr.parent = root
+        for k in range(4):
+            po = revolve("port", [(0.0, 0.1), (0.03, 0.11), (0.05, 0.09)], dark, n=12, axis="y"); po.location = (-3.4 + k * 1.3, s * (B / 2 * 0.99), 0.55); po.rotation_euler = (0, 0, -math.pi / 2 * s); po.parent = root
+    lamp = revolve("searchlight", [(-0.2, 0.0), (-0.2, 0.22), (0.2, 0.26), (0.32, 0.3), (0.34, 0.0)], dark, n=20, axis="x"); lamp.location = (px + 1.3, 0.0, zp + 2.05); lamp.parent = root
+    ln = revolve("slens", [(0.33, 0.0), (0.33, 0.26), (0.36, 0.0)], glass, n=20, axis="x"); ln.location = (px + 1.3, 0.0, zp + 2.05); ln.parent = root
+    mast = tube("pmast", (px - 1.2, 0, zp + 1.7), (px - 1.2, 0, zp + 5.2), 0.07, dark, n=8, r2=0.04); mast.parent = root
+    ya = tube("pyard", (px - 1.2, -0.9, zp + 4.3), (px - 1.2, 0.9, zp + 4.3), 0.03, dark, n=6); ya.parent = root
+    # rails: stanchions + two rails along both edges, continuing round the stern
+    hb = lambda x: B / 2 * (0.93 if x < 3 else max(0.2, 0.93 - (x - 3) * 0.1)) - 0.18
+    xs = [-L / 2 + 0.9 + k * 1.2 for k in range(int((L * 0.78) / 1.2))]
+    for s in (1, -1):
+        for x in xs:
+            st = tube("stanch", (x, s * hb(x), dz(x)), (x, s * hb(x), dz(x) + 0.9), 0.02, dark, n=5); st.parent = root
+        for dzz in (0.45, 0.9):
+            for a, b2 in zip(xs[:-1], xs[1:]):
+                w = tube("rail", V((a, s * hb(a), dz(a) + dzz)), V((b2, s * hb(b2), dz(b2) + dzz)), 0.011, rope, n=4); w.parent = root
+    for k in range(4):
+        x = -L / 2 + 0.9 + k * 0.0; st = tube("sstanch", (-L / 2 + 0.9, -1.4 + k * 0.93, dz(-L / 2 + 0.9)), (-L / 2 + 0.9, -1.4 + k * 0.93, dz(-L / 2 + 0.9) + 0.9), 0.02, dark, n=5); st.parent = root
+    for dzz in (0.45, 0.9):
+        w = tube("srail", (-L / 2 + 0.9, -1.4, dz(-L / 2 + 0.9) + dzz), (-L / 2 + 0.9, 1.4, dz(-L / 2 + 0.9) + dzz), 0.011, rope, n=4); w.parent = root
+    for (rx, ry) in ((px - 0.4, 1.4), (px + 0.4, -1.4)):
+        r = torus_ring("lifering", 0.3, 0.06, orange, (rx, ry, zp + 1.05), rot=(math.pi / 2, 0, 0)); r.parent = root
+    for xx in (-5.2, -3.2):                                  # hatch + bollards aft
+        hc = box("hatch", (xx, 0, dz(xx) + 0.12), (1.3, 1.1, 0.24), dark, bevel=0.03); hc.parent = root
+    for (bx, by) in ((7.2, 0.0), (-8.0, 0.9), (-8.0, -0.9)):
+        bo = tube("bollard", (bx, by, dz(bx)), (bx, by, dz(bx) + 0.28), 0.07, dark, n=8); bo.parent = root
+    root.scale = (scale, scale, scale); return root
+
+def torus_ring(name, R, r, m, loc, rot=(0, 0, 0), n=28):
+    bm = bmesh.new(); vs = []
+    for i in range(n):
+        a = 2 * math.pi * i / n; ring = []
+        for j in range(10):
+            b = 2 * math.pi * j / 10; ring.append(bm.verts.new(V(((R + r * math.cos(b)) * math.cos(a), (R + r * math.cos(b)) * math.sin(a), r * math.sin(b)))))
+        vs.append(ring)
+    for i in range(n):
+        for j in range(10): bm.faces.new((vs[i][j], vs[i][(j + 1) % 10], vs[(i + 1) % n][(j + 1) % 10], vs[(i + 1) % n][j]))
+    o = finish(name, bm, [m], smooth=True); o.location = loc; o.rotation_euler = rot; return o

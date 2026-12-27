@@ -165,6 +165,19 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
     <path d={`M${x - R * 0.86},${hy - R * 0.72} L${x - R * 0.74},${hy - R * 1.45} Q${x},${hy - R * 1.24} ${x + R * 0.74},${hy - R * 1.45} L${x + R * 0.86},${hy - R * 0.72} Z`} fill={hc} {...S} />
     <path d={`M${x - R * 0.83},${hy - R * 0.9} L${x + R * 0.83},${hy - R * 0.9}`} stroke="#7a1a1a" strokeWidth={2.2 * u} /></g>;
 
+  /** 1890s bowler: round hard dome, narrow curled brim, silk band */
+  const bowler = <g><ellipse cx={x} cy={hy - R * 0.6} rx={R * 1.2} ry={R * 0.17} fill={mixHex(hc, -0.1)} {...S} />
+    <path d={`M${x - R * 0.86},${hy - R * 0.66} C${x - R * 0.92},${hy - R * 1.66} ${x + R * 0.92},${hy - R * 1.66} ${x + R * 0.86},${hy - R * 0.66} Q${x},${hy - R * 0.46} ${x - R * 0.86},${hy - R * 0.66} Z`} fill={hc} {...S} />
+    <path d={`M${x - R * 0.87},${hy - R * 0.86} Q${x},${hy - R * 0.62} ${x + R * 0.87},${hy - R * 0.86} L${x + R * 0.86},${hy - R * 0.7} Q${x},${hy - R * 0.46} ${x - R * 0.86},${hy - R * 0.7} Z`} fill="#15161a" {...S} strokeWidth={ink * 0.6} />
+    <path d={`M${x - R * 0.55},${hy - R * 1.32} Q${x - R * 0.4},${hy - R * 1.5} ${x - R * 0.12},${hy - R * 1.52}`} stroke="rgba(255,255,255,.35)" strokeWidth={ink * 0.9} fill="none" strokeLinecap="round" /></g>;
+  /** peaked naval officer's cap: flat wide crown, black band with gold badge, black peak */
+  const naval = <g><path d={`M${x - R * 1.0},${hy - R * 0.5} C${x - R * 1.14},${hy - R * 1.1} ${x - R * 1.16},${hy - R * 1.2} ${x - R * 1.14},${hy - R * 1.24} L${x + R * 1.14},${hy - R * 1.24} C${x + R * 1.16},${hy - R * 1.2} ${x + R * 1.14},${hy - R * 1.1} ${x + R * 1.0},${hy - R * 0.5} Q${x},${hy - R * 0.3} ${x - R * 1.0},${hy - R * 0.5} Z`} fill={hc} {...S} />
+    <ellipse cx={x} cy={hy - R * 1.24} rx={R * 1.14} ry={R * 0.17} fill={mixHex(hc, 0.1)} {...S} />
+    <path d={`M${x - R * 1.0},${hy - R * 0.74} Q${x},${hy - R * 0.5} ${x + R * 1.0},${hy - R * 0.74} L${x + R * 1.0},${hy - R * 0.5} Q${x},${hy - R * 0.28} ${x - R * 1.0},${hy - R * 0.5} Z`} fill="#14161b" {...S} strokeWidth={ink * 0.7} />
+    <path d={`M${x - R * 1.0},${hy - R * 0.62} Q${x},${hy - R * 0.4} ${x + R * 1.0},${hy - R * 0.62}`} stroke="#d8b24a" strokeWidth={ink * 0.7} fill="none" />
+    <ellipse cx={x} cy={hy - R * 0.46} rx={R * 0.16} ry={R * 0.13} fill="#e0bb4e" {...S} strokeWidth={ink * 0.6} />
+    <path d={`M${x - R * 0.82},${hy - R * 0.44} Q${x},${hy - R * 0.08} ${x + R * 0.82},${hy - R * 0.44} Q${x},${hy - R * 0.3} ${x - R * 0.82},${hy - R * 0.44} Z`} fill="#0d0f12" {...S} strokeWidth={ink * 0.7} /></g>;
+
   return (
     <g transform={lean ? `rotate(${lean} ${x} ${y})` : undefined}>
       <defs><clipPath id={`t${id}`}><path d={torso} /></clipPath><clipPath id={`h${id}`}><circle cx={x} cy={hy} r={R} /></clipPath></defs>
@@ -185,7 +198,7 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
         <circle cx={x} cy={hy} r={R} fill="none" {...S} strokeWidth={ink * 1.2} />
         {eyes}{mouth}
         {o.mustache ? <path d={`M${x},${my - R * 0.24} c${-R * 0.14},${-R * 0.12} ${-R * 0.42},${-R * 0.09} ${-R * 0.5},${R * 0.13} c${R * 0.14},${-R * 0.06} ${R * 0.28},${R * 0.03} ${R * 0.5},${-R * 0.01} c${R * 0.22},${R * 0.04} ${R * 0.36},${-R * 0.05} ${R * 0.5},${R * 0.01} c${-R * 0.08},${-R * 0.22} ${-R * 0.36},${-R * 0.25} ${-R * 0.5},${-R * 0.13} Z`} fill={o.mustache} {...S} strokeWidth={ink * 0.75} /> : null}
-        {o.hat === "beanie" ? beanie : o.hat === "cap" ? cap : o.hat === "fedora" ? fedora : o.hat === "hard" ? hard : o.hat === "trapper" ? trapper : null}
+        {o.hat === "beanie" ? beanie : o.hat === "cap" ? cap : o.hat === "fedora" ? fedora : o.hat === "hard" ? hard : o.hat === "trapper" ? trapper : o.hat === "bowler" ? bowler : o.hat === "naval" ? naval : null}
         {brows}
         {pose.sweat ? <path d={`M${x + R * 0.8},${hy - R * 0.45} q${R * 0.18},${R * 0.27} 0,${R * 0.38} q${-R * 0.18},${-R * 0.11} 0,${-R * 0.38} Z`} fill="#9fd8ff" {...S} strokeWidth={ink * 0.6} /> : null}
       </g>
