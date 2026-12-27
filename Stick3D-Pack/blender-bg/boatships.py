@@ -206,8 +206,8 @@ def battleship(spec=None, name="bb", seed=1, dress=True, tag="", ensign=True):
     # boat booms with launches on each side
     for s in (1, -1):
         for k in range(3):
-            bx = -L * 0.06 + k * 8.0; bo = tube("boom", (bx, s * B * 0.42, zd + 0.5), (bx, s * (B * 0.5 + 6.0), zd + 2.0), 0.15, dark, n=8); bo.parent = root
-            boat = pinnace(None, scale=0.62, tag=tag, root_name="launch"); boat.parent = root; boat.location = (bx - 3.0, s * (B * 0.5 + 6.5), -0.2); boat.rotation_euler = (0, 0, 0)
+            bx = -L * 0.06 + k * 8.0; bo = tube("boom", (bx, s * B * 0.42, zd + 0.5), (bx, s * (B * 0.5 + 3.0), zd + 1.6), 0.15, dark, n=8); bo.parent = root
+            boat = pinnace(None, scale=0.62, tag=tag, root_name="launch"); boat.parent = root; boat.location = (bx - 3.0, s * (B * 0.5 + 3.5), -0.2); boat.rotation_euler = (0, 0, 0)
     # gangway
     for s in (1, -1):
         ld = box("ladder", (L * 0.05, s * (B / 2 + 0.25), zd - 1.9), (7.0, 0.06, 4.4), dark, rot=(0, 0, 0)); ld.parent = root
@@ -289,3 +289,19 @@ def dreadnought(name="dread", seed=3, tag="", dress=False):
     for s in (1, -1):
         anc = tube("anchor", (L * 0.43, s * B * 0.24, fb - 1.0), (L * 0.43 + 0.1, s * B * 0.24 + 0.1 * s, fb - 3.8), 0.15, dark, n=8); anc.parent = root
     return root
+
+# ---------- many identical ships: flatten one into a single mesh, then clone it (shared mesh data, one object each) ----------
+def flatten(root, name="flat"):
+    """join every mesh under root into ONE object (world space of root), delete the empties. returns the object"""
+    kids = [o for o in root.children_recursive if o.type == "MESH"]; empties = [o for o in root.children_recursive if o.type == "EMPTY"] + [root]
+    for o in bpy.context.view_layer.objects: o.select_set(False)
+    bpy.context.view_layer.update()
+    for o in kids:
+        mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw; o.select_set(True)
+    bpy.context.view_layer.objects.active = kids[0]; bpy.ops.object.join()
+    j = bpy.context.view_layer.objects.active; j.name = name
+    for o in empties: bpy.data.objects.remove(o)
+    return j
+
+def clone(obj, name, loc=(0, 0, 0), yaw=0.0, scale=1.0):
+    c = obj.copy(); c.name = name; c.hide_render = False; bpy.context.scene.collection.objects.link(c); c.location = loc; c.rotation_euler = (0, 0, yaw); c.scale = (scale,) * 3; return c

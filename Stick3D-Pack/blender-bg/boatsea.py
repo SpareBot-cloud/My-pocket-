@@ -67,7 +67,7 @@ class Sea:
         s.me.vertices.foreach_set("co", co.ravel()); s.me.update()
         col = np.stack([foam * far, crest, np.zeros_like(foam), np.ones_like(foam)], -1).astype(np.float32).reshape(-1)
         s.me.attributes["sea"].data.foreach_set("color", col)
-    def material(s, wake, deep="#17302f", crest="#3f6a63", haze=True):
+    def material(s, wake, deep="#1b2d30", crest="#4a6264", haze=True):
         """wake = (image, (x0, y0, size)) world patch the foam picture covers"""
         m = bpy.data.materials.new("sea"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
         s.mat = m; s.nt = nt; s.ob.data.materials.append(m)
@@ -87,7 +87,7 @@ class Sea:
         nz2 = nt.nodes.new("ShaderNodeTexVoronoi"); nz2.voronoi_dimensions = "4D"; nz2.feature = "F1"; nz2.inputs["Scale"].default_value = 7.0; nt.links.new(pos, nz2.inputs["Vector"]); s.w_inputs.append(nz2.inputs["W"])
         mix1 = nt.nodes.new("ShaderNodeMath"); mix1.operation = "ADD"; nt.links.new(sp.outputs["Red"], mix1.inputs[0]); nt.links.new(wsp.outputs["Red"], mix1.inputs[1])
         lace = nt.nodes.new("ShaderNodeMath"); lace.operation = "MULTIPLY_ADD"; nt.links.new(nz.outputs["Fac"], lace.inputs[0]); lace.inputs[1].default_value = 0.9; nt.links.new(nz2.outputs["Distance"], lace.inputs[2])
-        k1 = nt.nodes.new("ShaderNodeMath"); k1.operation = "MULTIPLY"; nt.links.new(mix1.outputs[0], k1.inputs[0]); k1.inputs[1].default_value = 1.9
+        k1 = nt.nodes.new("ShaderNodeMath"); k1.operation = "MULTIPLY"; nt.links.new(mix1.outputs[0], k1.inputs[0]); k1.inputs[1].default_value = 1.35
         k2 = nt.nodes.new("ShaderNodeMath"); k2.operation = "MULTIPLY"; nt.links.new(lace.outputs[0], k2.inputs[0]); k2.inputs[1].default_value = 0.62
         k3 = nt.nodes.new("ShaderNodeMath"); k3.operation = "SUBTRACT"; nt.links.new(k1.outputs[0], k3.inputs[0]); nt.links.new(k2.outputs[0], k3.inputs[1])
         fm = nt.nodes.new("ShaderNodeMapRange"); fm.inputs["From Min"].default_value = 0.08; fm.inputs["From Max"].default_value = 0.42; fm.clamp = True; nt.links.new(k3.outputs[0], fm.inputs["Value"]); foam = fm.outputs[0]; s.foam_socket = foam
@@ -134,24 +134,25 @@ def wake_map(t, boats, x0, y0, size, res, ships=(), seed=3):
     rng = np.random.default_rng(seed)
     for b in boats:
         cur = float(b.xf(t))
-        d = (X - cur) * b.dirx                     # metres astern of the hull (negative = ahead)
+        d = (cur - X) * b.dirx                     # metres astern of the hull centre (negative = ahead)
         dy = Y - b.y
         spd = max(abs(b.speed), 0.1)
         # turbulent wake straight behind the hull, widening and fading with age
         wd = b.beam * 0.55 + 0.045 * np.clip(d, 0, None)
-        core = np.exp(-(dy / wd) ** 2) * np.exp(-np.clip(d, 0, None) / (14.0 * b.power * (1 + spd / 8) + 4)) * (d > -b.length * 0.25)
-        core *= np.clip((d + b.length * 0.25) / 2.0, 0, 1)
+        core = np.exp(-(dy / wd) ** 2) * np.exp(-np.clip(d, 0, None) / (12.0 * b.power * (1 + spd / 10) + 3.0)) * (d > -b.length * 0.45)
+        core *= np.clip((d + b.length * 0.45) / 3.0, 0, 1)
         # Kelvin arms
         arm_y = np.clip(d, 0, None) * math.tan(math.radians(19.5)) + b.beam * 0.6
-        arms = np.exp(-((np.abs(dy) - arm_y) / (0.55 + 0.03 * np.clip(d, 0, None))) ** 2) * np.exp(-np.clip(d, 0, None) / (30 * b.power)) * (d > 0) * 0.85
+        arms = np.exp(-((np.abs(dy) - arm_y) / (0.45 + 0.022 * np.clip(d, 0, None))) ** 2) * np.exp(-np.clip(d, 0, None) / (13 * b.power)) * (d > 0) * 0.5
         # bow wave: bright wedge right at the stem
-        bow = np.exp(-(((X - cur) * b.dirx - b.length * 0.5) / 2.2) ** 2) * np.exp(-(dy / (b.beam * 1.1 + 0.8)) ** 2) * 1.3
+        bow = np.exp(-(((X - cur) * b.dirx - b.length * 0.5 + 2.5) / 3.2) ** 2) * np.exp(-((np.abs(dy) - b.beam * 0.75) / 1.2) ** 2) * 1.1
         # transverse waves: faint cusped stripes that move with the boat
         trans = 0.18 * np.clip(np.cos(np.clip(d, 0, None) * 2 * math.pi / (0.64 * spd * spd / G * 6.0 + 2.0)), 0, 1) * np.exp(-(dy / (wd * 1.6)) ** 2) * np.exp(-np.clip(d, 0, None) / 18) * (d > 0)
         F = np.maximum(F, np.clip(((core + arms + bow * min(1.0, spd / 6) + trans) * min(1.0, 0.25 + spd / 9) * b.power), 0, 1.4).astype(np.float32))
     for (cx, cy, L, B) in ships:
         ex = np.abs(X - cx) / (L / 2); ey = np.abs(Y - cy) / (B / 2)
         sd = (np.power(ex ** 4 + ey ** 2.4, 1 / 2.4) - 1) * (B / 2)             # ~ signed distance (m) from the waterline outline, negative inside
-        lap = np.exp(-(np.clip(sd, 0, None) / 0.7) ** 2) * (sd > -0.4) * 0.8
+        brk = 0.55 + 0.45 * np.sin(X * 0.9 + 1.7 * np.sin(Y * 0.7 + 3 * cx)) * np.sin(Y * 1.3 - X * 0.4 + cy)
+        lap = np.exp(-(np.clip(sd, 0, None) / 0.45) ** 2) * (sd > -0.4) * 0.6 * np.clip(brk, 0.15, 1)
         F = np.maximum(F, lap.astype(np.float32))
     out = np.zeros((res, res, 3), np.float32); out[..., 0] = np.clip(F, 0, 1.2); return out

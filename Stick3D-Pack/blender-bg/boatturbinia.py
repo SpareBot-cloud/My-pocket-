@@ -93,7 +93,7 @@ def turbinia(tag="", with_props=False, name="Turbinia"):
                     w = tube("wire", a, b2, 0.007, rope, n=4); w.parent = root
     # ensign staff + blue ensign on the stern
     stf = tube("ensign_staff", (-L / 2 + 1.0, 0, deck_z(-L / 2 + 1.0)), (-L / 2 + 0.6, 0, deck_z(-L / 2 + 1.0) + 3.2), 0.025, white, n=6); stf.parent = root
-    fl = box("ensign", (-L / 2 + 0.7, 0, deck_z(-L / 2 + 1.0) + 2.8), (0.02, 1.35, 0.9), mat("ensign", "#1b2d6b", 0.8, tag=tag)); fl.parent = root; fl.location.x -= 0.65
+    fl = box("ensign", (-L / 2 + 0.7, 0, deck_z(-L / 2 + 1.0) + 2.85), (0.02, 0.7, 0.4), mat("ensign", "#1b2d6b", 0.8, tag=tag)); fl.parent = root; fl.location.x -= 0.42; fl.location.y = 0.55
     # bow: stem post + small deck winch, anchor
     wn = revolve("winch", [(deck_z(10.5), 0.0), (deck_z(10.5), 0.22), (deck_z(10.5) + 0.28, 0.2), (deck_z(10.5) + 0.3, 0.0)], iron, n=16, axis="z", c=(10.5, 0, 0), close=True); wn.parent = root
     # name on both sides
