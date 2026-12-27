@@ -194,6 +194,6 @@ export const IceThumb: React.FC = () => (
     <AbsoluteFill style={{ background: "linear-gradient(rgba(4,10,24,.35), rgba(4,10,24,0) 30%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55))" }} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 720, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.4)", lineHeight: 1.08 }}>
       <div style={{ fontSize: 84, color: "#fff", whiteSpace: "nowrap" }}>HIT THE GAS?</div><div style={{ fontSize: 124, color: "#ff5a1c", whiteSpace: "nowrap" }}>YOU SINK.</div></div>
-    <FilmLook t={1} motes={6} sun={[640, 90]} streak={0.6} />
+    <FilmLook t={1} motes={6} sun={[640, 90]} streak={0.3} />
   </AbsoluteFill>
 );

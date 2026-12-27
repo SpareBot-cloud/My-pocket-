@@ -235,6 +235,7 @@ def main():
             # the overhead loop shot is rendered one truck-travel back (and on the opening's clock), so it lands exactly on frame one
             lt = S.W["end"] + 0.4 if shot == "over" else 0.0; back = S.xt(lt)
             x = tpose(tt, back); cam_pose(shot, tt, x); flakes(tt - lt, x, shot); plume(tt - lt, shot)
+            for f_ in C.fl: f_["o"].hide_render = (f_["o"].location - C.cam.location).length < 1.6     # a flake against the lens reads as a smudge
             for w in C.anim_w: w.default_value = (tt - lt) * 0.8
             tmp = f + f".{k}.png"; sc.render.image_settings.file_format = "PNG"; sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
             from PIL import Image
