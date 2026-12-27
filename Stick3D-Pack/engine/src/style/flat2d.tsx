@@ -2,12 +2,12 @@
 // Units: everything is in screen px; a person is placed by feet point (x,y) and pixel height h.
 import React from "react";
 
-export type Cam = { M: number[][]; f: number; w: number; h: number };
+export type Cam = { M: number[][]; f: number; w: number; h: number; /** lens shift in px (Blender shift_x/y * 720), default 0 */ ox?: number; oy?: number };
 export type P3 = [number, number, number];
 /** Blender world point -> composition px (720x1280) + depth */
 export const proj = (c: Cam, p: P3): [number, number, number] => {
   const m = c.M, x = m[0][0] * p[0] + m[0][1] * p[1] + m[0][2] * p[2] + m[0][3], y = m[1][0] * p[0] + m[1][1] * p[1] + m[1][2] * p[2] + m[1][3], z = m[2][0] * p[0] + m[2][1] * p[1] + m[2][2] * p[2] + m[2][3];
-  return [c.w / 2 + (c.f * x) / -z, c.h / 2 - (c.f * y) / -z, -z];
+  return [c.w / 2 + (c.ox ?? 0) + (c.f * x) / -z, c.h / 2 + (c.oy ?? 0) - (c.f * y) / -z, -z];
 };
 /** feet point + pixel height of a person of height `hm` metres standing at world (x,y) */
 export const stand = (c: Cam, x: number, y: number, hm = 1.75) => { const a = proj(c, [x, y, 0]), b = proj(c, [x, y, hm]); return { x: a[0], y: a[1], h: a[1] - b[1] }; };
@@ -41,7 +41,7 @@ export type Outfit = {
   vest?: string; jacket?: string; coat?: string; lapel?: boolean; buttons?: number;
   pants: string; belt?: string; shoes: string;
   hair?: "whiteSides" | "slick" | "none"; hairColor?: string; mustache?: string; glasses?: boolean; brows?: string;
-  hat?: "fedora" | "cap" | "hard" | "beanie" | "none"; hatColor?: string; /** reflective band across a vest/jacket (hi-vis) */ stripe?: string; collarUp?: boolean; shade?: number;
+  hat?: "fedora" | "cap" | "hard" | "beanie" | "trapper" | "none"; hatColor?: string; /** reflective band across a vest/jacket (hi-vis) */ stripe?: string; collarUp?: boolean; shade?: number;
   /** V2.1+: story-fit footwear (default leather) + accent colour (laces/stripe/strap) */
   shoeStyle?: ShoeStyle; shoeAccent?: string;
   /** V2.2: closed high-collar jacket (gakuran) instead of the V opening */

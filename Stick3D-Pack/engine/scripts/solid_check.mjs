@@ -4,7 +4,7 @@ import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition, openBrowser } from "@remotion/renderer";
 import fs from "node:fs"; import path from "node:path"; import os from "node:os";
 const [eng, id, nth = "10", range] = process.argv.slice(2);
-const serveUrl = await bundle({ entryPoint: path.join(eng, "src/index.ts"), webpackOverride: (c) => c });
+const serveUrl = await bundle({ entryPoint: path.join(eng, process.env.ENTRY || "src/index.ts"), webpackOverride: (c) => c });
 const pw = fs.readdirSync("/opt/pw-browsers").filter((d) => d.startsWith("chromium_headless_shell-")).map((d) => { const b = `/opt/pw-browsers/${d}`; const s = fs.readdirSync(b).find((x) => x.startsWith("chrome-headless-shell")); return `${b}/${s}/chrome-headless-shell`; })[0];
 const gl = fs.readFileSync(path.join(eng, "../.gl-flag"), "utf8").trim();
 const composition = await selectComposition({ serveUrl, id, browserExecutable: pw, chromiumOptions: { gl } });

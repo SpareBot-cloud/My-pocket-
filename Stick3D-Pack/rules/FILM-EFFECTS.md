@@ -1,6 +1,10 @@
-# Film effects (owner, 2026-12-24: use them as they fit, on EVERY video)
+# Film effects (owner: on EVERY video)
 
-Pick per scene; subtle beats strong. Characters stay crisp. Gale, night and diagram shots stay mostly clean.
+## The rule (owner, 2026-12-27, replaces "pick what fits")
+Use every effect in this list that would make even a small change to a shot, in the main scene OR the background; miss none of those. Leave one out only when it is not needed there, or its subject is not in the shot.
+- Before the full render, write an audit table (every shot x every effect: used / subject not in shot) and fix every gap. Check the background of each shot on its own.
+- Background trees, bushes and grass are alpha-cut leaf or needle cards with light passing through (`blender-bg/treecards.py`), scattered at random sizes and angles. Never cones or blobs.
+- Subtle beats strong still holds (characters stay crisp, never blur the subject); subtle does not mean skipped. Radial blur and grain: very light, but on.
 
 | Effect | Use it | How |
 |---|---|---|
@@ -15,8 +19,29 @@ Pick per scene; subtle beats strong. Characters stay crisp. Gale, night and diag
 | Rim light | dark object that gets lost in the background | light from behind (`Rim` in `BridgeBg.tsx`) |
 | Subsurface scattering | leaves, ice, wax, ears against the sun | translucent material or warm edge glow |
 | Ambient occlusion | indoor close shots where corners look flat | contact shadows, AO pass only if needed |
+| Animated normals | water, wet ice, rain puddles, heat shimmer: the surface bumps move so still water ripples without moving geometry (added 2026-12-26 from Arghya's screenshot) | scroll or animate the normal map / bump texture (Blender: keyframe the texture mapping or noise W; SVG noise on painted water) |
+| Glossy clearcoat paint | vehicles and machines | Principled coat weight, low coat roughness (added 2026-12-26 from Arghya's truck reel) |
+| Painted lettering / logos | trucks, boats, crates, signs: a made-up name, never a real brand | PIL image mapped on the panel, worn like the paint (added 2026-12-26) |
+| Character inside the object | cabs, cockpits, doorways | clip the body to the window opening, draw the arm over the sill (added 2026-12-26) |
+| Motion blur | falling or spinning things, flying snow | average sub-frames (added 2026-12-26) |
+| Falling debris | breaking, collapse, explosion | many meshes with their own speed and spin (added 2026-12-26) |
+| Water spray, mist, wake foam, exhaust vapour | wheels on snow, stacks, waterfalls, splashes, boats | camera-facing soft puffs + droplets, a pure function of time (`blender-bg/spray.py`) |
+| Displacement | roads, snow, rock, cracked surfaces | real geometry for drifts and banks, bump for thin cracks |
+| Scattering | any ground: grass, stones, snow clumps, bushes | many copies with random size and angle (`blender-bg/shores.py`, `scatter`) |
+| Leaf cards and translucency | every tree, bush, grass tuft | alpha-cut cards, translucent mix (`treecards.py`, `shores.py`) |
+| Weathering | anything used: vehicles, interiors, signs, posts | chips, wear on edges, dust low down |
+| Real glass | windows, lamp lenses, gauge covers | reflective pane with dust low down (`truck.py` `glass`, `icecab.py` `cab_glass`); gauge cover drawn over the needle |
+| Radial blur | camera shots with one subject | very light, frame corners only, never the subject (`still_fx.py` `radial`) |
+| Film grain | every video | faint, moving, added last (`ffmpeg noise`, see `tools/ice_assemble.sh`) |
 
-Skip: radial blur (except one very fast moment), strong grain (file size).
+The last seven rows are the page's effects that were missing from this table.
 Order: render stills, run `still_fx.py` BEFORE rendering (outputs `br_fx/`, not committed, originals kept), add the overlays under the captions.
+## Lessons for 3D forests and glass (2026-12-27)
+- Thousands of Blender objects take minutes to build: one mesh per tree picture, face instancing for grass, rocks and clods.
+- A far shore that the camera drives past must scroll: make it repeat (`shore(..., period=)`) and move it with the ground.
+- Lamps near glass show as big hexagons in its reflection: `light.visible_glossy = False`.
+- Strong straight caustics read as cracked glass: warp the net and keep it faint.
+- A looping overhead shot: render it one truck-travel back so the last frame is the first.
+
 Worked example: `engine/src/videos/Bridge.tsx` (`fxLayer`) + `02-videos/suspension-bridge/fx.json`; render comp `BridgeFx`.
 Full notes: project file `reference/17-film-effects/page.md`.

@@ -28,7 +28,7 @@ def sun_dir(path):
     """direction (Blender world, identity mapping) of the brightest spot in an equirectangular HDRI"""
     if path in _sun_cache: return _sun_cache[path]
     img = bpy.data.images.load(path); w, h = img.size
-    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)[..., :3]; lum = px @ np.array([.2126, .7152, .0722], np.float32)
+    px = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(h, w, 4)[..., :3]; lum = px @ np.array([.2126, .7152, .0722], np.float32)
     # blur by block-averaging so a hot pixel is not mistaken for the sun
     k = 8; hh, ww = (h // k) * k, (w // k) * k; blk = lum[:hh, :ww].reshape(hh // k, k, ww // k, k).mean((1, 3))
     iy, ix = np.unravel_index(blk.argmax(), blk.shape); v = (iy + .5) / blk.shape[0]; u = (ix + .5) / blk.shape[1]
@@ -71,9 +71,11 @@ def camera(loc, tgt, lens=35, fstop=None, focus=None, roll=0.0, shift=(0, 0)):
 
 def cam_json(path):
     c = sc.camera; bpy.context.view_layer.update(); M = c.matrix_world.inverted()
-    json.dump({"M": [list(r) for r in M], "f": c.data.lens / 36 * 720, "w": 720, "h": 1280}, open(path, "w"))
+    d = {"M": [list(r) for r in M], "f": c.data.lens / 36 * 720, "w": 720, "h": 1280}
+    if c.data.shift_x or c.data.shift_y: d["ox"] = -c.data.shift_x * 720; d["oy"] = c.data.shift_y * 720   # lens shift (px): content moves up when shift_y < 0
+    json.dump(d, open(path, "w"))
 
-def tex_mat(name, folder, scale=1.0, rough=None, tint=None, normal=1.0):
+def tex_mat(name, folder, scale=1.0, rough=None, tint=None, normal=1.0, box_map=False, sat=1.0):
     """Poly Haven PBR texture (diffuse, normal gl, roughness) tiled by object coordinates (metres / scale)"""
     if name in bpy.data.materials: return bpy.data.materials[name]
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
@@ -81,8 +83,11 @@ def tex_mat(name, folder, scale=1.0, rough=None, tint=None, normal=1.0):
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
     def img(fn, cs):
         n = nt.nodes.new("ShaderNodeTexImage"); n.image = bpy.data.images.load(os.path.join(PH, folder, fn)); n.image.colorspace_settings.name = cs; n.interpolation = "Linear"
+        if box_map: n.projection = "BOX"; n.projection_blend = 0.3
         nt.links.new(mp.outputs["Vector"], n.inputs["Vector"]); return n
     d = img("Diffuse.jpg", "sRGB"); col = d.outputs["Color"]
+    if sat != 1.0:
+        hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = sat; nt.links.new(col, hs.inputs["Color"]); col = hs.outputs["Color"]
     if tint:
         mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1.0; mx.inputs[7].default_value = lin(tint)
         nt.links.new(col, mx.inputs[6]); col = mx.outputs[2]

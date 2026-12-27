@@ -15,3 +15,4 @@
 14. Solid matter (owner, 2026-12-09): all solid things stay solid, not just tables. Characters, limbs, chips and cards never pass through tables, desks, counters, cabinets, machines or any other solid object; run the check and eyeball stills BEFORE showing a video, so older videos never need re-editing. Tag solid props with solidRound/solidBox and pass tools/solid_check.sh before rendering.
 15. Thumbnail / on-screen text (owner, 2026-12-10): when the owner gives a word or spelling, use it exactly as written (e.g. J-Com thumbnail says "TYP", not "TYPO"); do not "correct" it.
 16. Proofread (owner, 2026-12-10): always check every word of thumbnail text (and in-world signs/boards) for typing mistakes before delivering.
+17. Preview frames (owner, 2026-12-27): never combine frames into one picture for the owner. Send each frame as its own full-size picture (1080x1920), so it can be opened and zoomed. Contact sheets are only for your own checking.
