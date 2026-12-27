@@ -25,16 +25,23 @@ Use every effect in this list that would make even a small change to a shot, in 
 | Character inside the object | cabs, cockpits, doorways | clip the body to the window opening, draw the arm over the sill (added 2026-12-26) |
 | Motion blur | falling or spinning things, flying snow | average sub-frames (added 2026-12-26) |
 | Falling debris | breaking, collapse, explosion | many meshes with their own speed and spin (added 2026-12-26) |
-| Water spray, mist, wake foam | waterfalls, splashes, boats, slush | particles plus soft discs (added 2026-12-26) |
+| Water spray, mist, wake foam, exhaust vapour | wheels on snow, stacks, waterfalls, splashes, boats | camera-facing soft puffs + droplets, a pure function of time (`blender-bg/spray.py`) |
 | Displacement | roads, snow, rock, cracked surfaces | real geometry for drifts and banks, bump for thin cracks |
-| Scattering | any ground: grass, stones, snow clumps, bushes | many copies with random size and angle |
-| Leaf cards and translucency | every tree, bush, grass tuft | alpha-cut cards, translucent mix |
+| Scattering | any ground: grass, stones, snow clumps, bushes | many copies with random size and angle (`blender-bg/shores.py`, `scatter`) |
+| Leaf cards and translucency | every tree, bush, grass tuft | alpha-cut cards, translucent mix (`treecards.py`, `shores.py`) |
 | Weathering | anything used: vehicles, interiors, signs, posts | chips, wear on edges, dust low down |
-| Real glass | windows, lamp lenses, gauge covers | glass with IOR 1.45, a little dust |
-| Radial blur | camera shots with one subject | very light, frame corners only, never the subject |
-| Film grain | every video | under 1%, moving, added last (`ffmpeg noise`) |
+| Real glass | windows, lamp lenses, gauge covers | reflective pane with dust low down (`truck.py` `glass`, `icecab.py` `cab_glass`); gauge cover drawn over the needle |
+| Radial blur | camera shots with one subject | very light, frame corners only, never the subject (`still_fx.py` `radial`) |
+| Film grain | every video | faint, moving, added last (`ffmpeg noise`, see `tools/ice_assemble.sh`) |
 
 The last seven rows are the page's effects that were missing from this table.
 Order: render stills, run `still_fx.py` BEFORE rendering (outputs `br_fx/`, not committed, originals kept), add the overlays under the captions.
+## Lessons for 3D forests and glass (2026-12-27)
+- Thousands of Blender objects take minutes to build: one mesh per tree picture, face instancing for grass, rocks and clods.
+- A far shore that the camera drives past must scroll: make it repeat (`shore(..., period=)`) and move it with the ground.
+- Lamps near glass show as big hexagons in its reflection: `light.visible_glossy = False`.
+- Strong straight caustics read as cracked glass: warp the net and keep it faint.
+- A looping overhead shot: render it one truck-travel back so the last frame is the first.
+
 Worked example: `engine/src/videos/Bridge.tsx` (`fxLayer`) + `02-videos/suspension-bridge/fx.json`; render comp `BridgeFx`.
 Full notes: project file `reference/17-film-effects/page.md`.

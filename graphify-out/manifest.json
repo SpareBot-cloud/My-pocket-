@@ -2124,9 +2124,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/FILM-EFFECTS.md": {
-    "mtime": 1798347379.7819097,
-    "seen": 1798349680.0534012,
-    "ast_hash": "c5da25eb5738369c000f464a3477fef8",
+    "mtime": 1798350513.508113,
+    "seen": 1798350769.0501568,
+    "ast_hash": "5964d79c54e6fab7d6c98bfc42ca0691",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/br/b2_gale_link_rim.png": {
@@ -3114,15 +3114,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/IceRoad.tsx": {
-    "mtime": 1798349357.1707764,
-    "seen": 1798349680.0532002,
-    "ast_hash": "297b5f1426993bec9cd5755737fcd718",
+    "mtime": 1798350215.430732,
+    "seen": 1798350769.0499458,
+    "ast_hash": "bd8facb6468070592796cc62cec9daed",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/ice_cams.json": {
-    "mtime": 1798304883.6420236,
-    "seen": 1798313639.5589533,
-    "ast_hash": "a2030155b3dfd86627cbbcb49fc0ce10",
+    "mtime": 1798350163.1577015,
+    "seen": 1798350769.049994,
+    "ast_hash": "0752d877b201a1792908b0a5ae8df550",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/ice_timeline.json": {
@@ -3174,75 +3174,63 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/icefx/face.jpg": {
-    "mtime": 1798304882.1920168,
-    "seen": 1798313639.5593185,
-    "ast_hash": "af5ac0846be9d38039edda27d6c8cf1e",
+    "mtime": 1798350161.7629833,
+    "seen": 1798350769.050226,
+    "ast_hash": "625deaeb646e49330678a79e6307773f",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/icefx/face_fg.png": {
-    "mtime": 1798304883.4515185,
-    "seen": 1798313639.5593214,
-    "ast_hash": "df531d33b0b16383a0d60681fa9b29e7",
+    "mtime": 1798350163.1509833,
+    "seen": 1798350769.0502324,
+    "ast_hash": "f316e3cdbb5d116c1cbadbaf79d0e1b6",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/icefx/gauge.jpg": {
-    "mtime": 1798304882.3071356,
-    "seen": 1798313639.5593235,
-    "ast_hash": "39d7bd6f824b2016415ebf3bbca3a550",
+    "mtime": 1798350161.870752,
+    "seen": 1798350769.050234,
+    "ast_hash": "cc9e17085f7ded2d0f697a536e3232c4",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/icefx/hook_001.200.jpg": {
-    "mtime": 1798304882.43123,
-    "seen": 1798313639.5593257,
-    "ast_hash": "89ece876d7a9ed23a7c8868482867bf5",
-    "semantic_hash": ""
-  },
-  "Stick3D-Pack/engine/public/icefx/mech_015.800.jpg": {
-    "mtime": 1798293750.5089672,
-    "seen": 1798293783.8411942,
-    "ast_hash": "820adc86f5d02f461882312c6b5d5888",
+    "mtime": 1798350162.0277255,
+    "seen": 1798350769.050235,
+    "ast_hash": "059f5bbe8dfee395f88330ad10ecf8e4",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/icefx/mech_016.400.jpg": {
-    "mtime": 1798304882.5430703,
-    "seen": 1798313639.5593307,
-    "ast_hash": "4416cfbfd58af153c228680fdc120106",
+    "mtime": 1798350162.1911542,
+    "seen": 1798350769.0502362,
+    "ast_hash": "07c1c66fd03fc4170127f9b85d61f615",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/icefx/over_036.600.jpg": {
-    "mtime": 1798304882.6771307,
-    "seen": 1798313639.559333,
-    "ast_hash": "69db4c483426b1a9a399224f318fe372",
-    "semantic_hash": ""
-  },
-  "Stick3D-Pack/engine/public/icefx/split_017.200.jpg": {
-    "mtime": 1798293750.8223848,
-    "seen": 1798293783.841197,
-    "ast_hash": "caf5bab3cb8561fdfa275a17d5431afe",
+    "mtime": 1798350162.3709834,
+    "seen": 1798350769.0502374,
+    "ast_hash": "4d4982bc2eb1be9da17ea7799681e567",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/icefx/split_021.200.jpg": {
-    "mtime": 1798304882.8434105,
-    "seen": 1798313639.5593376,
-    "ast_hash": "b6253603f11ff8b0394944f216346687",
+    "mtime": 1798350162.5577092,
+    "seen": 1798350769.0502386,
+    "ast_hash": "58362790457ecdc7c3a28615d850bd46",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/icefx/split_024.300.jpg": {
-    "mtime": 1798304883.007801,
-    "seen": 1798313639.5593402,
-    "ast_hash": "8a4e52de3fa2a76e826e83e2400e6a08",
+    "mtime": 1798350162.7145844,
+    "seen": 1798350769.0502398,
+    "ast_hash": "27cba697d9d2c58fd6a112aa3cfca51a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/icefx/wide_030.300.jpg": {
-    "mtime": 1798304883.1835988,
-    "seen": 1798313639.5593426,
-    "ast_hash": "347b94925885a11eb975db135bbec034",
+    "mtime": 1798350162.9022272,
+    "seen": 1798350769.050241,
+    "ast_hash": "35f38ceee432f98edd8a0e154aaf96dc",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/icefx/window.jpg": {
-    "mtime": 1798304883.3275185,
-    "seen": 1798313639.559344,
-    "ast_hash": "2875c8a864ce497af4dc5ede8a19f053",
+    "mtime": 1798350163.0709834,
+    "seen": 1798350769.050242,
+    "ast_hash": "788f0c8ca89074d4a11862c3107f0a50",
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/ice_sound.py": {

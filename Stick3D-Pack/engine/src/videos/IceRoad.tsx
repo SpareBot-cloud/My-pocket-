@@ -101,6 +101,8 @@ const Cab: React.FC<{ t: number; a: number; b: number; mood: Pose["mood"]; sweat
     <Svg><defs><clipPath id="seat"><rect x={0} y={0} width={720} height={cut - 7 * u} /></clipPath></defs>
       <ellipse cx={p.x + 18 * u} cy={cut + 10 * u} rx={24 * u} ry={5 * u} fill="rgba(0,0,0,.4)" style={{ filter: "blur(6px)" }} />
       {leg(0.12)}{leg(-0.1)}
+      {/* seat of the trousers: joins the legs to the coat */}
+      <ellipse cx={p.x + 2 * u} cy={cut - 6 * u} rx={9.5 * u} ry={5.2 * u} fill={DRIVER.pants} stroke={INK} strokeWidth={1.6} />
       <g clipPath="url(#seat)">{person(p, DRIVER, pose, "drv", false)}</g>
       <circle cx={gl[0]} cy={gl[1]} r={0} /></Svg>
     <Pic n="face_fg.png" />
