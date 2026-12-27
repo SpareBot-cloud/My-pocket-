@@ -1,17 +1,17 @@
 # Graph Report - My-pocket-  (2026-12-27)
 
 ## Corpus Check
-- 343 files · ~391,767 words
+- 343 files · ~391,871 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
 ## Summary
-- 3389 nodes · 13411 edges · 125 communities (77 shown, 48 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 571 edges (avg confidence: 0.86)
+- 3389 nodes · 13410 edges · 125 communities (77 shown, 48 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 570 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8f7e1153`
+- Built from commit: `e7935fd7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -156,14 +156,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `Walk + outline (Arghya, 2026-12-20, first used on the sucralose video; applies to ALL future videos, both styles)` --references--> `walkPose()`  [INFERRED]
   Stick3D-Pack/rules/STYLE-V1-V2.md → Stick3D-Pack/engine/src/style/flat2d.tsx
-- `The rule (owner, 2026-12-27, replaces "pick what fits")` --references--> `cab_glass()`  [INFERRED]
-  Stick3D-Pack/rules/FILM-EFFECTS.md → Stick3D-Pack/blender-bg/icecab.py
+- `Added in nvidia-v4 (engine/src/style/extra.tsx + puppet.ts)` --references--> `camAt()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/style/extra.tsx
+- `Added in romanian-box (engine/src/style/money.tsx)` --references--> `toWorld()`  [INFERRED]
+  Stick3D-Pack/rules/ACTION-LIBRARY.md → Stick3D-Pack/engine/src/videos/NvidiaV4.tsx
 - `The rule (owner, 2026-12-27, replaces "pick what fits")` --references--> `Light()`  [INFERRED]
   Stick3D-Pack/rules/FILM-EFFECTS.md → Stick3D-Pack/engine/src/videos/BridgeBg.tsx
 - `The rule (owner, 2026-12-27, replaces "pick what fits")` --references--> `Rim()`  [INFERRED]
   Stick3D-Pack/rules/FILM-EFFECTS.md → Stick3D-Pack/engine/src/videos/BridgeBg.tsx
-- `The rule (owner, 2026-12-27, replaces "pick what fits")` --references--> `radial()`  [INFERRED]
-  Stick3D-Pack/rules/FILM-EFFECTS.md → Stick3D-Pack/tools/still_fx.py
 
 ## Import Cycles
 - None detected.
@@ -487,16 +487,16 @@ Nodes (3): CHESTNUT, chestnutPath, LACQUER
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `The rule (owner, 2026-12-27, replaces "pick what fits")` connect `filmfx.tsx` to `BridgeBg.tsx`, `math`, `os`?**
-  _High betweenness centrality (0.327) - this node is a cross-community bridge._
+  _High betweenness centrality (0.334) - this node is a cross-community bridge._
 - **What connects `PCT`, `SMP`, `PCT` to the rest of the system?**
   _6 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `IceRoad.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06060606060606061 - nodes in this community are weakly interconnected._
 - **Why does `cab_glass()` connect `math` to `filmfx.tsx`, `numpy`?**
-  _High betweenness centrality (0.208) - this node is a cross-community bridge._
+  _High betweenness centrality (0.214) - this node is a cross-community bridge._
 - **Should `spray.py` be split into smaller, more focused modules?**
   _Cohesion score 0.14705882352941177 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `kit.tsx` to `IceRoad.tsx`, `Sucralose.tsx`, `TungstenPH.tsx`, `MitBlackjack.tsx`, `EagleKiller.tsx`, `Zeigarnik.tsx`, `Skyscraper.tsx`, `BridgeBg.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Ball`, `Vasa.tsx`, `Scotchgard.tsx`, `stratton.tsx`, `videos/Lacquer.tsx`, `Stratton.tsx`, `FaceOnMars.tsx`, `SkyBg.tsx`, `Alkemade.tsx`, `Didius.tsx`, `RichardIII.tsx`, `Root.tsx`, `YellowYellow.tsx`, `Root.tsx`, `package.json`, `flat2d.tsx`, `Tungsten.tsx`, `k`, `Genesis.tsx`, `CanvasPlane`, `Stockholm.tsx`, `StainlessSteel.tsx`, `Glow`, `Main.tsx`, `FakeWine.tsx`, `JetWindmill.tsx`, `filmfx.tsx`, `Ore.tsx`, `scotch.tsx`, `Glow`, `Ore3D.tsx`, `NvidiaV4.tsx`, `NvidiaDemo.tsx`, `LacquerLeaves.tsx`?**
-  _High betweenness centrality (0.192) - this node is a cross-community bridge._
+  _High betweenness centrality (0.195) - this node is a cross-community bridge._
 - **Should `Sucralose.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.11973875181422351 - nodes in this community are weakly interconnected._
