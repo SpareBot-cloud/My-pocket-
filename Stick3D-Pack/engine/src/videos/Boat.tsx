@@ -93,10 +93,10 @@ const Telescope: React.FC<{ x: number; y: number; ang: number; u: number }> = ({
 const Officer: React.FC<{ p: Who; o: Outfit; low: number; mood: Pose["mood"]; id: string; clipY: [number, number]; blink?: boolean; sweat?: boolean }> = ({ p, o, low, mood, id, clipY, sweat }) => {
   const u = p.h / 100, e = (low < 0 ? 0 : low), eye: [number, number] = [p.x - 5.2 * u, p.y - 85 * u], rest: [number, number] = [p.x - 9 * u, p.y - 67 * u];
   const ep: [number, number] = [L(eye[0], rest[0], e), L(eye[1], rest[1], e)], ang = L(197, 160, e), dir: [number, number] = [Math.cos((ang * Math.PI) / 180), Math.sin((ang * Math.PI) / 180)];
-  const hand: [number, number] = [ep[0] + dir[0] * 13 * u + 0.5 * u, ep[1] + dir[1] * 13 * u + 3.2 * u], railHand: [number, number] = [p.x + 12 * u, clipY[0] + (clipY[1] - clipY[0]) * 0.5 + 2 * u];
+  const hand: [number, number] = [ep[0] + dir[0] * 11 * u + 0.5 * u, ep[1] + dir[1] * 11 * u + 3.2 * u], railHand: [number, number] = [p.x + 12 * u, clipY[0] + (clipY[1] - clipY[0]) * 0.5 + 2 * u];
   const pose: Pose = { mood, look: [low < 0.3 ? -0.9 : -0.3, low < 0.3 ? -0.1 : 0.3], la: arm(p, "l", hand[0], hand[1]), ra: arm(p, "r", railHand[0], railHand[1]), sweat };
   return <g><defs><clipPath id={"cl" + id}><polygon points={`0,0 720,0 720,${clipY[1]} 0,${clipY[0]}`} /></clipPath></defs>
-    <g clipPath={`url(#cl${id})`}>{person(p, o, pose, id, false)}<Telescope x={ep[0]} y={ep[1]} ang={ang} u={u * 0.85} /></g></g>;
+    <g clipPath={`url(#cl${id})`}>{person(p, o, pose, id, false)}<Telescope x={ep[0]} y={ep[1]} ang={ang} u={u * 0.74} /></g></g>;
 };
 const OFFICERS: Outfit[] = [NAVY("whiteSides", "#d9d6cf", "#d4d1ca"), NAVY("slick", "#5a4430", "#5a4430"), NAVY("slick", "#b79b5e")];
 const Wing: React.FC<{ t: number; a: number }> = ({ t, a }) => {

@@ -44,6 +44,48 @@ def xray_mats(hull):
         ed = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(fac, ed.inputs[0]); mx = nt.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.0
         nt.links.new(tr.outputs[0], ed.inputs[1]); nt.links.new(frm, ed.inputs[2]); nt.links.new(ed.outputs[0], out.inputs["Surface"]); s.material = m
 
+def prism(name, pts, y0, y1, m):
+    """solid block: the (x, z) outline pushed from y0 to y1"""
+    bm = bmesh.new(); f = bm.faces.new([bm.verts.new((x, y0, z)) for x, z in pts])
+    r = bmesh.ops.extrude_face_region(bm, geom=[f]); bmesh.ops.translate(bm, vec=(0, y1 - y0, 0), verts=[v for v in r["geom"] if isinstance(v, bmesh.types.BMVert)])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); return finish(name, bm, [m], smooth=False)
+
+def dockyard():
+    """the shipyard: a solid stone slipway running down into the sea, a quay on the far side with brick sheds, chimneys and lattice cranes"""
+    stone = mat("i_stone", "#b9b2a2", 0.9, grime=0.5); nt = stone.node_tree; b = nt.nodes["Principled BSDF"]   # big dressed blocks with mortar joints
+    geo = nt.nodes.new("ShaderNodeNewGeometry"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(geo.outputs["Position"], sp.inputs[0])
+    ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "ADD"; nt.links.new(sp.outputs["X"], ad.inputs[0]); nt.links.new(sp.outputs["Y"], ad.inputs[1])
+    cm = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(ad.outputs[0], cm.inputs["X"]); nt.links.new(sp.outputs["Z"], cm.inputs["Y"])
+    br = nt.nodes.new("ShaderNodeTexBrick"); br.inputs["Scale"].default_value = 1.0; br.inputs["Brick Width"].default_value = 3.0; br.inputs["Row Height"].default_value = 1.1; br.inputs["Mortar Size"].default_value = 0.07
+    br.inputs["Color1"].default_value = lin("#b7b0a0"); br.inputs["Color2"].default_value = lin("#938d80"); br.inputs["Mortar"].default_value = lin("#4d4a43"); nt.links.new(cm.outputs[0], br.inputs["Vector"]); nt.links.new(br.outputs["Color"], b.inputs["Base Color"])
+    ld = bpy.data.lights.new("dockfill", "SUN"); ld.energy = 1.2; ld.color = (0.85, 0.9, 1.0); lo = bpy.data.objects.new("dockfill", ld); bpy.context.scene.collection.objects.link(lo); lo.rotation_euler = (math.radians(70), 0.0, 0.0)
+    x0, x1 = X_WATER - 15.0, X_WATER + 135.0
+    prism("slip", [(x0, -7.0), (x1, -7.0), (x1, z_ramp(x1) - 0.6), (x0, z_ramp(x0) - 0.6)], -17.0, 17.0, stone)
+    prism("quay", [(X_WATER + 8.0, -7.0), (X_WATER + 220.0, -7.0), (X_WATER + 220.0, 5.0), (X_WATER + 8.0, 5.0)], 17.05, 110.0, stone)
+    for sy in (-1, 1):                                    # stone kerb walls down both sides of the slip: they run into the sea
+        prism("kerb", [(x0, z_ramp(x0) - 0.6), (x1, z_ramp(x1) - 0.6), (x1, z_ramp(x1) + 0.9), (x0, z_ramp(x0) + 0.9)], sy * 17.0 - 1.0, sy * 17.0 + 1.0, stone)
+    prism("headland", [(x1, -7.0), (x1 + 85.0, -7.0), (x1 + 85.0, z_ramp(x1) - 0.6), (x1, z_ramp(x1) - 0.6)], -30.0, 17.0, stone)
+    brick = mat("i_brick", "#7d4434", 0.85, grime=0.8); slate = mat("i_slate", "#3a3f47", 0.7, grime=0.6); pane = mat("i_pane", "#1c2630", 0.15, metal=0.4)
+    iron = mat("i_crane", "#3d4247", 0.6, metal=0.6, grime=0.6)
+    for x, y, w, h in ((4.0, 46.0, 30.0, 11.0), (40.0, 52.0, 34.0, 15.0), (80.0, 44.0, 28.0, 12.0), (114.0, 55.0, 32.0, 17.0), (152.0, 46.0, 30.0, 13.0)):
+        box("shed", (x, y, 5.0 + h / 2), (w, 14.0, h), brick)
+        bm = bmesh.new(); zt = 5.0 + h; vs = [bm.verts.new(v) for v in ((x - w / 2 - 0.4, y - 7.4, zt), (x + w / 2 + 0.4, y - 7.4, zt), (x + w / 2 + 0.4, y + 7.4, zt), (x - w / 2 - 0.4, y + 7.4, zt), (x - w / 2 - 0.4, y, zt + 5.0), (x + w / 2 + 0.4, y, zt + 5.0))]
+        for f in ((0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4)): bm.faces.new([vs[i] for i in f])
+        finish("roof", bm, [slate], smooth=False)
+        for i in range(int(w // 4)):
+            for j in range(int(h // 4)): box("swin", (x - w / 2 + 2.6 + i * 4.0, y - 7.05, 7.4 + j * 4.0), (1.6, 0.1, 2.2), pane)
+    for x, y, h in ((22.0, 66.0, 34.0), (98.0, 70.0, 40.0)): revolve("chimney", [(5.0, 2.2), (5.0 + h, 1.5), (5.0 + h + 0.8, 1.8)], brick, n=24, axis="z", c=(x, y, 0))
+    for x, y, h, d in ((14.0, 27.0, 30.0, -1), (66.0, 27.0, 38.0, 1), (132.0, 27.0, 33.0, -1)):
+        cs = [(x - 2.0, y - 2.0), (x + 2.0, y - 2.0), (x + 2.0, y + 2.0), (x - 2.0, y + 2.0)]
+        for i, (cx, cy) in enumerate(cs):
+            nx, ny = cs[(i + 1) % 4]; tube("cleg", (cx, cy, 5.0), (cx, cy, 5.0 + h), 0.28, iron, n=6)
+            for k in range(int(h // 4)):
+                tube("cbrace", (cx, cy, 5.0 + k * 4.0), (nx, ny, 5.0 + (k + 1) * 4.0), 0.14, iron, n=5); tube("crung", (cx, cy, 5.0 + (k + 1) * 4.0), (nx, ny, 5.0 + (k + 1) * 4.0), 0.12, iron, n=5)
+        top = 5.0 + h; box("cab", (x, y, top + 1.2), (4.6, 4.6, 2.4), iron)
+        tube("jib", (x - d * 6.0, y, top + 2.6), (x + d * 19.0, y, top + 2.6), 0.4, iron, n=8); tube("jibstay", (x, y, top + 7.0), (x + d * 17.0, y, top + 2.8), 0.12, iron, n=5)
+        tube("kingpost", (x, y, top + 2.4), (x, y, top + 7.0), 0.25, iron, n=6); box("counter", (x - d * 6.0, y, top + 1.8), (2.6, 2.2, 1.4), iron)
+        tube("cable", (x + d * 17.0, y, top + 2.6), (x + d * 17.0, y, top - 8.0), 0.07, iron, n=4)
+
 def build():
     T0 = time.time(); BSH.common(sun_az=60.0, wave_h=0.7, size=260.0); sc = C.sc; sc.cycles.transparent_max_bounces = 64
     C.D = SH.dreadnought(); import boatcaus; boatcaus.apply(); C.hull = [o for o in C.D.children_recursive if o.name.startswith("hull")][0]; xray_mats(C.hull)
@@ -64,19 +106,20 @@ def build():
     tilt = -math.atan(SLOPE)
     ramp = box("ramp", (X_WATER + 60.0, 0.0, z_ramp(X_WATER + 60.0) - 0.4), (150.0, 30.0, 0.7), JS.tex_mat("i_ramp", "weathered_planks", scale=2.5, tint="#6d6254"), rot=(0, -tilt * -1, 0) if False else (0, math.atan(SLOPE) * -1, 0))
     ramp.rotation_euler = (0, -math.atan(SLOPE), 0)
-    land = box("land", (X_WATER + 85.0, 0.0, z_ramp(X_WATER + 85.0) - 0.8), (190.0, 90.0, 0.5), JS.tex_mat("i_land", "concrete_floor_worn_001", scale=6.0, tint="#a39e94"), rot=(0, -math.atan(SLOPE), 0))
-    for x in (40.0, 105.0):
-        zr = z_ramp(x); steel = mat("i_gantry", "#4d5258", 0.6, metal=0.6, grime=0.6)
-        for sy in (-14.0, 14.0):
-            tube("gleg", (x, sy, zr), (x, sy, zr + 46.0), 0.9, steel, n=10); tube("gleg2", (x + 8.0, sy, zr + 0.6), (x + 8.0, sy, zr + 46.0), 0.9, steel, n=10)
-        tube("gbeam", (x, -14.0, zr + 46.0), (x, 14.0, zr + 46.0), 0.8, steel, n=10); tube("gbeam2", (x + 8.0, -14.0, zr + 46.0), (x + 8.0, 14.0, zr + 46.0), 0.8, steel, n=10)
+    dockyard()
+    # inside the hull: an engine-room floor at the waterline (no sea inside the ship), end bulkheads, the uptake up into the aft funnel and the
+    # barbette under the after turret, so nothing hangs in the air when the hull turns to glass
+    steelw = mat("i_bulk", "#33363a", 0.7, metal=0.3, grime=0.7)
+    for o in (box("eng_floor", (-22.0, 0.0, 0.1), (34.0, 22.0, 0.35), steelw), box("bulk_aft", (-38.0, 0.0, 3.6), (0.5, 21.0, 7.0), steelw), box("bulk_fwd", (-6.0, 0.0, 3.6), (0.5, 23.0, 7.0), steelw),
+              tube("uptake", (-7.0, 0.0, 4.0), (-14.4, 0.0, 9.7), 2.6, steelw, n=24), tube("barbette", (-35.2, 0.0, 0.2), (-35.2, 0.0, 7.4), 3.6, steelw, n=32)):
+        o.parent = C.eng
     C.splash = SP.Puffs("splash", 220, "#f1f7fa")
     print("BUILD", round(time.time() - T0, 1), "s", flush=True)
 
 def cam_I(e):
     """starts on the whole slipway from the sea side, low, then pushes in on the stern where the ship meets the sea (lens 26, 98 m -> 56 m)"""
     xs = ship_x(e); k = ss(0.0, 3.56, e); tx = (xs * 0.9 - 2.0) * (1 - ss(0.1, 2.0, e)) + (xs - 24.0) * ss(0.1, 2.0, e); dist = 98.0 - 42.0 * k - 24.0 * ss(2.0, 3.2, e)
-    return (tx - 14.0 - 6.0 * k + 6.0 * ss(2.0, 3.2, e), -dist, 11.0 + 3.0 * k - 3.0 * ss(2.0, 3.2, e)), (tx, 0.0, 8.5 + 1.0 * k - 1.5 * ss(2.0, 3.2, e)), 26.0
+    return (tx - 14.0 - 6.0 * k + 6.0 * ss(2.0, 3.2, e), -dist, 24.0 + 3.0 * k - 6.0 * ss(2.0, 3.2, e)), (tx, 0.0, 8.5 + 1.0 * k - 1.5 * ss(2.0, 3.2, e)), 26.0
 
 def pose_frame(shot, t):
     e = t - T0I; xs = ship_x(e); loc, tgt, lens = cam_I(e); C.sea.set_time(e + 2.0)

@@ -3306,9 +3306,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/boatlaunch.py": {
-    "mtime": 1798391501.0009394,
-    "seen": 1798392091.0647218,
-    "ast_hash": "f7ed67034a2ab171d840bd4e86e0b0ff",
+    "mtime": 1798398761.0131857,
+    "seen": 1798399136.0272992,
+    "ast_hash": "68f23cc6780f2ce59bd5f602b552f88c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/boatprops.py": {
@@ -3336,9 +3336,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/boatshots.py": {
-    "mtime": 1798391501.0006883,
-    "seen": 1798392091.0647285,
-    "ast_hash": "8e5f2108c096b7544ff5f4554ca0102f",
+    "mtime": 1798397417.900274,
+    "seen": 1798399136.0273082,
+    "ast_hash": "74df7a77d60b0f83a2046a5db2c03564",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/boattest.py": {
@@ -3354,15 +3354,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/boatunder.py": {
-    "mtime": 1798391129.2840166,
-    "seen": 1798391355.0989497,
-    "ast_hash": "205c04fb19f4a628bae60b57a0220458",
+    "mtime": 1798398760.97509,
+    "seen": 1798399136.0273135,
+    "ast_hash": "dc815a80c522fc86145dd88c941319d1",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/boatwork.py": {
-    "mtime": 1798385312.3369029,
-    "seen": 1798386019.9872036,
-    "ast_hash": "20ed82b806b4b7a910dd429bb4b608a6",
+    "mtime": 1798398761.0092144,
+    "seen": 1798399136.0273151,
+    "ast_hash": "aed220ef569b67b0f375573dff37def2",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/engtest.py": {
@@ -3438,15 +3438,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Boat.tsx": {
-    "mtime": 1798391053.826643,
-    "seen": 1798391355.0990543,
-    "ast_hash": "775d256618395d5805f26218c196990f",
+    "mtime": 1798398248.8147748,
+    "seen": 1798399136.0274518,
+    "ast_hash": "0b76b0f61f7266f772a68d3da435200d",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/boat_cams.json": {
-    "mtime": 1798391318.2895584,
-    "seen": 1798391355.0991056,
-    "ast_hash": "6a8f7541ebe58d1462a7d93815ae1b58",
+    "mtime": 1798399100.47758,
+    "seen": 1798399136.0275216,
+    "ast_hash": "026f694236e56a461d5b9ac6982e243a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/boat_fetch.py": {
@@ -3456,9 +3456,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/boat_seq.sh": {
-    "mtime": 1798392081.474968,
-    "seen": 1798392091.0649319,
-    "ast_hash": "3960073c0f3bc1bb5e098bd1875e4577",
+    "mtime": 1798397454.4523926,
+    "seen": 1798399136.0275548,
+    "ast_hash": "6a8f8cd03cb0bc180d13aade0eadcfeb",
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/boat_seq_post.py": {
@@ -3510,9 +3510,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/boatfx/F_020.500.jpg": {
-    "mtime": 1798387382.4560666,
-    "seen": 1798388562.3893492,
-    "ast_hash": "9f935f2d8980ba1b144266d0f47fccb8",
+    "mtime": 1798399099.9484904,
+    "seen": 1798399136.0277278,
+    "ast_hash": "be6621546d0fe6c0c582dfd49998636a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/boatfx/F_021.400.jpg": {
@@ -3528,9 +3528,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/boatfx/G1_022.500.jpg": {
-    "mtime": 1798388482.0361319,
-    "seen": 1798388562.3893535,
-    "ast_hash": "2a7eefe2687eaeeed6e6a79a9c607805",
+    "mtime": 1798399100.1164904,
+    "seen": 1798399136.027732,
+    "ast_hash": "c9b4be13ff9e32899c5285d80ac73046",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/boatfx/G1_023.100.jpg": {
@@ -3588,9 +3588,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/boatfx/I_027.200.jpg": {
-    "mtime": 1798388482.6500638,
-    "seen": 1798388562.389367,
-    "ast_hash": "37bd332534cae9359ef7adeb276bbfa3",
+    "mtime": 1798399100.2844903,
+    "seen": 1798399136.0277457,
+    "ast_hash": "34e9750bb329e5b52cc827272c7f7aeb",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/boatfx/I_027.600.jpg": {
@@ -3672,9 +3672,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/boatfx/E_017.600.jpg": {
-    "mtime": 1798388481.8259401,
-    "seen": 1798388562.3893464,
-    "ast_hash": "626cded6a7e39fb8387242c05bd1d740",
+    "mtime": 1798399099.7702775,
+    "seen": 1798399136.0277255,
+    "ast_hash": "f640496e2279287b2bd2b5bffb1bcc84",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/boatfx/G_023.800.jpg": {
@@ -3684,9 +3684,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/boatfx/I_029.000.jpg": {
-    "mtime": 1798388482.85867,
-    "seen": 1798388562.3893814,
-    "ast_hash": "aa96c68dd0ff548e6aa0c8e9ddaef9b5",
+    "mtime": 1798399100.4706237,
+    "seen": 1798399136.0277596,
+    "ast_hash": "0ecfaf64e2993d463de963b31cff8432",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/boatfx/J_030.500.jpg": {
@@ -3717,6 +3717,12 @@
     "mtime": 1798391544.5530488,
     "seen": 1798392091.0647182,
     "ast_hash": "c334edb70dc51dfcd375d44091c2006a",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/tools/boat_assemble.sh": {
+    "mtime": 1798393403.1281517,
+    "seen": 1798399136.0275488,
+    "ast_hash": "269429beddf02563de3637bdd68bf8f0",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/package-lock.json": {

@@ -40,7 +40,7 @@ def brick_wall(name, w, h, loc, rot=(0, 0, 0)):
     me = bpy.data.meshes.new(name); me.from_pydata([(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, 0, h), (-w / 2, 0, h)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name="UVMap")
     uv.data.foreach_set("uv", np.array([0, 0, 1, 0, 1, 1, 0, 1], np.float32))
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
-    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.0 / 0.24, 1.0 / 0.07, 1.0); nt.links.new(tc.outputs["Object"], mp.inputs[0])
+    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.0 / 0.24, 1.0, 1.0 / 0.075); nt.links.new(tc.outputs["Object"], mp.inputs[0])
     sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(mp.outputs[0], sp.inputs[0]); cm = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(sp.outputs["X"], cm.inputs["X"]); nt.links.new(sp.outputs["Z"], cm.inputs["Y"])
     br = nt.nodes.new("ShaderNodeTexBrick"); br.offset = 0.5; br.inputs["Scale"].default_value = 1.0; br.inputs["Mortar Size"].default_value = 0.03; br.inputs["Brick Width"].default_value = 1.0; br.inputs["Row Height"].default_value = 1.0
     br.inputs["Color1"].default_value = lin("#7a3b2a"); br.inputs["Color2"].default_value = lin("#5f2f24"); br.inputs["Mortar"].default_value = lin("#8c8578"); nt.links.new(cm.outputs[0], br.inputs["Vector"])
@@ -69,12 +69,13 @@ def build():
     for sx in (-1, 1):
         for sy in (-1, 1): box("benchleg", (1.6 + sx * 1.3, 2.7 + sy * 0.4, 0.45), (0.12, 0.12, 0.9), dark, bevel=0.01)
     box("benchshelf", (1.6, 2.7, 0.35), (2.7, 0.9, 0.06), dark, bevel=0.01)
-    for sx in (-1, 1): box("cradle", (1.4 + sx * 0.5, 2.7, 1.12), (0.1, 0.5, 0.34), dark, bevel=0.01)
+    # the propeller sits on a stand: base plate on the bench, post behind it, a short shaft through the hub
+    box("standbase", (1.4, 2.82, 1.01), (0.5, 0.36, 0.06), dark, bevel=0.01); tube("standpost", (1.4, 2.92, 1.02), (1.4, 2.92, 1.64), 0.045, iron, n=12)
+    tube("standshaft", (1.4, 2.95, 1.62), (1.4, 2.62, 1.62), 0.035, steel, n=14)
     C.prop = BP.propeller(R=0.52, blades=3, name="benchprop"); C.prop.location = (1.4, 2.7, 1.62); C.prop.rotation_euler = (0.3, 0.0, math.pi / 2)    # shaft toward the camera (-y)
     # vice, tools and a small turbine blade ring on the bench
     box("vice", (0.55, 2.55, 1.05), (0.3, 0.22, 0.2), iron, bevel=0.02); tube("vicescrew", (0.55, 2.4, 1.1), (0.55, 2.15, 1.1), 0.02, steel, n=8)
     for k in range(3): tube("tool", (2.3 + k * 0.12, 2.55, 0.98), (2.3 + k * 0.12 + 0.05, 2.35, 0.98), 0.012, steel, n=6)
-    ring = revolve("bladering", [(0.0, 0.17), (0.04, 0.17), (0.04, 0.2), (0.0, 0.2)], steel, n=40, axis="y", c=(2.25, 2.85, 1.0), close=True)
     # oil lamp on the bench
     lamp = revolve("lampbase", [(0.0, 0.0), (0.0, 0.07), (0.15, 0.06), (0.2, 0.1)], brass, n=20, axis="z", c=(0.15, 2.9, 0.98), close=True)
     gl = revolve("lampglass", [(0.2, 0.0), (0.22, 0.07), (0.34, 0.06), (0.45, 0.025)], mat("wk_lampglass", "#ffd9a0", 0.1, emit="#ffbb66", estr=5.0), n=20, axis="z", c=(0.15, 2.9, 0.98))
@@ -90,9 +91,6 @@ def build():
             if r.random() < 0.5: tube("jar", (xx, 4.2, z + 0.03), (xx, 4.2, z + 0.3 + r.random() * 0.15), 0.08, mat("wk_jar", "#6a8a7a", 0.2, glass=True), n=14)
             else: box("crate", (xx, 4.2, z + 0.15), (0.34, 0.26, 0.28), dark, bevel=0.01)
     ls = tube("lineshaft", (-6.0, 3.4, 4.0), (6.0, 3.4, 4.0), 0.07, steel, n=14)
-    for x in (-3.0, 0.5, 3.5):
-        pl = revolve("pulley", [(-0.1, 0.38), (0.1, 0.38)], iron, n=36, axis="y", c=(x, 3.4, 4.0)); pl2 = revolve("pulleyrim", [(-0.12, 0.0), (-0.12, 0.38), (0.12, 0.38), (0.12, 0.0)], iron, n=36, axis="y", c=(x, 3.4, 4.0), close=True)
-        tube("belt", (x - 0.35, 3.4, 3.7), (x - 0.35, 3.4, 2.3), 0.055, mat("wk_belt", "#2a221c", 0.8), n=6); tube("belt2", (x + 0.35, 3.4, 3.7), (x + 0.35, 3.4, 2.3), 0.055, mat("wk_belt", "#2a221c", 0.8), n=6)
     # --- lights: sun shaft from the window + a cool fill, haze box so the shaft shows
     d = bpy.data.lights.new("sun", "SPOT"); d.energy = 9000; d.spot_size = math.radians(58); d.spot_blend = 0.4; d.shadow_soft_size = 0.2; d.color = (1.0, 0.92, 0.78)
     so = bpy.data.objects.new("sun", d); sc.collection.objects.link(so); so.location = (-3.4, 4.2, 3.4); so.rotation_euler = (Vector((0.4, 1.6, 0.4)) - so.location).to_track_quat("-Z", "Y").to_euler()

@@ -27,7 +27,7 @@ def common(sun_az=25.0, wave_h=0.85, size=200.0):
     C.W = BS.Waves(height=wave_h); C.sea = BS.Sea(C.W); C.im = BS.new_image(2048); C.size = size
     C.sea.material((C.im, (0.0, 0.0, size)))
     C.sc.cycles.transparent_max_bounces = 64      # 90 stacked cards seen end-on ran out of the default 8 and went black
-    C.smoke = SP.Puffs("smoke", 90, "#4a4a50"); C.spray = SP.Puffs("spr", 70, "#f6fafc"); C.steam = SP.Puffs("stm", 20, "#ffffff")
+    C.smoke = SP.Puffs("smoke", 100, "#4a4a50"); C.spray = SP.Puffs("spr", 70, "#f6fafc"); C.steam = SP.Puffs("stm", 20, "#ffffff")
 
 def fleet(n_per_line=12, x_first=-420.0, pitch=150.0):
     """three flattened ship designs, cloned along two lines either side of the lane"""
@@ -71,8 +71,8 @@ def effects(t, x_of, speed, cam_loc, y=0.0, trim_bow=0.0, smk_cap=99.0):
     C.spray.show(parts, cam_loc)
     zf = 8.0; sk = min(1.0, speed / 10.0)             # a slow chug makes a thin grey trail, not a balloon
     def smk(tb, a, r):
-        xb = x_of(tb) - 4.7; w = 1.0 - math.exp(-a / 0.55)
-        return ((xb + 2.4 * w + 0.7 * a, y + r.uniform(-0.15, 0.15) + 0.5 * a * r.uniform(-1, 1) * 0.5, zf + 0.9 * a + 1.4 * w), min(smk_cap, (0.9 + 3.4 * a * r.uniform(0.8, 1.2)) * (0.6 + 0.4 * sk)), 0.6 * max(0.0, 1 - a / 4.6) ** 1.3 * min(1.0, a * 9) * (0.45 + 0.55 * sk), r.uniform(0, 6.28))
+        xb = x_of(tb) + 1.6; w = 1.0 - math.exp(-a / 0.55)    # born at the funnel mouth (funnel is at local x = 1.6)
+        return ((xb - 1.2 * w, y + r.uniform(-0.15, 0.15) + 0.5 * a * r.uniform(-1, 1) * 0.5, zf + 0.9 * a + 1.4 * w), min(smk_cap, 0.8 + (0.9 + 3.4 * a * r.uniform(0.8, 1.2)) * (0.6 + 0.4 * sk)), min(0.92, 0.6 * max(0.0, 1 - a / 4.6) ** 1.3 * min(1.0, a * 60) * (0.45 + 0.55 * sk) * (1 + 1.6 * math.exp(-a / 0.5))), r.uniform(0, 6.28))
     sm = SP.stream(t, 8 + 12 * sk, 4.6, 24, smk)
     if os.environ.get('DBG'): [print('PUFF', [round(v, 1) for v in q[0]], round(q[1], 1), round(q[2], 2), 'dist', round((Vector(q[0]) - Vector(cam_loc)).length, 1)) for q in sm]
     sm = [(q[0], q[1], q[2] * min(1.0, max(0.0, ((Vector(q[0]) - Vector(cam_loc)).length - 7.0) / 12.0)), q[3]) for q in sm]   # puffs close to the lens fade out (no dark blobs)
