@@ -76,8 +76,8 @@ const Stopwatch: React.FC<{ x: number; y: number; r: number; t: number }> = ({ x
 const Timer: React.FC<{ shot: string; t: number; a: number; b: number; small?: boolean }> = ({ shot, t, a, b, small }) => {
   const p = whoAt(shot, t, (c) => c.feet as P3, (c) => c.up as P3, 1.74); if (!p) return null;
   const u = p.h / 100, bob = Math.sin(t * 5.2) * 0.35, sweat = t > a + 0.9;
-  const hand: [number, number] = [p.x - 8.5 * u, p.y - 66 * u], hip: [number, number] = [p.x + 11 * u, p.y - 46 * u];
-  const pose: Pose = { mood: "frown", look: [-0.2, 0.9], bob, la: arm(p, "l", hand[0], hand[1]), ra: arm(p, "r", hip[0], hip[1]), sweat };
+  const hand: [number, number] = [p.x - 14 * u, p.y - 66 * u] /* not at the shoulder: that folds the arm into a stick */, hip: [number, number] = [p.x + 11 * u, p.y - 46 * u];
+  const pose: Pose = { mood: "frown", look: [-0.9, 0.7], bob, la: arm(p, "l", hand[0], hand[1]), ra: arm(p, "r", hip[0], hip[1]), sweat };
   return <Svg><Shadow p={p} />{person(p, TIMER, pose, "tm", false)}{small ? null : <Stopwatch x={hand[0] - 1 * u} y={hand[1] - 3.2 * u} r={5.2 * u} t={t - a} />}</Svg>;
 };
 
