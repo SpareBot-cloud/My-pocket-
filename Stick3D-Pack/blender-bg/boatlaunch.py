@@ -46,7 +46,7 @@ def xray_mats(hull):
 
 def build():
     T0 = time.time(); BSH.common(sun_az=60.0, wave_h=0.7, size=260.0); sc = C.sc; sc.cycles.transparent_max_bounces = 64
-    C.D = SH.dreadnought(); C.hull = [o for o in C.D.children_recursive if o.name.startswith("hull")][0]; xray_mats(C.hull)
+    C.D = SH.dreadnought(); import boatcaus; boatcaus.apply(); C.hull = [o for o in C.D.children_recursive if o.name.startswith("hull")][0]; xray_mats(C.hull)
     C.deck = [o for o in C.D.children_recursive if o.name.endswith("_deck")]; [xray_mats(o) for o in C.deck]
     # engine room seen through the glass hull: two big turbines with glowing cores, shafts, boilers
     C.eng = bpy.data.objects.new("engineroom", None); sc.collection.objects.link(C.eng); C.eng.parent = C.D

@@ -1,5 +1,6 @@
 # Shared render loop for the Turbinia Short shot scripts: every frame is a pure function of story time t; motion blur = K sub-frames
 # averaged in linear light (/255 first, then ^2.2). Camera JSON for the 2D overlays is written next to each frame when cam_json is on.
+import boatcaus
 import os, sys, time, json
 import numpy as np
 import bpy
@@ -27,7 +28,7 @@ def run(out, shot, args, pose, sc, K, T0=None, cam_json=False, extra=None, fg=Fa
         acc = None
         for k in range(K):
             tt = t + ((k + 0.5) / K - 0.5) * (0.5 / fps)
-            pose(shot, tt)
+            pose(shot, tt); boatcaus.set_time(tt)
             tmp = f + f".{k}.png"; sc.render.image_settings.file_format = "PNG"; sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
             a = (np.asarray(Image.open(tmp).convert("RGB"), np.float32) / 255.0) ** 2.2; acc = a if acc is None else acc + a; os.remove(tmp)
             if cam_json and k == K // 2:
