@@ -13,4 +13,6 @@ for f in fs:
     if os.path.exists(jp):
         d = json.load(open(jp)); d["t"] = float(re.findall(r"_(\d+\.\d+)\.jpg", nm)[0])
         cams[shot] = [c for c in cams.get(shot, []) if abs(c["t"] - d["t"]) > 0.05] + [d]; cams[shot].sort(key=lambda c: c["t"])
+for f in sorted(glob.glob(f"{src}/*_fg.png")):
+    nm = os.path.basename(f); cfg = os.path.join(src, "_cfg.json"); json.dump({"src": src, "out": pub, "files": {nm: {"mood": "day"}}}, open(cfg, "w")); still_fx.main(cfg)
 json.dump(cams, open(camf, "w")); print("graded", len(fs))

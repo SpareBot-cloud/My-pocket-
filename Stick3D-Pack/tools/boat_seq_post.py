@@ -39,5 +39,10 @@ for n in sys.argv[2:] or sorted(T0):
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(30 // st), "-i", f"{d}/i%04d.jpg", "-vf", "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none", "-q:v", "2", f"{d}/o%04d.jpg"], check=True)
             for m in range(0, (len(r) - 1) * st + 1):
                 if r[0] + m not in have: shutil.copy(f"{d}/o{m + 1:04d}.jpg", f"{o}/f{r[0] + m:04d}.jpg")
+    fgs = {round((float(re.findall(r"_(\d+\.\d+)_fg", f)[0]) - T0[n]) * 30): f for f in glob.glob(f"{src}/{n}_*_fg.png")}
+    if fgs:
+        for i in sorted(int(os.path.basename(f)[1:-4]) for f in glob.glob(o + "/f*.jpg")):
+            sf = fgs[min(fgs, key=lambda k: abs(k - i))]; nm = os.path.basename(sf); cfg = os.path.join(o, "_cfg.json")
+            json.dump({"src": src, "out": o, "files": {f"fg{i:04d}.png": {"mood": "day", "in": nm}}}, open(cfg, "w")); still_fx.main(cfg); os.remove(cfg)
     print(n, len(glob.glob(o + "/f*.jpg")), "frames")
 json.dump(cams, open(camf, "w"))

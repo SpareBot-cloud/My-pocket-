@@ -193,6 +193,6 @@ def pose_frame(shot, t):
 def main():
     T0 = time.time(); out, shot = sys.argv[1], sys.argv[2]; args = sys.argv[3:]; os.makedirs(out, exist_ok=True)
     common(sun_az=25.0); fleet(); turbinia(); print("BUILD", round(time.time() - T0, 1), "s", flush=True)
-    import boatrun; boatrun.run(out, shot, args, pose_frame, C.sc, K, T0, cam_json=(shot in ('D1', 'D2')), extra=anchors_D if shot in ('D1', 'D2') else None)
+    import boatrun; boatrun.run(out, shot, args, pose_frame, C.sc, K, T0, cam_json=(shot in ('D1', 'D2')), extra=anchors_D if shot in ('D1', 'D2') else None, fg=shot in ('D1', 'D2'))
 
 if __name__ == "__main__": main()

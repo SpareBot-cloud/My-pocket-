@@ -32,11 +32,12 @@ export const BoatCaptions: React.FC<{ t: number }> = ({ t }) => {
 const FX = "boatfx";
 const SeqOn = React.createContext(true);
 /** public/boatfx/seq/<n>/fNNNN.jpg, 30 fps, f0 = the frame at story time t0 (or one key still for quick previews) */
-const Shot: React.FC<{ n: string; still: string; t0: number; t1: number; t: number; a: number; b: number; z0?: number; z1?: number; fx?: number; fy?: number; children?: React.ReactNode }> =
-  ({ n, still, t0, t1, t, a, b, z0 = 1, z1 = 1.04, fx = 360, fy = 640, children }) => {
+const Shot: React.FC<{ n: string; still: string; t0: number; t1: number; t: number; a: number; b: number; z0?: number; z1?: number; fx?: number; fy?: number; fg?: boolean; children?: React.ReactNode }> =
+  ({ n, still, t0, t1, t, a, b, z0 = 1, z1 = 1.04, fx = 360, fy = 640, fg, children }) => {
     const on = React.useContext(SeqOn), f = Math.min(Math.round((t1 - t0) * 30), Math.max(0, Math.round((t - t0) * 30)));
     return <AbsoluteFill style={{ transform: `scale(${L(z0, z1, k(t, a, b, lin))})`, transformOrigin: `${fx}px ${fy}px` }}>
-      <Img src={staticFile(on ? `${FX}/seq/${n}/f${String(f).padStart(4, "0")}.jpg` : `${FX}/${still}`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280 }} />{children}</AbsoluteFill>;
+      <Img src={staticFile(on ? `${FX}/seq/${n}/f${String(f).padStart(4, "0")}.jpg` : `${FX}/${still}`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280 }} />{children}
+      {fg ? <Img src={staticFile(on ? `${FX}/seq/${n}/fg${String(f).padStart(4, "0")}.png` : `${FX}/${still.replace(".jpg", "_fg.png")}`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280 }} /> : null}</AbsoluteFill>;
   };
 
 /* ---------- per-frame camera + anchors written by the Blender scripts ---------- */
@@ -75,7 +76,7 @@ const Stopwatch: React.FC<{ x: number; y: number; r: number; t: number }> = ({ x
 const Timer: React.FC<{ shot: string; t: number; a: number; b: number; small?: boolean }> = ({ shot, t, a, b, small }) => {
   const p = whoAt(shot, t, (c) => c.feet as P3, (c) => c.up as P3, 1.74); if (!p) return null;
   const u = p.h / 100, bob = Math.sin(t * 5.2) * 0.35, sweat = t > a + 0.9;
-  const hand: [number, number] = [p.x - 8.5 * u, p.y - 60 * u], hip: [number, number] = [p.x + 11 * u, p.y - 46 * u];
+  const hand: [number, number] = [p.x - 8.5 * u, p.y - 66 * u], hip: [number, number] = [p.x + 11 * u, p.y - 46 * u];
   const pose: Pose = { mood: "frown", look: [-0.2, 0.9], bob, la: arm(p, "l", hand[0], hand[1]), ra: arm(p, "r", hip[0], hip[1]), sweat };
   return <Svg><Shadow p={p} />{person(p, TIMER, pose, "tm", false)}{small ? null : <Stopwatch x={hand[0] - 1 * u} y={hand[1] - 3.2 * u} r={5.2 * u} t={t - a} />}</Svg>;
 };
@@ -125,8 +126,8 @@ const mk = (n: string, still: string, t0: number, t1: number, z0 = 1, z1 = 1.04,
 const A = mk("A", "A_001.600.jpg", 0, 3.13, 1, 1.03), B = mk("B", "B_005.000.jpg", 3.13, 8.1, 1, 1.03), C = mk("C", "C_009.500.jpg", 8.1, 12.45, 1, 1.0), E = mk("E", "E_017.600.jpg", 15.25, 18.8, 1, 1.03);
 const G1 = mk("G1", "G1_022.500.jpg", 21.67, 23.2, 1, 1.03), G = mk("G", "G_023.800.jpg", 23.2, 24.6, 1, 1.02);
 const I: SH = ({ t, a, b }) => <Shot n="I" still={t >= 28.6 ? "I_029.000.jpg" : "I_027.200.jpg"} t0={26.02} t1={29.58} t={t} a={a} b={b} z0={1} z1={1.0} />;
-const D1: SH = ({ t, a, b }) => <Shot n="D1" still="D1_013.000.jpg" t0={12.45} t1={13.45} t={t} a={a} b={b} z0={1} z1={1.02}><Timer shot="D1" t={t} a={a} b={b} small /></Shot>;
-const D2: SH = ({ t, a, b }) => <Shot n="D2" still="D2_013.700.jpg" t0={13.45} t1={15.25} t={t} a={a} b={b} z0={1} z1={1.0}><Timer shot="D2" t={t} a={a} b={b} /></Shot>;
+const D1: SH = ({ t, a, b }) => <Shot fg n="D1" still="D1_013.000.jpg" t0={12.45} t1={13.45} t={t} a={a} b={b} z0={1} z1={1.02}><Timer shot="D1" t={t} a={a} b={b} small /></Shot>;
+const D2: SH = ({ t, a, b }) => <Shot fg n="D2" still="D2_013.700.jpg" t0={13.45} t1={15.25} t={t} a={a} b={b} z0={1} z1={1.0}><Timer shot="D2" t={t} a={a} b={b} /></Shot>;
 const F: SH = ({ t, a, b }) => <Shot n="F" still="F_020.500.jpg" t0={18.8} t1={21.67} t={t} a={a} b={b} z0={1} z1={1.0}><Parsons t={t} a={a} /></Shot>;
 const H: SH = ({ t, a, b }) => <Shot n="H" still="H_025.200.jpg" t0={24.6} t1={26.02} t={t} a={a} b={b} z0={1} z1={1.0}><Wing t={t} a={a} /></Shot>;
 /** the closing question: big in-world type over the sky, above the tiny boat (the owner asked for it on screen and pinned as the first comment) */

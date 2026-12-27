@@ -110,11 +110,11 @@ def turbinia(tag="", with_props=False, name="Turbinia"):
         for sy in (1, -1):
             pts = [(xa + (xb_ - xa) * k / (n - 1), deck_z(xa + (xb_ - xa) * k / (n - 1))) for k in range(n)]
             hb = lambda x: B / 2 * (0.97 if x < 11 else max(0.1, 0.97 - (x - 11) * 0.17))
-            for (x, z) in pts: st = tube("stanch", (x, sy * (hb(x) - 0.12), z), (x, sy * (hb(x) - 0.12), z + 0.85), 0.016, iron, n=5); st.parent = root
+            for (x, z) in pts: st = tube("stanch", (x, sy * (hb(x) - 0.12), z), (x, sy * (hb(x) - 0.12), z + 0.85), 0.016, iron, n=5); st.parent = root; st["near"] = sy
             for dz in (0.42, 0.84):
                 for k in range(n - 1):
                     a = V((pts[k][0], sy * (hb(pts[k][0]) - 0.12), pts[k][1] + dz)); b2 = V((pts[k + 1][0], sy * (hb(pts[k + 1][0]) - 0.12), pts[k + 1][1] + dz))
-                    w = tube("wire", a, b2, 0.007, rope, n=4); w.parent = root
+                    w = tube("wire", a, b2, 0.007, rope, n=4); w.parent = root; w["near"] = sy
     # ensign staff + blue ensign on the stern
     stf = tube("ensign_staff", (-L / 2 + 1.0, 0, deck_z(-L / 2 + 1.0)), (-L / 2 + 0.6, 0, deck_z(-L / 2 + 1.0) + 3.2), 0.025, white, n=6); stf.parent = root
     # bow: stem post + small deck winch, anchor
