@@ -198,8 +198,8 @@ def pose_G1(shot, t):
         if not fl.hide_render:
             fl.location = (root.location.x + x0 + 0.05, p.location.y, root.location.z); s_ = math.sin(math.pi * q / 0.16) * 1.5; fl.scale = (s_, s_, s_)
     ke = smooth(0.0, 1.53, e)
-    loc = (STERN - 6.4 + 1.6 * ke, -1.6 + 0.9 * ke, -1.55 + 0.15 * ke); tgt = (STERN - 1.4, 0.0, -0.8)
-    BSH.camera(loc, tgt, 32.0, 4.0, (Vector(tgt) - Vector(loc)).length)
+    loc = (STERN - 2.9 + 0.8 * ke, -2.1 + 0.7 * ke, -1.55 + 0.1 * ke); tgt = (STERN - 0.5, 0.0, -0.85)
+    BSH.camera(loc, tgt, 30.0, 4.0, (Vector(tgt) - Vector(loc)).length)
     yaw = math.degrees(math.atan2(tgt[1] - loc[1], tgt[0] - loc[0])); C.sea.update(e, loc, yaw)
     x0m = -C.size / 2; y0m = -C.size / 2
     C.sea.map_node.inputs["Location"].default_value = (-x0m / C.size, -y0m / C.size, 0); C.sea.map_node.inputs["Scale"].default_value = (1 / C.size, 1 / C.size, 1)

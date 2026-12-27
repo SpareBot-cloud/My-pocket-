@@ -172,7 +172,7 @@ def battleship(spec=None, name="bb", seed=1, dress=False, tag="", ensign=True):
     if spec: sp.update(spec)
     rng = random.Random(sp["seed"]); L, B = sp["L"], sp["B"]; root = empty(name)
     paint = plated("shipgrey", sp["hull"], 0.5, tag=tag); boot = mat("antifoul", "#8a2e24", 0.8, grime=0.6, tag=tag)
-    belt_m = mat("beltdark", "#3b4045", 0.7, grime=0.7, tag=tag); deckm = mat("deckwood", "#a58b63", 0.8, grime=0.5, tag=tag)
+    belt_m = mat("beltdark", "#3b4045", 0.7, grime=0.7, tag=tag); deckm = deck_wood(tag)
     sup = plated("supergrey", "#7d848a", 0.55, plate=2.6, strake=0.9, rust=0.3, seam=0.5, tag=tag); dark = mat("darkgrey", "#2f3338", 0.5, metal=0.6, tag=tag); buff = mat("funnelbuff", "#767d84", 0.6, grime=0.7, tag=tag); black = mat("funnelblack", "#18191b", 0.5, tag=tag)
     brassm = mat("brass_s", "#c2994a", 0.25, metal=1.0, tag=tag)
     h, rings = hull(root, L, B, sp["draft"], sp["fb"], sp["fm"], sp["fs"], paint, boot, deckm, belt_m, tag=tag)
@@ -184,8 +184,10 @@ def battleship(spec=None, name="bb", seed=1, dress=False, tag="", ensign=True):
     up = box(name + "_upper", (L * 0.02, 0, zd + 3.6), (L * 0.26, B * 0.40, 2.0), sup, bevel=0.12); up.parent = root
     bridge = box(name + "_bridge", (L * 0.19, 0, zd + 4.4), (7.0, B * 0.56, 1.8), sup, bevel=0.1); bridge.parent = root
     wing = box("wing", (L * 0.19, 0, zd + 4.9), (3.6, B * 0.70, 0.18), dark); wing.parent = root
+    canvas_w = mat("canvas_s", "#cfcab8", 0.9, grime=0.45, tag=tag)                # canvas dodger along the bridge wing rail
     for s in (1, -1):
-        rail = box("rail", (L * 0.19, s * B * 0.35, zd + 5.55), (3.6, 0.06, 1.1), dark); rail.parent = root
+        rail = box("rail", (L * 0.19, s * B * 0.35, zd + 5.55), (4.0, 0.06, 1.1), canvas_w); rail.parent = root
+        rt = box("rail_top", (L * 0.19, s * B * 0.35, zd + 6.12), (4.0, 0.1, 0.06), dark); rt.parent = root
     for j in range(4):
         win = box("win", (L * 0.19 + 3.3, -1.6 + j * 1.05, zd + 4.55), (0.1, 0.7, 0.55), mat("glass_win", "#111a22", 0.05, glass=True, tag=tag)); win.parent = root
     # turrets
@@ -233,8 +235,87 @@ def battleship(spec=None, name="bb", seed=1, dress=False, tag="", ensign=True):
     if dress:
         fl = [V((L / 2 - 2, 0, sp["fb"] + 3.6)), V((L * 0.17, 0, zd + 4.3 + 39 * 0.9)), V((-L * 0.20, 0, zd + 4.3 + 39 * 0.9)), V((-L / 2 + 4, 0, sp["fs"] + 5.5))]
         bunting(root, fl, rng, tag=tag)
-    # waterline dirt band is in the material grime; put the name on the stern
+    battleship_detail(root, L, B, zd, sp, fxs, tag, dark, sup, belt_m, rng)
     return root
+
+def deck_wood(tag=""):
+    """worn grey-brown deck planks (Poly Haven weathered_planks, boards along the ship); plain colour if the textures are missing"""
+    try:
+        import jetscene as JS
+        return JS.tex_mat("bb_deck", "weathered_planks", scale=3.0, tint="#cdbfa3", normal=1.0, box_map=True)
+    except Exception: return mat("deckwood", "#8d7b5c", 0.8, grime=0.6, tag=tag)
+
+def battleship_detail(root, L, B, zd, sp, fxs, tag, dark, sup, belt_m, rng):
+    """what picture 2 has and the first pass lacked: boat deck with ship's boats on chocks, bridge with wings, canvas dodgers and compass platform, searchlights,
+    12-pounders on the casemate roof, funnel hoops, whistles, capstans, windlass, skylights, hatches, bollards, ratlines, turret hoods"""
+    canvas = mat("canvas_s", "#c9c5b4", 0.9, grime=0.5, tag=tag); glassw = mat("glass_win", "#111a22", 0.05, glass=True, tag=tag); brassm = mat("brass_s", "#c2994a", 0.25, metal=1.0, tag=tag)
+    black = mat("funnelblack", "#18191b", 0.5, tag=tag); white = mat("launch_white", "#d9d6c8", 0.6, grime=0.5, tag=tag); wood = mat("deckfit_wood", "#6b5a42", 0.7, grime=0.6, tag=tag)
+    def P(o): o.parent = root; return o
+    ztop = zd + 4.6                                    # roof of the upper citadel = the boat deck
+    # --- boat deck: two ship's boats a side on chocks between the funnels, rails round the edge
+    for sy in (-1, 1):
+        for k, bx in enumerate((-6.0, 1.0)):
+            b = pinnace(None, scale=0.42, tag=tag, root_name="shipsboat"); b.parent = root; b.location = (bx, sy * 2.7, ztop + 0.25)
+            for dx in (-1.6, 1.6): P(box("chock", (bx + dx, sy * 2.7, ztop + 0.12), (0.18, 1.3, 0.24), wood))
+    rl = mat("rail_s", "#2b2f33", 0.5, metal=0.6, tag=tag)
+    for sy in (-1, 1):
+        xs_ = [L * 0.02 - 15.0 + k * 2.5 for k in range(13)]
+        for x in xs_: P(tube("bd_stanch", (x, sy * 4.3, ztop), (x, sy * 4.3, ztop + 1.0), 0.035, rl, n=5))
+        for dz in (0.5, 1.0): P(tube("bd_rail", (xs_[0], sy * 4.3, ztop + dz), (xs_[-1], sy * 4.3, ztop + dz), 0.02, rl, n=4))
+    # --- 12-pounders with shields on the casemate roof (six a side)
+    for sy in (-1, 1):
+        for k in range(6):
+            x = -L * 0.20 + k * L * 0.07 + (L * 0.07 if x_gap(k, L) else 0); y = sy * (B * 0.31 - 0.6)
+            P(tube("qf_gun", (x, y, zd + 3.0), (x, y + sy * 2.2, zd + 3.05), 0.07, dark, n=8)); P(box("qf_shield", (x, y + sy * 0.35, zd + 3.1), (0.8, 0.05, 0.75), sup)); P(tube("qf_pedestal", (x, y, zd + 2.6), (x, y, zd + 3.0), 0.1, dark, n=8))
+    # --- bridge: more windows, wings with canvas dodgers, compass platform with binnacle, awning stanchions, chart house roof, signal yard
+    bx = L * 0.19
+    for j in range(8): P(box("bwin", (bx + 3.52, -5.4 + j * 1.55, zd + 4.55), (0.06, 0.8, 0.55), glassw))
+    for sy in (-1, 1):
+        for j in range(3): P(box("bwin_s", (bx - 1.6 + j * 1.6, sy * (B * 0.28 + 0.02), zd + 4.55), (0.8, 0.06, 0.55), glassw))
+        P(box("wing_search", (bx + 0.6, sy * (B * 0.35 - 0.6), zd + 5.2), (0.2, 0.2, 0.3), dark))
+        sl = tube("wing_light", (bx + 0.6, sy * (B * 0.35 - 0.6), zd + 5.5), (bx + 1.9, sy * (B * 0.35 - 0.6), zd + 5.6), 0.36, dark, n=14); P(sl); P(tube("wing_light_rim", (bx + 1.85, sy * (B * 0.35 - 0.6), zd + 5.59), (bx + 1.98, sy * (B * 0.35 - 0.6), zd + 5.6), 0.38, brassm, n=14))
+    P(box("chart_roof", (bx, 0, zd + 5.43), (7.6, B * 0.60, 0.16), dark))
+    P(box("compass_plat", (bx + 0.4, 0, zd + 5.65), (3.4, 4.4, 0.14), dark))
+    P(tube("binnacle", (bx + 1.4, 0, zd + 5.7), (bx + 1.4, 0, zd + 6.4), 0.2, brassm, n=14)); P(revolve("binnacle_top", [(zd + 6.4, 0.0), (zd + 6.4, 0.28), (zd + 6.62, 0.2), (zd + 6.66, 0.0)], dark, n=16, axis="z", c=(bx + 1.4, 0, 0), close=True))
+    for sx_, sy_ in ((-1.2, -2.0), (-1.2, 2.0), (2.0, -2.0), (2.0, 2.0)): P(tube("awn_post", (bx + 0.4 + sx_, sy_, zd + 5.7), (bx + 0.4 + sx_, sy_, zd + 7.0), 0.04, rl, n=5))
+    P(box("awning", (bx + 0.4, 0, zd + 7.05), (3.6, 4.6, 0.06), canvas))
+    for sy in (-1, 1):
+        for dz in (0.5, 1.0): P(tube("compass_rail", (bx - 1.2, sy * 2.2, zd + 5.7 + dz * 0.5), (bx + 2.0, sy * 2.2, zd + 5.7 + dz * 0.5), 0.02, rl, n=4))
+    P(tube("signal_yard", (bx - 2.6, -3.4, zd + 8.0), (bx - 2.6, 3.4, zd + 8.0), 0.05, rl, n=6))
+    # --- funnels: hoops, whistles
+    for i, fxv in enumerate(fxs):
+        for fz in (0.30, 0.62):
+            hp = revolve("hoop", [(zd + 4.4 + 14.5 * fz, 3.05), (zd + 4.4 + 14.5 * fz + 0.22, 3.05), (zd + 4.4 + 14.5 * fz + 0.22, 3.0), (zd + 4.4 + 14.5 * fz, 3.0)], black, n=40, axis="z", c=(fxv, 0, 0)); hp.scale = (1.0, 3.5 / 3.0, 1.0); P(hp)
+        wh = tube("whistle", (fxv + 3.0, 0.0, zd + 4.4 + 9.0), (fxv + 3.0, 0.0, zd + 4.4 + 10.4), 0.09, brassm, n=8, r2=0.14); P(wh)
+    # --- searchlights on the fighting tops
+    for mxv in (L * 0.17, -L * 0.20):
+        zt = zd + 4.3 + 39.0 * 0.52
+        for sy in (-1, 1):
+            P(tube("top_light", (mxv + 0.3, sy * 1.0, zt + 0.5), (mxv + 1.6, sy * 1.2, zt + 0.55), 0.3, dark, n=12)); P(tube("top_light_rim", (mxv + 1.55, sy * 1.19, zt + 0.55), (mxv + 1.68, sy * 1.2, zt + 0.55), 0.32, brassm, n=12))
+        P(tube("top_gun", (mxv - 0.5, 0.0, zt + 0.5), (mxv - 2.0, 0.0, zt + 0.7), 0.06, dark, n=6))
+        # ratlines: two shrouds a side with rungs
+        zb = zd + 4.3 + 39.0 * 0.1; ze = zt
+        for sy in (-1, 1):
+            a0 = V((mxv - 0.5, sy * B * 0.44, zd + 1.0)); a1 = V((mxv + 0.5, sy * B * 0.44, zd + 1.0)); t0 = V((mxv - 0.5, sy * 1.5, zt)); t1 = V((mxv + 0.5, sy * 1.5, zt))
+            for u in np.linspace(0.12, 0.92, 15):
+                P(tube("rung", a0.lerp(t0, u), a1.lerp(t1, u), 0.012, mat("rigging", "#1d1d1f", 0.7), n=3))
+    # --- fore deck: windlass + capstans + bollards + skylights + hatches; anchor crane
+    P(box("windlass", (L * 0.40, 0, zd + 0.25), (2.4, 1.6, 0.5), dark)); P(tube("wl_drum1", (L * 0.40, -1.1, zd + 0.6), (L * 0.40, -0.45, zd + 0.6), 0.32, dark, n=14)); P(tube("wl_drum2", (L * 0.40, 0.45, zd + 0.6), (L * 0.40, 1.1, zd + 0.6), 0.32, dark, n=14))
+    for cx in (L * 0.34, -L * 0.40): P(tube("capstan", (cx, 0, zd + 0.0), (cx, 0, zd + 0.9), 0.35, brassm, n=14)); P(revolve("capstan_cap", [(zd + 0.9, 0.0), (zd + 0.9, 0.42), (zd + 1.05, 0.42), (zd + 1.05, 0.0)], dark, n=14, axis="z", c=(cx, 0, 0), close=True))
+    for k, x in enumerate(np.linspace(-L * 0.40, L * 0.42, 14)):
+        for sy in (-1, 1):
+            if abs(x) < L * 0.2: continue
+            P(tube("bollard", (x, sy * (B * 0.30 - 0.5 * (abs(x) > L * 0.3)), zd), (x, sy * (B * 0.30 - 0.5 * (abs(x) > L * 0.3)), zd + 0.5), 0.1, dark, n=8))
+    for sx_ in (-0.36, -0.34): P(box("skylight", (L * sx_, 2.0, zd + 0.3), (1.6, 1.0, 0.6), dark)); P(box("skylight_g", (L * sx_, 2.0, zd + 0.62), (1.4, 0.8, 0.06), glassw))
+    for k in range(3): P(box("hatch", (L * (0.12 + 0.025 * k) + 8.0, -2.2 if k % 2 else 2.2, zd + 0.1), (1.2, 1.2, 0.2), wood))
+    for sy in (-1, 1): P(tube("anchor_crane", (L / 2 - 6.0, sy * B * 0.22, sp["fb"] - 0.2), (L / 2 - 6.0, sy * (B * 0.22 + 1.6), sp["fb"] + 1.4), 0.1, dark, n=8))
+    # --- turret hoods + rivet seam rings
+    for (tx, yaw) in ((L * 0.30, 0.0), (-L * 0.31, math.pi)):
+        c = 1.0 if yaw == 0.0 else -1.0
+        for hy in (-1.1, 1.1): P(box("tur_hood", (tx - c * 0.5, hy, zd + 0.1 + 3.9), (1.1, 0.9, 0.6), dark, bevel=0.05))
+        P(box("tur_hatch", (tx - c * 1.6, 0.0, zd + 0.1 + 3.95), (0.9, 0.9, 0.12), dark))
+
+def x_gap(k, L): return k >= 3                        # leave a gap in the gun row for the bridge structure
 
 # ---------- steam picket boat / pinnace ----------
 def pinnace(spec=None, scale=1.0, tag="", root_name="pinnace"):

@@ -69,11 +69,11 @@ def effects(t, x_of, speed, cam_loc, y=0.0, trim_bow=0.0):
         return ((xb - speed * 0.12 * a, y + vy * a, max(z, 0.05)), 0.9 + 1.8 * a, 0.7 * max(0.0, 1 - a / 0.9) * min(1.0, a * 14) * min(1.0, speed / 9) * (1 if z > 0.04 else 0), r.uniform(0, 6.28))
     parts += SP.stream(t, 22 * min(1.0, speed / 6), 0.9, 23, tail)
     C.spray.show(parts, cam_loc)
-    zf = 8.0
+    zf = 8.0; sk = min(1.0, speed / 10.0)             # a slow chug makes a thin grey trail, not a balloon
     def smk(tb, a, r):
         xb = x_of(tb) - 4.7; w = 1.0 - math.exp(-a / 0.55)
-        return ((xb + 2.4 * w + 0.7 * a, y + r.uniform(-0.15, 0.15) + 0.5 * a * r.uniform(-1, 1) * 0.5, zf + 0.9 * a + 1.4 * w), 0.9 + 3.4 * a * r.uniform(0.8, 1.2), 0.6 * max(0.0, 1 - a / 4.6) ** 1.3 * min(1.0, a * 9), r.uniform(0, 6.28))
-    sm = SP.stream(t, 20, 4.6, 24, smk)
+        return ((xb + 2.4 * w + 0.7 * a, y + r.uniform(-0.15, 0.15) + 0.5 * a * r.uniform(-1, 1) * 0.5, zf + 0.9 * a + 1.4 * w), (0.9 + 3.4 * a * r.uniform(0.8, 1.2)) * (0.6 + 0.4 * sk), 0.6 * max(0.0, 1 - a / 4.6) ** 1.3 * min(1.0, a * 9) * (0.45 + 0.55 * sk), r.uniform(0, 6.28))
+    sm = SP.stream(t, 8 + 12 * sk, 4.6, 24, smk)
     if os.environ.get('DBG'): [print('PUFF', [round(v, 1) for v in q[0]], round(q[1], 1), round(q[2], 2), 'dist', round((Vector(q[0]) - Vector(cam_loc)).length, 1)) for q in sm]
     C.smoke.show(sm, cam_loc)
     if os.environ.get('SMK'):
@@ -139,8 +139,14 @@ def xd(e): return 3.0 * e + 0.12 * math.sin(e * 2.2)
 def cam_D(shot, e):
     bx = xd(e)
     if shot == "D1": return (bx * 0.55 - 8.0, -37.0, 3.4), (bx, 0.0, 2.6), 32.0
-    k = S.ss(0.0, 1.4, e - 1.5)
-    return (bx + 9.6 + 0.4 * k, -3.0 - 0.3 * k, 3.3), (bx + 6.2, 0.1, 2.3), 34.0
+    k = S.ss(0.0, 1.8, e - 1.0)
+    return (bx + 10.4 + 0.3 * k, -2.4 - 0.2 * k, 2.3), (bx + 8.2, 0.05, 1.95), 46.0
+
+MAN_X, MAN_Y = 8.2, 0.15                              # where the stopwatch man stands, in Turbinia's own coordinates (open deck forward of the conning cabin)
+def anchors_D():
+    import boatturbinia as TUR
+    z = TUR.deck_z(MAN_X); bpy.context.view_layer.update(); w = C.T.matrix_world @ Vector((MAN_X, MAN_Y, z))
+    up = C.T.matrix_world.to_3x3() @ Vector((0, 0, 1)); return {"feet": [w.x, w.y, w.z], "up": [up.x, up.y, up.z]}
 
 def pose_D(shot, t):
     e = t - D_T0; bx = xd(e); sp = 3.2 + 0.4 * math.sin(e * 2.2); loc, tgt, lens = cam_D(shot, e); C.sea.set_time(e + 9.0)
@@ -186,6 +192,6 @@ def pose_frame(shot, t):
 def main():
     T0 = time.time(); out, shot = sys.argv[1], sys.argv[2]; args = sys.argv[3:]; os.makedirs(out, exist_ok=True)
     common(sun_az=25.0); fleet(); turbinia(); print("BUILD", round(time.time() - T0, 1), "s", flush=True)
-    import boatrun; boatrun.run(out, shot, args, pose_frame, C.sc, K, T0, cam_json=(shot in ('D2',)))
+    import boatrun; boatrun.run(out, shot, args, pose_frame, C.sc, K, T0, cam_json=(shot in ('D1', 'D2')), extra=anchors_D if shot in ('D1', 'D2') else None)
 
 if __name__ == "__main__": main()

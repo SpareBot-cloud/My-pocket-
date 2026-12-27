@@ -5,7 +5,7 @@ import numpy as np
 import bpy
 from PIL import Image
 
-def run(out, shot, args, pose, sc, K, T0=None, cam_json=False):
+def run(out, shot, args, pose, sc, K, T0=None, cam_json=False, extra=None):
     """args: times, or [t0, t1, 'step'] (FPS env, default 15). pose(shot, t) places everything for time t."""
     T0 = T0 or time.time(); os.makedirs(out, exist_ok=True); fps = float(os.environ.get("FPS", "15"))
     if args and args[-1] == "step":
@@ -22,5 +22,6 @@ def run(out, shot, args, pose, sc, K, T0=None, cam_json=False):
             a = (np.asarray(Image.open(tmp).convert("RGB"), np.float32) / 255.0) ** 2.2; acc = a if acc is None else acc + a; os.remove(tmp)
             if cam_json and k == K // 2:
                 import jetscene as JS
-                JS.cam_json(f.replace(".jpg", ".json"))
+                jp = f.replace(".jpg", ".json"); JS.cam_json(jp)
+                if extra: d = json.load(open(jp)); d.update(extra()); json.dump(d, open(jp, "w"))
         Image.fromarray((np.clip(acc / K, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)).save(f, quality=93); print("DONE", f, round(time.time() - T0, 1), "s", flush=True)

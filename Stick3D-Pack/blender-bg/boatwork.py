@@ -52,11 +52,11 @@ def brick_wall(name, w, h, loc, rot=(0, 0, 0)):
 def build():
     T0 = time.time(); sc = JS.setup(PCT, SMP, 1080, 1920); sc.view_settings.view_transform = "ACES 1.3"; sc.view_settings.look = "None"; C.sc = sc
     sc.cycles.transparent_max_bounces = 32; sc.cycles.volume_bounces = 1
-    w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = (0.05, 0.055, 0.06, 1); bg.inputs["Strength"].default_value = 0.6
+    w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = (0.05, 0.055, 0.06, 1); bg.inputs["Strength"].default_value = 1.4
     wood = JS.tex_mat("wk_wood", "weathered_planks", scale=1.4, tint="#c9b9a0"); dark = JS.tex_mat("wk_dark", "dark_wood", scale=0.8, tint="#9b8a76")
     iron = mat("wk_iron", "#3b4046", 0.5, metal=0.8, grime=0.7); brass = BP.brass(); steel = BP.steel()
     # --- room: floor, back wall (brick, with window opening faked by a bright pane), left wall, ceiling
-    fl = JS.plane("floor", 16, 14, wood, loc=(0, 3.0, 0.0))
+    fl = JS.plane("floor", 16, 16, wood, loc=(0, 2.0, 0.0))
     bw = brick_wall("backwall", 16, 5.2, (0.0, 4.6, 0.0)); lw = brick_wall("leftwall", 14, 5.2, (-6.2, 3.0, 0.0), rot=(0, 0, math.radians(90)))
     ceil = JS.plane("ceil", 16, 14, mat("wk_ceil", "#4a4038", 0.9, grime=0.5), loc=(0, 3.0, 4.6)); ceil.rotation_euler = (math.pi, 0, 0)
     # tall window in the back wall (left of centre): bright pane with dark muntins
@@ -94,23 +94,23 @@ def build():
         pl = revolve("pulley", [(-0.1, 0.38), (0.1, 0.38)], iron, n=36, axis="y", c=(x, 3.4, 4.0)); pl2 = revolve("pulleyrim", [(-0.12, 0.0), (-0.12, 0.38), (0.12, 0.38), (0.12, 0.0)], iron, n=36, axis="y", c=(x, 3.4, 4.0), close=True)
         tube("belt", (x - 0.35, 3.4, 3.7), (x - 0.35, 3.4, 2.3), 0.055, mat("wk_belt", "#2a221c", 0.8), n=6); tube("belt2", (x + 0.35, 3.4, 3.7), (x + 0.35, 3.4, 2.3), 0.055, mat("wk_belt", "#2a221c", 0.8), n=6)
     # --- lights: sun shaft from the window + a cool fill, haze box so the shaft shows
-    d = bpy.data.lights.new("sun", "SPOT"); d.energy = 22000; d.spot_size = math.radians(34); d.spot_blend = 0.4; d.shadow_soft_size = 0.2; d.color = (1.0, 0.92, 0.78)
-    so = bpy.data.objects.new("sun", d); sc.collection.objects.link(so); so.location = (-4.4, 8.0, 5.8); so.rotation_euler = (Vector((0.6, 2.2, 0.5)) - so.location).to_track_quat("-Z", "Y").to_euler()
-    f = bpy.data.lights.new("fill", "AREA"); f.energy = 260; f.size = 6; f.color = (0.75, 0.85, 1.0); fo = bpy.data.objects.new("fill", f); sc.collection.objects.link(fo); fo.location = (2.0, -5.0, 3.2); fo.rotation_euler = (math.radians(75), 0, 0)
+    d = bpy.data.lights.new("sun", "SPOT"); d.energy = 9000; d.spot_size = math.radians(58); d.spot_blend = 0.4; d.shadow_soft_size = 0.2; d.color = (1.0, 0.92, 0.78)
+    so = bpy.data.objects.new("sun", d); sc.collection.objects.link(so); so.location = (-3.4, 4.2, 3.4); so.rotation_euler = (Vector((0.4, 1.6, 0.4)) - so.location).to_track_quat("-Z", "Y").to_euler()
+    f = bpy.data.lights.new("fill", "AREA"); f.energy = 1500; f.size = 8; f.color = (0.75, 0.85, 1.0); fo = bpy.data.objects.new("fill", f); sc.collection.objects.link(fo); fo.location = (2.0, -5.0, 3.2); fo.rotation_euler = (math.radians(75), 0, 0)
     me = bpy.data.meshes.new("haze"); X0, X1, Y0, Y1, Z0, Z1 = -6.0, 6.5, -2.0, 4.4, 0.0, 4.5
     me.from_pydata([(X0, Y0, Z0), (X1, Y0, Z0), (X1, Y1, Z0), (X0, Y1, Z0), (X0, Y0, Z1), (X1, Y0, Z1), (X1, Y1, Z1), (X0, Y1, Z1)], [], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
     ho = bpy.data.objects.new("haze", me); sc.collection.objects.link(ho); hm = bpy.data.materials.new("hazem"); hm.use_nodes = True; n2 = hm.node_tree; n2.nodes.clear(); out = n2.nodes.new("ShaderNodeOutputMaterial"); vs = n2.nodes.new("ShaderNodeVolumeScatter")
-    vs.inputs["Density"].default_value = 0.05; vs.inputs["Anisotropy"].default_value = 0.65; n2.links.new(vs.outputs[0], out.inputs["Volume"]); me.materials.append(hm)
+    vs.inputs["Density"].default_value = 0.025; vs.inputs["Anisotropy"].default_value = 0.65; n2.links.new(vs.outputs[0], out.inputs["Volume"]); me.materials.append(hm)
     C.dust = SP.Puffs("dust", 40, "#fff2d8")
     print("BUILD", round(time.time() - T0, 1), "s", flush=True)
 
 def pose_frame(shot, t):
     e = t - T0F; k = S.ss(0.0, T1F - T0F, e)
-    loc = (0.15 - 0.2 * k, -6.4 + 0.9 * k, 1.5); tgt = (0.15, 2.7, 1.25)
+    loc = (1.0 - 0.1 * k, -1.7 + 1.5 * k, 1.5); tgt = (0.95, 2.7, 1.3)
     cam = C.sc.camera
     if cam is None: cam = JS.camera(loc, tgt, lens=34)
-    cam.location = Vector(loc); cam.rotation_euler = (Vector(tgt) - cam.location).to_track_quat("-Z", "Y").to_euler(); cam.data.lens = 34.0 + 3.0 * k
-    cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 3.6; cam.data.dof.focus_distance = (Vector((-0.6, 2.4, 1.2)) - Vector(loc)).length
+    cam.location = Vector(loc); cam.rotation_euler = (Vector(tgt) - cam.location).to_track_quat("-Z", "Y").to_euler(); cam.data.lens = 36.0 + 2.0 * k
+    cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 3.6; cam.data.dof.focus_distance = (Vector((0.4, 2.4, 1.2)) - Vector(loc)).length
     # drifting dust motes in the sun shaft
     def mote(tb, a, r): return ((-3.2 + 2.6 * r.random() + 0.2 * a, 1.6 + 2.5 * r.random() - 0.1 * a, 0.6 + 3.0 * r.random() - 0.08 * a), 0.012 + 0.02 * r.random(), 0.55 * min(1.0, a * 3) * max(0.0, 1 - a / 5.0), r.uniform(0, 6.28))
     C.dust.show(SP.stream(e, 8.0, 5.0, 61, mote), loc)

@@ -9,6 +9,7 @@ from jet import mat, lin, box, tube, loft, revolve, finish, V
 import boatships as SH
 import boatprops as BP
 import boatturbinia as TU
+import jetscene as JS
 
 def merged(name, parts, m):
     """join (mesh-creating callable results) into one object; parts = list of objects"""
@@ -36,13 +37,18 @@ def flange(name, c, axis, r, thick, m, bolts=8, br=0.025, bm_=None):
     parts = [revolve(name, [(0.0, 0.0), (0.0, r), (thick, r), (thick, 0.0)], m, n=36, axis=axis, c=c, close=True)]
     return parts
 
+def worn_planks(tag=""):
+    """dark worn deck boards (reference picture 4); Poly Haven weathered_planks, boards along x. falls back to the procedural planks"""
+    try: return JS.tex_mat("e_planks", "weathered_planks", scale=1.7, tint="#e2d2b2", normal=1.6, box_map=True, rot_z=0.0)
+    except Exception: return TU.plank_mat(tag)
+
 class Bay: pass
 def engine_bay(tag=""):
     B = Bay(); root = bpy.data.objects.new("enginebay", None); bpy.context.scene.collection.objects.link(root); B.root = root
     cast = mat("e_cast", "#52657c", 0.42, metal=0.85, coat=0.1, grime=0.6, tag=tag); inner = mat("e_inner", "#6f2c1c", 0.55, metal=0.4, emit="#ff6a22", estr=0.5, grime=0.5, tag=tag)
     steel = mat("e_steel", "#a9b1b8", 0.28, metal=1.0, grime=0.5, tag=tag); iron = mat("e_iron", "#3a3f45", 0.5, metal=0.7, grime=0.7, tag=tag); rust = mat("e_rust", "#5c3e2c", 0.7, metal=0.4, grime=0.9, tag=tag)
     brass = BP.brass(tag); copper = mat("e_copper", "#c06a3a", 0.26, metal=1.0, coat=0.2, grime=0.4, tag=tag); hot = mat("e_hot", "#ffb066", 0.3, emit="#ff8a2e", estr=7.0, tag=tag)
-    plank = TU.plank_mat(tag); wallm = SH.plated("e_wall", "#4a4034", 0.65, plate=1.4, strake=0.7, rust=0.7, seam=0.8, tag=tag)
+    plank = worn_planks(tag); wallm = SH.plated("e_wall", "#4a4034", 0.65, plate=1.4, strake=0.7, rust=0.7, seam=0.8, tag=tag)
     stage = []
     def add(o, par=root): o.parent = par; return o
     # ---- bed + beams

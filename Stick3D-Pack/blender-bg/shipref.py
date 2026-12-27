@@ -10,9 +10,9 @@ sc = JS.setup(pct, smp, 1080, 1920); sc.view_settings.view_transform = "ACES 1.3
 d = JS.world("kloofendal_48d_partly_cloudy_puresky", strength=1.0, sun_az=40.0); JS.sun_light(d, energy=3.2, angle=0.04)
 W = BS.Waves(height=0.9); sea = BS.Sea(W); im = BS.new_image(1024); sea.material((im, (-100.0, -100.0, 200.0)))
 boats = []; ships = []
-if what == "war":
+if what in ("war", "war2"):
     s = SH.battleship(None, "bb", 1); j = SH.flatten(s, "bbf"); j.location = (0, 0, 0.5); ships.append((0, 0, 118, 22))
-    loc, tgt, lens = (128, -66, 54), (-2, 0, 9), 36
+    loc, tgt, lens = ((128, -66, 54), (-2, 0, 9), 36) if what == "war" else ((100, -58, 30), (-6, 0, 8), 34)
 elif what == "patrol":
     a = SH.patrol_boat(); b = SH.patrol_boat(); a.location = (0, 0, 0.35); b.location = (-34, 26, 0.35); a.rotation_euler = (0, -0.03, -0.1); b.rotation_euler = (0, -0.03, 0.05)
     boats = [BS.Boat(lambda t: 0.0 + 12 * t, 0.0, 12.0, 18, 4.2, 0.8), BS.Boat(lambda t: -34 + 12 * t, 26.0, 12.0, 18, 4.2, 0.8)]
