@@ -387,4 +387,4 @@ def main():
             Image.fromarray((np.clip(acc / K, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)).save(f, quality=93); set_camera(shot, t)
         print("DONE", f, flush=True)
 
-main()
+if __name__ == "__main__": main()

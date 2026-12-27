@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """usage: ice_seq_post.py <iseq dir> [shot ...] -- film grade + bloom on the rendered frames, then motion-interpolate up to 30 fps
--> engine/public/icefx/seq/<shot>/fNNNN.jpg (NNNN = round((t - T0[shot]) * 30), the same mapping IceRoad.tsx uses)."""
+-> engine/public/icefx/seq/<shot>/fNNNN.jpg (NNNN = round((t - T0[shot]) * 30), the same mapping IceRoad.tsx uses).
+Then run ice_wheel_blur.py once (spin blur on the cutaway shots' wheels)."""
 import sys, os, re, glob, shutil, subprocess, tempfile, json
 from multiprocessing import Pool
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
