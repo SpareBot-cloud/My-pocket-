@@ -9,7 +9,7 @@ from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import jetscene as JS
 JS.PH = os.path.expanduser(os.environ.get("ICE_PH", "~/.cache/ice_ph"))
-import truck as TR, ice_state as S
+import truck as TR, ice_state as S, shores as SH, spray as SP
 from jet import mat, lin, box, tube, loft, finish, V
 
 class Ctx: pass
@@ -22,18 +22,6 @@ def world(strength=1.0, sun_az=55.0, sun=2.2):
     """sunny winter day (Arghya's reel): a real blue sky with clouds as the light, plus a warm sun lamp for crisp shadows"""
     d = JS.world(SKY, strength=strength, sun_az=sun_az)
     JS.sun_light(d, energy=sun, angle=0.02, color=(1.0, 0.92, 0.8))
-
-def spruces(name, n, xr, yr, hr, seed, color="#1d3a30"):
-    """far treeline: one tiered spruce copied n times into a single mesh (built from arrays, bmesh ops per tree are far too slow)"""
-    rng = np.random.default_rng(seed); seg = 7; ang = np.linspace(0, 2 * math.pi, seg, endpoint=False); vs, fs = [], []
-    for k in range(3):   # unit-height cones: ring of seg vertices + apex
-        r, z, d = 0.23 - 0.05 * k, 0.28 + 0.25 * k, 0.46; b = len(vs)
-        vs += [(r * math.cos(a), r * math.sin(a), z - d / 2) for a in ang] + [(0, 0, z + d / 2)]
-        fs += [(b + i, b + (i + 1) % seg, b + seg) for i in range(seg)]
-    T_ = np.array(vs); pos = np.stack([rng.uniform(*xr, n), rng.uniform(*yr, n), np.zeros(n)], 1); h = rng.uniform(*hr, n)
-    V_ = (T_[None] * h[:, None, None] + pos[:, None]).reshape(-1, 3)
-    me = bpy.data.meshes.new(name); me.from_pydata(V_.tolist(), [], [[v + i * len(vs) for v in f] for i in range(n) for f in fs]); me.materials.append(mat(name, color, 0.9))
-    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
 
 def alt_node(nt):
     """0 near the ground (the opening shot and the loop's last frame), 1 high above: what only the overhead should change"""
@@ -84,6 +72,11 @@ def lake_mat():
     ba = nt.nodes.new("ShaderNodeMath"); ba.operation = "ADD"; nt.links.new(bn.outputs["Fac"], ba.inputs[0]); nt.links.new(ls.outputs[0], ba.inputs[1]); ba.inputs[1].default_value = 0.0
     bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35; bp.inputs["Distance"].default_value = 0.01; nt.links.new(bn.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
     b.inputs["Coat Weight"].default_value = 0.8; nt.links.new(mixf(nt, k, 0.04, 0.30), b.inputs["Coat Roughness"]); b.inputs["Subsurface Weight"].default_value = 0.2; b.inputs["Subsurface Radius"].default_value = (0.3, 0.7, 1.0)
+    # thin film of melt water on the ice: a very faint ripple that moves (animated normals), only in wet patches
+    rp = nt.nodes.new("ShaderNodeTexNoise"); rp.noise_dimensions = "4D"; rp.inputs["Scale"].default_value = 3.2; rp.inputs["Detail"].default_value = 2; nt.links.new(pos, rp.inputs["Vector"]); C.anim_w.append(rp.inputs["W"])
+    wet = span(nt, noise_at(nt, pos, 0.12, 3).outputs["Fac"], 0.52, 0.62)
+    rb = nt.nodes.new("ShaderNodeBump"); rb.inputs["Distance"].default_value = 0.02; nt.links.new(rp.outputs["Fac"], rb.inputs["Height"]); nt.links.new(bp.outputs["Normal"], rb.inputs["Normal"])
+    rs = nt.nodes.new("ShaderNodeMath"); rs.operation = "MULTIPLY"; rs.inputs[1].default_value = 0.22; nt.links.new(wet, rs.inputs[0]); nt.links.new(rs.outputs[0], rb.inputs["Strength"]); nt.links.new(rb.outputs["Normal"], b.inputs["Normal"])
     return m
 
 def snow_mat():
@@ -105,57 +98,81 @@ def snow_mat():
     cut = nt.nodes.new("ShaderNodeMath"); cut.operation = "MULTIPLY"; nt.links.new(span(nt, jd.outputs[0], 1.9, 3.3), cut.inputs[0]); nt.links.new(near.outputs[0], cut.inputs[1])
     cutk = nt.nodes.new("ShaderNodeMath"); cutk.operation = "MULTIPLY"; nt.links.new(cut.outputs[0], cutk.inputs[0]); nt.links.new(k, cutk.inputs[1])
     inv = nt.nodes.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0; nt.links.new(cutk.outputs[0], inv.inputs[1]); nt.links.new(inv.outputs[0], b.inputs["Alpha"])
+    # weathering: grit the plough threw up along the two banks
+    grit = nt.nodes.new("ShaderNodeMath"); grit.operation = "MULTIPLY"; nt.links.new(span(nt, ay.outputs[0], 8.6, 9.6), grit.inputs[0]); nt.links.new(span(nt, ay.outputs[0], 11.8, 10.2), grit.inputs[1])
+    g2 = nt.nodes.new("ShaderNodeMath"); g2.operation = "MULTIPLY"; nt.links.new(grit.outputs[0], g2.inputs[0]); nt.links.new(span(nt, noise_at(nt, pos, 2.2, 8).outputs["Fac"], 0.45, 0.68, 0.0, 0.85), g2.inputs[1])
+    dirt = nt.nodes.new("ShaderNodeMix"); dirt.data_type = "RGBA"; nt.links.new(g2.outputs[0], dirt.inputs[0]); nt.links.new(col.outputs[2], dirt.inputs[6]); dirt.inputs[7].default_value = lin("#8b8274"); nt.links.new(dirt.outputs[2], b.inputs["Base Color"])
     return m
-
-def terrain(name, w, d, nx, ny, hfn, m, loc=(0, 0, 0)):
-    bm = bmesh.new()
-    vs = [[bm.verts.new((loc[0] + (i / (nx - 1) - 0.5) * w, loc[1] + (j / (ny - 1) - 0.5) * d, hfn(i / (nx - 1), j / (ny - 1)))) for i in range(nx)] for j in range(ny)]
-    for j in range(ny - 1):
-        for i in range(nx - 1): bm.faces.new((vs[j][i], vs[j][i + 1], vs[j + 1][i + 1], vs[j + 1][i]))
-    return finish(name, bm, [m], crease=80.0)
 
 def build_lake(extent=2600):
     """ice plane, plowed-road snow berms, orange road flags, far shore with spruce and lights"""
-    C.alts = []; ice = lake_mat()
-    p = JS.plane("lake", extent, extent, ice, loc=(0, 0, 0))
-    rng = random.Random(9); sn = snow_mat()
-    # snow berms either side of the plowed road (long ridges), x from -50 to 4000
+    C.alts, C.anim_w = [], []; ice = SH.hazed(lake_mat())
+    JS.plane("lake", extent, extent, ice, loc=(0, 0, 0))
+    rng = random.Random(9); sn = SH.hazed(snow_mat())
+    # snow berms either side of the plowed road: long ridges with real lumps where the camera passes, coarse beyond
     for side in (-1, 1):
-        L = 4200; nx = 900
-        hfn = lambda u, v, side=side: 0.55 * math.exp(-((v - 0.5) * 7) ** 2) * (0.7 + 0.5 * math.sin(u * 340 + side) * math.sin(u * 77 + 2 * side))
-        o = terrain("berm", L, 7.0, nx, 9, hfn, sn, loc=(L / 2 - 80, side * 11.5, 0.0))
-    # road flags: pole + orange reflective flag every 60 m on the left berm
-    fm = mat("flag", "#ff6a10", 0.5, 0.0, emit="#ff5a00", estr=0.6); pm = mat("pole", "#3a3028", 0.7)
+        for x0, x1, nx, ny, amp in ((-120.0, 200.0, 800, 28, 1.0), (-420.0, -120.0, 60, 9, 0.0), (200.0, 620.0, 90, 9, 0.0)):
+            def hfn(X, Y, side=side, amp=amp):
+                v = (Y - side * 11.5) / 7.0
+                ridge = np.exp(-(v * 7) ** 2) * (0.7 + 0.5 * np.sin((X + 80) * 0.081 + side) * np.sin((X + 80) * 0.0183 + 2 * side))
+                lumps = (SH.vnoise(X / 2.3, Y / 2.3, 5 + side) - 0.5) * 0.55 + (SH.vnoise(X / 0.7, Y / 0.7, 8 + side) - 0.5) * 0.2
+                return 0.55 * ridge + amp * lumps * np.clip(ridge * 2.5, 0, 1)
+            SH.terrain("berm", x0, x1, side * 11.5 - 3.5, side * 11.5 + 3.5, nx, ny, hfn, sn)
+    # road flags: leaning pole + faded orange reflective flag every 60 m on the left berm
+    fm = mat("flag", "#e2621a", 0.6, 0.0, emit="#ff5a00", estr=0.45); pm = mat("pole", "#3a3028", 0.7)
     bm = bmesh.new(); bf = bmesh.new()
-    for k in range(0, 70):
-        x = -60 + k * 60.0
-        bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.025, radius2=0.025, depth=2.2, matrix=Matrix.Translation((x, 9.2, 1.1)))
-        bmesh.ops.create_cube(bf, size=1.0, matrix=Matrix.Translation((x, 9.2, 1.9)) @ Matrix.Diagonal((0.02, 0.5, 0.34, 1.0)))
+    for k in range(0, 13):
+        x = -240 + k * 60.0
+        T_ = Matrix.Translation((x, 9.2, 0)) @ Matrix.Rotation(rng.uniform(-0.07, 0.07), 4, "X") @ Matrix.Rotation(rng.uniform(-0.07, 0.07), 4, "Y")
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.025, radius2=0.025, depth=2.2, matrix=T_ @ Matrix.Translation((0, 0, 1.1)))
+        bmesh.ops.create_cube(bf, size=1.0, matrix=T_ @ Matrix.Translation((0, 0.0, 1.9)) @ Matrix.Rotation(rng.uniform(-0.5, 0.5), 4, "Z") @ Matrix.Diagonal((0.02, 0.5 * rng.uniform(0.75, 1.0), 0.34, 1.0)))
     for bb, mm, nm in ((bm, pm, "poles"), (bf, fm, "flags")):
         me = bpy.data.meshes.new(nm); bb.to_mesh(me); bb.free(); me.materials.append(mm); bpy.context.scene.collection.objects.link(bpy.data.objects.new(nm, me))
-    # both shores and both ends: snowy hills with a spruce treeline in front (the truck drives about 420 m along x)
-    ridge = lambda a: 30 * max(0.0, 0.55 + 0.3 * math.sin(a * 23) + 0.15 * math.sin(a * 61 + 2))
+    SH.drifts(-60.0, 150.0); SH.clods(-60.0, 150.0)
+    # all four shores (the truck drives about 420 m along x): displaced banks, alpha-cut firs, grass and rocks, hills with forest behind
+    lib = SH.card_library()
+    firs = [c for c in lib if c["kind"] == "fir_tree_01"]
+    ridge = lambda X: 26 * np.maximum(0.0, 0.62 + 0.3 * np.sin(X * 0.0211) + 0.15 * np.sin(X * 0.0557 + 2))
     for k, sd in enumerate((-1, 1)):
-        terrain("hill", 3000, 200, 240, 8, lambda u, v: ridge(u) * max(0.0, 1 - abs(v - 0.5) * 2), sn, loc=(400, sd * 430, -0.2))
-        spruces(f"treeline{k}", 1600, (-800, 1600), (sd * 300 - 45, sd * 300 + 45), (9, 22), 11 + k)
-    for k, x in enumerate((1500, -800)):
-        terrain("endhill", 200, 1000, 8, 100, lambda u, v: ridge(v) * max(0.0, 1 - abs(u - 0.5) * 2), sn, loc=(x, 0, -0.2))
-        spruces(f"treeend{k}", 800, (x - (160 if x > 0 else -120), x - (100 if x > 0 else -180)), (-300, 300), (10, 24), 21 + k)
+        SH.shore(lib, "x", -420.0, 620.0, sd * 92.0, sd, 11 + k, per_m=0.9, tall=(9.0, 21.0), near=(-120.0, 200.0), depth=70.0, height=3.0)
+        hill = lambda X, Y, sd=sd: ridge(X) * np.maximum(0.0, 1 - np.abs(Y - sd * 260) / 90) - 0.2
+        SH.terrain("hill", -520, 720, sd * 260 - 90, sd * 260 + 90, 200, 14, hill, sn)
+        def on_hill(sd=sd, hill=hill):
+            x, y = rng.uniform(-500, 700), sd * rng.uniform(180, 275)
+            return (x, y), float(hill(x, y))
+        SH.plant(lib, rng, 1300, firs, on_hill, (8.0, 18.0), 0.1, (1.0, 1.3), 0.0)
+    for k, (x, sd) in enumerate(((520.0, 1), (-300.0, -1))):
+        SH.shore(lib, "y", -200.0, 200.0, x, sd, 21 + k, per_m=1.1, tall=(10.0, 22.0), depth=80.0, height=11.0)
 
 def flurries(n=110, seed=4):
     rng = random.Random(seed); m = mat("flake", "#ffffff", 0.9, 0.0, emit="#e8f4ff", estr=0.5); fl = []   # wind-blown snow near the ice
     for i in range(n):
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1.0); o = bpy.context.object; o.data.materials.append(m); s = rng.uniform(0.008, 0.028); o.scale = (s, s, s)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1.0); o = bpy.context.object; o.data.materials.append(m); s = rng.uniform(0.006, 0.018); o.scale = (s, s, s)
         fl.append(dict(o=o, p=(rng.uniform(-14, 10), rng.uniform(-6, 6), rng.uniform(0.0, 1.4)), ph=rng.random() * 6.28, fall=rng.uniform(0.3, 1.1)))
     return fl
 
 def build():
-    C.sc = sc = JS.setup(int(os.environ.get("PCT", "100")), int(os.environ.get("SMP", "10"))); sc.cycles.transparent_max_bounces = 16; sc.cycles.volume_max_steps = 64
+    C.sc = sc = JS.setup(int(os.environ.get("PCT", "100")), int(os.environ.get("SMP", "10"))); sc.cycles.transparent_max_bounces = 24; sc.cycles.volume_max_steps = 64; sc.render.use_persistent_data = True
     world(1.0); C.T = TR.build("a"); build_lake()
     C.fl = flurries(); C.cam = JS.camera((0, 0, 1), (1, 0, 1), lens=30, fstop=2.8)
+    C.spray = SP.Puffs("spray", 90, "#dfeaf6"); C.smoke = SP.Puffs("smoke", 40, "#8d949d")
 
-def tpose(t):
-    x = S.xt(t); C.T.root.location = (x, 0, 0); C.T.root.rotation_euler = (0, 0, 0)
+STACKS = ((-3.36, 1.14, 3.9), (-3.36, -1.14, 3.9))
+REAR = ((-6.3, 1.0), (-6.3, -1.0), (-5.0, 1.05), (-5.0, -1.05))
+
+def plume(t, shot):
+    """snow spray off the rear wheels + exhaust vapour; t is on the opening's clock (negative before the loop point)"""
+    v_end = S.mph(S.W["end"]) * 0.447
+    if shot == "window":
+        C.smoke.show(SP.exhaust(t, STACKS, lambda tb: 0.0, wind=0.25), C.cam.location); return
+    if shot == "over":
+        lt = S.W["end"] + 0.4; at = lambda tb: S.xt(tb + lt) - S.xt(lt); v = S.mph(t + lt) * 0.447
+    else:
+        at = lambda tb: S.xt(tb) if tb >= 0 else tb * v_end; v = S.mph(t) * 0.447
+    C.spray.show(SP.wheel_spray(t, at, v, REAR, lambda x: 0.0), C.cam.location); C.smoke.show(SP.exhaust(t, STACKS, at), C.cam.location)
+
+def tpose(t, back=0.0):
+    x = S.xt(t) - back; C.T.root.location = (x, 0, 0); C.T.root.rotation_euler = (0, 0, 0)
     for a in C.T.front + C.T.drive + C.T.trail: a.location.z = TR.R_TIRE + 0.004 * math.sin(t * 61 + a.location.x) + 0.003 * math.sin(t * 97)   # tyre buzz over rough ice
     TR.spin(C.T, x / TR.R_TIRE); return x
 
@@ -204,7 +221,7 @@ def main():
     if shot == "window":
         open_window(); C.T.root.location = (0, 0, 0)
         for t in ts:
-            cam_pose(shot, t, 0.0); flakes(t, 0.0, shot)
+            cam_pose(shot, t, 0.0); flakes(t, 0.0, shot); plume(t + 2.0, shot)
             for fl_ in C.fl: fl_["o"].hide_render = (fl_["o"].location - C.cam.location).length < 3.0
             f = os.path.join(out, "window.jpg"); sc.render.filepath = f; bpy.ops.render.render(write_still=True)   # one still; Remotion animates the push-in and the driver
             c = C.cam; bpy.context.view_layer.update(); json.dump({"M": [list(r) for r in c.matrix_world.inverted()], "f": c.data.lens / 36 * 720, "w": 720, "h": 1280}, open(f[:-4] + ".json", "w")); print("DONE", f, round(time.time() - T0, 1), "s", flush=True)
@@ -215,11 +232,14 @@ def main():
         acc = None
         for k in range(K):
             tt = t + ((k + 0.5) / K - 0.5) * (0.5 / fps)      # 180 degree shutter
-            x = tpose(tt); cam_pose(shot, tt, x); flakes(tt, x, shot)
+            # the overhead loop shot is rendered one truck-travel back (and on the opening's clock), so it lands exactly on frame one
+            lt = S.W["end"] + 0.4 if shot == "over" else 0.0; back = S.xt(lt)
+            x = tpose(tt, back); cam_pose(shot, tt, x); flakes(tt - lt, x, shot); plume(tt - lt, shot)
+            for w in C.anim_w: w.default_value = (tt - lt) * 0.8
             tmp = f + f".{k}.png"; sc.render.image_settings.file_format = "PNG"; sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
             from PIL import Image
             a = (np.asarray(Image.open(tmp).convert("RGB"), np.float32) / 255.0) ** 2.2; acc = a if acc is None else acc + a; os.remove(tmp)
         Image.fromarray((np.clip(acc / K, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)).save(f, quality=93)
-        x = S.xt(t); json.dump({"x": x}, open(f[:-4] + ".json", "w")); print("DONE", f, round(time.time() - T0, 1), "s", flush=True)
+        x = C.T.root.location.x; json.dump({"x": x}, open(f[:-4] + ".json", "w")); print("DONE", f, round(time.time() - T0, 1), "s", flush=True)
 
 if __name__ == "__main__": main()

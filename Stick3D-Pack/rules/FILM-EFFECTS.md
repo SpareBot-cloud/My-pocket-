@@ -1,6 +1,10 @@
-# Film effects (owner, 2026-12-24: use them as they fit, on EVERY video)
+# Film effects (owner: on EVERY video)
 
-Pick per scene; subtle beats strong. Characters stay crisp. Gale, night and diagram shots stay mostly clean.
+## The rule (owner, 2026-12-27, replaces "pick what fits")
+Use every effect in this list that would make even a small change to a shot, in the main scene OR the background; miss none of those. Leave one out only when it is not needed there, or its subject is not in the shot.
+- Before the full render, write an audit table (every shot x every effect: used / subject not in shot) and fix every gap. Check the background of each shot on its own.
+- Background trees, bushes and grass are alpha-cut leaf or needle cards with light passing through (`blender-bg/treecards.py`), scattered at random sizes and angles. Never cones or blobs.
+- Subtle beats strong still holds (characters stay crisp, never blur the subject); subtle does not mean skipped. Radial blur and grain: very light, but on.
 
 | Effect | Use it | How |
 |---|---|---|
@@ -22,8 +26,15 @@ Pick per scene; subtle beats strong. Characters stay crisp. Gale, night and diag
 | Motion blur | falling or spinning things, flying snow | average sub-frames (added 2026-12-26) |
 | Falling debris | breaking, collapse, explosion | many meshes with their own speed and spin (added 2026-12-26) |
 | Water spray, mist, wake foam | waterfalls, splashes, boats, slush | particles plus soft discs (added 2026-12-26) |
+| Displacement | roads, snow, rock, cracked surfaces | real geometry for drifts and banks, bump for thin cracks |
+| Scattering | any ground: grass, stones, snow clumps, bushes | many copies with random size and angle |
+| Leaf cards and translucency | every tree, bush, grass tuft | alpha-cut cards, translucent mix |
+| Weathering | anything used: vehicles, interiors, signs, posts | chips, wear on edges, dust low down |
+| Real glass | windows, lamp lenses, gauge covers | glass with IOR 1.45, a little dust |
+| Radial blur | camera shots with one subject | very light, frame corners only, never the subject |
+| Film grain | every video | under 1%, moving, added last (`ffmpeg noise`) |
 
-Skip: radial blur (except one very fast moment), strong grain (file size).
+The last seven rows are the page's effects that were missing from this table.
 Order: render stills, run `still_fx.py` BEFORE rendering (outputs `br_fx/`, not committed, originals kept), add the overlays under the captions.
 Worked example: `engine/src/videos/Bridge.tsx` (`fxLayer`) + `02-videos/suspension-bridge/fx.json`; render comp `BridgeFx`.
 Full notes: project file `reference/17-film-effects/page.md`.

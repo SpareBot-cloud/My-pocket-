@@ -92,10 +92,38 @@ def ring3(name, c, nrm, R, r, m, n=40):
         rings.append([ctr + (rad * math.cos(ph) + nrm * math.sin(ph)) * r for ph in [2 * math.pi * j / 12 for j in range(12)]])
     rings.append(rings[0]); return loft(name, rings, [m], caps=(False, False), crease=60.0)
 
+def pane(name, corners, m):
+    me = bpy.data.meshes.new(name); me.from_pydata(corners, [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name="UVMap")
+    for i, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): uv.data[i].uv = q
+    me.materials.append(m); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); o.visible_shadow = False; return o
+
+def cab_glass(name, arcs=()):
+    """clear pane you look through: a faint reflection, dust heaviest along the bottom and in the corners, wiped where the blades sweep"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); out = nt.nodes.new("ShaderNodeOutputMaterial")
+    uv = nt.nodes.new("ShaderNodeUVMap"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(uv.outputs["UV"], sp.inputs[0])
+    u, v = sp.outputs["X"], sp.outputs["Y"]; m_ = TR._m; st = TR._step
+    low = st(nt, m_(nt, "SUBTRACT", 0.4, v, clamp=False), 0.0, 0.4)
+    corner = m_(nt, "MULTIPLY", st(nt, m_(nt, "ABSOLUTE", m_(nt, "SUBTRACT", u, 0.5, clamp=False), clamp=False), 0.30, 0.5), st(nt, m_(nt, "ABSOLUTE", m_(nt, "SUBTRACT", v, 0.5, clamp=False), clamp=False), 0.15, 0.5))
+    geo = nt.nodes.new("ShaderNodeNewGeometry"); grit = st(nt, TR._noise(nt, geo.outputs["Position"], 22, 9), 0.42, 0.78); cloud = TR._noise(nt, geo.outputs["Position"], 3.5, 6)
+    dust = m_(nt, "ADD", m_(nt, "MULTIPLY", m_(nt, "MAXIMUM", low, corner), m_(nt, "ADD", m_(nt, "MULTIPLY", grit, 0.45), m_(nt, "MULTIPLY", cloud, 0.2))), m_(nt, "MULTIPLY", cloud, 0.06))
+    for cu, cv in arcs:   # inside a wiper's sweep the glass is nearly clean, with a dusty rim where the blade turns
+        du = m_(nt, "MULTIPLY", m_(nt, "SUBTRACT", u, cu, clamp=False), 2.4, clamp=False); dv = m_(nt, "SUBTRACT", v, cv, clamp=False)
+        r = m_(nt, "SQRT", m_(nt, "ADD", m_(nt, "MULTIPLY", du, du, clamp=False), m_(nt, "MULTIPLY", dv, dv, clamp=False), clamp=False), clamp=False)
+        inside = m_(nt, "SUBTRACT", 1.0, st(nt, r, 0.62, 0.66)); rim = m_(nt, "MULTIPLY", st(nt, r, 0.60, 0.65), m_(nt, "SUBTRACT", 1.0, st(nt, r, 0.66, 0.72)))
+        dust = m_(nt, "ADD", m_(nt, "MULTIPLY", dust, m_(nt, "SUBTRACT", 1.0, m_(nt, "MULTIPLY", inside, 0.8))), m_(nt, "MULTIPLY", rim, m_(nt, "MULTIPLY", grit, 0.5)))
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = lin("#c9cfd4"); em.inputs["Strength"].default_value = 0.8
+    gl = nt.nodes.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.02
+    fr = nt.nodes.new("ShaderNodeFresnel"); fr.inputs["IOR"].default_value = 1.45
+    m1 = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(fr.outputs[0], m1.inputs[0]); nt.links.new(tr.outputs[0], m1.inputs[1]); nt.links.new(gl.outputs[0], m1.inputs[2])
+    m2 = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(dust, m2.inputs[0]); nt.links.new(m1.outputs[0], m2.inputs[1]); nt.links.new(em.outputs[0], m2.inputs[2])
+    nt.links.new(m2.outputs[0], out.inputs["Surface"]); return m
+
 def interior():
     P = {}
-    BK = mat("dashbk", "#101214", 0.55, 0.0, grime=0.2); BK2 = mat("dashbk2", "#1a1d21", 0.7); TAN = mat("cloth", "#3c3f44", 0.95); SEATM = mat("seat", "#2a3038", 0.95)
-    RUB = mat("floormat", "#0b0c0d", 0.9); CH = TR.chrome(); NAVY = mat("curtain", "#16202c", 0.95); WOOD = mat("wheel", "#b89460", 0.45, 0.0, coat=0.5, coat_rough=0.12)
+    # worn surfaces: photographed leather grain (normal + roughness maps) on the dash and seats, grime on the trim
+    BK = JS.tex_mat("dashbk", "fabric_leather_01", 0.45, tint="#4c525a", normal=1.2, box_map=True, sat=0.1); BK2 = mat("dashbk2", "#1a1d21", 0.7, grime=0.6)
+    TAN = mat("cloth", "#3c3f44", 0.95, grime=0.7); SEATM = JS.tex_mat("seat", "fabric_leather_01", 0.5, tint="#6f7884", normal=1.4, box_map=True, sat=0.1)
+    RUB = mat("floormat", "#0b0c0d", 0.9, grime=0.8); CH = TR.chrome(); NAVY = mat("curtain", "#16202c", 0.95); WOOD = mat("wheel", "#b89460", 0.45, 0.0, coat=0.5, coat_rough=0.12)
     fg = []
     # shell
     box("floor", (-2.5, 0, 1.18), (1.8, 2.5, 0.08), RUB); box("roof", (-2.5, 0, 3.12), (1.7, 2.5, 0.08), TAN, bevel=0.01)
@@ -133,7 +161,7 @@ def interior():
     fg.append(tube("column", wc, wc + V((0.28, 0, -0.2)), 0.04, BK2))
     box("boot", (-1.9, 0.55, 2.06), (0.1, 0.34, 0.08), BK2)
     # seats (driver + passenger): rounded cushions, bolsters, back, headrest
-    VIN = mat("vinyl", "#1d2126", 0.55, 0.0, coat=0.25, coat_rough=0.3)
+    VIN = JS.tex_mat("vinyl", "fabric_leather_01", 0.55, tint="#6f7884", normal=1.5, box_map=True, sat=0.1)
     for y_, tg in ((DY, "d"),) + (() if VIEW == "face" else ((-0.55, "p"),)):
         soft("cush" + tg, (-2.52, y_, 1.78), (0.62, 0.56, 0.2), VIN, r=0.3); soft("back" + tg, (-2.82, y_, 2.34), (0.2, 0.56, 1.05), VIN, rot=(0, math.radians(-9), 0), r=0.32)
         soft("head" + tg, (-2.88, y_, 2.98), (0.14, 0.3, 0.22), VIN, r=0.4)
@@ -142,11 +170,15 @@ def interior():
     # pedals: automatic truck, so brake only here (hanging pad, higher and wider); the accelerator is drawn in 2D by the video so it can move with the boot
     tube("brake_arm", (-1.8, 0.50, 1.95), (-1.92, 0.50, 1.62), 0.014, mat("pedarm", "#202328", 0.4, 0.7))
     box("brake_p", (-1.93, 0.50, 1.58), (0.05, 0.19, 0.12), mat("pedr", "#0c0d0f", 0.95), rot=(0, math.radians(-25), 0), bevel=0.012)
+    # the cab's glass: windscreen with dust and two clean wiper arcs, side windows with road film in the corners
+    wm = cab_glass("cabwind", arcs=((0.27, 0.0), (0.73, 0.0))); sm = cab_glass("cabside", arcs=())
+    pane("windscreen", [(-1.60, -1.14, 2.14), (-1.60, 1.14, 2.14), (-1.87, 1.14, 3.05), (-1.87, -1.14, 3.05)], wm)
+    for sy in (-1, 1): pane("sideglass", [(-1.74, sy * 1.215, 2.25), (-2.94, sy * 1.215, 2.25), (-2.94, sy * 1.215, 2.92), (-1.93, sy * 1.215, 2.92)], sm)
     P["fg"] = fg; return P
 
 def lights():
     for loc, e, col in (((-2.4, 0.0, 2.7), 30, (0.7, 0.8, 1.0)), ((-2.3, 0.55, 2.55), 12, (0.55, 0.85, 1.0)), ((-2.5, -0.6, 2.6), 14, (0.7, 0.8, 1.0)), ((-2.3, 0.1, 1.9), 22, (1.0, 0.72, 0.45))):
-        bpy.ops.object.light_add(type="POINT", location=loc); l = bpy.context.object; l.data.energy = e * 2.0; l.data.color = (1.0, 0.9, 0.78); l.data.shadow_soft_size = 0.2   # warm daylight bounce
+        bpy.ops.object.light_add(type="POINT", location=loc); l = bpy.context.object; l.visible_glossy = False; l.data.energy = e * 3.2; l.data.color = (1.0, 0.9, 0.78); l.data.shadow_soft_size = 0.2   # warm daylight bounce
 
 VIEWS = {   # camera location, target, lens
     "face": ((-2.4, -0.42, 2.38), (-2.4, 0.55, 2.30), 25, (0, -0.2)),
@@ -156,7 +188,7 @@ VIEWS = {   # camera location, target, lens
 
 def main():
     out, view = sys.argv[1], sys.argv[2]; what = sys.argv[3] if len(sys.argv) > 3 else "both"; os.makedirs(out, exist_ok=True)
-    sc = JS.setup(int(os.environ.get("PCT", "100")), int(os.environ.get("SMP", "32")))
+    sc = JS.setup(int(os.environ.get("PCT", "100")), int(os.environ.get("SMP", "32"))); sc.cycles.transparent_max_bounces = 64
     H.C.sc = sc; H.world(1.0, sun_az=-50.0, sun=2.0); T = TR.build("a", cab=False, load=False); H.build_lake(extent=1200); lights()
     P = interior(); loc, tgt, lens, *shf = VIEWS[view]
     cam = JS.camera(loc, tgt, lens=lens, fstop=4.0 if view != "gauge" else 2.0, shift=(shf[0] if shf else (0, 0))); cam.data.dof.focus_distance = (Vector(tgt) - Vector(loc)).length

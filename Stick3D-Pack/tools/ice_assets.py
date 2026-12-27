@@ -9,7 +9,7 @@ out = os.path.join(eng, "public", "icefx"); os.makedirs(out, exist_ok=True)
 files = {}
 for f in sorted(glob.glob(os.path.join(src, "*.jpg"))):
     n = os.path.basename(f)
-    if not n.startswith("_"): files[n] = {"mood": "day", "bloom": 0.35}
+    if not n.startswith("_"): files[n] = {"mood": "day", "bloom": 0.35, "radial": 0 if n in ("face.jpg", "gauge.jpg") else 0.022}
 for f in sorted(glob.glob(os.path.join(src, "*_fg.png"))): files[os.path.basename(f)] = {"mood": "day"}
 cfg = os.path.join(src, "fx.json"); json.dump({"src": src, "out": out, "files": files}, open(cfg, "w")); still_fx.main(cfg)
 cams = {}

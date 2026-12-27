@@ -75,7 +75,7 @@ def cam_json(path):
     if c.data.shift_x or c.data.shift_y: d["ox"] = -c.data.shift_x * 720; d["oy"] = c.data.shift_y * 720   # lens shift (px): content moves up when shift_y < 0
     json.dump(d, open(path, "w"))
 
-def tex_mat(name, folder, scale=1.0, rough=None, tint=None, normal=1.0):
+def tex_mat(name, folder, scale=1.0, rough=None, tint=None, normal=1.0, box_map=False, sat=1.0):
     """Poly Haven PBR texture (diffuse, normal gl, roughness) tiled by object coordinates (metres / scale)"""
     if name in bpy.data.materials: return bpy.data.materials[name]
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
@@ -83,8 +83,11 @@ def tex_mat(name, folder, scale=1.0, rough=None, tint=None, normal=1.0):
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
     def img(fn, cs):
         n = nt.nodes.new("ShaderNodeTexImage"); n.image = bpy.data.images.load(os.path.join(PH, folder, fn)); n.image.colorspace_settings.name = cs; n.interpolation = "Linear"
+        if box_map: n.projection = "BOX"; n.projection_blend = 0.3
         nt.links.new(mp.outputs["Vector"], n.inputs["Vector"]); return n
     d = img("Diffuse.jpg", "sRGB"); col = d.outputs["Color"]
+    if sat != 1.0:
+        hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = sat; nt.links.new(col, hs.inputs["Color"]); col = hs.outputs["Color"]
     if tint:
         mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1.0; mx.inputs[7].default_value = lin(tint)
         nt.links.new(col, mx.inputs[6]); col = mx.outputs[2]

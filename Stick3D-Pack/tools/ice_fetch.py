@@ -13,4 +13,10 @@ for a in "snow_02 snow_field_aerial fabric_leather_01 polar_fleece rubberized_tr
         if k in d: get(d[k]["2k"]["jpg"]["url"], f"{OUT}/{a}/{k}.jpg")
 for a, r in (("winter_evening", "4k"), ("frozen_lake", "2k"), ("moonlit_golf", "2k"), ("snow_field_puresky", "2k"), ("kloofendal_48d_partly_cloudy_puresky", "2k")):
     get(files(a)["hdri"][r]["hdr"]["url"], f"{OUT}/{a}.hdr")
+# photo-scanned mature firs (alpha-cut needle cards), turned into flat tree cards by blender-bg/treecards.py
+for a in ("fir_tree_01", "fir_sapling"):
+    g = files(a)["gltf"]["1k"]["gltf"]; get(g["url"], f"{OUT}/{a}/{a}.gltf")
+    for rel, v in g["include"].items():
+        p = os.path.normpath(f"{OUT}/{a}/{rel}"); assert p.startswith(os.path.normpath(f"{OUT}/{a}") + os.sep), rel
+        get(v["url"], p)
 print("ok")

@@ -8,7 +8,7 @@ import words from "../../public/words.json";
 import SCRIPT from "../../public/script.json";
 import { StickLook, InkScale, V2_INK, INK, Outfit, Pose, Cam, P3, proj } from "../style/flat2d";
 import { FilmLook } from "./OreFx";
-import { Beams } from "../style/filmfx";
+import { Beams, Flare } from "../style/filmfx";
 import { Svg, Who, arm, person, k, L, lin, out, inOut } from "./OreKit";
 import TL from "./ice_timeline.json";
 import CAMS from "./ice_cams.json";
@@ -105,6 +105,8 @@ const Cab: React.FC<{ t: number; a: number; b: number; mood: Pose["mood"]; sweat
       <circle cx={gl[0]} cy={gl[1]} r={0} /></Svg>
     <Pic n="face_fg.png" />
     <Svg><Glove x={gr[0]} y={gr[1] + shake} r={3.4 * u} /></Svg>
+    {/* daylight through the side window: dusty shafts and a faint flare on the glass */}
+    <Beams t={t} x={190} y={330} ang={30} a={0.1} col="#fff2d8" /><Flare x={150} y={330} a={0.3} />
   </AbsoluteFill>;
 };
 
@@ -128,9 +130,18 @@ const WindowShot: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) 
   </AbsoluteFill>;
 };
 
+/** the glass cover over the speedometer: a soft sky reflection across the top and a thin bright rim, over the needle */
+const DialGlass: React.FC<{ c: Cam }> = ({ c }) => {
+  const o = proj(c, DIAL.c), e = proj(c, add(DIAL.c, DIAL.u, 0.086)), r = Math.hypot(e[0] - o[0], e[1] - o[1]), [x, y] = [o[0], o[1]];
+  return <Svg><defs><clipPath id="glass"><circle cx={x} cy={y} r={r} /></clipPath><linearGradient id="glare" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stopColor="#dbeaff" stopOpacity={0.34} /><stop offset="0.45" stopColor="#dbeaff" stopOpacity={0.08} /><stop offset="0.46" stopColor="#dbeaff" stopOpacity={0} /></linearGradient></defs>
+    <g clipPath="url(#glass)"><ellipse cx={x - r * 0.12} cy={y - r * 0.55} rx={r * 1.15} ry={r * 0.82} fill="url(#glare)" />
+      <path d={`M${x - r * 0.7},${y + r * 0.45} Q${x},${y + r * 0.95} ${x + r * 0.72},${y + r * 0.4}`} stroke="rgba(220,235,255,.12)" strokeWidth={r * 0.06} fill="none" strokeLinecap="round" /></g>
+    <circle cx={x} cy={y} r={r * 0.99} fill="none" stroke="rgba(230,240,255,.22)" strokeWidth={1.6} /></Svg>;
+};
+
 const Gauge: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) => {
   const c = cam("gauge"), r = row(t), sh = (Math.sin(t * 61) + Math.sin(t * 37 + 2)) * 0.9 * Math.max(0, r.heat) * (r.mph > 28 ? 1 : 0.3);
-  return <AbsoluteFill style={{ transform: `scale(${L(1.0, 1.1, k(t, a, b, lin))}) translate(${sh * 0.6}px, ${-sh * 0.5}px)`, transformOrigin: "360px 560px" }}><Pic n="gauge.jpg" /><Needle c={c} mph={r.mph} shake={sh * 0.7} /></AbsoluteFill>;
+  return <AbsoluteFill style={{ transform: `scale(${L(1.0, 1.1, k(t, a, b, lin))}) translate(${sh * 0.6}px, ${-sh * 0.5}px)`, transformOrigin: "360px 560px" }}><Pic n="gauge.jpg" /><Needle c={c} mph={r.mph} shake={sh * 0.7} /><DialGlass c={c} /></AbsoluteFill>;
 };
 
 /* ---------- the edit ---------- */
@@ -153,9 +164,9 @@ const Over: S = ({ t, a, b }) => <Shot n="over" still="over_036.600.jpg" t0={34.
 // [cut time, shot, film look]. Cuts sit 0.04 s before the first word of the beat.
 type LK = { motes?: number; streak?: number; sun?: [number, number] };
 const SHOTS: [number, S, LK][] = [
-  [0, Hook, { motes: 12, sun: [640, 120], streak: 0.7 }], [2.9, Window, { motes: 8, sun: [660, 80], streak: 0.5 }], [T(25) - 0.04, Face1, { motes: 4 }], [6.5, GaugeUp, { motes: 0 }], [8.25, Face2, { motes: 4 }],
-  [T(39) - 0.04, Mech, { motes: 6 }], [T(66) - 0.04, Split, { motes: 8 }], [T(99) - 0.04, Relief, { motes: 4 }], [26.4, GaugeDown, { motes: 0 }],
-  [27.7, Wide, { motes: 6 }], [T(134) - 0.04, Over, { motes: 10, sun: [600, 140], streak: 0.5 }],
+  [0, Hook, { motes: 12, sun: [640, 120], streak: 0.7 }], [2.9, Window, { motes: 8, sun: [660, 80], streak: 0.5 }], [T(25) - 0.04, Face1, { motes: 4 }], [6.5, GaugeUp, { motes: 5 }], [8.25, Face2, { motes: 4 }],
+  [T(39) - 0.04, Mech, { motes: 6, sun: [660, 150], streak: 0.3 }], [T(66) - 0.04, Split, { motes: 8, sun: [660, 150], streak: 0.3 }], [T(99) - 0.04, Relief, { motes: 4 }], [26.4, GaugeDown, { motes: 5 }],
+  [27.7, Wide, { motes: 6, sun: [660, 150], streak: 0.3 }], [T(134) - 0.04, Over, { motes: 10, sun: [600, 140], streak: 0.5 }],
 ];
 export const ICE_CUTS = SHOTS.map(([c]) => c).concat(ICE_FRAMES / 30);
 
@@ -184,4 +195,3 @@ export const IceThumb: React.FC = () => (
     <FilmLook t={1} motes={6} sun={[640, 90]} streak={0.6} />
   </AbsoluteFill>
 );
-void Beams;

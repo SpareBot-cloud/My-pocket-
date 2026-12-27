@@ -2118,15 +2118,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/still_fx.py": {
-    "mtime": 1798289263.0088067,
-    "seen": 1798293783.8410413,
-    "ast_hash": "da681fb384ae9213f7ea46ee2e9eda44",
+    "mtime": 1798349383.1346486,
+    "seen": 1798349680.0532997,
+    "ast_hash": "45fc4df78a65f506f473004028098c91",
     "semantic_hash": ""
   },
   "Stick3D-Pack/rules/FILM-EFFECTS.md": {
-    "mtime": 1798298561.3265238,
-    "seen": 1798299892.6594326,
-    "ast_hash": "dda6113b65a161711f4459f7dd6062dd",
+    "mtime": 1798347379.7819097,
+    "seen": 1798349680.0534012,
+    "ast_hash": "c5da25eb5738369c000f464a3477fef8",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/br/b2_gale_link_rim.png": {
@@ -2742,9 +2742,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/jetscene.py": {
-    "mtime": 1798303063.9997056,
-    "seen": 1798303960.3712637,
-    "ast_hash": "7e1414d48e330fda744a03daa73858af",
+    "mtime": 1798349310.5916953,
+    "seen": 1798349680.0530953,
+    "ast_hash": "00b554ed17946496996361d5d5d48c5a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/jetset.py": {
@@ -3066,15 +3066,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/icecab.py": {
-    "mtime": 1798303187.2810943,
-    "seen": 1798303960.3712528,
-    "ast_hash": "ce7b084bc73725c3d4d3b136d605d811",
+    "mtime": 1798349326.4895718,
+    "seen": 1798349680.0530887,
+    "ast_hash": "41273287ec294e381065b72258d5539c",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/icecut.py": {
-    "mtime": 1798308610.3619952,
-    "seen": 1798313639.558672,
-    "ast_hash": "39b57406322ef279fdf211fd70783c88",
+    "mtime": 1798349647.1634462,
+    "seen": 1798349680.0530903,
+    "ast_hash": "bf7278ad107e949f56eefe82f9bf3307",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/icefx.py": {
@@ -3084,15 +3084,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/icehook.py": {
-    "mtime": 1798306792.2953038,
-    "seen": 1798313639.558677,
-    "ast_hash": "b7deca99d31ad8793653ff0a98f22698",
+    "mtime": 1798349647.1636553,
+    "seen": 1798349680.053093,
+    "ast_hash": "2274dc53921a4f75998451a505112ca0",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/truck.py": {
-    "mtime": 1798301800.4706683,
-    "seen": 1798301849.2952197,
-    "ast_hash": "6bbc968a9e8bff22af63cf6ea86bf8fb",
+    "mtime": 1798349042.9205103,
+    "seen": 1798349680.0531154,
+    "ast_hash": "9148d7ebf30857654cbdbd30aba4d762",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/truck_test.py": {
@@ -3114,9 +3114,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/IceRoad.tsx": {
-    "mtime": 1798308621.7017457,
-    "seen": 1798313639.558887,
-    "ast_hash": "3c41e0923ef9bf418e7da1fc1f0e1b14",
+    "mtime": 1798349357.1707764,
+    "seen": 1798349680.0532002,
+    "ast_hash": "297b5f1426993bec9cd5755737fcd718",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/ice_cams.json": {
@@ -3132,15 +3132,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/ice_assets.py": {
-    "mtime": 1798302831.5623076,
-    "seen": 1798303960.3715475,
-    "ast_hash": "643ddfe95e03ca925ab6cb2099e45504",
+    "mtime": 1798349383.135451,
+    "seen": 1798349680.0532742,
+    "ast_hash": "7422d3ab16522377e81007f5fbf3b45f",
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/ice_fetch.py": {
-    "mtime": 1798302831.562151,
-    "seen": 1798303960.3715491,
-    "ast_hash": "0dbb30c67116cbf4eeb13abdf72fe0a0",
+    "mtime": 1798347391.39659,
+    "seen": 1798349680.0532753,
+    "ast_hash": "a669442381994ebd7fb73784c1a16ae3",
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/ice_seq.sh": {
@@ -3150,9 +3150,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/ice_seq_post.py": {
-    "mtime": 1798302831.562404,
-    "seen": 1798303960.371553,
-    "ast_hash": "d94fa48fd11326d1fcf2f7cc33c71f9d",
+    "mtime": 1798349383.1350372,
+    "seen": 1798349680.053278,
+    "ast_hash": "690038d8961ad09c92b90adc5bc65ed1",
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/ice_sheet.sh": {
@@ -3249,6 +3249,30 @@
     "mtime": 1798304290.4594972,
     "seen": 1798304795.6964977,
     "ast_hash": "c3832f70eb799621c77bd5caf38610ec",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/blender-bg/shores.py": {
+    "mtime": 1798349421.1096034,
+    "seen": 1798349680.0531094,
+    "ast_hash": "57400451d6031c0b89ce3446427e825a",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/blender-bg/spray.py": {
+    "mtime": 1798349085.6752615,
+    "seen": 1798349680.0531116,
+    "ast_hash": "605b392803c25c5a86fa01a0139d5201",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/blender-bg/treecards.py": {
+    "mtime": 1798347420.5056152,
+    "seen": 1798349680.0531144,
+    "ast_hash": "b07f6cd5f54ce630d3d79e0bc31c5a91",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/tools/ice_assemble.sh": {
+    "mtime": 1798349383.1357272,
+    "seen": 1798349680.0532727,
+    "ast_hash": "ccc1e287221b0a57634a702262f53385",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/package-lock.json": {

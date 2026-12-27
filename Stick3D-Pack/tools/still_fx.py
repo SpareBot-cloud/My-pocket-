@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """usage: still_fx.py config.json  -- camera effects baked into background stills (free at render time).
-config = {"src": dir, "out": dir, "files": {"name.jpg": {"mood": day|gale|night|dawn, "bloom": 0-1, "dof": [radius, y1, y2], "in": other source file}}}
+config = {"src": dir, "out": dir, "files": {"name.jpg": {"mood": day|gale|night|dawn, "bloom": 0-1, "dof": [radius, y1, y2], "radial": 0-0.03, "in": other source file}}}
 dof: blur radius (px of the still), fully blurred above y1, sharp below y2 (y as a 0-1 fraction of height) so feet stay sharp.
 PNG alpha layers get the grade only (same colour as their background)."""
 import sys, json, os
@@ -17,6 +17,15 @@ def blur(a, r):  # done at quarter size
     h, w = a.shape[:2]
     im = Image.fromarray((a * 255).astype(np.uint8)).resize((w // 4, h // 4)).filter(ImageFilter.GaussianBlur(r / 4)).resize((w, h), Image.BILINEAR)
     return np.asarray(im).astype(np.float32) / 255
+def radial(a, amount):
+    """very light zoom blur that only shows toward the corners, as a real lens does"""
+    h, w = a.shape[:2]; im = Image.fromarray((a * 255).astype(np.uint8)); acc = a.copy()
+    for k in (1, 2, 3, 4):
+        z = amount * k / 4; dx, dy = w * z / (2 * (1 + z)), h * z / (2 * (1 + z))
+        acc += np.asarray(im.resize((w, h), Image.BILINEAR, box=(dx, dy, w - dx, h - dy))).astype(np.float32) / 255
+    yy, xx = np.ogrid[-1:1:h * 1j, -1:1:w * 1j]
+    m = np.clip((np.sqrt(xx * xx + yy * yy) - 0.55) / 0.75, 0, 1).astype(np.float32)[..., None]
+    return a * (1 - m) + (acc / 5) * m
 def main(cfg):
     c = json.load(open(cfg)); os.makedirs(c["out"], exist_ok=True)
     for name, o in c["files"].items():
@@ -31,6 +40,7 @@ def main(cfg):
             b = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(np.float32) / 255
             m = np.clip((y2 - np.arange(h) / h) / (y2 - y1), 0, 1).astype(np.float32)[:, None, None]
             a = a * (1 - m) + b * m
+        if o.get("radial"): a = radial(a, o["radial"])
         k = o.get("bloom", .6)
         if k:
             hi = a * np.clip((a @ LUM - .80) / .20, 0, 1)[..., None]

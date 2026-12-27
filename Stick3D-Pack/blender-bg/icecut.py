@@ -10,11 +10,12 @@ from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import jetscene as JS
 JS.PH = os.path.expanduser(os.environ.get("ICE_PH", "~/.cache/ice_ph"))
-import truck as TR, ice_state as S, icefx as FX, icehook as H
+import truck as TR, ice_state as S, icefx as FX, icehook as H, shores as SH, spray as SP
 from jet import mat, lin, box, tube, loft, finish, V
 
 HALF_Y = 1.6; ICE_H = S.ICE_H; EXAG = S.EXAG
 X0, X1, NX = -20.0, 18.0, 400            # slab mesh window (scene x)
+SHORE_P = 84.0       # the far shore repeats every 84 m, so it can stream past for as long as the truck drives
 GX0, GX1, GZ0, GZ1, GW, GH = -14.0, 14.0, -12.0, 1.5, 1792, 864    # water-glow picture window
 CACHE = os.path.expanduser("~/.cache/ice_gen"); os.makedirs(CACHE, exist_ok=True)
 
@@ -88,6 +89,22 @@ def ice_face_mat():
     mr = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(ra.outputs[0], mr.inputs[0]); nt.links.new(mh.outputs[0], mr.inputs[1]); nt.links.new(re.outputs[0], mr.inputs[2])
     nt.links.new(mr.outputs[0], out.inputs["Surface"]); return m
 
+def caustics(nt, pos, depth_z, top=-0.6, fall=3.5):
+    """moving net of focused light: 0..1, strongest just under the ice and gone a few metres down"""
+    wn = nt.nodes.new("ShaderNodeTexNoise"); wn.noise_dimensions = "4D"; wn.inputs["Scale"].default_value = 1.1; nt.links.new(pos, wn.inputs["Vector"]); C.caus_w.append(wn.inputs["W"])
+    wv = nt.nodes.new("ShaderNodeVectorMath"); wv.operation = "MULTIPLY_ADD"; nt.links.new(wn.outputs["Color"], wv.inputs[0]); wv.inputs[1].default_value = (1.5, 1.5, 1.5); nt.links.new(pos, wv.inputs[2])
+    vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.voronoi_dimensions = "4D"; vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 1.25; nt.links.new(wv.outputs[0], vo.inputs["Vector"]); C.caus_w.append(vo.inputs["W"])
+    ln = nt.nodes.new("ShaderNodeMapRange"); ln.interpolation_type = "SMOOTHSTEP"; ln.inputs["From Min"].default_value = 0.2; ln.inputs["From Max"].default_value = 0.0; nt.links.new(vo.outputs["Distance"], ln.inputs["Value"])
+    fd = nt.nodes.new("ShaderNodeMapRange"); fd.inputs["From Min"].default_value = top - fall; fd.inputs["From Max"].default_value = top; nt.links.new(depth_z, fd.inputs["Value"])
+    mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; nt.links.new(ln.outputs[0], mu.inputs[0]); nt.links.new(fd.outputs[0], mu.inputs[1]); return mu.outputs[0]
+
+def underside_mat():
+    m = mat("icebot", "#7fc0dc", 0.2, 0.0); nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    pos, geo = scroll_coords(nt); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(geo.outputs["Position"], sp.inputs[0])
+    cs = caustics(nt, pos, sp.outputs["Z"], top=0.0, fall=4.0)
+    b.inputs["Emission Color"].default_value = (0.45, 0.85, 1.0, 1); mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = 0.7; nt.links.new(cs, mu.inputs[0]); nt.links.new(mu.outputs[0], b.inputs["Emission Strength"])
+    return m
+
 def water_face_mat():
     """cut face of the water: near-black navy, animated ripples in the normal, the pressure wave glow picture as emission"""
     m = bpy.data.materials.new("waterface"); nt = _nodes(m); out = nt.nodes.new("ShaderNodeOutputMaterial")
@@ -111,7 +128,8 @@ def water_face_mat():
     sr = nt.nodes.new("ShaderNodeMapRange"); sr.inputs["From Min"].default_value = 0.48; sr.inputs["From Max"].default_value = 0.72; sr.inputs["To Min"].default_value = 0.8; sr.inputs["To Max"].default_value = 2.0; nt.links.new(sn_.outputs["Fac"], sr.inputs["Value"])
     sh = nt.nodes.new("ShaderNodeMix"); sh.data_type = "RGBA"; sh.blend_type = "MULTIPLY"; sh.inputs[0].default_value = 1.0; nt.links.new(day.outputs[0], sh.inputs[6]); nt.links.new(sr.outputs[0], sh.inputs[7])
     ad = nt.nodes.new("ShaderNodeMix"); ad.data_type = "RGBA"; ad.blend_type = "ADD"; ad.inputs[0].default_value = 1.0; nt.links.new(sh.outputs[2], ad.inputs[6]); nt.links.new(im.outputs["Color"], ad.inputs[7])
-    nt.links.new(ad.outputs[2], bs.inputs["Emission Color"]); bs.inputs["Emission Strength"].default_value = 1.6
+    ca = nt.nodes.new("ShaderNodeMix"); ca.data_type = "RGBA"; ca.blend_type = "ADD"; nt.links.new(caustics(nt, pos, sp.outputs["Z"], top=-0.8, fall=2.4), ca.inputs[0]); nt.links.new(ad.outputs[2], ca.inputs[6]); ca.inputs[7].default_value = (0.02, 0.09, 0.13, 1)
+    nt.links.new(ca.outputs[2], bs.inputs["Emission Color"]); bs.inputs["Emission Strength"].default_value = 1.6
     nt.links.new(bs.outputs[0], out.inputs["Surface"]); return m
 
 def ice_top_mat():
@@ -125,6 +143,7 @@ def ice_top_mat():
     dk = nt.nodes.new("ShaderNodeMix"); dk.data_type = "RGBA"; nt.links.new(ln.outputs[0], dk.inputs[0]); nt.links.new(ramp.outputs[0], dk.inputs[6]); dk.inputs[7].default_value = lin("#d8f2ff")
     bn = nt.nodes.new("ShaderNodeTexNoise"); bn.inputs["Scale"].default_value = 28; bn.inputs["Detail"].default_value = 8; nt.links.new(pos, bn.inputs["Vector"])
     bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.12; bp.inputs["Distance"].default_value = 0.01; nt.links.new(bn.outputs["Fac"], bp.inputs["Height"])
+    bp2 = nt.nodes.new("ShaderNodeBump"); bp2.invert = True; bp2.inputs["Strength"].default_value = 0.5; bp2.inputs["Distance"].default_value = 0.04; nt.links.new(ln.outputs[0], bp2.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bp2.inputs["Normal"]); bp = bp2
     bs = nt.nodes.new("ShaderNodeBsdfPrincipled"); nt.links.new(dk.outputs[2], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = 0.14; bs.inputs["Coat Weight"].default_value = 0.8; bs.inputs["Coat Roughness"].default_value = 0.03; nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
     bs.inputs["Subsurface Weight"].default_value = 0.25; bs.inputs["Subsurface Radius"].default_value = (0.3, 0.7, 1.0)
     # top web
@@ -165,7 +184,7 @@ def build_slab():
     ff = [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(NX - 1)]
     C.front = mesh_obj("front", 2 * NX, ff, [ice_face_mat()], uv=[(0.0, 0.0)] * (2 * NX))
     # underside (visible from the water side)
-    C.bottom = mesh_obj("bottom", NX * NY, faces, [mat("icebot", "#7fc0dc", 0.2, 0.0)])
+    C.bottom = mesh_obj("bottom", NX * NY, faces, [underside_mat()])
     # water face grid: rows below the ice bottom
     NZ = 24; C.NZ = NZ
     wf = [(k * NX + i, k * NX + i + 1, (k + 1) * NX + i + 1, (k + 1) * NX + i) for k in range(NZ - 1) for i in range(NX - 1)]
@@ -223,17 +242,23 @@ def hide(root, off):
     for o in (root, *root.children): o.hide_render = off
 
 def build_all():
-    C.scrolls, C.growths, C.noise_w = [], [], []
+    C.scrolls, C.growths, C.noise_w, C.caus_w = [], [], [], []
     C.crack_face = FX.crack_web(os.path.join(CACHE, "crack_face.png")); C.crack_top = FX.crack_top(os.path.join(CACHE, "crack_top.png"))
     C.glow_img = bpy.data.images.new("glow", GW, GH, alpha=False); C.glow_img.colorspace_settings.name = "sRGB"
     world(); build_slab()
     T = TR.build("a"); C.T = T
     # the frozen lake behind the slice and a far treeline, then the wave lights
-    JS.plane("farlake", 600, 600, mat("farice", "#a9cbe0", 0.25, 0.0, coat=0.8), loc=(-3, HALF_Y + 600, -0.01)).visible_shadow = False
-    H.spruces("cuttrees", 340, (-90, 90), (50, 85), (7, 15), 4, "#3b5b5e")
+    JS.plane("farlake", 600, 600, SH.hazed(mat("farice", "#a9cbe0", 0.25, 0.0, coat=0.8), 25.0, 260.0), loc=(-3, HALF_Y + 600, -0.01)).visible_shadow = False
+    lib = SH.card_library(); before = set(bpy.data.objects)
+    SH.shore(lib, "x", -170.0, 90.0, 20.0, 1, 31, per_m=1.1, tall=(9.0, 16.0), near=(-150.0, 45.0), depth=32.0, height=3.0, far_near=(30.0, 260.0), period=SHORE_P)
+    SH.shore(lib, "x", -270.0, 180.0, 56.0, 1, 32, per_m=0.8, tall=(10.0, 19.0), depth=70.0, height=16.0, far_near=(30.0, 260.0), period=SHORE_P)
+    C.shoreroot = bpy.data.objects.new("shoreroot", None); C.sc.collection.objects.link(C.shoreroot)   # streams past like the ice does
+    for o in set(bpy.data.objects) - before - {C.shoreroot}:
+        if o.parent is None: o.parent = C.shoreroot
     bpy.ops.object.light_add(type="AREA"); C.wave_light = bpy.context.object; C.wave_light.data.shape = "RECTANGLE"; C.wave_light.data.size = 5.0; C.wave_light.data.size_y = 1.2
     bpy.ops.object.light_add(type="AREA"); r = bpy.context.object; r.data.size = 10; r.data.energy = 1500; r.data.color = (0.3, 0.85, 1.0); r.location = (-3, 8, 5); r.rotation_euler = (math.radians(-110), 0, math.radians(8))   # cyan rim from behind (x-ray look)
     bpy.ops.object.light_add(type="POINT"); C.glow_up = bpy.context.object; C.glow_up.data.shadow_soft_size = 1.2; C.glow_up.data.use_shadow = False
+    C.spray = SP.Puffs("spray", 90, "#dfeaf6"); C.smoke = SP.Puffs("smoke", 40, "#8d949d"); C.splash = SP.Splash()
     # arrows
     C.warrows = [arrow("w%d" % i, (1.0, 0.8, 0.45, 1), 4.2, 0.17, 1.4) for i in range(3)]
     C.farrows = [arrow("f%d" % i, (0.03, 0.7, 1.0, 1), 2.4, 0.13, 1.1) for i in range(7)]
@@ -253,6 +278,14 @@ def build_all():
         s_ = rng.uniform(0.018, 0.07); o.scale = (s_, s_, s_)
         C.bubbles.append(dict(o=o, x=rng.uniform(-16, 16), y=rng.uniform(-1.4, 1.4), z=rng.uniform(-9.5, -ICE_H), v=rng.uniform(0.15, 0.55), ph=rng.uniform(0, 6.28), burst=(i < 70)))
 
+def fx(t, st):
+    """snow spray and exhaust trail behind (the world scrolls, so they stream to -x), and the splash when the ice gives way"""
+    P = st["ph"]; v = st["mph"] * 0.447; top = lambda x, y=0.0: float(deflect(np.array([x]), y, st)[0])
+    loc = C.cam.location; rz = C.T.root.location.z
+    C.spray.show(SP.wheel_spray(P, lambda pb: -(P - pb) * v, v, H.REAR, top, amount=1.0 if st["burst"] <= 0 else max(0.0, 1 - st["burst"] * 2)), loc)
+    C.smoke.show(SP.exhaust(P, [(x, y, z + rz) for x, y, z in H.STACKS], lambda pb: -(P - pb) * v * 0.22), loc)
+    C.splash.update(st["burst"], lambda x, y: top(x, max(-HALF_Y, min(HALF_Y, y))), loc)
+
 def state(t):
     A, gap = S.wave(t); ph = S.phys(t)
     bob = 0.30 * math.sin(2 * math.pi * 1.15 * t) * S.ss(10.6, 11.6, t) * (1 - S.ss(14.6, 15.8, t)) + 0.10 * math.sin(2 * math.pi * 1.9 * t) * S.ss(21, 22, t)
@@ -269,10 +302,11 @@ def pose_truck(st):
 
 def update(t):
     st = state(t); C.st = st
-    update_slab(st); pose_truck(st)
+    update_slab(st); pose_truck(st); C.shoreroot.location.x = -(st["xs"] % SHORE_P)
     for gv in C.growths: gv.outputs[0].default_value = st["crack"] * 1.02
     for mp in C.scrolls: mp.inputs["Location"].default_value = (st["xs"], 0, 0)
     for w_ in C.noise_w: w_.default_value = st["ph"] * 0.35
+    for w_ in C.caus_w: w_.default_value = st["ph"] * 0.7
     # wave light under the ice at the crest, colour from the heat ramp
     col = FX.ramp(np.array([st["heat"]]))[0]; xc = 1.22 + st["gap"]
     C.wave_light.location = (xc, -1.2, -1.2); C.wave_light.rotation_euler = (math.radians(90), 0, 0)
@@ -305,40 +339,52 @@ def cam(shot, t):
         cx = -2.7 + 1.0 * k2   # whole truck (about 9 m) + the wave ahead of it stay in the 9:16 frame
         loc = (cx, -26 + 5.6 * k + 1.0 * k2, 10.5 * (1 - k) - 0.6 * k - 0.4 * k2)
         tgt = (cx, 0.0, 3.0 * (1 - k) - 0.8 * k)
-        return loc, tgt, 46, 5.6, abs(loc[1])
+        return loc, tgt, 46, 0.6, abs(loc[1])
     if shot == "split":
         p = S.ss(S.W["fast"], S.W["cut"], t); sh = 0.0
         loc = (-3.3 + 0.1 * p, -13.4 + 1.4 * p, -1.35 + 0.1 * p); tgt = (-3.3 + 0.1 * p, 0.0, -1.35 + 0.1 * p)   # whole truck in frame for the whole shot
-        return loc, tgt, 40, 5.6, abs(loc[1])
+        return loc, tgt, 40, 0.6, abs(loc[1])
     if shot == "wide":
         p = S.ss(S.W["wideback"], S.W["loop"], t)
         loc = (-3.0 - 0.2 * p, -13.4 - 3.4 * p, -1.0 - 0.4 * p); tgt = (-3.0 - 0.2 * p, 0.0, -1.0 - 0.4 * p)
-        return loc, tgt, 38, 5.6, abs(loc[1])
+        return loc, tgt, 38, 0.6, abs(loc[1])
     raise SystemExit("unknown shot " + shot)
 
 def set_camera(shot, t):
     loc, tgt, lens, fs, foc = cam(shot, t); c = C.cam
     c.location = Vector(loc); c.rotation_euler = (Vector(tgt) - c.location).to_track_quat("-Z", "Y").to_euler(); c.data.lens = lens
     c.data.dof.use_dof = True; c.data.dof.aperture_fstop = fs; c.data.dof.focus_distance = foc
-    json.dump({"M": [list(r) for r in c.matrix_world.inverted()], "f": lens / 36 * 720, "w": 720, "h": 1280}, open(os.path.join(C.out, f"{shot}_{t:07.3f}.json"), "w"))
+    bpy.context.view_layer.update(); json.dump({"M": [list(r) for r in c.matrix_world.inverted()], "f": lens / 36 * 720, "w": 720, "h": 1280}, open(os.path.join(C.out, f"{shot}_{t:07.3f}.json"), "w"))
 
 def main():
     out, shot = sys.argv[1], sys.argv[2]; args = sys.argv[3:]; os.makedirs(out, exist_ok=True); C.out = out
     pct = int(os.environ.get("PCT", "100")); smp = int(os.environ.get("SMP", "24"))
-    C.sc = JS.setup(pct, smp); sc = C.sc; sc.cycles.use_adaptive_sampling = True
-    sc.render.use_motion_blur = False
+    C.sc = JS.setup(pct, smp); sc = C.sc; sc.cycles.use_adaptive_sampling = True; sc.cycles.transparent_max_bounces = 24
+    sc.render.use_motion_blur = False; sc.render.use_persistent_data = True
     build_all(); C.cam = JS.camera((0, -12, 0), (0, 0, 0), lens=40, fstop=5.6)
     if args and args[-1] == "step":
         t0, t1 = float(args[0]), float(args[1]); fps = float(os.environ.get("FPS", "15")); ts = [t0 + i / fps for i in range(int((t1 - t0) * fps) + 1)]
     else: ts = [float(a) for a in args]
+    K = int(os.environ.get("MB", "1"))
     for t in ts:
         f = os.path.join(out, f"{shot}_{t:07.3f}.jpg")
         if os.path.exists(f) and not os.environ.get("REDO"): continue
-        st = state(t); C.st = st; update(t)
-        # water glow picture for this time
-        wfn = lambda x: deflect(np.asarray(x, np.float64), 0.0, st)
-        gi = FX.water_glow(GX0, GX1, GZ0, GZ1, GW, GH, wfn, ICE_H, st["A"], 1.22 + st["gap"], st["heat"], st["ph"], weight=min(1.0, st["arrows"] * 1.3))
-        C.glow_img.pixels.foreach_set(np.concatenate([gi[::-1] / 255.0, np.ones((GH, GW, 1))], -1).astype(np.float32).reshape(-1)); C.glow_img.update()
-        set_camera(shot, t); sc.render.filepath = f; bpy.ops.render.render(write_still=True); print("DONE", f, flush=True)
+        acc = None
+        for k in range(K):
+            tt = t + (((k + 0.5) / K - 0.5) / 30.0 if K > 1 else 0.0)      # 180 degree shutter at 15 frames a second
+            st = state(tt); C.st = st; update(tt)
+            # water glow picture for this time
+            wfn = lambda x: deflect(np.asarray(x, np.float64), 0.0, st)
+            gi = FX.water_glow(GX0, GX1, GZ0, GZ1, GW, GH, wfn, ICE_H, st["A"], 1.22 + st["gap"], st["heat"], st["ph"], weight=min(1.0, st["arrows"] * 1.3))
+            C.glow_img.pixels.foreach_set(np.concatenate([gi[::-1] / 255.0, np.ones((GH, GW, 1))], -1).astype(np.float32).reshape(-1)); C.glow_img.update()
+            set_camera(shot, tt); fx(tt, st)
+            if K == 1: sc.render.filepath = f; bpy.ops.render.render(write_still=True); break
+            from PIL import Image
+            tmp = f + f".{k}.png"; sc.render.image_settings.file_format = "PNG"; sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
+            a_ = (np.asarray(Image.open(tmp).convert("RGB"), np.float32) / 255.0) ** 2.2; acc = a_ if acc is None else acc + a_; os.remove(tmp)
+        if K > 1:
+            sc.render.image_settings.file_format = "JPEG"
+            Image.fromarray((np.clip(acc / K, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)).save(f, quality=93); set_camera(shot, t)
+        print("DONE", f, flush=True)
 
 main()

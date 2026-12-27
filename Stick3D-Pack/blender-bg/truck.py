@@ -21,11 +21,35 @@ def steel():               return mat("steel", "#8c939b", 0.32, 1.0, grime=0.4)
 def alum():                return mat("alum", "#c9cfd6", 0.24, 1.0, grime=0.5)
 def blackp():              return mat("blackp", "#0d0e10", 0.38, 0.0, coat=0.6, coat_rough=0.1, grime=0.3)
 def rubber():              return mat("rubber", "#0b0b0c", 0.82, 0.0)
-def glass():               return mat("glass", "#0c1218", 0.02, 0.0, glass=True)
 def frame_m():             return mat("framem", "#17191c", 0.55, 0.3, grime=0.7)
 def amber(s=3.0):          return mat("amber", "#ff9b1a", 0.2, 0.0, emit="#ff8a10", estr=s)
 def redlamp(s=3.0):        return mat("redlamp", "#d01010", 0.2, 0.0, emit="#ff1a10", estr=s)
-def lamp_lens(s=40.0):     return mat("headlens", "#fff6e0", 0.05, 0.0, emit="#fff0d0", estr=s)
+
+def glass():
+    """real-looking window glass: dark, mirrors the sky, with road dust and salt gathered low and at the sides"""
+    if "glass_real" in bpy.data.materials: return bpy.data.materials["glass_real"]
+    m = bpy.data.materials.new("glass_real"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Generated"], sp.inputs[0])
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    low = _step(nt, _m(nt, "SUBTRACT", 0.45, sp.outputs["Z"], clamp=False), 0.0, 0.45)      # road spray settles along the bottom
+    grit = _step(nt, _noise(nt, geo.outputs["Position"], 5, 6), 0.35, 0.8)
+    dust = _m(nt, "ADD", _m(nt, "MULTIPLY", _m(nt, "MULTIPLY", low, grit), 0.6), _m(nt, "MULTIPLY", _noise(nt, geo.outputs["Position"], 2.3, 4), 0.05))
+    nt.links.new(_mix(nt, dust, "#0a1117", "#a9a69c"), b.inputs["Base Color"])
+    ro = nt.nodes.new("ShaderNodeMapRange"); ro.inputs["To Min"].default_value = 0.015; ro.inputs["To Max"].default_value = 0.55; nt.links.new(dust, ro.inputs["Value"]); nt.links.new(ro.outputs[0], b.inputs["Roughness"])
+    b.inputs["IOR"].default_value = 1.52; b.inputs["Specular IOR Level"].default_value = 1.0; b.inputs["Coat Weight"].default_value = 1.0; b.inputs["Coat Roughness"].default_value = 0.01; b.inputs["Coat IOR"].default_value = 1.6
+    return m
+
+def lamp_lens(s=40.0):
+    """a lit ribbed glass headlamp lens: glossy clear coat over rings and flutes of light"""
+    name = f"lens{int(s)}"
+    if name in bpy.data.materials: return bpy.data.materials[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    w = nt.nodes.new("ShaderNodeTexWave"); w.wave_type = "BANDS"; w.bands_direction = "Y"; w.inputs["Scale"].default_value = 14.0; nt.links.new(tc.outputs["Object"], w.inputs["Vector"])
+    st = nt.nodes.new("ShaderNodeMapRange"); st.inputs["To Min"].default_value = s * 0.12; st.inputs["To Max"].default_value = s * 0.4; nt.links.new(w.outputs["Fac"], st.inputs["Value"])
+    b.inputs["Base Color"].default_value = lin("#e8eef2"); b.inputs["Roughness"].default_value = 0.04; b.inputs["Coat Weight"].default_value = 1.0; b.inputs["Coat Roughness"].default_value = 0.01
+    b.inputs["Emission Color"].default_value = lin("#fff0d0"); nt.links.new(st.outputs[0], b.inputs["Emission Strength"])
+    return m
 
 # ---------- shape helpers ----------
 def sq(a, e):  # signed power for squircles
@@ -311,6 +335,8 @@ def build(tag="t", body="#a81a10", cab=True, load=True):
             # windshield panes (rubber frame + glass), centre pillar between them
             add(box("windsurr", (-1.745 + 0.004, sy * 0.54, 2.485), (0.02, 1.08, 0.94), BK, rot=(0, rake, 0), bevel=0.01))
             add(box("wind", (-1.745 + 0.010, sy * 0.54, 2.485), (0.02, 1.0, 0.86), GL, rot=(0, rake, 0), bevel=0.01))
+            foot = V((-1.745 + 0.030 + 0.14, sy * 0.30, 2.08)); tip = V((-1.745 + 0.030 - 0.02, sy * 0.78, 2.50))   # wiper arm and blade lying on the glass
+            add(tube("wiperarm", foot, tip, 0.012, BK, n=6)); add(tube("wiper", tip + V((0.05, -sy * 0.20, -0.14)), tip + V((-0.05, sy * 0.10, 0.14)), 0.014, BK, n=6))
             # door: seams, window (rubber + glass), vent window, handle
             add(box("dsurr", (-2.28, sy * (1.24 + 0.004), 2.41), (1.25, 0.012, 0.74), BK, bevel=0.01))
             add(box("dglass", (-2.28, sy * (1.24 + 0.010), 2.41), (1.17, 0.012, 0.66), GL, bevel=0.01))
