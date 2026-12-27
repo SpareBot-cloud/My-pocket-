@@ -184,10 +184,15 @@ def battleship(spec=None, name="bb", seed=1, dress=False, tag="", ensign=True):
     up = box(name + "_upper", (L * 0.02, 0, zd + 3.6), (L * 0.26, B * 0.40, 2.0), sup, bevel=0.12); up.parent = root
     bridge = box(name + "_bridge", (L * 0.19, 0, zd + 4.4), (7.0, B * 0.56, 1.8), sup, bevel=0.1); bridge.parent = root
     wing = box("wing", (L * 0.19, 0, zd + 4.9), (3.6, B * 0.70, 0.18), dark); wing.parent = root
-    canvas_w = mat("canvas_s", "#cfcab8", 0.9, grime=0.45, tag=tag)                # canvas dodger along the bridge wing rail
+    brass_e = mat("brass_eye", "#b08a3c", 0.35, metal=0.9, tag=tag); canvas_w = mat("canvas_s", "#cfcab8", 0.9, grime=0.45, tag=tag)                # canvas dodger along the bridge wing rail
     for s in (1, -1):
         rail = box("rail", (L * 0.19, s * B * 0.35, zd + 5.55), (4.0, 0.06, 1.1), canvas_w); rail.parent = root
         rt = box("rail_top", (L * 0.19, s * B * 0.35, zd + 6.12), (4.0, 0.1, 0.06), dark); rt.parent = root
+        for q in range(-2, 3):          # canvas panel seams, lacing eyelets along the top, and a stencil band, so the dodger is not a blank slab
+            sm = box("seam", (L * 0.19 + 0.9 * q, s * B * 0.35 + s * 0.035, zd + 5.55), (0.03, 0.02, 1.1), dark); sm.parent = root
+            for ey in (0.0, 0.18, 0.36, 0.54, 0.72, 0.9):
+                ey_ = box("eyelet", (L * 0.19 + 0.9 * q + 0.14, s * B * 0.35 + s * 0.04, zd + 5.07 + ey), (0.045, 0.02, 0.045), brass_e); ey_.parent = root
+        bd = box("band", (L * 0.19, s * B * 0.35 + s * 0.035, zd + 5.2), (4.0, 0.02, 0.16), mat("navy_band", "#23314a", 0.8, tag=tag)); bd.parent = root
     for j in range(4):
         win = box("win", (L * 0.19 + 3.3, -1.6 + j * 1.05, zd + 4.55), (0.1, 0.7, 0.55), mat("glass_win", "#111a22", 0.05, glass=True, tag=tag)); win.parent = root
     # turrets

@@ -55,7 +55,7 @@ def turbinia_pose(t, speed, x, y=0.0, trim=0.045):
     bounce = 0.05 * math.sin(t * 7.3) * min(1.0, speed / 10)
     C.T.location = (x, y, h * 0.55 + 0.06 + bounce + 0.28 * min(1, speed / 14)); C.T.rotation_euler = (float(sy) * 0.25, -trim * min(1.0, speed / 12) - float(sx) * 0.25, 0.0)
 
-def effects(t, x_of, speed, cam_loc, y=0.0, trim_bow=0.0):
+def effects(t, x_of, speed, cam_loc, y=0.0, trim_bow=0.0, smk_cap=99.0):
     """bow spray, funnel smoke, rooster tail behind the stern. x_of(tb) = Turbinia's x at time tb"""
     def sprayer(sd):
         def make(tb, a, r):
@@ -72,9 +72,10 @@ def effects(t, x_of, speed, cam_loc, y=0.0, trim_bow=0.0):
     zf = 8.0; sk = min(1.0, speed / 10.0)             # a slow chug makes a thin grey trail, not a balloon
     def smk(tb, a, r):
         xb = x_of(tb) - 4.7; w = 1.0 - math.exp(-a / 0.55)
-        return ((xb + 2.4 * w + 0.7 * a, y + r.uniform(-0.15, 0.15) + 0.5 * a * r.uniform(-1, 1) * 0.5, zf + 0.9 * a + 1.4 * w), (0.9 + 3.4 * a * r.uniform(0.8, 1.2)) * (0.6 + 0.4 * sk), 0.6 * max(0.0, 1 - a / 4.6) ** 1.3 * min(1.0, a * 9) * (0.45 + 0.55 * sk), r.uniform(0, 6.28))
+        return ((xb + 2.4 * w + 0.7 * a, y + r.uniform(-0.15, 0.15) + 0.5 * a * r.uniform(-1, 1) * 0.5, zf + 0.9 * a + 1.4 * w), min(smk_cap, (0.9 + 3.4 * a * r.uniform(0.8, 1.2)) * (0.6 + 0.4 * sk)), 0.6 * max(0.0, 1 - a / 4.6) ** 1.3 * min(1.0, a * 9) * (0.45 + 0.55 * sk), r.uniform(0, 6.28))
     sm = SP.stream(t, 8 + 12 * sk, 4.6, 24, smk)
     if os.environ.get('DBG'): [print('PUFF', [round(v, 1) for v in q[0]], round(q[1], 1), round(q[2], 2), 'dist', round((Vector(q[0]) - Vector(cam_loc)).length, 1)) for q in sm]
+    sm = [(q[0], q[1], q[2] * min(1.0, max(0.0, ((Vector(q[0]) - Vector(cam_loc)).length - 7.0) / 12.0)), q[3]) for q in sm]   # puffs close to the lens fade out (no dark blobs)
     C.smoke.show(sm, cam_loc)
     if os.environ.get('SMK'):
         a, b = map(int, os.environ['SMK'].split(':'))
@@ -116,7 +117,7 @@ _GG = np.linspace(0.0, 2.0, 801)
 def v_g(e): return 3.0 + 15.0 * S.ss(0.05, 1.0, e)
 _GX = np.concatenate([[0.0], np.cumsum([(v_g(a) + v_g(b)) * 0.5 * (b - a) for a, b in zip(_GG[:-1], _GG[1:])])])
 def xg(e): return float(np.interp(e, _GG, _GX)) - 16.0 + (0.0 if e >= 0 else 3.0 * e)
-def cam_G(e): return (-26.0, -4.5 + 1.0 * S.ss(0, 1.4, e), 1.5), (14.0, 0.0, 2.2), 27.0
+def cam_G(e): return (-42.0, -6.5 + 1.0 * S.ss(0, 1.4, e), 1.7), (10.0, 0.0, 2.2), 24.0   # starts far enough back that the whole boat is in frame
 
 def pose_G(shot, t):
     e = t - G_T0; bx = xg(e); sp = v_g(max(e, 0.0)); loc, tgt, lens = cam_G(e); C.sea.set_time(e + 5.0)
@@ -130,7 +131,7 @@ def pose_G(shot, t):
     boats = [BS.Boat(lambda tt: xg(tt), 0.0, max(sp, 4.0), 32.0, 2.7, 1.0)]
     ships = [(x, y, L, B) for (_, x, y, L, B) in C.ships if x0 - 80 < x < x0 + C.size + 80]
     BS.put_image(C.im, BS.wake_map(e, boats, x0, y0, C.size, 2048, ships=ships))
-    effects(e, xg, sp, loc)
+    effects(e, xg, sp, loc, smk_cap=3.2)   # the old puffs stay where the slow start left them: keep them small, not balloons
     return loc
 
 # ---- shots D1 (wide: the boat chugs) and D2 (medium on deck for the stopwatch man; camera JSON for the 2D overlay): open water, fleet far off

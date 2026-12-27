@@ -176,10 +176,10 @@ G1_T0, G1_T1 = 21.67, 23.2
 def build_nine():
     T0 = time.time(); BSH.common(sun_az=25.0, wave_h=0.45); sc = C.sc; under_surface(); water_volume(); seabed(); C.gobo = gobo_lamp()
     C.T = TU.turbinia(); root, props = BP.prop_set(nine=True, R=0.23); C.nine = (root, props)
-    brass = mat("flash", "#ffd98a", 0.3, emit="#ffc860", estr=14.0)
+    brass = mat("flash", "#ffd98a", 0.3, emit="#ffc860", estr=3.2)
     C.flash = []
     for k in range(9):
-        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.12); from jet import finish
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=0.12); from jet import finish
         o = finish("flash", bm, [brass], smooth=True); o.hide_render = True; C.flash.append(o)
     print("BUILD", round(time.time() - T0, 1), "s", flush=True)
 
@@ -196,7 +196,7 @@ def pose_G1(shot, t):
         p.rotation_euler = (0.9 * (1 - a) + 14.0 * e * spin0 * (1 + 0.1 * k) + 1.0 * k, 0, 0)
         fl = C.flash[idx]; q = e - tc; fl.hide_render = not (0.0 <= q < 0.16)
         if not fl.hide_render:
-            fl.location = (root.location.x + x0 + 0.05, p.location.y, root.location.z); s_ = math.sin(math.pi * q / 0.16) * 1.5; fl.scale = (s_, s_, s_)
+            fl.location = (root.location.x + x0 + 0.05, p.location.y, root.location.z); s_ = math.sin(math.pi * q / 0.16) * 1.0; fl.scale = (s_, s_, s_)
     ke = smooth(0.0, 1.53, e)
     loc = (STERN - 2.9 + 0.8 * ke, -2.1 + 0.7 * ke, -1.55 + 0.1 * ke); tgt = (STERN - 0.5, 0.0, -0.85)
     BSH.camera(loc, tgt, 30.0, 4.0, (Vector(tgt) - Vector(loc)).length)

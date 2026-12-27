@@ -22,6 +22,14 @@ def plank_mat(tag=""):
     bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.3; bp.inputs["Distance"].default_value = 0.01; nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
     return m
 
+def rudder_plate(loc, mat):
+    """a flat steel rudder: straight leading edge, rounded trailing edge and foot, rounded edges (not a box)"""
+    pts = [(0.42, 0.0), (-0.28, 0.0), (-0.40, -0.22), (-0.44, -0.5), (-0.36, -0.82), (-0.16, -1.02), (0.12, -1.06), (0.34, -0.92), (0.42, -0.6)]
+    bm = bmesh.new(); t = 0.03; f = bm.faces.new([bm.verts.new((x, -t, z)) for x, z in pts])
+    r = bmesh.ops.extrude_face_region(bm, geom=[f]); bmesh.ops.translate(bm, vec=(0, 2 * t, 0), verts=[v for v in r["geom"] if isinstance(v, bmesh.types.BMVert)])
+    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.012, segments=2, affect="EDGES")
+    o = finish("rudder", bm, [mat], smooth=True); o.location = loc; return o
+
 def deck_z(x): return SH.sheer_z((x + L / 2) / L, FM, FB, FS)
 
 def lettering(text, w, h, fg=(244, 241, 230), bg=None, font_size=0.72, path="/tmp/boat_text.png", fishtail=False, bold=True):
@@ -118,6 +126,6 @@ def turbinia(tag="", with_props=False, name="Turbinia"):
         if sy > 0: nm.rotation_euler = (0, 0, math.pi)
     # stern gear below the waterline: three rudders and skegs (props added by the caller when needed)
     for sy in (-0.7, 0.0, 0.7):
-        rd = box("rudder", (-L / 2 + 0.2, sy, -0.55), (0.9, 0.05, 1.0), red); rd.parent = root
+        rd = rudder_plate((-L / 2 + 0.2, sy, -0.05), red); rd.parent = root
     root["funnel_top"] = (cx, 0.0, zb + 5.7); root["bow_x"] = L / 2; root["stern_x"] = -L / 2
     return root

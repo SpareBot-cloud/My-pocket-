@@ -30,7 +30,18 @@ def xray_mats(hull):
         link = [l for l in nt.links if l.to_node == out and l.to_socket.name == "Surface"][0]; frm = link.from_socket; nt.links.remove(link)
         oi = nt.nodes.new("ShaderNodeObjectInfo"); sp = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(oi.outputs["Color"], sp.inputs[0])
         tr = nt.nodes.new("ShaderNodeBsdfTransparent"); gl = nt.nodes.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.05; gl.inputs["Color"].default_value = (0.75, 0.9, 1.0, 1)
-        ed = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(sp.outputs[0], ed.inputs[0]); mx = nt.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.0
+        # cutaway window: only the engine-room stretch of the hull (ship x -35..-9) goes to glass, the rest stays painted steel
+        tcn = nt.nodes.new("ShaderNodeTexCoord"); sx = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tcn.outputs["Object"], sx.inputs[0])
+        def mth(op, a=None, b=None, clamp=False):
+            n_ = nt.nodes.new("ShaderNodeMath"); n_.operation = op; n_.use_clamp = clamp
+            for i_, v_ in enumerate((a, b)):
+                if v_ is None: continue
+                if isinstance(v_, (int, float)): n_.inputs[i_].default_value = v_
+                else: nt.links.new(v_, n_.inputs[i_])
+            return n_.outputs[0]
+        up = mth("DIVIDE", mth("SUBTRACT", sx.outputs[0], -37.0), 4.0, True); dn = mth("SUBTRACT", 1.0, mth("DIVIDE", mth("SUBTRACT", sx.outputs[0], -12.0), 4.0, True))
+        win = mth("MULTIPLY", up, dn); fac = mth("SUBTRACT", 1.0, mth("MULTIPLY", mth("SUBTRACT", 1.0, sp.outputs[0]), win))
+        ed = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(fac, ed.inputs[0]); mx = nt.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.0
         nt.links.new(tr.outputs[0], ed.inputs[1]); nt.links.new(frm, ed.inputs[2]); nt.links.new(ed.outputs[0], out.inputs["Surface"]); s.material = m
 
 def build():
@@ -39,15 +50,16 @@ def build():
     C.deck = [o for o in C.D.children_recursive if o.name.endswith("_deck")]; [xray_mats(o) for o in C.deck]
     # engine room seen through the glass hull: two big turbines with glowing cores, shafts, boilers
     C.eng = bpy.data.objects.new("engineroom", None); sc.collection.objects.link(C.eng); C.eng.parent = C.D
-    hot = mat("i_hot", "#ffb066", 0.3, emit="#ff8a2e", estr=22.0)
+    hot = mat("i_hot", "#ffb066", 0.3, emit="#ff8a2e", estr=110.0)
     for sy in (-3.4, 3.4):
         t, rot = BP.turbine(L=3.2, opened=False); t.parent = C.eng; t.location = (-22.0, sy, 3.4); t.scale = (4.6, 4.6, 4.6)
         core = revolve("core", [(-0.28, 0.4), (-0.28, 0.47), (0.2, 0.47), (0.2, 0.4)], hot, n=40, axis="x", c=(0, 0, 0), close=True); core.parent = t
         tube("shaft", (-60.0, sy, 3.2), (-36.0, sy, 3.2), 0.5, BP.steel(), n=18).parent = C.eng
     for k, x in enumerate((-4.0, 6.0, 16.0)):
         for sy in (-4.2, 4.2): revolve("boiler", [(-3.0, 3.0), (3.0, 3.0)], mat("i_boil", "#5e5a52", 0.6, metal=0.4, grime=0.6), n=28, axis="x", c=(x, sy, 3.4), close=True).parent = C.eng
+    wall = box("furnace_wall", (-22.0, 8.0, 5.0), (30.0, 0.2, 8.0), mat("i_wall", "#ff9a4a", 0.6, emit="#ff7a2a", estr=7.0)); wall.parent = C.eng      # a glowing back wall: the turbines read as dark shapes against it
     C.glow = bpy.data.lights.new("eglow", "POINT"); C.glow.energy = 60000; C.glow.color = (1.0, 0.55, 0.2); C.glow.shadow_soft_size = 1.5
-    C.glow_o = bpy.data.objects.new("eglow", C.glow); sc.collection.objects.link(C.glow_o); C.glow_o.parent = C.eng; C.glow_o.location = (-26.0, 0.0, 4.0)
+    C.glow_o = bpy.data.objects.new("eglow", C.glow); sc.collection.objects.link(C.glow_o); C.glow_o.parent = C.eng; C.glow_o.location = (-22.0, -2.0, 5.0)
     # slipway: planked ramp on concrete sides, a beach of worn concrete, two gantries
     tilt = -math.atan(SLOPE)
     ramp = box("ramp", (X_WATER + 60.0, 0.0, z_ramp(X_WATER + 60.0) - 0.4), (150.0, 30.0, 0.7), JS.tex_mat("i_ramp", "weathered_planks", scale=2.5, tint="#6d6254"), rot=(0, -tilt * -1, 0) if False else (0, math.atan(SLOPE) * -1, 0))
@@ -62,9 +74,9 @@ def build():
     print("BUILD", round(time.time() - T0, 1), "s", flush=True)
 
 def cam_I(e):
-    """starts wide on the whole slipway, then pushes toward the stern where the ship meets the sea (lens 24, 120 m -> 75 m)"""
-    xs = ship_x(e); k = ss(0.0, 3.56, e); tx = (xs * 0.9 - 2.0) * (1 - ss(0.1, 2.0, e)) + (xs - 22.0) * ss(0.1, 2.0, e); dist = 118.0 - 52.0 * k
-    return (tx - 4.0, -dist, 22.0 + 10.0 * k), (tx, 0.0, 6.0 + 1.0 * k), 24.0
+    """starts on the whole slipway from the sea side, low, then pushes in on the stern where the ship meets the sea (lens 26, 98 m -> 56 m)"""
+    xs = ship_x(e); k = ss(0.0, 3.56, e); tx = (xs * 0.9 - 2.0) * (1 - ss(0.1, 2.0, e)) + (xs - 24.0) * ss(0.1, 2.0, e); dist = 98.0 - 42.0 * k - 24.0 * ss(2.0, 3.2, e)
+    return (tx - 14.0 - 6.0 * k + 6.0 * ss(2.0, 3.2, e), -dist, 11.0 + 3.0 * k - 3.0 * ss(2.0, 3.2, e)), (tx, 0.0, 8.5 + 1.0 * k - 1.5 * ss(2.0, 3.2, e)), 26.0
 
 def pose_frame(shot, t):
     e = t - T0I; xs = ship_x(e); loc, tgt, lens = cam_I(e); C.sea.set_time(e + 2.0)
@@ -75,8 +87,8 @@ def pose_frame(shot, t):
     z = zs * (1.0 - afloat) + (0.35 * math.sin(e * 3.1 + 0.5) * (1 - 0.6 * afloat) + 0.0) * afloat + 0.25 * afloat
     C.D.location = (xs, 0.0, z); C.D.rotation_euler = (0.0, pitch, 0.0)
     # x-ray beat: hull fades to glass for a moment
-    on = ss(2.3, 2.65, e) - ss(3.2, 3.5, e); x = 1.0 - 0.93 * on; C.hull.color = (x, x, x, 1); [setattr(o, 'color', (x, x, x, 1)) for o in C.deck]
-    C.glow.energy = 3000 + 80000 * on
+    on = ss(2.0, 2.35, e) - ss(3.3, 3.55, e); x = 1.0 - 0.93 * on; C.hull.color = (x, x, x, 1); [setattr(o, 'color', (x, x, x, 1)) for o in C.deck]
+    C.glow.energy = 3000 + 260000 * on
     C.eng.hide_render = on < 0.02
     BSH.camera(loc, tgt, lens, 6.0, (Vector(tgt) - Vector(loc)).length)
     yaw = math.degrees(math.atan2(tgt[1] - loc[1], tgt[0] - loc[0])); C.sea.update(e + 2.0, loc, yaw)

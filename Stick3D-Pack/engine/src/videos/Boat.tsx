@@ -25,7 +25,7 @@ const GROUPS: G[] = (() => {
 export const BoatCaptions: React.FC<{ t: number }> = ({ t }) => {
   const idx = GROUPS.findIndex((g, i) => t >= g.a - 0.02 && t < (GROUPS[i + 1]?.a ?? 99) - 0.02), g = GROUPS[Math.max(0, idx)];
   const sc = interpolate(t - g.a, [0, 0.12], [0.75, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(2.6)) });
-  return <div style={{ position: "absolute", left: 30, right: 30, top: 900, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: 88, lineHeight: 1.05, color: "#fff", WebkitTextStroke: "12px #000", paintOrder: "stroke fill", transform: `scale(${sc})`, textShadow: "0 8px 0 rgba(0,0,0,.35)" }}>{g.text}</div>;
+  return <div style={{ position: "absolute", left: 30, right: 30, top: 900, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: Math.min(88, Math.floor(640 / (0.64 * g.text.length))), whiteSpace: "nowrap", lineHeight: 1.05, color: "#fff", WebkitTextStroke: "12px #000", paintOrder: "stroke fill", transform: `scale(${sc})`, textShadow: "0 8px 0 rgba(0,0,0,.35)" }}>{g.text}</div>;
 };
 
 /* ---------- rendered sequences ---------- */
@@ -122,17 +122,18 @@ const Parsons: React.FC<{ t: number; a: number }> = ({ t, a }) => {
 /* ---------- shots ---------- */
 type SH = React.FC<{ t: number; a: number; b: number }>;
 const mk = (n: string, still: string, t0: number, t1: number, z0 = 1, z1 = 1.04, fx = 360, fy = 640): SH => ({ t, a, b }) => <Shot n={n} still={still} t0={t0} t1={t1} t={t} a={a} b={b} z0={z0} z1={z1} fx={fx} fy={fy} />;
-const A = mk("A", "A_001.600.jpg", 0, 3.13, 1, 1.03), B = mk("B", "B_005.000.jpg", 3.13, 8.1, 1, 1.03), C = mk("C", "C_009.500.jpg", 8.1, 12.45, 1, 1.0), E = mk("E", "E_016.400.jpg", 15.25, 18.8, 1, 1.03);
-const G1 = mk("G1", "G1_022.500.jpg", 21.67, 23.2, 1, 1.03), G = mk("G", "G_024.000.jpg", 23.2, 24.6, 1, 1.02), I = mk("I", "I_027.200.jpg", 26.02, 29.58, 1, 1.0);
+const A = mk("A", "A_001.600.jpg", 0, 3.13, 1, 1.03), B = mk("B", "B_005.000.jpg", 3.13, 8.1, 1, 1.03), C = mk("C", "C_009.500.jpg", 8.1, 12.45, 1, 1.0), E = mk("E", "E_017.600.jpg", 15.25, 18.8, 1, 1.03);
+const G1 = mk("G1", "G1_022.500.jpg", 21.67, 23.2, 1, 1.03), G = mk("G", "G_023.800.jpg", 23.2, 24.6, 1, 1.02);
+const I: SH = ({ t, a, b }) => <Shot n="I" still={t >= 28.6 ? "I_029.000.jpg" : "I_027.200.jpg"} t0={26.02} t1={29.58} t={t} a={a} b={b} z0={1} z1={1.0} />;
 const D1: SH = ({ t, a, b }) => <Shot n="D1" still="D1_013.000.jpg" t0={12.45} t1={13.45} t={t} a={a} b={b} z0={1} z1={1.02}><Timer shot="D1" t={t} a={a} b={b} small /></Shot>;
 const D2: SH = ({ t, a, b }) => <Shot n="D2" still="D2_013.700.jpg" t0={13.45} t1={15.25} t={t} a={a} b={b} z0={1} z1={1.0}><Timer shot="D2" t={t} a={a} b={b} /></Shot>;
 const F: SH = ({ t, a, b }) => <Shot n="F" still="F_020.500.jpg" t0={18.8} t1={21.67} t={t} a={a} b={b} z0={1} z1={1.0}><Parsons t={t} a={a} /></Shot>;
 const H: SH = ({ t, a, b }) => <Shot n="H" still="H_025.200.jpg" t0={24.6} t1={26.02} t={t} a={a} b={b} z0={1} z1={1.0}><Wing t={t} a={a} /></Shot>;
 /** the closing question: big in-world type over the sky, above the tiny boat (the owner asked for it on screen and pinned as the first comment) */
 const Question: React.FC<{ t: number }> = ({ t }) => {
-  const a = 29.6, o = k(t, a, a + 0.35, out), lines = ["WHAT SLOW", "THING WOULD", "YOU GIVE", "NINE PROPELLERS?"];
+  const a = 29.6, o = k(t, a, a + 0.35, out), lines = ["WHAT SLOW", "THING WOULD", "YOU GIVE", "NINE", "PROPELLERS?"];
   return <div style={{ position: "absolute", left: 20, right: 20, top: 150, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: 106, lineHeight: 1.06, color: "#fff", WebkitTextStroke: "14px #000", paintOrder: "stroke fill", opacity: o, transform: `translateY(${(1 - o) * 30}px) scale(${L(0.94, 1, o)})`, textShadow: "0 8px 0 rgba(0,0,0,.35)" }}>
-    {lines.map((s, i) => <div key={i} style={{ fontSize: i === 3 ? 92 : 106 }}>{s}</div>)}</div>;
+    {lines.map((s, i) => <div key={i} style={{ fontSize: 92, whiteSpace: "nowrap" }}>{s}</div>)}</div>;
 };
 const J: SH = ({ t, a, b }) => <Shot n="J" still="J_030.500.jpg" t0={29.58} t1={31.91} t={t} a={a} b={b} z0={1} z1={1.0}><Question t={t} /></Shot>;
 
@@ -165,8 +166,8 @@ export const BoatThumb: React.FC = () => (
   <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
     <Img src={staticFile(`${FX}/thumb.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280 }} />
     <AbsoluteFill style={{ background: "linear-gradient(rgba(4,10,24,.35), rgba(4,10,24,0) 30%, rgba(0,0,0,0) 45%, rgba(0,0,0,.55))" }} />
-    <div style={{ position: "absolute", left: 0, right: 0, top: 760, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.4)", lineHeight: 1.08 }}>
-      <div style={{ fontSize: 84, color: "#fff", whiteSpace: "nowrap" }}>THE NAVY COULD</div><div style={{ fontSize: 118, color: "#ffd23a", whiteSpace: "nowrap" }}>NOT CATCH IT.</div></div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 165, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.4)", lineHeight: 1.04 }}>
+      <div style={{ fontSize: 112, color: "#fff", whiteSpace: "nowrap" }}>THE NAVY</div><div style={{ fontSize: 100, color: "#fff", whiteSpace: "nowrap" }}>COULD NOT</div><div style={{ fontSize: 112, color: "#ffd23a", whiteSpace: "nowrap" }}>CATCH IT.</div></div>
     <FilmLook t={1} motes={5} sun={[620, 100]} streak={0.4} />
   </AbsoluteFill>
 );
