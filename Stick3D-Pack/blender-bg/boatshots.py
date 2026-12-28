@@ -55,8 +55,9 @@ def turbinia_pose(t, speed, x, y=0.0, trim=0.045):
     bounce = 0.05 * math.sin(t * 7.3) * min(1.0, speed / 10)
     C.T.location = (x, y, h * 0.55 + 0.06 + bounce + 0.28 * min(1, speed / 14)); C.T.rotation_euler = (float(sy) * 0.25, -trim * min(1.0, speed / 12) - float(sx) * 0.25, 0.0)
 
-def effects(t, x_of, speed, cam_loc, y=0.0, trim_bow=0.0, smk_cap=99.0):
-    """bow spray, funnel smoke, rooster tail behind the stern. x_of(tb) = Turbinia's x at time tb"""
+def effects(t, x_of, speed, cam_loc, y=0.0, trim_bow=0.0, smk_cap=99.0, thin=0.0):
+    """bow spray, funnel smoke, rooster tail behind the stern. x_of(tb) = Turbinia's x at time tb.
+    thin 0..1: see-through, ragged smoke for a camera that looks straight down the trail (puffs piled end-on read as a solid black rock)"""
     def sprayer(sd):
         def make(tb, a, r):
             xb = x_of(tb) + 13.2; vx = 0.35 * speed * (0.8 + 0.4 * r.random()); vy = sd * (3.2 + 4.0 * r.random()); vz = 3.4 + 3.2 * r.random()
@@ -74,6 +75,9 @@ def effects(t, x_of, speed, cam_loc, y=0.0, trim_bow=0.0, smk_cap=99.0):
         xb = x_of(tb) + 1.6; w = 1.0 - math.exp(-a / 0.55)    # born at the funnel mouth (funnel is at local x = 1.6)
         return ((xb - 1.2 * w, y + r.uniform(-0.15, 0.15) + 0.5 * a * r.uniform(-1, 1) * 0.5, zf + 0.9 * a + 1.4 * w), min(smk_cap, 0.8 + (0.9 + 3.4 * a * r.uniform(0.8, 1.2)) * (0.6 + 0.4 * sk)), min(0.92, 0.6 * max(0.0, 1 - a / 4.6) ** 1.3 * min(1.0, a * 60) * (0.45 + 0.55 * sk) * (1 + 1.6 * math.exp(-a / 0.5))), r.uniform(0, 6.28))
     sm = SP.stream(t, 8 + 12 * sk, 4.6, 24, smk)
+    if thin:   # a little smaller and fainter, and scattered more the further it is from the funnel, so sky and ships show through the plume
+        def loose(q): g = thin * min(1.0, max(0.0, q[1] - 1.0) / 2.0); return ((q[0][0], q[0][1] + 1.6 * g * math.sin(q[3] * 7.1), q[0][2] + 1.1 * g * math.sin(q[3] * 3.7)), q[1] * (1 - 0.18 * thin), q[2] * (1 - 0.45 * thin), q[3])
+        sm = [loose(q) for q in sm]
     if os.environ.get('DBG'): [print('PUFF', [round(v, 1) for v in q[0]], round(q[1], 1), round(q[2], 2), 'dist', round((Vector(q[0]) - Vector(cam_loc)).length, 1)) for q in sm]
     sm = [(q[0], q[1], q[2] * min(1.0, max(0.0, ((Vector(q[0]) - Vector(cam_loc)).length - 7.0) / 12.0)), q[3]) for q in sm]   # puffs close to the lens fade out (no dark blobs)
     C.smoke.show(sm, cam_loc)
@@ -187,7 +191,7 @@ def pose_frame(shot, t):
     C.sea.map_node.inputs["Location"].default_value = (-x0 / C.size, -y0 / C.size, 0); C.sea.map_node.inputs["Scale"].default_value = (1 / C.size, 1 / C.size, 1)
     ships = [(x, y, L, B) for (_, x, y, L, B) in C.ships if x0 - 80 < x < x0 + C.size + 80]
     BS.put_image(C.im, BS.wake_map(ts, boats, x0, y0, C.size, 2048, ships=ships))
-    effects(ts, xt, V, loc)
+    effects(ts, xt, V, loc, thin=1.0 - S.ss(4.2, 5.4, ts) if shot == "B" else 0.0)
     return loc
 
 def main():
