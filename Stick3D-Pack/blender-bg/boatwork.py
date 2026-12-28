@@ -73,8 +73,7 @@ def build():
     box("standbase", (1.4, 2.82, 1.01), (0.5, 0.36, 0.06), dark, bevel=0.01); tube("standpost", (1.4, 2.92, 1.02), (1.4, 2.92, 1.64), 0.045, iron, n=12)
     tube("standshaft", (1.4, 2.95, 1.62), (1.4, 2.62, 1.62), 0.035, steel, n=14)
     C.prop = BP.propeller(R=0.52, blades=3, name="benchprop"); C.prop.location = (1.4, 2.7, 1.62); C.prop.rotation_euler = (0.3, 0.0, math.pi / 2)    # shaft toward the camera (-y)
-    # vice, tools and a small turbine blade ring on the bench
-    box("vice", (0.55, 2.55, 1.05), (0.3, 0.22, 0.2), iron, bevel=0.02); tube("vicescrew", (0.55, 2.4, 1.1), (0.55, 2.15, 1.1), 0.02, steel, n=8)
+    # tools on the bench
     for k in range(3): tube("tool", (2.3 + k * 0.12, 2.55, 0.98), (2.3 + k * 0.12 + 0.05, 2.35, 0.98), 0.012, steel, n=6)
     # oil lamp on the bench
     lamp = revolve("lampbase", [(0.0, 0.0), (0.0, 0.07), (0.15, 0.06), (0.2, 0.1)], brass, n=20, axis="z", c=(0.15, 2.9, 0.98), close=True)
@@ -90,7 +89,6 @@ def build():
             r = random.Random(k + int(z * 10)); xx = x0 + 0.3 + k * 0.52
             if r.random() < 0.5: tube("jar", (xx, 4.2, z + 0.03), (xx, 4.2, z + 0.3 + r.random() * 0.15), 0.08, mat("wk_jar", "#6a8a7a", 0.2, glass=True), n=14)
             else: box("crate", (xx, 4.2, z + 0.15), (0.34, 0.26, 0.28), dark, bevel=0.01)
-    ls = tube("lineshaft", (-6.0, 3.4, 4.0), (6.0, 3.4, 4.0), 0.07, steel, n=14)
     # --- lights: sun shaft from the window + a cool fill, haze box so the shaft shows
     d = bpy.data.lights.new("sun", "SPOT"); d.energy = 9000; d.spot_size = math.radians(58); d.spot_blend = 0.4; d.shadow_soft_size = 0.2; d.color = (1.0, 0.92, 0.78)
     so = bpy.data.objects.new("sun", d); sc.collection.objects.link(so); so.location = (-3.4, 4.2, 3.4); so.rotation_euler = (Vector((0.4, 1.6, 0.4)) - so.location).to_track_quat("-Z", "Y").to_euler()

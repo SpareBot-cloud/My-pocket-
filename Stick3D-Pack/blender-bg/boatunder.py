@@ -13,7 +13,7 @@ import boatsea as BS, boatships as SH, boatturbinia as TU, boatprops as BP, boat
 from jet import mat, lin, box, tube
 C = BSH.C
 T_E0, T_E1 = S.CUT["E"]
-NB = 2600                                      # bubble pool
+NB = 4400                                      # bubble pool: enough for the whole shot (the first 2600 keep their old random values)
 PROP_R = 0.40
 STERN = -16.0
 # stern gear: the shafts come out of the hull bottom and slope down aft; the propellers hang UNDER the hull, AHEAD of the rudder
@@ -118,8 +118,10 @@ def build_bubbles():
     em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.9, 0.98, 1.0, 1); em.inputs["Strength"].default_value = 1.7
     tr = nt.nodes.new("ShaderNodeBsdfTransparent"); ms = nt.nodes.new("ShaderNodeMixShader"); fa = nt.nodes.new("ShaderNodeMath"); fa.operation = "MULTIPLY_ADD"; nt.links.new(lw.outputs["Facing"], fa.inputs[0]); fa.inputs[1].default_value = 0.95; fa.inputs[2].default_value = 0.04; nt.links.new(fa.outputs[0], ms.inputs[0]); nt.links.new(tr.outputs[0], ms.inputs[1]); nt.links.new(em.outputs[0], ms.inputs[2]); nt.links.new(ms.outputs[0], out.inputs[0])
     me.materials.append(m)
-    B.rng = np.random.RandomState(7); B.phi = B.rng.rand(NB) * 2 * math.pi; B.rad = 0.55 + 0.6 * B.rng.rand(NB); B.size = 0.008 + 0.028 * B.rng.rand(NB) ** 2.2
-    B.sw = B.rng.rand(NB) * 6.28; B.drift = 1.0 + 1.5 * B.rng.rand(NB); B.rise = 0.35 + 0.8 * B.rng.rand(NB); B.xo = (B.rng.rand(NB) - 0.5) * 0.35
+    def draws(seed, n): r = np.random.RandomState(seed); return [r.rand(n) for _ in range(7)]
+    phi, rad, size, sw, drift, rise, xo = (np.concatenate(p) for p in zip(draws(7, 2600), draws(8, NB - 2600)))
+    B.phi = phi * 2 * math.pi; B.rad = 0.55 + 0.6 * rad; B.size = 0.008 + 0.028 * size ** 2.2
+    B.sw = sw * 6.28; B.drift = 1.0 + 1.5 * drift; B.rise = 0.35 + 0.8 * rise; B.xo = (xo - 0.5) * 0.35
     return B
 
 def rate(e): return 2200.0 * smooth(1.15, 2.1, e)                       # bubbles per second
@@ -163,7 +165,6 @@ def pose_frame(shot, t):
     C.T.location = (bx, 0.0, 0.02); C.T.rotation_euler = (0.0, -0.015, 0.0)
     for o in C.gear: o.location.x = bx
     place_prop(C.P, Vector((-14.9 + bx, 0.0, zsh(-14.9))), theta_of(e), min(omega_of(e) / 24.0, 2.1))
-    cav = smooth(1.5, 3.0, e); [setattr(c, "hide_render", cav > 0.97) for c in C.P.copies]
     n = update_bubbles(C.B, e, lambda tb: -14.9 + boat_x(tb), lambda tb: np.zeros_like(tb))
     fill_at(loc, tgt); BSH.camera(loc, tgt, lens, 4.5, (Vector(tgt) - Vector(loc)).length)
     surface(e, loc, tgt)
