@@ -26,7 +26,7 @@ def common(sun_az=25.0, wave_h=0.85, size=200.0):
     d = JS.world(SKY, strength=1.0, sun_az=sun_az); JS.sun_light(d, energy=3.2, angle=0.04, color=(1.0, 0.95, 0.86))
     C.W = BS.Waves(height=wave_h); C.sea = BS.Sea(C.W); C.im = BS.new_image(2048); C.size = size
     C.sea.material((C.im, (0.0, 0.0, size)))
-    C.sc.cycles.transparent_max_bounces = 64      # 90 stacked cards seen end-on ran out of the default 8 and went black
+    C.sc.cycles.transparent_max_bounces = 256     # more than all the cards: a ray that runs out of bounces comes back black (a hard dark oval in the smoke seen end-on)
     C.smoke = SP.Puffs("smoke", 100, "#4a4a50"); C.spray = SP.Puffs("spr", 70, "#f6fafc"); C.steam = SP.Puffs("stm", 20, "#ffffff")
 
 def fleet(n_per_line=12, x_first=-420.0, pitch=150.0):
