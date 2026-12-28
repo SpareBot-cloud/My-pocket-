@@ -112,7 +112,7 @@ const Wing: React.FC<{ t: number; a: number }> = ({ t, a }) => {
 const PARSONS_FEET: P3 = [0.5, 1.75, 0], PROP_C: P3 = [1.4, 2.7, 1.62];
 const Parsons: React.FC<{ t: number; a: number }> = ({ t, a }) => {
   const f = projAt("F", t, () => PARSONS_FEET), h = projAt("F", t, () => [PARSONS_FEET[0], PARSONS_FEET[1], 1.72]), pc = projAt("F", t, () => PROP_C); if (!f || !h || !pc) return null;
-  const p: Who = { x: f[0], y: f[1], h: Math.abs(f[1] - h[1]) }, u = p.h / 100, idea = k(t, 20.35, 20.75, out), bob = Math.sin(t * 2.3) * 0.25, chin: [number, number] = [p.x + 2.2 * u, p.y - 74 * u], belly: [number, number] = [p.x + 6 * u, p.y - 50 * u];
+  const p: Who = { x: f[0], y: f[1], h: Math.abs(f[1] - h[1]) }, u = p.h / 100, idea = k(t, 20.35, 20.75, out), bob = Math.sin(t * 2.3) * 0.25, chin: [number, number] = [p.x + 3.5 * u, p.y - 63 * u] /* wrist below the chin: the glove reaches up to it, not over the face */, belly: [number, number] = [p.x + 6 * u, p.y - 50 * u];
   const point: [number, number] = [L(p.x + 14 * u, p.x + 33 * u, idea), L(p.y - 82 * u, p.y - 88 * u, idea)];
   const tgt: [number, number] = [L(chin[0], point[0], idea), L(chin[1], point[1], idea)];
   const mood: Pose["mood"] = t < 20.55 ? "flat" : t < 21.0 ? "smirk" : "grin";

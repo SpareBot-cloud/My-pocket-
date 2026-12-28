@@ -1,7 +1,7 @@
 # Graph Report - Stick3D-Pack  (2026-12-28)
 
 ## Corpus Check
-- 381 files · ~430,388 words
+- 381 files · ~431,054 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 1 file(s) not represented in the graph (top: (none) 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a6391785`
+- Built from commit: `0bb010b6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -177,8 +177,8 @@
 ## Surprising Connections (you probably didn't know these)
 - `Walk + outline (Arghya, 2026-12-20, first used on the sucralose video; applies to ALL future videos, both styles)` --references--> `walkPose()`  [INFERRED]
   rules/STYLE-V1-V2.md → engine/src/style/flat2d.tsx
-- `Stickman Animation Style V2.1 (Arghya, 2026-12-22): V2 + real hands + shoes that fit the story` --references--> `Hand()`  [INFERRED]
-  rules/STYLE-V1-V2.md → engine/src/style/flat2d.tsx
+- `Added in stockholm (engine/src/style/stockholm.tsx, videos/Stockholm.tsx)` --references--> `EegCart()`  [INFERRED]
+  rules/ACTION-LIBRARY.md → engine/src/style/insomnia.tsx
 - `Stickman Animation Style V1.2 (2026-12-25): V1.1 + the owner's character sheet` --references--> `Sheet2D()`  [INFERRED]
   rules/STYLE-V1-V2.md → engine/src/style/sheet2d.tsx
 - `Stickman Animation Style V1.2 (2026-12-25): V1.1 + the owner's character sheet` --references--> `sheetReach()`  [INFERRED]
@@ -584,16 +584,16 @@ Nodes (25): Cocktail(), Dice(), Throne(), EegCart(), Helix(), Cloud(), Helix(), 
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `The rule (owner, 2026-12-27, replaces "pick what fits")` connect `Flare` to `os`, `BridgeBg.tsx`, `jetset.py`?**
-  _High betweenness centrality (0.379) - this node is a cross-community bridge._
+  _High betweenness centrality (0.397) - this node is a cross-community bridge._
 - **What connects `MB`, `PCT`, `SMP` to the rest of the system?**
   _11 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Person` be split into smaller, more focused modules?**
   _Cohesion score 0.10814222596254996 - nodes in this community are weakly interconnected._
 - **Why does `cab_glass()` connect `jetset.py` to `random`, `Flare`?**
-  _High betweenness centrality (0.238) - this node is a cross-community bridge._
+  _High betweenness centrality (0.234) - this node is a cross-community bridge._
 - **Should `react` be split into smaller, more focused modules?**
   _Cohesion score 0.06010733452593918 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `react` to `Person`, `k`, `Zeigarnik.tsx`, `Skyscraper.tsx`, `YellowYellow.tsx`, `Vasa.tsx`, `JetWindmill.tsx`, `Alkemade.tsx`, `Scotchgard.tsx`, `flat2d.tsx`, `IceRoad.tsx`, `Sarajevo.tsx`, `BridgeBg.tsx`, `Sucralose.tsx`, `Lacquer.tsx`, `EagleKiller.tsx`, `Boat.tsx`, `toon.tsx`, `NvidiaV4.tsx`, `Tungsten.tsx`, `SkyBg.tsx`, `Didius.tsx`, `TungstenPH.tsx`, `FakeWine.tsx`, `StainlessSteel.tsx`, `Stockholm.tsx`, `JCom.tsx`, `Stratton.tsx`, `package.json`, `MitBlackjack.tsx`, `FaceOnMars.tsx`, `RichardIII.tsx`, `FatalInsomnia.tsx`, `stratton.tsx`, `Root.tsx`, `richard.tsx`, `Genesis.tsx`, `extra.tsx`, `RomanianBox.tsx`, `roman.tsx`, `zeigarnik.tsx`, `CanvasPlane`, `Flare`, `Box`, `kit.tsx`, `Ore3D.tsx`, `Main.tsx`, `Ball`?**
-  _High betweenness centrality (0.192) - this node is a cross-community bridge._
+  _High betweenness centrality (0.185) - this node is a cross-community bridge._
 - **Should `os` be split into smaller, more focused modules?**
   _Cohesion score 0.03559977888336097 - nodes in this community are weakly interconnected._
