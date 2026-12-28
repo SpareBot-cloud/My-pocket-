@@ -110,8 +110,8 @@ def build():
               box("bed", (WIN_X + 0.5, -7.5, 0.95), (14.0, 3.4, 1.4), steelw)):
         o.parent = C.eng
     for k in range(-4, 5): box("rib", (WIN_X + k * 3.0, 4.8, 3.55), (0.35, 0.3, 6.5), steelw).parent = C.eng
-    C.glow = bpy.data.lights.new("eglow", "AREA"); C.glow.shape = "RECTANGLE"; C.glow.size = 12.0; C.glow.size_y = 3.0; C.glow.color = (1.0, 0.72, 0.45)
-    C.glow_o = bpy.data.objects.new("eglow", C.glow); sc.collection.objects.link(C.glow_o); C.glow_o.parent = C.eng; C.glow_o.location = (WIN_X, -9.5, 6.7)
+    C.glow = bpy.data.lights.new("eglow", "AREA"); C.glow.shape = "RECTANGLE"; C.glow.size = 12.0; C.glow.size_y = 2.4; C.glow.color = (1.0, 0.72, 0.45)
+    C.glow_o = bpy.data.objects.new("eglow", C.glow); sc.collection.objects.link(C.glow_o); C.glow_o.parent = C.eng; C.glow_o.location = (WIN_X, -9.5, 6.0)
     C.glow_o.rotation_euler = (math.radians(35), 0.0, 0.0)
     # slipway: planked ramp on concrete sides, a beach of worn concrete, two gantries
     tilt = -math.atan(SLOPE)
@@ -136,13 +136,13 @@ def pose_ship(e):
     return xs, z, pitch
 
 def cam_I(e):
-    """the whole ship from off her stern quarter as she runs down the slip, then in to the cutaway window where the engine is"""
-    xs, z, pitch = pose_ship(e); k = ss(0.0, 2.0, e); a = math.radians(36.0 + 6.0 * k); d = 128.0 + 2.0 * k
-    wide_t = Vector((xs - 30.0, 0.0, 13.0 + 0.35 * z)); wide_c = Vector((xs - d * math.cos(a), -d * math.sin(a), 0.16 * d + 14.0))
+    """the approved move (whole slipway from the sea side, pushing in on the stern), easing at the end to look straight into the cutaway window"""
+    xs, z, pitch = pose_ship(e); k = ss(0.0, 3.56, e); tx = (xs * 0.9 - 2.0) * (1 - ss(0.1, 2.0, e)) + (xs - 24.0) * ss(0.1, 2.0, e); dist = 98.0 - 42.0 * k - 24.0 * ss(2.0, 3.2, e)
+    wide_c = Vector((tx - 14.0 - 6.0 * k + 6.0 * ss(2.0, 3.2, e), -dist, 24.0 + 3.0 * k - 6.0 * ss(2.0, 3.2, e))); wide_t = Vector((tx, 0.0, 8.5 + 1.0 * k - 1.5 * ss(2.0, 3.2, e)))
     zm = (WIN_Z0 + WIN_Z1) / 2; win = Vector((xs + WIN_X * math.cos(pitch) - zm * math.sin(pitch), -12.3, z + WIN_X * math.sin(pitch) + zm * math.cos(pitch)))
     near_c = win + Vector((-13.0 + 2.0 * ss(2.6, 3.6, e), -33.0, 9.0)) * (1.0 - 0.1 * ss(2.6, 3.6, e))
     m = ss(1.55, 2.75, e)
-    return wide_c.lerp(near_c, m), wide_t.lerp(win + Vector((0.0, 0.0, 0.9)), m), 33.0 + 31.0 * m
+    return wide_c.lerp(near_c, m), wide_t.lerp(win + Vector((0.0, 0.0, 0.9)), m), 26.0 + 38.0 * m
 
 def pose_frame(shot, t):
     e = t - T0I; xs, z, pitch = pose_ship(e); loc, tgt, lens = cam_I(e); C.sea.set_time(e + 2.0)

@@ -108,8 +108,8 @@ def mast(root, x, z0, h, base_r, paint, lines_to, top=True, name="mast", tag="")
 def turret(root, x, y, z, r, paint, barrel_m, nbar=2, yaw=0.0, name="turret", barrel_len=11.0, bore=0.30, elev=0.12):
     """barbette ring + armoured gun house + barrels (muzzles bright, bore dark)"""
     bb = revolve(name + "_barb", [(z - 0.4, r * 1.05), (z + 0.9, r * 1.0)], paint, n=48, axis="z", c=(x, y, 0), close=False); bb.parent = root
-    gh = revolve(name + "_house", [(z + 0.9, r * 0.98), (z + 0.95, r * 1.08), (z + r * 1.0, r * 1.02), (z + r * 1.05, r * 0.78), (z + r * 1.1, 0.0)], paint, n=48, axis="z", c=(x, y, 0), close=True); gh.parent = root
-    gh.rotation_euler = (0, 0, yaw)
+    gh = revolve(name + "_house", [(z + 0.9, r * 0.98), (z + 0.95, r * 1.08), (z + r * 1.0, r * 1.02), (z + r * 1.05, r * 0.78), (z + r * 1.1, 0.0)], paint, n=48, axis="z", close=True); gh.parent = root
+    gh.location = (x, y, 0); gh.rotation_euler = (0, 0, yaw)         # turn about its own axis: turning about the ship's centre left aft guns with no turret
     for k in range(nbar):
         oy = (k - (nbar - 1) / 2) * r * 0.62
         c, s = math.cos(yaw), math.sin(yaw)
@@ -357,10 +357,10 @@ def dreadnought(name="dread", seed=3, tag="", dress=False):
     """160 m, five twin 12-inch turrets (one forward, a pair on the wings, two aft), two big funnels, tripod foremast behind the fore funnel, flush grey hull"""
     L, B, draft = 160.0, 25.0, 8.1; fb, fm, fs = 9.4, 7.2, 6.8
     rng = random.Random(seed); root = empty(name)
-    paint = plated("dread_grey", "#646a71", 0.5, plate=4.2, strake=1.35, rust=0.35, seam=0.12, tag=tag, joint=0.82, tint2=0.95); boot = mat("antifoul", "#8a2e24", 0.8, grime=0.6, tag=tag)
+    paint = plated("dread_grey", "#757b82", 0.5, plate=4.2, strake=1.35, rust=0.35, seam=0.12, tag=tag, joint=0.82, tint2=0.95); boot = mat("antifoul", "#8a2e24", 0.8, grime=0.6, tag=tag)
     belt = mat("dread_belt", "#35393d", 0.65, grime=0.7, tag=tag); deckm = mat("dread_deck", "#9b8662", 0.8, grime=0.5, tag=tag)
-    sup = plated("dread_sup", "#737a81", 0.55, plate=2.8, strake=0.95, rust=0.2, seam=0.1, tag=tag, joint=0.82, tint2=0.95); dark = mat("dread_dark", "#2b2f33", 0.5, metal=0.6, tag=tag)
-    black = mat("dread_funblack", "#16171a", 0.5, tag=tag); funm = plated("dread_fun", "#6d737a", 0.6, plate=3.0, strake=1.0, rust=0.25, seam=0.08, tag=tag, joint=0.86, tint2=0.97)
+    sup = plated("dread_sup", "#8a9097", 0.55, plate=2.8, strake=0.95, rust=0.2, seam=0.1, tag=tag, joint=0.82, tint2=0.95); dark = mat("dread_dark", "#2b2f33", 0.5, metal=0.6, tag=tag)
+    black = mat("dread_funblack", "#16171a", 0.5, tag=tag); funm = plated("dread_fun", "#9ba0a4", 0.6, plate=3.0, strake=1.0, rust=0.25, seam=0.08, tag=tag, joint=0.86, tint2=0.97)
     h, rings = hull(root, L, B, draft, fb, fm, fs, paint, boot, deckm, belt, tumble=0.5, tag=tag)
     dk = loft(name + "_deck", deck_surface(root, L, B, fm, fb, fs, deckm, inset=0.5), [deckm], closed=True, caps=(True, True), crease=60.0); dk.parent = root
     zd = fm
@@ -376,12 +376,12 @@ def dreadnought(name="dread", seed=3, tag="", dress=False):
     turret(root, L * 0.02, -B * 0.27, fm + 0.1, 4.2, paint, dark, nbar=2, yaw=deg(-40), name="Q", barrel_len=barrel)
     turret(root, -L * 0.22, 0, fm + 0.1, 4.2, paint, dark, nbar=2, yaw=math.pi, name="X", barrel_len=barrel)
     turret(root, -L * 0.34, 0, fs + 0.1, 4.2, paint, dark, nbar=2, yaw=math.pi, name="Y", barrel_len=barrel)
-    # funnels: fore funnel BEFORE the tripod (as built), aft funnel amidships-aft on its own casing
-    funnel(root, L * 0.131, zd + 2.4, 21.0, 4.2, 5.0, funm, black, name="fun0", tag=tag)
+    # funnels: fore funnel BEFORE the tripod, aft funnel amidships-aft on its own casing
+    funnel(root, L * 0.115, zd + 2.4, 21.0, 4.2, 5.0, funm, black, name="fun0", tag=tag)
     cas = box(name + "_casing", (-L * 0.09, 0, zd + 1.2), (11.0, 11.0, 2.4), sup, bevel=0.15); cas.parent = root      # without it the aft funnel hangs 2 m above the deck
     funnel(root, -L * 0.09, zd + 2.2, 21.0, 4.2, 5.0, funm, black, name="fun1", tag=tag)
     # tripod foremast just behind the fore funnel, pole mainmast aft
-    tx = L * 0.069; base = V((tx, 0, zd + 1.0)); top = V((tx - 1.5, 0, zd + 44.0))
+    tx = L * 0.155; base = V((tx, 0, zd + 1.0)); top = V((tx - 1.5, 0, zd + 44.0))
     for (py, px) in ((6.5, -3.0), (-6.5, -3.0), (0.0, 5.0)):
         leg = tube("tripod", V((tx + px, py, zd + 0.6)), top, 0.4, sup, n=12, r2=0.16); leg.parent = root
     plat = revolve("spot_top", [(zd + 31.0, 0.0), (zd + 31.0, 2.4), (zd + 32.0, 2.4), (zd + 32.0, 0.0)], sup, n=28, axis="z", c=(tx - 1.2, 0, 0), close=True); plat.parent = root
