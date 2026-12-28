@@ -147,7 +147,7 @@ def cam_D(shot, e):
     k = S.ss(0.0, 1.8, e - 1.0)
     return (bx + 10.4 + 0.3 * k, -2.4 - 0.2 * k, 2.3), (bx + 8.2, 0.05, 1.95), 46.0
 
-MAN_X, MAN_Y = 8.2, 0.15                              # where the stopwatch man stands, in Turbinia's own coordinates (open deck forward of the conning cabin)
+MAN_X, MAN_Y = 7.55, 0.10                             # where the stopwatch man stands (Turbinia's own coordinates): clear of the skylight box, which is nearer the camera
 def anchors_D():
     import boatturbinia as TUR
     z = TUR.deck_z(MAN_X); bpy.context.view_layer.update(); w = C.T.matrix_world @ Vector((MAN_X, MAN_Y, z))

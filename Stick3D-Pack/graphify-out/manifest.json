@@ -660,9 +660,9 @@
     "semantic_hash": ""
   },
   "blender-bg/boatlaunch.py": {
-    "mtime": 1798426674.0181293,
-    "seen": 1798426725.3685133,
-    "ast_hash": "6e5ba6bab5d335078d16e3ef14dc2f21",
+    "mtime": 1798434665.7156403,
+    "seen": 1798434862.436325,
+    "ast_hash": "dfb11ce7a98b9036720c32f92347c193",
     "semantic_hash": ""
   },
   "blender-bg/boatprops.py": {
@@ -684,15 +684,15 @@
     "semantic_hash": ""
   },
   "blender-bg/boatships.py": {
-    "mtime": 1798387807.259484,
-    "seen": 1798411136.8757012,
-    "ast_hash": "ff481e6a3f9070246f169de77fdf78b7",
+    "mtime": 1798434570.7720795,
+    "seen": 1798434862.4363322,
+    "ast_hash": "bc85395244b3fcfaf90ddc6635825a09",
     "semantic_hash": ""
   },
   "blender-bg/boatshots.py": {
-    "mtime": 1798433279.464715,
-    "seen": 1798433718.0873241,
-    "ast_hash": "f4714815e66066998d5462ee0be6aa51",
+    "mtime": 1798434273.8494813,
+    "seen": 1798434862.4363337,
+    "ast_hash": "c1671a2fe491dc41aa65924e4f7ea20b",
     "semantic_hash": ""
   },
   "blender-bg/boattest.py": {
@@ -1632,9 +1632,9 @@
     "semantic_hash": ""
   },
   "engine/src/videos/boat_cams.json": {
-    "mtime": 1798433715.0505478,
-    "seen": 1798433718.0875163,
-    "ast_hash": "ca0b1bd3b1f03907406c6c814a8f64e5",
+    "mtime": 1798434858.7933202,
+    "seen": 1798434862.4364994,
+    "ast_hash": "24ed0af9bf6ca9037a104733ae5eeac1",
     "semantic_hash": ""
   },
   "engine/src/videos/ice_cams.json": {
@@ -6024,8 +6024,8 @@
     "semantic_hash": ""
   },
   "engine/public/boatfx/thumb.jpg": {
-    "mtime": 1798429599.3052056,
-    "seen": 1798433718.0890782,
+    "mtime": 1798433718.3942213,
+    "seen": 1798434862.4378338,
     "ast_hash": "d29d044922fd7bf02d35f3f60d532694",
     "semantic_hash": ""
   },
