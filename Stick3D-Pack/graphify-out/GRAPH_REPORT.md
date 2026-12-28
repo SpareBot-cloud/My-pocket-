@@ -1,7 +1,7 @@
 # Graph Report - Stick3D-Pack  (2026-12-28)
 
 ## Corpus Check
-- 381 files · ~430,216 words
+- 381 files · ~430,272 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 1 file(s) not represented in the graph (top: (none) 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `10c5c4a3`
+- Built from commit: `c39402e1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -173,22 +173,22 @@
 4. `Person()` - 232 edges
 5. `seg()` - 228 edges
 6. `lerp()` - 208 edges
-7. `Glow()` - 174 edges
-8. `Ball()` - 174 edges
+7. `Ball()` - 174 edges
+8. `Glow()` - 174 edges
 9. `CanvasPlane()` - 147 edges
 10. `Floor()` - 134 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Walk + outline (Arghya, 2026-12-20, first used on the sucralose video; applies to ALL future videos, both styles)` --references--> `walkPose()`  [INFERRED]
   rules/STYLE-V1-V2.md → engine/src/style/flat2d.tsx
+- `Added in stockholm (engine/src/style/stockholm.tsx, videos/Stockholm.tsx)` --references--> `LyingMan()`  [INFERRED]
+  rules/ACTION-LIBRARY.md → engine/src/style/insomnia.tsx
+- `Stickman Animation Style V2.1 (Arghya, 2026-12-22): V2 + real hands + shoes that fit the story` --references--> `Hand()`  [INFERRED]
+  rules/STYLE-V1-V2.md → engine/src/style/flat2d.tsx
+- `Stickman Animation Style V2.2 (Arghya, 2026-12-22): V2.1 + the round figure of his TalesInMotionTv reference screenshot` --references--> `Hand()`  [INFERRED]
+  rules/STYLE-V1-V2.md → engine/src/style/flat2d.tsx
 - `The rule (owner, 2026-12-27, replaces "pick what fits")` --references--> `Light()`  [INFERRED]
   rules/FILM-EFFECTS.md → engine/src/videos/BridgeBg.tsx
-- `The rule (owner, 2026-12-27, replaces "pick what fits")` --references--> `Rim()`  [INFERRED]
-  rules/FILM-EFFECTS.md → engine/src/videos/BridgeBg.tsx
-- `2. WHAT "TOP TIER" MEANS HERE (non-negotiable quality)` --references--> `b()`  [INFERRED]
-  MASTER-PROMPT.md → engine/src/videos/TungstenPH.tsx
-- `The rule (owner, 2026-12-27, replaces "pick what fits")` --references--> `radial()`  [INFERRED]
-  rules/FILM-EFFECTS.md → tools/still_fx.py
 
 ## Import Cycles
 - None detected.
@@ -604,16 +604,16 @@ Nodes (4): K3, S3(), w3v(), w3x()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `The rule (owner, 2026-12-27, replaces "pick what fits")` connect `Flare` to `os`, `BridgeBg.tsx`, `jetset.py`?**
-  _High betweenness centrality (0.378) - this node is a cross-community bridge._
+  _High betweenness centrality (0.374) - this node is a cross-community bridge._
 - **What connects `MB`, `PCT`, `SMP` to the rest of the system?**
   _11 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Person` be split into smaller, more focused modules?**
   _Cohesion score 0.08824020016680567 - nodes in this community are weakly interconnected._
 - **Why does `cab_glass()` connect `jetset.py` to `icecut.py`, `Flare`?**
-  _High betweenness centrality (0.232) - this node is a cross-community bridge._
+  _High betweenness centrality (0.215) - this node is a cross-community bridge._
 - **Should `react` be split into smaller, more focused modules?**
   _Cohesion score 0.05999250093738283 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `react` to `Person`, `k`, `Zeigarnik.tsx`, `Skyscraper.tsx`, `YellowYellow.tsx`, `Vasa.tsx`, `JetWindmill.tsx`, `Alkemade.tsx`, `Scotchgard.tsx`, `flat2d.tsx`, `IceRoad.tsx`, `Sarajevo.tsx`, `BridgeBg.tsx`, `Sucralose.tsx`, `Lacquer.tsx`, `EagleKiller.tsx`, `Boat.tsx`, `NvidiaV4.tsx`, `Tungsten.tsx`, `SkyBg.tsx`, `Didius.tsx`, `TungstenPH.tsx`, `FakeWine.tsx`, `StainlessSteel.tsx`, `Stockholm.tsx`, `JCom.tsx`, `Stratton.tsx`, `package.json`, `MitBlackjack.tsx`, `FaceOnMars.tsx`, `RichardIII.tsx`, `FatalInsomnia.tsx`, `Root.tsx`, `V3`, `Genesis.tsx`, `extra.tsx`, `RomanianBox.tsx`, `zeigarnik.tsx`, `Box`, `Flare`, `Cyl`, `kit.tsx`, `Ore3D.tsx`, `wine.tsx`, `Main.tsx`?**
-  _High betweenness centrality (0.194) - this node is a cross-community bridge._
+  _High betweenness centrality (0.201) - this node is a cross-community bridge._
 - **Should `os` be split into smaller, more focused modules?**
   _Cohesion score 0.03576269419247211 - nodes in this community are weakly interconnected._

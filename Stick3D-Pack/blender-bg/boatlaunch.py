@@ -129,8 +129,8 @@ def pose_frame(shot, t):
     pitch = -math.atan(SLOPE) * (1.0 - afloat) + 0.012 * math.sin(e * 3.1) * afloat * (1 - ss(3.2, 3.6, e))
     z = zs * (1.0 - afloat) + (0.35 * math.sin(e * 3.1 + 0.5) * (1 - 0.6 * afloat) + 0.0) * afloat + 0.25 * afloat
     C.D.location = (xs, 0.0, z); C.D.rotation_euler = (0.0, pitch, 0.0)
-    # x-ray beat: hull fades to glass for a moment
-    on = ss(2.0, 2.35, e) - ss(3.3, 3.55, e); x = 1.0 - 0.93 * on; C.hull.color = (x, x, x, 1); [setattr(o, 'color', (x, x, x, 1)) for o in C.deck]
+    # x-ray beat: the hull turns to glass and stays open to the cut, so the turbine is on screen when the voice says "engine"
+    on = ss(2.0, 2.12, e); x = 1.0 - 0.93 * on; C.hull.color = (x, x, x, 1); [setattr(o, 'color', (x, x, x, 1)) for o in C.deck]
     C.glow.energy = 3000 + 260000 * on
     C.eng.hide_render = on < 0.02
     BSH.camera(loc, tgt, lens, 6.0, (Vector(tgt) - Vector(loc)).length)
@@ -140,9 +140,10 @@ def pose_frame(shot, t):
     # foam: the hull ploughing in (ship-sized core) + a ring pushed out from where the stern goes under
     xe = X_WATER - 6.0
     xs_ = x0 + (np.arange(2048) + 0.5) * C.size / 2048; ys_ = y0 + (np.arange(2048) + 0.5) * C.size / 2048; X, Y = np.meshgrid(xs_, ys_)
-    ship_back = xs - 80.0; wet = np.clip((X - ship_back) / 6.0, 0, 1) * (X < X_WATER + 4.0) * (X > ship_back)
+    ship_back = xs - 80.0; wet = np.clip((X - ship_back) / 6.0, 0, 1) * np.clip((X_WATER + 4.0 - X) / 14.0, 0, 1) * (X > ship_back)
+    wet *= 0.65 + 0.35 * np.sin(X * 0.9 + 1.7 * np.sin(Y * 0.7)) * np.sin(Y * 1.3 - X * 0.4)   # lumpy, with a soft end: a clean cut-off reads as a painted stripe
     F = np.exp(-(np.clip(np.abs(Y) - 12.5, 0, None) / 4.5) ** 2) * wet * (0.65 + 0.35 * np.sin(X * 0.3 + e * 5.0)) * (X < xs + 80.0)
-    q = ss(0.3, 3.6, e) * 60.0 + 4.0; ring = np.exp(-((np.hypot(X - (ship_back + 12.0), Y * 1.0) - q) / 6.0) ** 2) * (X < X_WATER + 8.0) * (1.0 - ss(1.5, 4.4, e)) * 0.9 * ss(0.1, 0.6, e)
+    q = ss(0.3, 3.6, e) * 60.0 + 4.0; ring = np.exp(-((np.hypot(X - (ship_back + 12.0), Y * 1.0) - q) / 6.0) ** 2) * np.clip((X_WATER + 8.0 - X) / 10.0, 0, 1) * (1.0 - ss(1.5, 4.4, e)) * 0.9 * ss(0.1, 0.6, e)
     arr = np.zeros((2048, 2048, 3), np.float32); arr[..., 0] = np.clip(np.maximum(F, ring), 0, 1.3); BS.put_image(C.im, arr)
     # spray: a wall of white thrown up and outward where the stern enters the sea, strongest after it goes under
     sx0 = ship_back + 6.0
