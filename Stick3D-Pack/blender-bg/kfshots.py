@@ -126,8 +126,17 @@ def main():
     T0 = time.time(); out, shot = sys.argv[1], sys.argv[2]; args = sys.argv[3:]
     if shot.startswith("C"):
         import kfcut; SHOTS.update(kfcut.SHOTS); C.sc = None
+    if shot == "K":
+        import kfcab; SHOTS.update(kfcab.SHOTS); C.sc = None
+    if shot.startswith("L"):
+        import kflab; SHOTS.update(kflab.SHOTS); C.sc = None
+    if shot.startswith("S"):
+        import kfstream; SHOTS.update(kfstream.SHOTS); C.sc = None
     b, pose, anch, cj = SHOTS[shot]; b(); print("BUILD", round(time.time() - T0, 1), "s", flush=True)
     if shot.startswith("C"): C.sc = kfcut.C.sc
+    if shot == "K": C.sc = kfcab.C.sc
+    if shot.startswith("L"): C.sc = kflab.C.sc
+    if shot.startswith("S"): C.sc = kfstream.C.sc
     import kfrun
     kfrun.run(out, shot, args, pose, C.sc, K, T0, cam_json=cj, extra=anch)
 
