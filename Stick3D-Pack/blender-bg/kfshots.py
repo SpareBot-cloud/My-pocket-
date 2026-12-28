@@ -119,7 +119,15 @@ def build_D():
 def pose_D(shot, t):
     loc, tgt, lens = cam_D(t); camera(loc, tgt, lens, 6.3)
 
-SHOTS = {"X": (build_X, pose_X, anchors_X, True), "A": (build_A, pose_A, None, False), "E": (build_E, pose_E, None, False), "V": (build_V, pose_V, None, False),
+# ---------------------------------------------------------------- F: finale, the beaked train slides out of the same mouth, silent (43.98-45.35 s), then S4 (the bird dives)
+def nose_F(t): return X_OUT - 10.0 + 85.0 * (t - 43.98)
+def cam_F(t): return (T_X - 2.5, 1.9, 11.55), (T_X - 70.0, 2.4, 4.0 - 0.8 * ss(43.98, 45.35, t)), 34.0
+def build_F():
+    loc, tgt, lens = cam_F(43.98); base(-35.0, entrance_side=False, cam0=(loc, tgt), lens=lens, trees=600); put_train("long", 6, nose_F(43.98), name="trF"); bridge(T_X)
+def pose_F(shot, t):
+    loc, tgt, lens = cam_F(t); camera(loc, tgt, lens, 7.0); put_train("long", 6, nose_F(t), name="trF")
+
+SHOTS = {"F": (build_F, pose_F, None, False), "X": (build_X, pose_X, anchors_X, True), "A": (build_A, pose_A, None, False), "E": (build_E, pose_E, None, False), "V": (build_V, pose_V, None, False),
          "P": (build_P, pose_P, anchors_P, True), "T": (build_T, pose_T, None, False), "D": (build_D, pose_D, anchors_D, True)}
 
 def main():

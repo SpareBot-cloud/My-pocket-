@@ -101,6 +101,8 @@ def build(shot):
     if shot == "S3":
         wood = mat("branchwood", "#5b4733", 0.85, grime=0.5); tube("branch", (BX - 1.1, BYY, BZZ), (BX + 0.9, BYY, BZZ + 0.04), 0.012, wood, n=10)
         tube("branch2", (BX - 0.3, BYY, BZZ + 0.008), (BX - 0.55, BYY + 0.2, BZZ + 0.14), 0.006, wood, n=8)
+    if shot == "S2":                                                    # a small grassy shelf at the water's edge for Nakatsu to stand on
+        sh = JS.plane("shelf", 2.4, 1.0, gm); sh.location = (0.2, 2.6, 0.04)
     C.bird = KB.kingfisher("kf", head_pitch=0.0 if shot == "S4" else 22.0); C.rings = rings_objs(); C.drops = Drops()
     cam = JS.camera((0, -1.4, 0.3), (0.1, 0, 0.1), lens=50); C.cam = cam
 
@@ -126,7 +128,7 @@ def pose_S4(shot, t):
     ripples(t, C.rings, 45.79, SPL, 0.8, 0.3); C.drops.update(t, 45.79, SPL)
 def pose_S2(shot, t):
     for ch in all_children(C.bird): ch.hide_render = True
-    camera((0.2, -2.2, 0.95), (0.3, 6.0, 1.4), 42, 5.0, 8.0)
+    camera((0.2, -0.3, 0.95), (0.3, 6.0, 1.3), 42, 5.6, 5.5)
     for o in C.rings: o.hide_render = True
 def pose_S3(shot, t):
     for ch in all_children(C.bird): ch.hide_render = False
@@ -135,4 +137,4 @@ def pose_S3(shot, t):
     camera((BX + 0.02, BYY - 0.72 + 0.08 * k, BZZ + 0.12), (BX - 0.06, BYY, BZZ + 0.1), 70, 2.8)
     for o in C.rings: o.hide_render = True
 
-SHOTS = {"S1": (lambda: build("S1"), pose_S1, None, False), "S2": (lambda: build("S2"), pose_S2, None, False), "S3": (lambda: build("S3"), pose_S3, None, False), "S4": (lambda: build("S4"), pose_S4, None, False)}
+SHOTS = {"S1": (lambda: build("S1"), pose_S1, None, False), "S2": (lambda: build("S2"), pose_S2, lambda: {"feet": [[0.2, 2.6, 0.05]], "up": [0, 0, 1]}, True), "S3": (lambda: build("S3"), pose_S3, None, False), "S4": (lambda: build("S4"), pose_S4, None, False)}

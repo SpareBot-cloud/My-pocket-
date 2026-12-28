@@ -102,9 +102,9 @@ def paddy_mat():
     m = bpy.data.materials.new("paddy"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = "Y"; wv.inputs["Scale"].default_value = 1.9; wv.inputs["Distortion"].default_value = 1.2; wv.inputs["Detail"].default_value = 3
     nt.links.new(tc.outputs["Object"], wv.inputs["Vector"]); rp = nt.nodes.new("ShaderNodeValToRGB")
-    rp.color_ramp.elements[0].position = 0.55; rp.color_ramp.elements[0].color = lin("#3d5036"); rp.color_ramp.elements[1].position = 0.7; rp.color_ramp.elements[1].color = lin("#5d8a3a"); nt.links.new(wv.outputs["Fac"], rp.inputs["Fac"])
+    rp.color_ramp.elements[0].position = 0.55; rp.color_ramp.elements[0].color = lin("#425a38"); rp.color_ramp.elements[1].position = 0.7; rp.color_ramp.elements[1].color = lin("#56773a"); nt.links.new(wv.outputs["Fac"], rp.inputs["Fac"])
     nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
-    rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["From Min"].default_value = 0.55; rr.inputs["From Max"].default_value = 0.7; rr.inputs["To Min"].default_value = 0.03; rr.inputs["To Max"].default_value = 0.75; nt.links.new(wv.outputs["Fac"], rr.inputs["Value"]); nt.links.new(rr.outputs[0], b.inputs["Roughness"])   # water between the rows mirrors the sky
+    rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["From Min"].default_value = 0.55; rr.inputs["From Max"].default_value = 0.7; rr.inputs["To Min"].default_value = 0.3; rr.inputs["To Max"].default_value = 0.8; nt.links.new(wv.outputs["Fac"], rr.inputs["Value"]); nt.links.new(rr.outputs[0], b.inputs["Roughness"])   # water between the rows mirrors the sky
     return m
 
 def road(x0, y0, x1, y1, wdt=4.0, name="road", z=None, lift=0.07):

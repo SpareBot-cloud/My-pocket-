@@ -13,7 +13,7 @@ from kfworld import X_OUT, TRACK_Y
 PCT = int(os.environ.get("PCT", "75")); SMP = int(os.environ.get("SMP", "12"))
 class Ctx: pass
 C = Ctx()
-SPEED = 80.0; X0 = 175.0                       # camera x at sequence time 0
+SPEED = 80.0; X0 = 122.0                       # camera x at sequence time 0
 
 def cab_x(t): return X0 + SPEED * t
 
@@ -53,7 +53,7 @@ def build():
     dash(rig)
     cd = bpy.data.cameras.new("cam"); cd.lens = 25; cd.sensor_fit = "HORIZONTAL"; cd.sensor_width = 36; cd.clip_start = 0.1; cd.clip_end = 60000
     cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); sc.camera = cam; cam.parent = rig
-    cam.rotation_euler = (math.radians(90 + 2), 0, math.radians(-90)); C.cam = cam
+    cam.rotation_euler = (math.radians(90 - 5), 0, math.radians(-90)); C.cam = cam
     for o in bpy.data.objects: pass
 
 def pose_K(shot, t):

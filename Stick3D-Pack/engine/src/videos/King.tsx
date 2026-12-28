@@ -5,7 +5,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, Audio, Img, staticFile, Easing, interpolate } from "remotion";
 import words from "../../public/king/words.json";
 import SCRIPT from "../../public/king/script.json";
-import { StickLook, InkScale, V2_INK, INK, Outfit, Pose, Cam, P3, proj } from "../style/flat2d";
+import { StickLook, InkScale, V2_INK, INK, Outfit, Pose, Mood, Grip, Cam, P3, proj } from "../style/flat2d";
 import { FilmLook } from "./OreFx";
 import { Svg, Who, arm, person, k, L, lin, out, inOut } from "./OreKit";
 import CAMS from "./king_cams.json";
@@ -58,29 +58,134 @@ const whoAt = (shot: string, t: number, feet: (c: CamJ) => P3, up: (c: CamJ) => 
 
 /* ---------- cast ---------- */
 const FARMER: Outfit = { shirt: "#e6e1d2", collar: true, sleeve: "long", jacket: "#5f7a58", lapel: true, buttons: 4, buttonColor: "#cfc7ad", pants: "#3b4a63", belt: "#2c2a26", shoes: "#2a2622", shoeStyle: "boot", hair: "whiteSides", hairColor: "#bdb9b0", brows: "#8a867c" };
+const YOUNG: Outfit = { shirt: "#9fb4c6", collar: true, sleeve: "rolled", pants: "#4b4f58", belt: "#2c2a26", shoes: "#2a2622", shoeStyle: "boot", hat: "cap", hatColor: "#3f5c7a", brows: "#2b2622" };
+const ELDER: Outfit = { shirt: "#d9c9a8", collar: true, sleeve: "long", vest: "#6c4f3a", pants: "#55524a", belt: "#2c2a26", shoes: "#3a2f26", shoeStyle: "boot", hair: "slick", hairColor: "#2b2622", brows: "#2b2622" };
+const VILL: Outfit[] = [FARMER, YOUNG, ELDER];
+const LAB: Outfit = { shirt: "#dfe9f0", collar: true, sleeve: "long", jacket: "#f2f3ef", lapel: true, buttons: 3, buttonColor: "#bfc3c0", pants: "#3d4552", belt: "#2c2a26", shoes: "#2a2622", hair: "slick", hairColor: "#25201c", glasses: true, brows: "#25201c" };
+const LAB2: Outfit = { ...LAB, hairColor: "#7a5b3a", glasses: false, brows: "#7a5b3a" };
+const NAK: Outfit = { shirt: "#8fa4b8", collar: true, sleeve: "long", jacket: "#4e6b8f", lapel: true, buttons: 4, buttonColor: "#d8d2bd", pants: "#3a3f47", belt: "#2c2a26", shoes: "#2a2622", hair: "whiteSides", hairColor: "#8a8782", glasses: true, brows: "#6e6a63" };
+const NAKH: Outfit = { ...NAK, hat: "cap", hatColor: "#6b7a4a" };
+const DEPOT: Outfit = { shirt: "#e8e4d6", collar: true, sleeve: "long", jacket: "#2f5e8e", lapel: true, buttons: 4, buttonColor: "#c9c7bb", pants: "#2f3a4b", belt: "#2c2a26", shoes: "#2a2622", shoeStyle: "boot", hat: "hard", hatColor: "#f2f2ee", stripe: "#d8e04a", brows: "#25201c" };
+const DEPOT2: Outfit = { ...DEPOT, hatColor: "#f0c93a", jacket: "#37506e" };
 const Shadow: React.FC<{ p: Who }> = ({ p }) => <ellipse cx={p.x + p.h * 0.03} cy={p.y + p.h * 0.015} rx={p.h * 0.2} ry={p.h * 0.035} fill="rgba(0,0,0,.35)" style={{ filter: "blur(4px)" }} />;
 
-/** the villager on the farm road: calm, looks at the hill; the boom (at `boom`) makes both hands slam over the ears and the knees buckle */
-const Villager: React.FC<{ shot: string; st: number; boom: number; sh?: number }> = ({ shot, st, boom, sh = 0 }) => {
-  const p = whoAt(shot, st, (c) => c.feet as P3, (c) => c.up as P3, 1.7); if (!p) return null;
-  const u = p.h / 100, e = k(st, boom + 0.04, boom + 0.2, out), relax = k(st, boom + 1.0, boom + 1.9, inOut) * 0.0, calm = 1 - e;
-  const sway = Math.sin(st * 1.3) * 0.25 * calm, crouch = 2.2 * e;
-  const lear: [number, number] = [p.x - 15.8 * u, p.y - (79 - crouch) * u], rear: [number, number] = [p.x + 15.8 * u, p.y - (79 - crouch) * u];
-  const lrest: [number, number] = [p.x - 14 * u, p.y - 40 * u], rrest: [number, number] = [p.x + 14 * u, p.y - 40 * u];
-  const mix = (a: [number, number], b: [number, number]): [number, number] => [L(a[0], b[0], e), L(a[1], b[1], e)];
-  const lt = mix(lrest, lear), rt = mix(rrest, rear);
-  const pose: Pose = { mood: e > 0.5 ? "worry" : "flat", look: [-0.85, -0.05], bob: sway - crouch - relax, lean: -3 * e, la: arm(p, "l", lt[0], lt[1], 0, "down"), ra: arm(p, "r", rt[0], rt[1], 0, "down"), lh: e > 0.5 ? "flat" : "relaxed", rh: e > 0.5 ? "flat" : "relaxed", ll: [2 + 6 * e, 0], rl: [2 + 6 * e, 0], sweat: false };
-  return <Svg><Shadow p={p} />{person(p, FARMER, pose, "vl", false)}</Svg>;
+/** pose from hand targets given in units of 1% of body height: x from the body centre, y up from the feet */
+type P2 = [number, number];
+type Sp = { l?: P2; r?: P2; look?: P2; mood?: Mood; bob?: number; lean?: number; lh?: Grip; rh?: Grip; talk?: boolean; ll?: P2; rl?: P2; el?: "down" | "up"; er?: "down" | "up" };
+const REST_L: P2 = [-14, 40], REST_R: P2 = [14, 40];
+const mk = (p: Who, s: Sp): Pose => {
+  const u = p.h / 100, g = (v: P2): P2 => [p.x + v[0] * u, p.y - v[1] * u], l = g(s.l ?? REST_L), r = g(s.r ?? REST_R);
+  return { mood: s.mood ?? "flat", look: s.look ?? [0, 0], bob: s.bob ?? 0, lean: s.lean ?? 0, la: arm(p, "l", l[0], l[1], 0, s.el ?? "down"), ra: arm(p, "r", r[0], r[1], 0, s.er ?? "down"), lh: s.lh ?? "relaxed", rh: s.rh ?? "relaxed", ll: s.ll ?? [2, 0], rl: s.rl ?? [2, 0], talk: s.talk, sweat: false };
+};
+const mix2 = (a: P2, b: P2, e: number): P2 => [L(a[0], b[0], e), L(a[1], b[1], e)];
+const feetOf = (c: CamJ, i = 0): P3 => (Array.isArray((c.feet as P3[])[0]) ? (c.feet as P3[])[i] : (c.feet as P3));
+/** a flat sheet person standing on feet point i of the shot's camera file */
+const Pers: React.FC<{ shot: string; st: number; i?: number; o: Outfit; sp: (p: Who) => Pose; hm?: number; children?: (p: Who) => React.ReactNode }> = ({ shot, st, i = 0, o, sp, hm = 1.7, children }) => {
+  const p = whoAt(shot, st, (c) => feetOf(c, i), (c) => c.up as P3, hm); if (!p) return null;
+  return <Svg><Shadow p={p} />{person(p, o, sp(p), `${shot}${i}`, false)}{children?.(p)}</Svg>;
+};
+
+/** villagers: calm, look at the hill; at `fl` (story time) the hands slam over the ears and the knees buckle; `calm` = relaxed and smiling (the boom is gone) */
+const villagers = (shot: string, st: number, t: number, fl: number, idx: number[] = [0, 1, 2], calm = false) => idx.map((i) => {
+  const e = k(t, fl + 0.04, fl + 0.2, out) * (1 - k(t, fl + 1.2, fl + 2.0, inOut)), hm = [1.7, 1.76, 1.62][i];
+  return <Pers key={i} shot={shot} st={st} i={i} o={VILL[i]} hm={hm} sp={(p) => {
+    const crouch = 2.2 * e, sway = Math.sin(t * 1.3 + i * 2) * 0.25 * (1 - e), both = i !== 2;
+    return mk(p, { l: mix2(REST_L, [-15.8, 79 - crouch], e), r: both ? mix2(REST_R, [15.8, 79 - crouch], e) : REST_R, look: calm ? [-0.7, -0.05] : [-0.85, -0.05], mood: e > 0.5 ? "worry" : calm ? "smile" : "flat", bob: sway - crouch, lean: -3 * e, lh: e > 0.5 ? "flat" : "relaxed", rh: e > 0.5 && both ? "flat" : "relaxed", ll: [2 + 6 * e, 0], rl: [2 + 6 * e, 0] });
+  }} />;
+});
+
+/* ---------- the driver's cab: gauges and the gloved hand are drawn over the render ---------- */
+const DIAL1: [number, number, number] = [264, 662, 62], DIAL2: [number, number, number] = [507, 670, 45], KNOB: [number, number] = [124, 655];
+const Dial: React.FC<{ c: [number, number, number]; v: number; zone?: [number, number, string] }> = ({ c: [cx, cy, r], v, zone }) => {
+  const ang = (q: number) => ((135 + 270 * q) * Math.PI) / 180, P = (q: number, rr: number) => `${cx + Math.cos(ang(q)) * rr},${cy + Math.sin(ang(q)) * rr}`;
+  return <g>
+    <circle cx={cx} cy={cy} r={r + 5} fill="#9aa0a6" /><circle cx={cx} cy={cy} r={r} fill="#161b22" />
+    {zone ? <path d={`M${P(zone[0], r * 0.86)} A${r * 0.86},${r * 0.86} 0 0 1 ${P(zone[1], r * 0.86)}`} stroke={zone[2]} strokeWidth={r * 0.09} fill="none" /> : null}
+    {Array.from({ length: 21 }, (_, i) => <line key={i} x1={cx + Math.cos(ang(i / 20)) * r * (i % 5 ? 0.8 : 0.72)} y1={cy + Math.sin(ang(i / 20)) * r * (i % 5 ? 0.8 : 0.72)} x2={cx + Math.cos(ang(i / 20)) * r * 0.93} y2={cy + Math.sin(ang(i / 20)) * r * 0.93} stroke="#e8e8e0" strokeWidth={i % 5 ? 1.5 : 3} />)}
+    <line x1={cx - Math.cos(ang(v)) * r * 0.16} y1={cy - Math.sin(ang(v)) * r * 0.16} x2={cx + Math.cos(ang(v)) * r * 0.82} y2={cy + Math.sin(ang(v)) * r * 0.82} stroke="#ff5a3c" strokeWidth={r * 0.07} strokeLinecap="round" />
+    <circle cx={cx} cy={cy} r={r * 0.11} fill="#d8d8d0" />
+  </g>;
+};
+const speedAt = (t: number) => t < 18.3 ? L(0.9, 0.58, k(t, 17.3, 18.2, inOut)) + 0.006 * Math.sin(t * 40) : t < 37.97 ? 0.58 : t < 39.5 ? L(0.58, 0.985, k(t, 38.05, 39.2, out)) + 0.01 * Math.sin(t * 45) : 0.985 + 0.008 * Math.sin(t * 50);
+const powerAt = (t: number) => t < 39.5 ? 0.9 : L(0.9, 0.34, k(t, 40.55, 41.2, inOut)) + 0.008 * Math.sin(t * 30);
+const leverAt = (t: number) => t < 18.3 ? L(0, 34, k(t, 17.3, 18.0, inOut)) : t < 39.5 ? L(34, -22, k(t, 38.05, 38.8, out)) : L(-22, -8, k(t, 40.6, 41.1, inOut));
+const CabOverlay: React.FC<{ t: number }> = ({ t }) => {
+  const lv = leverAt(t), hx = KNOB[0], hy = KNOB[1] + lv;
+  return <Svg>
+    <Dial c={DIAL1} v={speedAt(t)} zone={[0.86, 1, "#e0463a"]} /><Dial c={DIAL2} v={powerAt(t)} zone={[0.0, 0.35, "#5ac46a"]} />
+    <line x1={KNOB[0] - 18} y1={KNOB[1] + 120 + lv * 0.4} x2={KNOB[0]} y2={hy + 16} stroke="#9aa0a6" strokeWidth={12} strokeLinecap="round" />
+    <path d={`M${hx - 70},1300 L${hx - 30},${hy + 130} L${hx + 14},${hy + 140} L${hx + 6},1300 Z`} fill="#1d2a44" /><rect x={hx - 36} y={hy + 100} width={56} height={26} rx={8} fill="#e9e9e4" transform={`rotate(-10 ${hx} ${hy + 110})`} />
+    <ellipse cx={hx} cy={hy + 40} rx={31} ry={34} fill="#f2f2ee" stroke="#3a3f47" strokeWidth={3} /><path d={`M${hx - 14},${hy + 20} v24 M${hx},${hy + 17} v28 M${hx + 14},${hy + 20} v24`} stroke="#cfcfc8" strokeWidth={2.5} />
+    <rect x={hx - 36} y={hy + 62} width={62} height={34} rx={14} fill="#f2f2ee" stroke="#3a3f47" strokeWidth={3} />
+  </Svg>;
 };
 
 /* ---------- shots ---------- */
 type SH = React.FC<{ t: number; a: number; b: number }>;
-const X: SH = ({ t, a, b }) => <Shot n="X" still="X_001.400.jpg" t0={0.5} t1={2.5} t={t} a={a} b={b} s0={t < 0.87 ? 0.5 : undefined} z0={1} z1={1.0} shake={t > 0.87 && t < 1.25 ? 4 * (1 - (t - 0.87) / 0.38) : 0}><Villager shot="X" st={t} boom={0.87} /></Shot>;
+type SQO = { s0?: number; z0?: number; z1?: number; fx?: number; fy?: number; shake?: (st: number, t: number) => number };
+/** [first, last] story time of each rendered sequence (tools/king_seq_post.py: public/kingfx/seq/<n>/fNNNN.jpg, f0 = first time) */
+const TT: Record<string, [number, number]> = { A: [0, 0.87], X: [0.87, 3.0], V: [2.4, 3.7], P: [3.73, 6.5], E: [6.56, 8.43], C1: [10.16, 13.04], C2: [13.04, 14.9], C3: [14.9, 16.53], K: [0, 4.7], T: [18.3, 20.9], LA: [20.89, 23.75], LB: [24.24, 25.75], LC: [25.75, 28.25], LN: [28.25, 29.95], S1: [30.08, 33.55], S2: [33.62, 34.45], S3: [34.53, 35.85], D: [35.91, 37.95], F: [43.98, 45.35], S4: [45.35, 46.34] };
+const sq = (n: string, o: SQO = {}, kids?: (st: number, t: number) => React.ReactNode): SH => ({ t, a, b }) => {
+  const st = (o.s0 ?? a) + (t - a);
+  return <Shot n={n} still="" t0={TT[n][0]} t1={TT[n][1]} t={t} a={a} b={b} s0={o.s0} z0={o.z0} z1={o.z1} fx={o.fx} fy={o.fy} shake={o.shake ? o.shake(st, t) : 0}>{kids?.(st, t)}</Shot>;
+};
+
+// 0.87 the hook: the blast from the empty mouth; the villager on the dike slams his hands over his ears
+const XH = sq("X", { z1: 1.0, shake: (st) => (st > 0.87 && st < 1.25 ? 4 * (1 - (st - 0.87) / 0.38) : 0) }, (st, t) => villagers("X", st, t, 0.87, [0]));
+// 8.43 "the bang doesn't come from the train": the same blast, pushed in on the mouth (the villager is cropped out)
+const XC = sq("X", { s0: 1.0, z0: 1.9, z1: 2.15, fx: 350, fy: 640 });
+// 16.53 "Boom": the blast again, hard shake
+const XB = sq("X", { s0: 0.87, z0: 1.0, z1: 1.1, shake: (st, t) => (t < 16.97 ? 8 * (1 - (t - 16.53) / 0.44) : 1.5) }, (st, t) => villagers("X", st, t, 16.53, [0]));
+const PV = sq("P", {}, (st, t) => villagers("P", st, t, 6.16));
+const Q1 = sq("P", { s0: 4.3 }, (st, t) => villagers("P", st, t, 41.7));
+const Q3 = sq("P", { s0: 4.9 }, (st, t) => villagers("P", st, t, -9, [0, 1, 2], true));
+
+// 20.89 the lab: two engineers at the bench ends watch the pipe; the ribbon flaps after each bullet (22.36 flat, 23.06 round, 23.71 cone)
+const engA = (t: number, calm: boolean) => (p: Who) => { const w = [22.36, 23.06, 23.71].map((x) => k(t, x, x + 0.12, out) * (1 - k(t, x + 0.5, x + 0.9))).reduce((m, v) => Math.max(m, v), 0);
+  return mk(p, calm ? { look: [0.8, -0.1], mood: "worry", l: [-6, 62], r: [10, 78], el: "up", er: "up", rh: "open", bob: Math.sin(t * 2) * 0.3 } : { look: [0.8, -0.1], mood: w > 0.5 ? "o" : "flat", lean: -2.5 * w, r: [6, 74], er: "up", rh: "fist", l: REST_L }); };
+const engB = (t: number, calm: boolean) => (p: Who) => { const sc = k(t, 23.1, 23.3, out) * (1 - k(t, 23.9, 24.1));
+  return mk(p, calm ? { look: [-0.8, -0.1], mood: "sad", l: mix2(REST_L, [-24, 52], 1), r: [24, 52], el: "up", er: "up", lh: "open", rh: "open" } : { look: [-0.8, -0.1], mood: sc > 0.5 ? "worry" : "flat", r: mix2(REST_R, [9, 86], sc), er: "up", rh: sc > 0.5 ? "open" : "relaxed", l: REST_L }); };
+const LAB_SHOT = (s0: number | undefined, calm: boolean): SH => sq("LA", { s0 }, (st, t) => <>
+  <Pers shot="LA" st={st} i={0} o={LAB} sp={engA(t, calm)} /><Pers shot="LA" st={st} i={1} o={LAB2} hm={1.74} sp={engB(t, calm)} /></>);
+
+// 28.25 Nakatsu: thinks with a hand at his chin, then his eyes go wide at "why"
+const NAKA = sq("LN", {}, (st, t) => <Pers shot="LN" st={st} i={0} o={NAK} sp={(p) => { const w = k(t, 29.4, 29.6, out);
+  return mk(p, { look: [-0.5, -0.05], mood: w > 0.5 ? "o" : "flat", r: mix2([6, 74], [14, 40], w), er: "up", rh: "relaxed", l: [-18, 56], el: "down", bob: Math.sin(t * 1.6) * 0.3 }); }} />);
+// 33.62 Nakatsu on the bank with binoculars (a birdwatcher), lowers them at "And"
+const NAKB = sq("S2", {}, (st, t) => <Pers shot="S2" st={st} i={0} o={NAKH} sp={(p) => { const up = k(t, 33.62, 33.95, out) * (1 - k(t, 34.25, 34.5, inOut));
+  return mk(p, { look: [0.6, -0.15], mood: "smile", l: mix2(REST_L, [-7, 84], up), r: mix2(REST_R, [7, 84], up), el: "up", er: "up", lh: "fist", rh: "fist" }); }}>
+  {(p) => { const u = p.h / 100, up = k(t, 33.62, 33.95, out) * (1 - k(t, 34.25, 34.5, inOut)); if (up < 0.5) return null;
+    return <g><rect x={p.x - 13 * u} y={p.y - 90 * u} width={11 * u} height={15 * u} rx={3 * u} fill="#1d1f23" /><rect x={p.x + 2 * u} y={p.y - 90 * u} width={11 * u} height={15 * u} rx={3 * u} fill="#1d1f23" /><rect x={p.x - 3 * u} y={p.y - 85 * u} width={6 * u} height={4 * u} fill="#33363c" /></g>; }}
+</Pers>);
+
+// 35.91 the depot: two engineers stretch a long tape along the nose of the beaked train
+const DEP = sq("D", {}, (st, t) => {
+  const f0 = whoAt("D", st, (c) => feetOf(c, 0)), f1 = whoAt("D", st, (c) => feetOf(c, 1)); if (!f0 || !f1) return null;
+  const dir = Math.sign(f1.x - f0.x) || -1, pt = k(t, 37.55, 37.75, out) * (1 - k(t, 37.95, 38.2));
+  const h0: P2 = [f0.x + dir * 24 * f0.h / 100, f0.y - 44 * f0.h / 100], h1: P2 = [f1.x - dir * 24 * f1.h / 100, f1.y - 44 * f1.h / 100];
+  return <>
+    <Pers shot="D" st={st} i={0} o={DEPOT} sp={(p) => mk(p, { look: [dir * 0.8, 0.05], mood: "smile", l: dir < 0 ? [-24, 44] : REST_L, r: dir > 0 ? [24, 44] : REST_R, er: "up", el: "up", rh: "fist", lh: "fist", bob: Math.sin(t * 1.5) * 0.3 })} />
+    <Pers shot="D" st={st} i={1} o={DEPOT2} hm={1.74} sp={(p) => mk(p, { look: [-dir * 0.8, 0.05], mood: "flat", l: dir > 0 ? [-24, 44] : REST_L, r: dir < 0 ? [24, 44] : REST_R, er: "up", el: "up", rh: "fist", lh: "fist" })} />
+    <Svg><path d={`M${h0[0]},${h0[1]} Q${(h0[0] + h1[0]) / 2},${(h0[1] + h1[1]) / 2 + 10} ${h1[0]},${h1[1]}`} stroke="#f0c020" strokeWidth={5} fill="none" /><path d={`M${h0[0]},${h0[1]} Q${(h0[0] + h1[0]) / 2},${(h0[1] + h1[1]) / 2 + 10} ${h1[0]},${h1[1]}`} stroke="#3a2f10" strokeWidth={1.5} strokeDasharray="2 14" fill="none" /></Svg>
+    {pt > 0.05 ? <Pers shot="D" st={st} i={0} o={DEPOT} sp={(p) => mk(p, { look: [dir * 0.8, 0.05], mood: "grin", l: dir < 0 ? mix2([-24, 44], [-22, 70], pt) : REST_L, r: dir > 0 ? mix2([24, 44], [22, 70], pt) : REST_R, el: "up", er: "up", rh: "point", lh: "point" })} /> : null}
+  </>;
+});
+
+// the driver's cab: three cuts out of one ride; speed needle falls (17.09), climbs past the old mark (37.97), the power gauge drops (39.47)
+const cab = (s0: number): SH => sq("K", { s0, shake: () => 0.6 }, (st, t) => <CabOverlay t={t} />);
 
 // [cut time, shot, film look]. Cuts sit just before the first word of each beat.
 type LK = { motes?: number; streak?: number; sun?: [number, number] };
+const OUT_: LK = { motes: 6, sun: [600, 110], streak: 0.3 }, IN_: LK = { motes: 3 }, DAWN: LK = { motes: 12, sun: [620, 230], streak: 0.3 };
 const SHOTS: [number, SH, LK][] = [
-  [0, X, { motes: 8, sun: [600, 110], streak: 0.35 }],
+  [0, sq("A"), OUT_], [0.87, XH, { motes: 8, sun: [600, 110], streak: 0.35 }], [2.4, sq("V"), OUT_], [3.73, PV, OUT_], [6.56, sq("E"), OUT_], [8.43, XC, OUT_],
+  [10.16, sq("C1"), IN_], [13.04, sq("C2"), IN_], [14.9, sq("C3"), IN_], [16.53, XB, OUT_],
+  [17.09, cab(0), IN_], [18.3, sq("T"), OUT_],
+  [20.89, LAB_SHOT(undefined, false), IN_], [24.24, sq("LB"), IN_], [25.75, sq("LC"), IN_], [28.25, NAKA, IN_],
+  [30.02, sq("S1"), DAWN], [33.59, NAKB, DAWN], [34.5, sq("S3"), DAWN],
+  [35.88, DEP, OUT_], [37.97, cab(1.25), IN_], [39.47, cab(2.65), IN_],
+  [41.5, Q1, OUT_], [42.05, LAB_SHOT(20.6, true), IN_], [43.36, Q3, OUT_],
+  [43.96, sq("F"), OUT_], [45.35, sq("S4"), DAWN],
 ];
 export const KING_CUTS = SHOTS.map(([c]) => c).concat(KING_FRAMES / 30);
 

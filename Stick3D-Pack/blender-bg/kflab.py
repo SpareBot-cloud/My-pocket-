@@ -137,8 +137,10 @@ def pose(shot, t):
         else: o.hide_render = False; o.location = p; o.rotation_euler = (0, 0, 0)
     th = ribbon_angle(t)
     for i, e in enumerate(C.rib): e.rotation_euler = (0, -th * (0.55 if i == 0 else 0.35) + 0.04 * math.sin(t * 9 + i), 0)
-    cams = {"LA": ((0.0, -1.7, 1.3), (0.0, 2.5, 1.0), 32.0), "LB": ((1.0, 1.0, BZ + 0.55), (PIPE_X1 + 0.3, BY, PIPE_Z + 0.1), 42.0), "LC": ((0.55, 1.15, BZ + 0.5), (0.1, BY - 0.27, BZ + 0.42), 46.0)}[shot]
+    cams = {"LA": ((0.0, -1.7, 1.3), (0.0, 2.5, 1.0), 26.0), "LB": ((1.0, 1.0, BZ + 0.55), (PIPE_X1 + 0.3, BY, PIPE_Z + 0.1), 42.0), "LC": ((0.55, 1.15, BZ + 0.5), (0.1, BY - 0.27, BZ + 0.42), 46.0), "LN": ((0.0, -0.8, 1.2), (0.0, 2.5, 1.2), 40.0)}[shot]
     c = C.cam; c.location = Vector(cams[0]); c.rotation_euler = (Vector(cams[1]) - c.location).to_track_quat("-Z", "Y").to_euler(); c.data.lens = cams[2]
     c.data.dof.use_dof = True; c.data.dof.aperture_fstop = 4.0; c.data.dof.focus_distance = (Vector(cams[1]) - c.location).length
 
-SHOTS = {"LA": (build, pose, None, True), "LB": (build, pose, None, False), "LC": (build, pose, None, False)}
+def anchors_LA(): return {"feet": [[-1.55, 1.7, 0.0], [1.55, 1.7, 0.0]], "up": [0, 0, 1]}
+def anchors_LN(): return {"feet": [[0.0, 0.7, 0.0]], "up": [0, 0, 1]}
+SHOTS = {"LA": (build, pose, anchors_LA, True), "LB": (build, pose, None, False), "LC": (build, pose, None, False), "LN": (build, pose, anchors_LN, True)}
