@@ -107,9 +107,21 @@ def paddy_mat():
     rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["From Min"].default_value = 0.55; rr.inputs["From Max"].default_value = 0.7; rr.inputs["To Min"].default_value = 0.03; rr.inputs["To Max"].default_value = 0.75; nt.links.new(wv.outputs["Fac"], rr.inputs["Value"]); nt.links.new(rr.outputs[0], b.inputs["Roughness"])   # water between the rows mirrors the sky
     return m
 
-def road(x0, y0, x1, y1, wdt=4.0, name="road", z=None):
-    L = math.hypot(x1 - x0, y1 - y0); ang = math.atan2(y1 - y0, x1 - x0)
-    o = box(name, (0.5 * (x0 + x1), 0.5 * (y0 + y1), (ground_h(0.5 * (x0 + x1), 0.5 * (y0 + y1)) + 0.04 if z is None else z)), (L, wdt, 0.1), tm("asphalt", "concrete_floor_worn_001", 3.0, "#6f6f6c"), rot=(0, 0, ang)); return o
+def road(x0, y0, x1, y1, wdt=4.0, name="road", z=None, lift=0.07):
+    """a strip that follows the ground (every 2 m) so no bump of the terrain buries a piece of it; z = a fixed height (a dike top)"""
+    L = math.hypot(x1 - x0, y1 - y0); n = max(1, int(L / 2.0)); dx, dy = (x1 - x0) / L, (y1 - y0) / L; nx, ny = -dy, dx
+    bm = bmesh.new(); rows = []
+    for i in range(n + 1):
+        cx, cy = x0 + dx * L * i / n, y0 + dy * L * i / n; zc = (ground_h(cx, cy) + lift) if z is None else z
+        zc = max(zc, ground_h(cx + nx * wdt / 2, cy + ny * wdt / 2) + 0.03, ground_h(cx - nx * wdt / 2, cy - ny * wdt / 2) + 0.03) if z is None else zc
+        rows.append((bm.verts.new((cx + nx * wdt / 2, cy + ny * wdt / 2, zc)), bm.verts.new((cx - nx * wdt / 2, cy - ny * wdt / 2, zc)), cx, cy))
+    for a, b in zip(rows[:-1], rows[1:]): bm.faces.new((a[0], a[1], b[1], b[0]))
+    uv = bm.loops.layers.uv.new("UVMap")
+    for f in bm.faces:
+        for l in f.loops: l[uv].uv = (l.vert.co.x / 3.0, l.vert.co.y / 3.0)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(tm("asphalt", "concrete_floor_worn_001", 3.0, "#6f6f6c"))
+    for p in me.polygons: p.use_smooth = False
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
 
 # ---------------------------------------------------------------- tree cards (alpha-cut photo-scanned conifers, rendered once by kftrees.py)
 CARDS = os.path.expanduser("~/.cache/king_gen/trees")

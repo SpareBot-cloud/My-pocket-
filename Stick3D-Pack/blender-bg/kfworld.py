@@ -164,21 +164,21 @@ def portal(xp, out, name="portal", T=1.8, Wp=15.0, dy=0.2, tun_len=90.0, lights=
             tube(name + "_lamp", (xs2[0], sy * (R_T - 0.25), 5.2), (xs2[1], sy * (R_T - 0.25), 5.2), 0.07, em, n=8)
     return ob
 
-def track_geometry(x0, x1, kind="ballast", name="trk"):
-    """two tracks: rails + (ballast bed with sleepers | concrete slab). x0 < x1"""
-    L = x1 - x0; cx = 0.5 * (x0 + x1)
+def track_geometry(x0, x1, kind="ballast", name="trk", dz=0.0, ys=(-TRACK_Y, TRACK_Y), bed_w=11.4):
+    """tracks at y in ys: rails + (ballast bed with sleepers | concrete slab). x0 < x1. dz lifts everything (yard tracks at ground level use dz ~ -7.9)"""
+    L = x1 - x0; cx = 0.5 * (x0 + x1); yc = 0.5 * (min(ys) + max(ys))
     if kind == "ballast":
-        box(name + "_bed", (cx, 0, BED - 0.25), (L, 11.4, 0.5), gravel(), bevel=0.15)
+        box(name + "_bed", (cx, yc, BED + dz - 0.25), (L, bed_w, 0.5), gravel(), bevel=0.15)
     else:
-        box(name + "_slab", (cx, 0, BED - 0.12), (L, 11.2, 0.25), concrete("#aaa79f", 2.0))
+        box(name + "_slab", (cx, yc, BED + dz - 0.12), (L, 11.2, 0.25), concrete("#aaa79f", 2.0))
     rm = steel("#9b9fa4", 0.35); bmr = bmesh.new(); bms = bmesh.new()
-    for ty in (-TRACK_Y, TRACK_Y):
+    for ty in ys:
         for sg in (-1, 1):
             y = ty + sg * TGAUGE / 2
-            bmesh.ops.create_cube(bmr, size=1.0, matrix=Matrix.Translation((cx, y, -0.085)) @ Matrix.Diagonal((L, 0.075, 0.17, 1)))
-            bmesh.ops.create_cube(bmr, size=1.0, matrix=Matrix.Translation((cx, y, -0.15)) @ Matrix.Diagonal((L, 0.16, 0.06, 1)))
+            bmesh.ops.create_cube(bmr, size=1.0, matrix=Matrix.Translation((cx, y, -0.085 + dz)) @ Matrix.Diagonal((L, 0.075, 0.17, 1)))
+            bmesh.ops.create_cube(bmr, size=1.0, matrix=Matrix.Translation((cx, y, -0.15 + dz)) @ Matrix.Diagonal((L, 0.16, 0.06, 1)))
         if kind == "ballast":
-            for xx in np.arange(x0 + 0.3, x1, 0.6): bmesh.ops.create_cube(bms, size=1.0, matrix=Matrix.Translation((float(xx), ty, BED + 0.02)) @ Matrix.Diagonal((0.24, 2.5, 0.2, 1)))
+            for xx in np.arange(x0 + 0.3, x1, 0.6): bmesh.ops.create_cube(bms, size=1.0, matrix=Matrix.Translation((float(xx), ty, BED + 0.02 + dz)) @ Matrix.Diagonal((0.24, 2.5, 0.2, 1)))
     me = bpy.data.meshes.new(name + "_rails"); bmr.to_mesh(me); bmr.free(); me.materials.append(rm); ro = bpy.data.objects.new(name + "_rails", me); bpy.context.scene.collection.objects.link(ro)
     if kind == "ballast":
         me2 = bpy.data.meshes.new(name + "_sleepers"); bms.to_mesh(me2); bms.free(); me2.materials.append(concrete("#a8a59e", 1.5)); so = bpy.data.objects.new(name + "_sleepers", me2); bpy.context.scene.collection.objects.link(so)
