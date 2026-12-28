@@ -15,9 +15,9 @@ def _blob(name, loc, sc, m, parent, rot=(0, 0, 0)):
 
 def kingfisher(name="kf", head_pitch=22.0):
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
-    teal = mat("kfwing", "#1d6f98", 0.45, 0.0, tag=name); blue = mat("kfblue", "#2a78c0", 0.35, 0.0, coat=0.3, tag=name); orange = mat("kforange", "#d9742a", 0.55, 0.0, tag=name)
-    cyan = mat("kfcyan", "#40d2e0", 0.3, 0.0, coat=0.4, tag=name); white = mat("kfwhite", "#f1ede2", 0.6, 0.0, tag=name); dark = mat("kfbill", "#1b1b1c", 0.35, 0.1, tag=name); billo = mat("kfbillo", "#d4632a", 0.4, 0.0, tag=name)
-    eye = mat("kfeye", "#050505", 0.08, 0.0, coat=1.0, tag=name); red = mat("kfred", "#c93a22", 0.5, 0.0, tag=name); cap = mat("kfcap", "#1b8aa0", 0.4, 0.0, coat=0.3, tag=name)
+    teal = mat("kfwing", "#14598a", 0.45, 0.0, tag=name); blue = mat("kfblue", "#1d5fb4", 0.35, 0.0, coat=0.3, tag=name); orange = mat("kforange", "#c4520e", 0.55, 0.0, tag=name)
+    cyan = mat("kfcyan", "#27c4de", 0.3, 0.0, coat=0.4, tag=name); white = mat("kfwhite", "#f1ede2", 0.6, 0.0, tag=name); dark = mat("kfbill", "#1b1b1c", 0.35, 0.1, tag=name); billo = mat("kfbillo", "#d4632a", 0.4, 0.0, tag=name)
+    eye = mat("kfeye", "#050505", 0.08, 0.0, coat=1.0, tag=name); red = mat("kfred", "#c93a22", 0.5, 0.0, tag=name); cap = mat("kfcap", "#0f7f9c", 0.4, 0.0, coat=0.3, tag=name)
     n = 28
     def ring(x, ry, rz, zc=0.0): return [V((x, ry * math.cos(2 * math.pi * j / n), zc + rz * math.sin(2 * math.pi * j / n))) for j in range(n)]
     st = [(-0.08, 0.010, 0.010, 0.0), (-0.05, 0.022, 0.021, 0.002), (-0.015, 0.032, 0.031, 0.002), (0.02, 0.034, 0.032, 0.002), (0.05, 0.031, 0.029, 0.004), (0.068, 0.026, 0.024, 0.008)]

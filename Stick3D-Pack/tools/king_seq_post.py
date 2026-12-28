@@ -13,7 +13,7 @@ T1 = {"A": 0.87, "X": 3.0, "V": 3.70, "P": 6.50, "E": 8.43, "C1": 13.04, "C2": 1
 MOOD = {"S1": "dawn", "S2": "dawn", "S3": "dawn", "S4": "dawn"}
 def fx(a):
     src, out, fs, mood = a; cfg = os.path.join(out, f"_{os.getpid()}_{fs[0]}.json")
-    json.dump({"src": src, "out": out, "files": {f: {"mood": mood, "bloom": 0.35, "radial": 0.022} for f in fs}}, open(cfg, "w")); still_fx.main(cfg); os.remove(cfg)
+    json.dump({"src": src, "out": out, "files": {f: {"mood": mood, "bloom": 0.35, "radial": 0.005} for f in fs}}, open(cfg, "w")); still_fx.main(cfg); os.remove(cfg)
 src = os.path.abspath(sys.argv[1]); pub = os.path.join(here, "..", "engine", "public", "kingfx", "seq"); cams = {}
 camf = os.path.join(here, "..", "engine", "src", "videos", "king_cams.json")
 if os.path.exists(camf): cams = json.load(open(camf))

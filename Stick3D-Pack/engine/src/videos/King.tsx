@@ -80,15 +80,15 @@ const mk = (p: Who, s: Sp): Pose => {
 const mix2 = (a: P2, b: P2, e: number): P2 => [L(a[0], b[0], e), L(a[1], b[1], e)];
 const feetOf = (c: CamJ, i = 0): P3 => (Array.isArray((c.feet as P3[])[0]) ? (c.feet as P3[])[i] : (c.feet as P3));
 /** a flat sheet person standing on feet point i of the shot's camera file */
-const Pers: React.FC<{ shot: string; st: number; i?: number; o: Outfit; sp: (p: Who) => Pose; hm?: number; children?: (p: Who) => React.ReactNode }> = ({ shot, st, i = 0, o, sp, hm = 1.7, children }) => {
-  const p = whoAt(shot, st, (c) => feetOf(c, i), (c) => c.up as P3, hm); if (!p) return null;
+const Pers: React.FC<{ shot: string; st: number; i?: number; o: Outfit; sp: (p: Who) => Pose; hm?: number; dx?: number; children?: (p: Who) => React.ReactNode }> = ({ shot, st, i = 0, o, sp, hm = 1.7, dx = 0, children }) => {
+  const p = whoAt(shot, st, (c) => { const f = feetOf(c, i); return [f[0] + dx, f[1], f[2]] as P3; }, (c) => c.up as P3, hm); if (!p) return null;
   return <Svg><Shadow p={p} />{person(p, o, sp(p), `${shot}${i}`, false)}{children?.(p)}</Svg>;
 };
 
 /** villagers: calm, look at the hill; at `fl` (story time) the hands slam over the ears and the knees buckle; `calm` = relaxed and smiling (the boom is gone) */
 const villagers = (shot: string, st: number, t: number, fl: number, idx: number[] = [0, 1, 2], calm = false) => idx.map((i) => {
   const e = k(t, fl + 0.04, fl + 0.2, out) * (1 - k(t, fl + 1.2, fl + 2.0, inOut)), hm = [1.7, 1.76, 1.62][i];
-  return <Pers key={i} shot={shot} st={st} i={i} o={VILL[i]} hm={hm} sp={(p) => {
+  return <Pers key={i} shot={shot} st={st} i={i} o={VILL[i]} hm={hm} dx={shot === "P" ? -1.6 : 0} sp={(p) => {
     const crouch = 2.2 * e, sway = Math.sin(t * 1.3 + i * 2) * 0.25 * (1 - e), both = i !== 2;
     return mk(p, { l: mix2(REST_L, [-15.8, 79 - crouch], e), r: both ? mix2(REST_R, [15.8, 79 - crouch], e) : REST_R, look: calm ? [-0.7, -0.05] : [-0.85, -0.05], mood: e > 0.5 ? "worry" : calm ? "smile" : "flat", bob: sway - crouch, lean: -3 * e, lh: e > 0.5 ? "flat" : "relaxed", rh: e > 0.5 && both ? "flat" : "relaxed", ll: [2 + 6 * e, 0], rl: [2 + 6 * e, 0] });
   }} />;
@@ -145,12 +145,12 @@ const engA = (t: number, calm: boolean) => (p: Who) => { const w = [22.36, 23.06
   return mk(p, calm ? { look: [0.8, -0.1], mood: "worry", l: [-6, 62], r: [10, 78], el: "up", er: "up", rh: "open", bob: Math.sin(t * 2) * 0.3 } : { look: [0.8, -0.1], mood: w > 0.5 ? "o" : "flat", lean: -2.5 * w, r: [6, 74], er: "up", rh: "fist", l: REST_L }); };
 const engB = (t: number, calm: boolean) => (p: Who) => { const sc = k(t, 23.1, 23.3, out) * (1 - k(t, 23.9, 24.1));
   return mk(p, calm ? { look: [-0.8, -0.1], mood: "sad", l: mix2(REST_L, [-24, 52], 1), r: [24, 52], el: "up", er: "up", lh: "open", rh: "open" } : { look: [-0.8, -0.1], mood: sc > 0.5 ? "worry" : "flat", r: mix2(REST_R, [9, 86], sc), er: "up", rh: sc > 0.5 ? "open" : "relaxed", l: REST_L }); };
-const LAB_SHOT = (s0: number | undefined, calm: boolean): SH => sq("LA", { s0 }, (st, t) => <>
-  <Pers shot="LA" st={st} i={0} o={LAB} sp={engA(t, calm)} /><Pers shot="LA" st={st} i={1} o={LAB2} hm={1.74} sp={engB(t, calm)} /></>);
+const LAB_SHOT = (s0: number | undefined, calm: boolean): SH => sq("LA", { s0, z0: 1.2, z1: 1.2, fx: 360, fy: 700 }, (st, t) => <>
+  <Pers shot="LA" st={st} i={0} o={LAB} dx={0.25} sp={engA(t, calm)} /><Pers shot="LA" st={st} i={1} o={LAB2} dx={-0.25} hm={1.74} sp={engB(t, calm)} /></>);
 
 // 28.25 Nakatsu: thinks with a hand at his chin, then his eyes go wide at "why"
 const NAKA = sq("LN", {}, (st, t) => <Pers shot="LN" st={st} i={0} o={NAK} sp={(p) => { const w = k(t, 29.4, 29.6, out);
-  return mk(p, { look: [-0.5, -0.05], mood: w > 0.5 ? "o" : "flat", r: mix2([6, 74], [14, 40], w), er: "up", rh: "relaxed", l: [-18, 56], el: "down", bob: Math.sin(t * 1.6) * 0.3 }); }} />);
+  return mk(p, { look: [-0.5, -0.05], mood: w > 0.5 ? "shock" : "flat", r: mix2([10, 66], [14, 40], w), er: "up", rh: "relaxed", l: [-18, 56], el: "down", bob: Math.sin(t * 1.6) * 0.3 }); }} />);
 // 33.62 Nakatsu on the bank with binoculars (a birdwatcher), lowers them at "And"
 const NAKB = sq("S2", {}, (st, t) => <Pers shot="S2" st={st} i={0} o={NAKH} sp={(p) => { const up = k(t, 33.62, 33.95, out) * (1 - k(t, 34.25, 34.5, inOut));
   return mk(p, { look: [0.6, -0.15], mood: "smile", l: mix2(REST_L, [-7, 84], up), r: mix2(REST_R, [7, 84], up), el: "up", er: "up", lh: "fist", rh: "fist" }); }}>
