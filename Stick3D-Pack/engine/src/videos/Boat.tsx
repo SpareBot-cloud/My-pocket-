@@ -132,9 +132,9 @@ const F: SH = ({ t, a, b }) => <Shot n="F" still="F_020.500.jpg" t0={18.8} t1={2
 const H: SH = ({ t, a, b }) => <Shot n="H" still="H_025.200.jpg" t0={24.6} t1={26.02} t={t} a={a} b={b} z0={1} z1={1.0}><Wing t={t} a={a} /></Shot>;
 /** the closing question: big in-world type over the sky, above the tiny boat (the owner asked for it on screen and pinned as the first comment) */
 const Question: React.FC<{ t: number }> = ({ t }) => {
-  const a = 29.6, o = k(t, a, a + 0.35, out), lines = ["WHAT SLOW", "THING WOULD", "YOU GIVE", "NINE", "PROPELLERS?"];
-  return <div style={{ position: "absolute", left: 20, right: 20, top: 150, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: 106, lineHeight: 1.06, color: "#fff", WebkitTextStroke: "14px #000", paintOrder: "stroke fill", opacity: o, transform: `translateY(${(1 - o) * 30}px) scale(${L(0.94, 1, o)})`, textShadow: "0 8px 0 rgba(0,0,0,.35)" }}>
-    {lines.map((s, i) => <div key={i} style={{ fontSize: 92, whiteSpace: "nowrap" }}>{s}</div>)}</div>;
+  const a = 29.6, o = k(t, a, a + 0.35, out), lines = ["WHAT SLOW", "THING WOULD", "YOU GIVE NINE", "PROPELLERS?"];   // 4 lines so the funnel and boat stay visible below
+  return <div style={{ position: "absolute", left: 20, right: 20, top: 130, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: 106, lineHeight: 1.06, color: "#fff", WebkitTextStroke: "14px #000", paintOrder: "stroke fill", opacity: o, transform: `translateY(${(1 - o) * 30}px) scale(${L(0.94, 1, o)})`, textShadow: "0 8px 0 rgba(0,0,0,.35)" }}>
+    {lines.map((s, i) => <div key={i} style={{ fontSize: 80, whiteSpace: "nowrap" }}>{s}</div>)}</div>;
 };
 const J: SH = ({ t, a, b }) => <Shot n="J" still="J_030.500.jpg" t0={29.58} t1={31.91} t={t} a={a} b={b} z0={1} z1={1.0}><Question t={t} /></Shot>;
 

@@ -124,8 +124,7 @@ def turbinia(tag="", with_props=False, name="Turbinia"):
     for sy in (1, -1):
         nm = decal("name", tp, 4.2, 0.8, (7.8, sy * (B / 2 * 0.985 - 0.02), 0.56), rot=(0, 0, (0 if sy < 0 else math.pi))); nm.parent = root
         if sy > 0: nm.rotation_euler = (0, 0, math.pi)
-    # stern gear below the waterline: three rudders and skegs (props added by the caller when needed)
-    for sy in (-0.7, 0.0, 0.7):
-        rd = rudder_plate((-L / 2 + 0.2, sy, -0.05), red); rd.parent = root
+    # stern gear below the waterline: one centre rudder, as on the real boat's scale models (props added by the caller when needed)
+    rd = rudder_plate((-L / 2 + 0.2, 0.0, -0.05), red); rd.parent = root
     root["funnel_top"] = (cx, 0.0, zb + 5.7); root["bow_x"] = L / 2; root["stern_x"] = -L / 2
     return root

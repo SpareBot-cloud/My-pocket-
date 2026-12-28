@@ -16,12 +16,12 @@ T_E0, T_E1 = S.CUT["E"]
 NB = 2600                                      # bubble pool
 PROP_R = 0.40
 STERN = -16.0
-# stern gear: the shafts come out of the hull bottom and slope down aft; the propellers hang UNDER the hull, AHEAD of the rudders
+# stern gear: the shafts come out of the hull bottom and slope down aft; the propellers hang UNDER the hull, AHEAD of the rudder
 XA, ZA, XB, ZB = -10.0, -0.75, -15.15, -1.42
 TILT = -math.atan((ZB - ZA) / (XB - XA))
 def zsh(x): return ZA + (x - XA) * (ZB - ZA) / (XB - XA)
 def stern_gear(ys, brackets, r):
-    """shafts from inside the hull to just ahead of the rudders, each held by V brackets; boat coordinates, move with .location"""
+    """shafts from inside the hull to just ahead of the rudder, each held by V brackets; boat coordinates, move with .location"""
     iron = mat("strut", "#2b2e33", 0.5, metal=0.6, grime=0.6); out = []
     for y in ys:
         out.append(tube("shaft", (XA, y, ZA), (XB, y, ZB), r, BP.steel(), n=20))
