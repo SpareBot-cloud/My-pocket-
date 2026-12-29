@@ -210,7 +210,7 @@ export const KingThumb: React.FC = () => (
     <Img src={staticFile(`${FX}/thumb.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280 }} />
     <AbsoluteFill style={{ background: "linear-gradient(rgba(4,10,24,.35), rgba(4,10,24,0) 30%, rgba(0,0,0,0) 45%, rgba(0,0,0,.55))" }} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 165, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.4)", lineHeight: 1.04 }}>
-      <div style={{ fontSize: 112, color: "#fff", whiteSpace: "nowrap" }}>WHY DID THIS</div><div style={{ fontSize: 112, color: "#fff", whiteSpace: "nowrap" }}>TRAIN GO</div><div style={{ fontSize: 150, color: "#ffd23a", whiteSpace: "nowrap" }}>BOOM?</div></div>
+      <div style={{ fontSize: 80, color: "#fff", whiteSpace: "nowrap" }}>WHY DID THIS</div><div style={{ fontSize: 116, color: "#fff", whiteSpace: "nowrap" }}>TRAIN GO</div><div style={{ fontSize: 150, color: "#ffd23a", whiteSpace: "nowrap" }}>BOOM?</div></div>
     <FilmLook t={1} motes={5} sun={[620, 100]} streak={0.4} />
   </AbsoluteFill>
 );
