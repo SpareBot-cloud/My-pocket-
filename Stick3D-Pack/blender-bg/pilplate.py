@@ -13,7 +13,7 @@ import pilatusshots as S, pilatuspeople as PP, jetscene as JS, kfrun
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools")); from pil_warp import moved
 #        t0     t1    fps  held camera time (None = true camera until HOLD_FROM)
 PLAN = {"A": (0.0, 1.5, 20, 0.75), "G": (1.46, 2.76, 15, None), "B": (2.72, 4.36, 15, 3.6), "B2": (4.32, 5.92, 30, 5.2), "C": (5.88, 8.84, 10, 7.2), "D": (8.80, 11.06, 15, 10.3), "E": (11.02, 13.6, 0, 12.4), "F": (13.56, 15.24, 30, 14.9),
-        "H": (15.20, 18.38, 12, 17.4), "W": (18.34, 21.24, 7.5, 20.0), "I": (21.20, 23.70, 15, None), "J": (23.66, 26.40, 30, 25.4), "K": (26.36, 29.42, 30, 28.4), "L": (29.38, 29.90, 15, 29.9)}
+        "H": (15.20, 18.38, 12, 17.4), "W": (18.34, 21.24, 7.5, 20.0), "I": (21.20, 23.70, 15, None), "J": (23.66, 26.40, 15, 25.4), "K": (26.36, 29.42, 15, 28.4), "L": (29.38, 29.90, 15, 29.9)}
 HOLD_FROM = {"G": 9e9, "I": 22.60}; FG = {"E", "F"}; EDGE = 36
 
 def state(): return {o.name: tuple(round(v, 4) for row in o.matrix_world for v in row) for o in bpy.data.objects if o.type == "MESH" and not o.name.startswith("tuft")}
