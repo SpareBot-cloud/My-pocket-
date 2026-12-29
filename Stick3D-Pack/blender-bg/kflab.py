@@ -92,6 +92,11 @@ def build():
         mo.active_material.use_backface_culling = False if mo.active_material else None
         C.rib.append(e); parent = e
     box("catch", (PIPE_X1 + 1.0, BY, BZ + 0.1), (0.5, 0.4, 0.2), mat("catchfoam", "#2b3a55", 0.9), bevel=0.02)
+    # the catch box sits on its own little steel table beyond the bench end (it must not float)
+    cx_ = PIPE_X1 + 1.0
+    for sx_ in (-1, 1):
+        for sy_ in (-1, 1): box(f"cstand_leg{sx_}{sy_}", (cx_ + sx_ * 0.3, BY + sy_ * 0.21, BZ / 2 - 0.01), (0.04, 0.04, BZ - 0.02), steel)
+    box("cstand_top", (cx_, BY, BZ - 0.02), (0.7, 0.5, 0.04), steel, bevel=0.005); box("cstand_shelf", (cx_, BY, 0.28), (0.62, 0.42, 0.03), steel)
     # the four bullets: on the rack (front of the bench) until one is loaded; the shot one flies
     C.rack = {}; C.fly = {}
     for i, (kind, _) in enumerate(BULLETS):
