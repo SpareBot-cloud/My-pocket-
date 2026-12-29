@@ -326,7 +326,7 @@ def running_gear(K, name, L, ax, gs, s, low=0.40):
 
 # ---------- 2023 railcar ----------
 def modern_car(name="mod", number="41", s=0.0, L=12.05):
-    K = Kit(name); RED = car_paint("mod_red", "#c4101c", 0.2, 0.16); GL = window_glass("modglass", "#10161a", 0.76, 0.13); BLK = mat("modblack", "#08090b", 0.22, 0.0, coat=0.8); U = UNDER(); GRYI = mat("modin", "#8d9296", 0.5); SEAT = mat("modseat", "#7e1218", 0.7); WH = mat("letter", "#f4f4f0", 0.35); RUB = mat("rubberk", "#0b0b0c", 0.75)
+    K = Kit(name); RED = car_paint("mod_red", "#c4101c", 0.2, 0.16); GL = window_glass("modglass", "#10161a", 0.80, 0.05); BLK = mat("modblack", "#08090b", 0.22, 0.0, coat=0.8); U = UNDER(); GRYI = mat("modin", "#8d9296", 0.5); SEAT = mat("modseat", "#7e1218", 0.7); WH = mat("letter", "#f4f4f0", 0.35); RUB = mat("rubberk", "#0b0b0c", 0.75)
     B, T, W = 0.30, 3.02, 1.065; k = math.tan(math.radians(9)); up = V((k, 0, 1))        # the ends lean only a little
     q = lambda i, e: fillet([(i + (B + e) * k, B + e), (L - i + (B + e) * k, B + e), (L - i + (T - e) * k, T - e), (i + (T - e) * k, T - e)], 0.42 - i * 0.8, 12)
     side = frame3((0, 0, 0), (1, 0, 0), (0, 0, 1), (0, -1, 0))

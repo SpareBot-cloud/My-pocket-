@@ -173,7 +173,7 @@ def build_J():
     start(48); PW.cliff(-30, 58, 40, 0.30); PW.below(-30, 58, 60, 0.34); PW.wall(-30, 58); PW.masts(-32, 12); PW.valley(); PW.place(P.track(-34, 47.6).root); TP.gatehouse(); TP.platform(); C.flag = TP.flag(); C.car = P.modern_car(); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=30, fstop=8.0); C.TP = TP
     (cam_J if C.shot == "J" else cam_K)(25.3 if C.shot == "J" else 28.0); PW.dress(C.sc, C.cam, rocks=80); PW.firs(C.cam, n=130, n_far=2600, y0=14.0); new_crew()
     C.wait = [(PP.card(i, h, anim=i in (2, 5)), V((x, y, TP.tread(x)))) for i, h, x, y in (((3, 1.74, 21.9, 3.0), (5, 1.70, 22.8, 2.65)) if C.shot == "J" else ((2, 1.72, 34.3, 2.6), (4, 1.70, 33.0, 2.75), (5, 1.74, 24.9, 2.7), (3, 1.72, 23.7, 2.75)))]
-def new_crew(who=(4, 3, 2, 6, 5, 3)): crew([(i, 1.05 + 1.88 * k + 0.6, 0.72, NEW_FLOOR) for k, i in enumerate(who)], h=1.70, glow=2.6)
+def new_crew(who=(4, 3, 2, 6, 5, 3)): crew([(i, 1.05 + 1.88 * k + 0.38, 0.72, NEW_FLOOR) for k, i in enumerate(who)], h=1.70, glow=2.6)
 def s_top(t): return 4.2 + 3.0 * (t - 23.72) if t < 27.6 else 4.2 + 3.0 * 3.88 + 3.0 * 0.9 * (1 - math.exp(-(t - 27.6) / 0.9))      # rolls in, then eases to a stop
 def cam_J(t): x = 29.5; k = ease(t, 24.9, 26.3); look(lerp((x, 2.9, PW.zt(x) + 2.3), (x + .8, 3.0, PW.zt(x) + 2.5), k), lerp((18.0, 0.2, PW.zt(18) + 6.4), (18.5, 0.4, PW.zt(18) + 2.9), k), 30, 8.0, track=False)
 def cam_K(t): x = 41.0; k = ease(t, 26.3, 29.3); look(lerp((x - 3, 7.4, PW.zt(x - 3) + 1.3), (x - 2, 8.6, PW.zt(x - 2) + 1.7), k), lerp((25.5, 0.8, PW.zt(25.5) + 2.3), (26.0, 1.2, PW.zt(26) + 2.5), k), 32, 9.0, track=False)
