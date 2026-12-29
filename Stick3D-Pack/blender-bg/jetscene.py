@@ -75,11 +75,11 @@ def cam_json(path):
     if c.data.shift_x or c.data.shift_y: d["ox"] = -c.data.shift_x * 720; d["oy"] = c.data.shift_y * 720   # lens shift (px): content moves up when shift_y < 0
     json.dump(d, open(path, "w"))
 
-def tex_mat(name, folder, scale=1.0, rough=None, tint=None, normal=1.0, box_map=False, sat=1.0):
+def tex_mat(name, folder, scale=1.0, rough=None, tint=None, normal=1.0, box_map=False, sat=1.0, rot_z=0.0):
     """Poly Haven PBR texture (diffuse, normal gl, roughness) tiled by object coordinates (metres / scale)"""
     if name in bpy.data.materials: return bpy.data.materials[name]
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
-    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / scale,) * 3
+    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / scale,) * 3; mp.inputs["Rotation"].default_value = (0, 0, rot_z)
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
     def img(fn, cs):
         n = nt.nodes.new("ShaderNodeTexImage"); n.image = bpy.data.images.load(os.path.join(PH, folder, fn)); n.image.colorspace_settings.name = cs; n.interpolation = "Linear"

@@ -1,0 +1,542 @@
+[
+ {
+  "word": "The",
+  "start": 0.0,
+  "end": 0.13
+ },
+ {
+  "word": "world's",
+  "start": 0.13,
+  "end": 0.51
+ },
+ {
+  "word": "strongest",
+  "start": 0.51,
+  "end": 1.09
+ },
+ {
+  "word": "navy",
+  "start": 1.09,
+  "end": 1.46
+ },
+ {
+  "word": "could",
+  "start": 1.46,
+  "end": 1.61
+ },
+ {
+  "word": "not",
+  "start": 1.61,
+  "end": 1.8
+ },
+ {
+  "word": "catch",
+  "start": 1.8,
+  "end": 2.12
+ },
+ {
+  "word": "this",
+  "start": 2.12,
+  "end": 2.3
+ },
+ {
+  "word": "tiny",
+  "start": 2.3,
+  "end": 2.64
+ },
+ {
+  "word": "boat",
+  "start": 2.64,
+  "end": 3.0
+ },
+ {
+  "word": "In",
+  "start": 3.17,
+  "end": 3.29
+ },
+ {
+  "word": "1897",
+  "start": 3.29,
+  "end": 4.4
+ },
+ {
+  "word": "it",
+  "start": 4.4,
+  "end": 4.54
+ },
+ {
+  "word": "raced",
+  "start": 4.54,
+  "end": 4.9
+ },
+ {
+  "word": "through",
+  "start": 4.9,
+  "end": 5.1
+ },
+ {
+  "word": "their",
+  "start": 5.1,
+  "end": 5.26
+ },
+ {
+  "word": "grand",
+  "start": 5.26,
+  "end": 5.67
+ },
+ {
+  "word": "parade",
+  "start": 5.67,
+  "end": 6.18
+ },
+ {
+  "word": "and",
+  "start": 6.18,
+  "end": 6.34
+ },
+ {
+  "word": "patrol",
+  "start": 6.34,
+  "end": 6.78
+ },
+ {
+  "word": "boats",
+  "start": 6.78,
+  "end": 7.14
+ },
+ {
+  "word": "fell",
+  "start": 7.14,
+  "end": 7.36
+ },
+ {
+  "word": "behind",
+  "start": 7.36,
+  "end": 7.94
+ },
+ {
+  "word": "Its",
+  "start": 8.14,
+  "end": 8.32
+ },
+ {
+  "word": "secret",
+  "start": 8.32,
+  "end": 8.7
+ },
+ {
+  "word": "was",
+  "start": 8.7,
+  "end": 8.88
+ },
+ {
+  "word": "an",
+  "start": 8.88,
+  "end": 8.96
+ },
+ {
+  "word": "engine",
+  "start": 8.96,
+  "end": 9.41
+ },
+ {
+  "word": "with",
+  "start": 9.41,
+  "end": 9.58
+ },
+ {
+  "word": "no",
+  "start": 9.58,
+  "end": 9.8
+ },
+ {
+  "word": "pistons",
+  "start": 9.8,
+  "end": 10.46
+ },
+ {
+  "word": "But",
+  "start": 10.46,
+  "end": 10.7
+ },
+ {
+  "word": "at",
+  "start": 10.7,
+  "end": 10.78
+ },
+ {
+  "word": "first",
+  "start": 10.78,
+  "end": 11.28
+ },
+ {
+  "word": "the",
+  "start": 11.28,
+  "end": 11.39
+ },
+ {
+  "word": "boat",
+  "start": 11.39,
+  "end": 11.68
+ },
+ {
+  "word": "was",
+  "start": 11.68,
+  "end": 11.85
+ },
+ {
+  "word": "a",
+  "start": 11.85,
+  "end": 11.89
+ },
+ {
+  "word": "flop",
+  "start": 11.89,
+  "end": 12.45
+ },
+ {
+  "word": "It",
+  "start": 12.45,
+  "end": 12.52
+ },
+ {
+  "word": "was",
+  "start": 12.52,
+  "end": 12.67
+ },
+ {
+  "word": "far",
+  "start": 12.67,
+  "end": 12.89
+ },
+ {
+  "word": "too",
+  "start": 12.89,
+  "end": 13.07
+ },
+ {
+  "word": "slow",
+  "start": 13.07,
+  "end": 13.49
+ },
+ {
+  "word": "but",
+  "start": 13.49,
+  "end": 13.63
+ },
+ {
+  "word": "the",
+  "start": 13.63,
+  "end": 13.8
+ },
+ {
+  "word": "engine",
+  "start": 13.8,
+  "end": 14.16
+ },
+ {
+  "word": "was",
+  "start": 14.16,
+  "end": 14.32
+ },
+ {
+  "word": "not",
+  "start": 14.32,
+  "end": 14.54
+ },
+ {
+  "word": "to",
+  "start": 14.54,
+  "end": 14.64
+ },
+ {
+  "word": "blame",
+  "start": 14.64,
+  "end": 15.15
+ },
+ {
+  "word": "The",
+  "start": 15.3,
+  "end": 15.38
+ },
+ {
+  "word": "propeller",
+  "start": 15.38,
+  "end": 15.82
+ },
+ {
+  "word": "spun",
+  "start": 15.82,
+  "end": 16.16
+ },
+ {
+  "word": "so",
+  "start": 16.16,
+  "end": 16.42
+ },
+ {
+  "word": "fast",
+  "start": 16.42,
+  "end": 16.86
+ },
+ {
+  "word": "that",
+  "start": 16.86,
+  "end": 16.97
+ },
+ {
+  "word": "it",
+  "start": 16.97,
+  "end": 17.05
+ },
+ {
+  "word": "made",
+  "start": 17.05,
+  "end": 17.28
+ },
+ {
+  "word": "bubbles",
+  "start": 17.28,
+  "end": 17.76
+ },
+ {
+  "word": "and",
+  "start": 17.76,
+  "end": 17.86
+ },
+ {
+  "word": "lost",
+  "start": 17.86,
+  "end": 18.23
+ },
+ {
+  "word": "its",
+  "start": 18.23,
+  "end": 18.37
+ },
+ {
+  "word": "grip",
+  "start": 18.37,
+  "end": 18.84
+ },
+ {
+  "word": "So",
+  "start": 18.84,
+  "end": 18.99
+ },
+ {
+  "word": "Charles",
+  "start": 18.99,
+  "end": 19.42
+ },
+ {
+  "word": "Parsons",
+  "start": 19.42,
+  "end": 19.93
+ },
+ {
+  "word": "tried",
+  "start": 19.93,
+  "end": 20.24
+ },
+ {
+  "word": "something",
+  "start": 20.24,
+  "end": 20.64
+ },
+ {
+  "word": "that",
+  "start": 20.64,
+  "end": 20.81
+ },
+ {
+  "word": "sounds",
+  "start": 20.81,
+  "end": 21.18
+ },
+ {
+  "word": "silly",
+  "start": 21.18,
+  "end": 21.59
+ },
+ {
+  "word": "He",
+  "start": 21.71,
+  "end": 21.81
+ },
+ {
+  "word": "swapped",
+  "start": 21.81,
+  "end": 22.19
+ },
+ {
+  "word": "one",
+  "start": 22.19,
+  "end": 22.43
+ },
+ {
+  "word": "propeller",
+  "start": 22.43,
+  "end": 22.88
+ },
+ {
+  "word": "for",
+  "start": 22.88,
+  "end": 23.03
+ },
+ {
+  "word": "nine",
+  "start": 23.03,
+  "end": 23.44
+ },
+ {
+  "word": "and",
+  "start": 23.44,
+  "end": 23.56
+ },
+ {
+  "word": "the",
+  "start": 23.56,
+  "end": 23.62
+ },
+ {
+  "word": "boat",
+  "start": 23.62,
+  "end": 23.9
+ },
+ {
+  "word": "took",
+  "start": 23.9,
+  "end": 24.14
+ },
+ {
+  "word": "off",
+  "start": 24.14,
+  "end": 24.49
+ },
+ {
+  "word": "So",
+  "start": 24.65,
+  "end": 24.81
+ },
+ {
+  "word": "what",
+  "start": 24.81,
+  "end": 24.96
+ },
+ {
+  "word": "did",
+  "start": 24.96,
+  "end": 25.09
+ },
+ {
+  "word": "the",
+  "start": 25.09,
+  "end": 25.15
+ },
+ {
+  "word": "navy",
+  "start": 25.15,
+  "end": 25.54
+ },
+ {
+  "word": "do",
+  "start": 25.54,
+  "end": 25.88
+ },
+ {
+  "word": "Nine",
+  "start": 26.06,
+  "end": 26.35
+ },
+ {
+  "word": "years",
+  "start": 26.35,
+  "end": 26.62
+ },
+ {
+  "word": "later",
+  "start": 26.62,
+  "end": 27.02
+ },
+ {
+  "word": "its",
+  "start": 27.02,
+  "end": 27.21
+ },
+ {
+  "word": "mightiest",
+  "start": 27.21,
+  "end": 27.73
+ },
+ {
+  "word": "new",
+  "start": 27.73,
+  "end": 27.89
+ },
+ {
+  "word": "battleship",
+  "start": 27.89,
+  "end": 28.48
+ },
+ {
+  "word": "ran",
+  "start": 28.48,
+  "end": 28.74
+ },
+ {
+  "word": "on",
+  "start": 28.74,
+  "end": 28.85
+ },
+ {
+  "word": "his",
+  "start": 28.85,
+  "end": 29.01
+ },
+ {
+  "word": "engine",
+  "start": 29.01,
+  "end": 29.44
+ },
+ {
+  "word": "What",
+  "start": 29.62,
+  "end": 29.79
+ },
+ {
+  "word": "slow",
+  "start": 29.79,
+  "end": 30.14
+ },
+ {
+  "word": "thing",
+  "start": 30.14,
+  "end": 30.41
+ },
+ {
+  "word": "would",
+  "start": 30.41,
+  "end": 30.55
+ },
+ {
+  "word": "you",
+  "start": 30.55,
+  "end": 30.65
+ },
+ {
+  "word": "give",
+  "start": 30.65,
+  "end": 30.86
+ },
+ {
+  "word": "nine",
+  "start": 30.86,
+  "end": 31.21
+ },
+ {
+  "word": "propellers",
+  "start": 31.21,
+  "end": 31.9
+ }
+]
