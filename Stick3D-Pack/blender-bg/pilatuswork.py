@@ -103,7 +103,7 @@ def room(sky_az=0.0, sky=1.5):
 def lights(sun=(-0.35, 1.0, 0.62), e_sun=3.4):
     d = V(sun).normalized(); JS.sun_light(d, energy=e_sun, angle=0.02, color=(1.0, 0.90, 0.74)); sc = bpy.context.scene
     def area(nm, loc, tgt, e, size, col, gl=False): l = bpy.data.lights.new(nm, "AREA"); l.energy = e; l.size = size; l.color = col; o = bpy.data.objects.new(nm, l); sc.collection.objects.link(o); o.location = loc; o.rotation_euler = (V(tgt) - V(loc)).to_track_quat("-Z", "Y").to_euler(); o.visible_camera = False; o.visible_glossy = gl
-    area("win", (-0.78, 3.15, 1.95), (-0.2, 0.9, 1.0), 130, 1.1, (0.80, 0.89, 1.0)); area("key", (-1.7, -1.4, 2.6), (0.1, 0.9, 1.2), 115, 1.2, (1.0, 0.90, 0.76), True); area("rim", (1.9, 2.2, 2.4), (0.1, 0.9, 1.25), 60, 0.6, (1.0, 0.72, 0.42), True); area("fill", (1.6, -2.4, 1.8), (0.2, 1.4, 1.2), 60, 2.2, (0.86, 0.90, 1.0))
+    area("win", (-0.78, 3.15, 1.95), (-0.2, 0.9, 1.0), 130, 1.1, (0.80, 0.89, 1.0)); area("key", (-1.7, -1.4, 2.6), (0.1, 0.9, 1.2), 185, 1.2, (1.0, 0.90, 0.76), True); area("rim", (1.9, 2.2, 2.4), (0.1, 0.9, 1.25), 60, 0.6, (1.0, 0.72, 0.42), True); area("fill", (1.6, -2.4, 1.8), (0.2, 1.4, 1.2), 60, 2.2, (0.86, 0.90, 1.0))
 
 def bench_props():
     V_ = gltf("bench_vice_01", (-1.02, 0.80, BT), math.radians(20), 1.0, fg=True); L_ = gltf("vintage_oil_lamp", (1.12, 1.12, BT), 0.4, 1.0, fg=True); gltf("cross_pein_hammer", (0.92, 0.70, BT + .004), math.radians(35), 1.0, fg=True); gltf("small_oil_can_01", (-0.72, 1.12, BT), 1.0, 1.0, fg=True); gltf("magnifying_glass_01", (0.72, 1.16, BT + .004), 0.6, 1.0, fg=True); gltf("wooden_crate_01", (-0.7, 0.92, 0.28), 0.1, 0.8, fg=True)

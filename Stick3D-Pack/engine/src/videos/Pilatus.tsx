@@ -2,7 +2,7 @@
 // Renders: blender-bg/pilatusshots.py -> public/pilfx/seq/<shot>/fNNNN.jpg + src/videos/pil_cams.json (camera per frame). Train and platform people are cards
 // inside the 3D scenes; Locher at his bench is drawn live between the picture and its front layer (fgNNNN.png). No label tags: 48% and 1889 are real signs.
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, Audio, Img, staticFile, Easing, interpolate } from "remotion";
+import { AbsoluteFill, useCurrentFrame, Audio, Img, staticFile, Easing, interpolate, random } from "remotion";
 import words from "../../public/pilatus/words.json";
 import SCRIPT from "../../public/pilatus/script.json";
 import { StickLook, InkScale, V2_INK, Cam, P3, proj } from "../style/flat2d";
@@ -64,6 +64,14 @@ const Question: React.FC<{ t: number }> = ({ t }) => <div style={{ position: "ab
   {LINES.map(([s, size, color, ids], j) => <div key={j} style={{ fontSize: size, color, whiteSpace: "nowrap" }}>{s.split(" ").map((w, q) => { const e = k(t, at(Math.min(ids[Math.min(q, ids.length - 1)], 6)) - 0.02, at(Math.min(ids[Math.min(q, ids.length - 1)], 6)) + 0.12, out);
     return <span key={q} style={{ display: "inline-block", opacity: e, transform: `scale(${0.6 + 0.4 * e})`, marginLeft: q ? "0.24em" : 0 }}>{w}</span>; })}</div>)}</div>;
 
+/* ---------- the gale: snow streaks driven out of the rock side toward us (left to right), same gust curve as the rocking car and the sound ---------- */
+const gust = (t: number) => 0.35 + 0.65 * Math.max(0, Math.sin((t - 18.5) * 2.6)) ** 1.5 * k(t, 18.45, 19.2, inOut);
+const gustSum = (t: number) => { let a = 0; for (let x = 18.3; x < t; x += 1 / 60) a += gust(x) / 60; return a; };
+const Gale: React.FC<{ t: number }> = ({ t }) => { const D = gustSum(t), g = gust(t); return <Svg>{Array.from({ length: 170 }, (_, i) => {
+  const r = (q: number) => random(`g${i}-${q}`), z = 0.35 + r(1) * r(1) * 1.5, x = ((r(2) * 1100 + D * 1500 * z) % 1100) - 190, y = r(3) * 1340 - 30 + (x - 360) * 0.16 + Math.sin(t * 5 + i) * 6, len = (26 + 80 * g) * z;
+  return <line key={i} x1={x} y1={y} x2={x - len} y2={y - len * 0.16} stroke="#fff" strokeWidth={1 + 2.1 * z} strokeLinecap="round" opacity={(0.16 + 0.42 * g) * Math.min(1, 0.45 + z * 0.4)} />; })}
+  <defs><linearGradient id="mist" x1="0" x2="1"><stop offset="0" stopColor="#eef3f8" stopOpacity={0.5} /><stop offset="1" stopColor="#eef3f8" stopOpacity={0} /></linearGradient></defs><rect x={0} y={0} width={720} height={1280} fill="url(#mist)" opacity={0.25 + 0.35 * g} /></Svg>; };
+
 /* ---------- shots ---------- */
 type LK = { motes?: number; streak?: number; sun?: [number, number] };
 type SH = { n: string; z?: [number, number]; f?: [number, number]; shake?: (t: number) => number; look: LK };
@@ -84,10 +92,20 @@ export const Pilatus: React.FC<{ noCaps?: boolean; at?: number; seq?: boolean }>
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       {at0 === undefined ? <Audio src={staticFile("pilatus/voice.wav")} /> : null}
       <AbsoluteFill style={{ transform: `translate(${Math.sin(t * 61) * amp}px, ${Math.sin(t * 47 + 1) * amp}px) scale(${z * (1 + punch) * (1 + amp / 300)})`, transformOrigin: `${s.f?.[0] ?? 360}px ${s.f?.[1] ?? 640}px`, ["--rim" as string]: "rgba(255,226,170,.7)" }}>
-        <Pic n={s.n} t={t} />{s.n === "E" || s.n === "F" ? <><Locher shot={s.n} t={t} /><Pic n={s.n} t={t} fg /></> : null}
+        <Pic n={s.n} t={t} />{s.n === "E" || s.n === "F" ? <><Locher shot={s.n} t={t} /><Pic n={s.n} t={t} fg /></> : s.n === "W" ? <Gale t={t} /> : null}
       </AbsoluteFill>
       <FilmLook t={t} {...s.look} />
       {last ? <><AbsoluteFill style={{ background: "linear-gradient(rgba(6,12,28,.55), rgba(6,12,28,0) 42%)", opacity: k(t, FREEZE - 0.4, FREEZE) }} /><AbsoluteFill style={{ background: "#fff", opacity: flash }} />{noCaps ? null : <Question t={t} />}</> : noCaps ? null : <Captions t={t} />}
     </AbsoluteFill>
   </InkScale.Provider></StickLook.Provider></SeqOn.Provider>;
 };
+
+/** thumbnail = the opening 0.5 s of the video, made from a frame of the video itself. Text inside y 240-1500 of 1920. */
+export const PilThumb: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+    <Img src={staticFile(`${FX}/thumb.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280 }} />
+    <AbsoluteFill style={{ background: "linear-gradient(rgba(4,10,24,.35), rgba(4,10,24,0) 34%, rgba(0,0,0,0) 55%, rgba(0,0,0,.4))" }} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 170, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.4)", lineHeight: 1.04 }}>
+      <div style={{ fontSize: 92, color: "#fff", whiteSpace: "nowrap" }}>WHY DOESN'T</div><div style={{ fontSize: 128, color: "#ffd23a", whiteSpace: "nowrap" }}>IT FALL?</div></div>
+  </AbsoluteFill>
+);
