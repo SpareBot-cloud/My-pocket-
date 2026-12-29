@@ -49,22 +49,6 @@ def inner(bx, Wd, H):
     """the part of the border that can be trusted (pixels), away from the denoiser's edge smudges; frame edges need no inset"""
     return (int(bx[0] * Wd) + (EDGE if bx[0] > 0 else 0), int(bx[1] * Wd) - (EDGE if bx[1] < 1 else 0), int((1 - bx[3]) * H) + (EDGE if bx[3] < 1 else 0), int((1 - bx[2]) * H) - (EDGE if bx[2] > 0 else 0))
 
-def smear(sc, cam, a, plate, pose, shot, t):
-    """motion blur for the dark diver in S1 (its shape must not be readable): average the changed pixels along its path on screen"""
-    import kfstream
-    def scr(tt):
-        pose(shot, tt); bpy.context.view_layer.update(); p = kfstream.C.bird.matrix_world.translation.copy()
-        vis = not kfstream.C.bird.children[0].hide_render; q = world_to_camera_view(sc, cam, p); H, Wd = a.shape[:2]
-        return np.array([q.x * Wd, (1 - q.y) * H]), vis
-    p0, v0 = scr(t - 1 / 60); p1, v1 = scr(t + 1 / 60); c, v = scr(t)
-    if not (v0 and v1 and v): return a
-    d = (p1 - p0) * 0.9; H, Wd = a.shape[:2]; R = 190
-    x0, x1, y0, y1 = max(0, int(c[0]) - R), min(Wd, int(c[0]) + R), max(0, int(c[1]) - R), min(H, int(c[1]) + R)
-    if x1 <= x0 or y1 <= y0: return a
-    delta = (a - plate).astype(np.float32); acc = sum(np.roll(delta, (int(round(d[1] * s)), int(round(d[0] * s))), (0, 1)) for s in np.linspace(-0.5, 0.5, 11)) / 11.0
-    out = a.astype(np.float32).copy(); out[y0:y1, x0:x1] = plate[y0:y1, x0:x1] + acc[y0:y1, x0:x1]
-    return np.clip(out, 0, 255).round()
-
 def setup(shot):
     """build the scene, scatter the grass, find what moves"""
     T0 = time.time()
@@ -118,6 +102,6 @@ def main():
         d = np.zeros((H, Wd), np.uint8); d[y0:y1, x0:x1] = (np.abs(a - plate)[y0:y1, x0:x1].max(2) > 7) * 255
         m = Image.fromarray(d).filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(4))
         w = np.asarray(m, np.float32)[..., None] / 255.0; comp = (plate + (a - plate) * w).round()
-        save(smear(sc, cam, comp, plate, pose, shot, t) if shot == "S1" else comp, t)
+        save(comp, t)
 
 if __name__ == "__main__": main()

@@ -3648,8 +3648,8 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/king_cams.json": {
-    "mtime": 1798554083.7650201,
-    "seen": 1798554131.8048568,
+    "mtime": 1798561594.4603002,
+    "seen": 1798562632.209118,
     "ast_hash": "19e53ad3b48d022f2f219c0efd94f42d",
     "semantic_hash": ""
   },
@@ -3702,9 +3702,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/kingfx/thumb.jpg": {
-    "mtime": 1798529618.0852547,
-    "seen": 1798530817.7467654,
-    "ast_hash": "ba662ab4be8feda05ce56f43539263e7",
+    "mtime": 1798561600.3163004,
+    "seen": 1798562632.2096775,
+    "ast_hash": "11da919963c989b80476078f481f6e1b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/kfgrass.py": {
@@ -3720,15 +3720,21 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/kfplate.py": {
-    "mtime": 1798547750.8496614,
-    "seen": 1798554131.804558,
-    "ast_hash": "69d1733b1a33a7b1d878e5c81e49426f",
+    "mtime": 1798562472.272321,
+    "seen": 1798562632.2088082,
+    "ast_hash": "b0e06c188cbdd5bf8b41d02be9014053",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/kfseam.py": {
     "mtime": 1798542939.7130973,
     "seen": 1798554131.8045638,
     "ast_hash": "407ce9b9e8a8a81fa54a2f395ff36aae",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/tools/king_stream_fix.py": {
+    "mtime": 1798562472.2754774,
+    "seen": 1798562632.2092166,
+    "ast_hash": "e9ccd7ea81282889647592205b6bf1af",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/package-lock.json": {
