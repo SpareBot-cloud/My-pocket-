@@ -98,13 +98,13 @@ def flat_patch(name, x0, x1, y0, y1, z, m):
     ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob); return ob
 
 def paddy_mat():
+    """wet soil and low weeds under the real grass tufts (kfgrass): soft noise patches, never stripes (stripes turn into moving pixels)"""
     if "paddy" in bpy.data.materials: return bpy.data.materials["paddy"]
     m = bpy.data.materials.new("paddy"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
-    tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = "Y"; wv.inputs["Scale"].default_value = 2.6; wv.inputs["Distortion"].default_value = 1.2; wv.inputs["Detail"].default_value = 3
-    nt.links.new(tc.outputs["Object"], wv.inputs["Vector"]); rp = nt.nodes.new("ShaderNodeValToRGB")
-    rp.color_ramp.elements[0].position = 0.55; rp.color_ramp.elements[0].color = lin("#425a38"); rp.color_ramp.elements[1].position = 0.7; rp.color_ramp.elements[1].color = lin("#56773a"); nt.links.new(wv.outputs["Fac"], rp.inputs["Fac"])
-    nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
-    rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["From Min"].default_value = 0.55; rr.inputs["From Max"].default_value = 0.7; rr.inputs["To Min"].default_value = 0.55; rr.inputs["To Max"].default_value = 0.88; nt.links.new(wv.outputs["Fac"], rr.inputs["Value"]); nt.links.new(rr.outputs[0], b.inputs["Roughness"])   # water between the rows mirrors the sky
+    tc = nt.nodes.new("ShaderNodeTexCoord"); n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 0.35; n.inputs["Detail"].default_value = 3.0
+    nt.links.new(tc.outputs["Object"], n.inputs["Vector"]); rp = nt.nodes.new("ShaderNodeValToRGB")
+    rp.color_ramp.elements[0].position = 0.35; rp.color_ramp.elements[0].color = lin("#2f3f1e"); rp.color_ramp.elements[1].position = 0.65; rp.color_ramp.elements[1].color = lin("#4a5f26")
+    nt.links.new(n.outputs["Fac"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.92
     return m
 
 def road(x0, y0, x1, y1, wdt=4.0, name="road", z=None, lift=0.07):

@@ -1,4 +1,4 @@
-# The wind-tunnel lab (shots LA LB LC): a bench with an air launcher, a clear pipe, four model bullets with different noses and a ribbon at the pipe's end.
+# The wind-tunnel lab (shots LA LB LC): a bench with an air launcher, a blue test pipe (the pale bullets must stand out against it), four model bullets with different noses and a ribbon at the pipe's end.
 # The camera is static in each shot; 2D engineers (King.tsx) stand in front of / beside the bench. Everything is a pure function of story time.
 import sys, os, math, random
 import numpy as np
@@ -74,8 +74,8 @@ def build():
     # the launcher: a pressure tank and a barrel that feeds the pipe
     box("tank", (-2.05, BY, BZ + 0.2), (0.8, 0.34, 0.34), mat("tankred", "#a52f26", 0.4, 0.2), bevel=0.06); tube("barrel", (-1.75, BY, PIPE_Z), (-1.4, BY, PIPE_Z), 0.11, steel, n=24)
     tube("valve", (-1.95, BY, BZ + 0.3), (-1.95, BY, BZ + 0.45), 0.025, steel, n=10); box("valve_knob", (-1.95, BY, BZ + 0.47), (0.12, 0.04, 0.04), mat("valveknob", "#2b6fb4", 0.4))
-    # the clear pipe: acrylic, on three cradles, 3.3 m long
-    glass = mat("acrylic", "#d6e9f0", 0.04, 0.0, glass=True, alpha=1.0)
+    # the test pipe: glossy blue acrylic (white read as if the bullet in front of it went through it), on three cradles, 3.3 m long
+    glass = mat("acrylic", "#1463b8", 0.12, 0.0)
     p = tube("pipe", (PIPE_X0, BY, PIPE_Z), (PIPE_X1, BY, PIPE_Z), 0.09, glass, n=36)
     for xx in (-1.2, 0.1, 1.4): box("cradle", (xx, BY, BZ + 0.12), (0.08, 0.3, 0.24), dark, bevel=0.01)
     # ribbon: a chain of eight small plane segments hinged at a rod just in front of the pipe's open end

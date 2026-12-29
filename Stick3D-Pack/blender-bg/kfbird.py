@@ -87,3 +87,37 @@ def kingfisher(name="kf", head_pitch=22.0):
         if o.type == "MESH" and o.name.split("_")[-1].split(".")[0] in ("body", "head", "wing", "neck", "cheek", "tail"):
             md = o.modifiers.new("sub", "SUBSURF"); md.levels = 1; md.render_levels = 2
     return root
+
+def fish(name="fish"):
+    """a small silver stream fish, ~6.5 cm, long axis = x (the kingfisher holds it crosswise in the bill)"""
+    root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
+    silver = mat("kffishs", "#c7d2d8", 0.22, 0.75, tag=name); back = mat("kffishb", "#4d6a66", 0.35, 0.4, tag=name); eye = mat("kffishe", "#060606", 0.1, tag=name); n = 16
+    st = [(-0.024, 0.0015, 0.0025), (-0.014, 0.003, 0.0055), (0.0, 0.0055, 0.0095), (0.014, 0.005, 0.0085), (0.024, 0.0028, 0.0048), (0.029, 0.0006, 0.001)]
+    rings = [[V((x, ry * math.cos(2 * math.pi * j / n), rz * math.sin(2 * math.pi * j / n))) for j in range(n)] for x, ry, rz in st]
+    loft(name + "_body", rings, [silver, back], mat_fn=lambda i, j: 1 if math.sin(2 * math.pi * (j + 0.5) / n) > 0.6 else 0, closed=True, crease=60.0).parent = root
+    bm = bmesh.new(); vs = [bm.verts.new(p) for p in ((-0.022, 0, 0), (-0.038, 0, 0.011), (-0.033, 0, 0), (-0.038, 0, -0.011))]; bm.faces.new(vs)
+    me = bpy.data.meshes.new(name + "_tailm"); bm.to_mesh(me); bm.free(); me.materials.append(silver); t = bpy.data.objects.new(name + "_tail", me); bpy.context.scene.collection.objects.link(t); t.parent = root
+    for sy in (-1, 1): _blob(name + "_eye", (0.019, sy * 0.0043, 0.0025), (0.0018, 0.0018, 0.0018), eye, root)
+    return root
+
+def wings(bird, name="kfw"):
+    """open flight wings hinged at the shoulders; set .rotation_euler.x = +-flap on the two returned pivots (left, right)"""
+    teal = mat("kfwfly", "#0d5f8c", 0.45, 0.0, tag=name); cy = mat("kfwflyc", "#22b4d6", 0.35, 0.0, tag=name); dk = mat("kfwflyd", "#0a2c44", 0.55, 0.0, tag=name); out = []
+    for sy in (1, -1):
+        piv = bpy.data.objects.new(f"{name}_piv{sy}", None); bpy.context.scene.collection.objects.link(piv); piv.parent = bird; piv.location = (0.012, sy * 0.022, 0.016)
+        lead = [(0.026, 0.0), (0.028, 0.04), (0.016, 0.078), (-0.006, 0.108), (-0.036, 0.128)]; trail = [(-0.034, 0.0), (-0.04, 0.035), (-0.042, 0.065), (-0.044, 0.095), (-0.036, 0.128)]
+        lead = [(1.2 * x, 1.2 * y) for x, y in lead]; trail = [(1.2 * x, 1.2 * y) for x, y in trail]
+        mid = [(0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1])) for a, b in zip(lead, trail)]
+        bm = bmesh.new(); row = lambda pts, z: [bm.verts.new((x, sy * y, z)) for x, y in pts]
+        L, M, T = row(lead, 0.0), row(mid, 0.0022), row(trail[:-1], 0.0) ; T.append(L[-1])
+        for i in range(4):
+            for a, b, mi in ((L, M, 0), (M, T, 2 if i >= 2 else 1)):
+                vs = [a[i], a[i + 1], b[i + 1], b[i]]; vs = list(dict.fromkeys(vs))
+                if len(vs) >= 3:
+                    f = bm.faces.new(vs); f.material_index = mi
+        me = bpy.data.meshes.new(f"{name}_m{sy}"); bm.to_mesh(me); bm.free()
+        for m in (teal, cy, dk): me.materials.append(m)
+        for p_ in me.polygons: p_.use_smooth = True
+        w = bpy.data.objects.new(f"{name}_wg{sy}", me); bpy.context.scene.collection.objects.link(w); w.parent = piv; out.append(piv)
+        md = w.modifiers.new("sub", "SUBSURF"); md.levels = 1; md.render_levels = 3
+    return out

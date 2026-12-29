@@ -11,7 +11,7 @@ import { Svg, Who, arm, person, k, L, lin, out, inOut } from "./OreKit";
 import CAMS from "./king_cams.json";
 
 const W = words as { word: string; start: number; end: number }[];
-export const KING_FRAMES = Math.ceil(W[W.length - 1].end * 30) + 12;
+export const KING_FRAMES = Math.round(47.0 * 30);                       // runs past the voice (46.34) so the kingfisher can be seen flying off
 
 /* ---------- captions (white, one or two words) ---------- */
 type G = { text: string; a: number };
@@ -124,7 +124,7 @@ const CabOverlay: React.FC<{ t: number }> = ({ t }) => {
 type SH = React.FC<{ t: number; a: number; b: number }>;
 type SQO = { s0?: number; z0?: number; z1?: number; fx?: number; fy?: number; shake?: (st: number, t: number) => number };
 /** [first, last] story time of each rendered sequence (tools/king_seq_post.py: public/kingfx/seq/<n>/fNNNN.jpg, f0 = first time) */
-const TT: Record<string, [number, number]> = { A: [0, 0.87], X: [0.87, 3.0], V: [2.4, 3.7], P: [3.73, 6.5], E: [6.56, 8.43], C1: [10.16, 13.04], C2: [13.04, 14.9], C3: [14.9, 16.53], K: [0, 4.7], T: [18.3, 20.9], LA: [20.89, 23.75], LB: [24.24, 25.75], LC: [25.75, 28.25], LN: [28.25, 29.95], S1: [30.08, 33.55], S2: [33.62, 34.45], S3: [34.53, 35.85], D: [35.91, 37.95], F: [43.98, 45.35], S4: [45.35, 46.34] };
+const TT: Record<string, [number, number]> = { A: [0, 0.87], X: [0.87, 3.0], V: [2.4, 3.7], P: [3.73, 6.5], E: [6.56, 8.43], C1: [10.16, 13.04], C2: [13.04, 14.9], C3: [14.9, 16.53], K: [0, 4.7], T: [18.3, 20.9], LA: [20.89, 23.75], LB: [24.24, 25.75], LC: [25.75, 28.25], LN: [28.25, 29.95], S1: [30.08, 33.55], S2: [33.62, 34.45], S3: [34.53, 35.85], D: [35.91, 37.95], F: [43.98, 45.35], S4: [45.35, 47.0] };
 const sq = (n: string, o: SQO = {}, kids?: (st: number, t: number) => React.ReactNode): SH => ({ t, a, b }) => {
   const st = (o.s0 ?? a) + (t - a);
   return <Shot n={n} still="" t0={TT[n][0]} t1={TT[n][1]} t={t} a={a} b={b} s0={o.s0} z0={o.z0} z1={o.z1} fx={o.fx} fy={o.fy} shake={o.shake ? o.shake(st, t) : 0}>{kids?.(st, t)}</Shot>;
@@ -136,7 +136,7 @@ const XH = sq("X", { z1: 1.0, shake: (st) => (st > 0.87 && st < 1.25 ? 4 * (1 - 
 const XC = sq("X", { s0: 1.0, z0: 1.9, z1: 2.15, fx: 350, fy: 640 });
 // 16.53 "Boom": the blast again, hard shake
 const XB = sq("X", { s0: 0.87, z0: 1.0, z1: 1.1, shake: (st, t) => (t < 16.97 ? 8 * (1 - (t - 16.53) / 0.44) : 1.5) }, (st, t) => villagers("X", st, t, 16.53, [0]));
-const PV = sq("P", {}, (st, t) => villagers("P", st, t, 6.16));
+const PV = sq("P", { z1: 1.06 }, (st, t) => villagers("P", st, t, 6.16));
 const Q1 = sq("P", { s0: 4.3 }, (st, t) => villagers("P", st, t, 41.7));
 const Q3 = sq("P", { s0: 4.9 }, (st, t) => villagers("P", st, t, -9, [0, 1, 2], true));
 
@@ -159,7 +159,7 @@ const NAKB = sq("S2", {}, (st, t) => <Pers shot="S2" st={st} i={0} o={NAKH} sp={
 </Pers>);
 
 // 35.91 the depot: two engineers stretch a long tape along the nose of the beaked train
-const DEP = sq("D", {}, (st, t) => {
+const DEP = sq("D", { z1: 1.12 }, (st, t) => {
   const f0 = whoAt("D", st, (c) => feetOf(c, 0)), f1 = whoAt("D", st, (c) => feetOf(c, 1)); if (!f0 || !f1) return null;
   const dir = Math.sign(f1.x - f0.x) || -1, pt = k(t, 37.55, 37.75, out) * (1 - k(t, 37.95, 38.2));
   const h0: P2 = [f0.x + dir * 24 * f0.h / 100, f0.y - 44 * f0.h / 100], h1: P2 = [f1.x - dir * 24 * f1.h / 100, f1.y - 44 * f1.h / 100];
@@ -178,11 +178,11 @@ const cab = (s0: number): SH => sq("K", { s0, shake: () => 0.6 }, (st, t) => <Ca
 type LK = { motes?: number; streak?: number; sun?: [number, number] };
 const OUT_: LK = { motes: 6, sun: [600, 110], streak: 0.3 }, IN_: LK = { motes: 3 }, DAWN: LK = { motes: 12, sun: [620, 230], streak: 0.3 };
 const SHOTS: [number, SH, LK][] = [
-  [0, sq("A"), OUT_], [0.87, XH, { motes: 8, sun: [600, 110], streak: 0.35 }], [2.4, sq("V"), OUT_], [3.73, PV, OUT_], [6.56, sq("E"), OUT_], [8.43, XC, OUT_],
+  [0, sq("A", { z1: 1.06 }), OUT_], [0.87, XH, { motes: 8, sun: [600, 110], streak: 0.35 }], [2.4, sq("V", { z1: 1.09 }), OUT_], [3.73, PV, OUT_], [6.56, sq("E"), OUT_], [8.43, XC, OUT_],
   [10.16, sq("C1"), IN_], [13.04, sq("C2"), IN_], [14.9, sq("C3"), IN_], [16.53, XB, OUT_],
   [17.09, cab(0), IN_], [18.3, sq("T"), OUT_],
   [20.89, LAB_SHOT(undefined, false), IN_], [24.24, sq("LB"), IN_], [25.75, sq("LC"), IN_], [28.25, NAKA, IN_],
-  [30.02, sq("S1"), DAWN], [33.59, NAKB, DAWN], [34.5, sq("S3"), DAWN],
+  [30.02, sq("S1", { z1: 1.14 }), DAWN], [33.59, NAKB, DAWN], [34.5, sq("S3"), DAWN],
   [35.88, DEP, OUT_], [37.97, cab(1.25), IN_], [39.47, cab(2.65), IN_],
   [41.5, Q1, OUT_], [42.05, LAB_SHOT(20.6, true), IN_], [43.36, Q3, OUT_],
   [43.96, sq("F"), OUT_], [45.35, sq("S4"), DAWN],

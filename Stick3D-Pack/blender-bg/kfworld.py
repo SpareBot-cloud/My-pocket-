@@ -83,6 +83,8 @@ def macro(nt, col, scale, lo, hi, seed=0.0):
     mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.3; mr.inputs["From Max"].default_value = 0.7; mr.inputs["To Min"].default_value = lo; mr.inputs["To Max"].default_value = hi; nt.links.new(n.outputs["Fac"], mr.inputs["Value"])
     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1.0; nt.links.new(col, mx.inputs[6]); nt.links.new(mr.outputs[0], mx.inputs[7]); return mx.outputs[2]
 
+DETILE = False                                                              # kfplate.py turns this on for the re-shot grass scenes only
+
 def terrain(x0=-460, x1=460, y0=-330, y1=330, step=2.5):
     xs = sorted(set([float(v) for v in np.arange(x0, x1 + 1e-6, step)] + [X_IN - 0.01, X_IN, X_OUT - 0.01, X_OUT])); ys = np.arange(y0, y1 + 1e-6, step); nx, ny = len(xs), len(ys)
     Z = np.array([[ground_h(float(x), float(y)) for x in xs] for y in ys], np.float32)
@@ -98,9 +100,18 @@ def terrain(x0=-460, x1=460, y0=-330, y1=330, step=2.5):
     ob = bpy.data.objects.new("terrain", me); bpy.context.scene.collection.objects.link(ob)
     m = bpy.data.materials.new("terrain"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     gc, gr, gn = pbr_nodes(nt, "grass_path_2", 5.0, tint="#92ad66"); rc, rr, rn = pbr_nodes(nt, "brown_mud_02", 4.0, tint="#7a7566")
+    if DETILE:                                                              # second rotated, larger lookup patched in by noise: no visible 5 m grid
+        g2 = pbr_nodes(nt, "grass_path_2", 13.0, rot=0.7, tint="#92ad66")[0]; tc = nt.nodes.new("ShaderNodeTexCoord"); no = nt.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = 0.09; nt.links.new(tc.outputs["Object"], no.inputs["Vector"])
+        sh = nt.nodes.new("ShaderNodeMapRange"); sh.inputs["From Min"].default_value = 0.44; sh.inputs["From Max"].default_value = 0.56; nt.links.new(no.outputs["Fac"], sh.inputs["Value"])
+        dm = nt.nodes.new("ShaderNodeMix"); dm.data_type = "RGBA"; nt.links.new(sh.outputs[0], dm.inputs[0]); nt.links.new(gc, dm.inputs[6]); nt.links.new(g2, dm.inputs[7]); gc = dm.outputs[2]
     gc = macro(nt, gc, 0.035, 0.72, 1.18, 1.0); gc = macro(nt, gc, 0.2, 0.88, 1.1, 3.0)
     geo = nt.nodes.new("ShaderNodeNewGeometry"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(geo.outputs["Normal"], sp.inputs[0])
     mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.66; mr.inputs["From Max"].default_value = 0.86; nt.links.new(sp.outputs["Z"], mr.inputs["Value"])   # steep -> bare soil
+    if DETILE:                                                              # ragged, lighter earth edge instead of the mesh's saw teeth
+        jt = nt.nodes.new("ShaderNodeTexNoise"); jt.inputs["Scale"].default_value = 0.55; jt.inputs["Detail"].default_value = 5; tc2 = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc2.outputs["Object"], jt.inputs["Vector"])
+        ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "MULTIPLY_ADD"; ad.inputs[1].default_value = 1.1; ad.inputs[2].default_value = -0.55; nt.links.new(jt.outputs["Fac"], ad.inputs[0])
+        su = nt.nodes.new("ShaderNodeMath"); nt.links.new(sp.outputs["Z"], su.inputs[0]); nt.links.new(ad.outputs[0], su.inputs[1]); nt.links.new(su.outputs[0], mr.inputs["Value"]); mr.inputs["From Min"].default_value = 0.5
+        rc = pbr_nodes(nt, "brown_mud_02", 4.0, tint="#a39a7e")[0]
     mxc = nt.nodes.new("ShaderNodeMix"); mxc.data_type = "RGBA"; nt.links.new(mr.outputs[0], mxc.inputs[0]); nt.links.new(rc, mxc.inputs[6]); nt.links.new(gc, mxc.inputs[7])
     nt.links.new(mxc.outputs[2], b.inputs["Base Color"]); nt.links.new(gr, b.inputs["Roughness"]); nt.links.new(gn, b.inputs["Normal"]); ob.data.materials.append(m)
     return ob

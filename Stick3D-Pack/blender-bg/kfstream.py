@@ -1,4 +1,4 @@
-# The stream at dawn (shots S1 water + tiny splash, S2 the bank, S3 kingfisher on a branch) and the bird helpers used by the finale.
+# The stream at dawn (S1 a dark shape dives, takes a fish and is gone; S2 the bank; S3 kingfisher on a branch; S4 the dive, the catch, the flight away).
 import sys, os, math, random
 import numpy as np
 import bpy, bmesh
@@ -103,7 +103,14 @@ def build(shot):
         tube("branch2", (BX - 0.3, BYY, BZZ + 0.008), (BX - 0.55, BYY + 0.2, BZZ + 0.14), 0.006, wood, n=8)
     if shot == "S2":                                                    # a small grassy shelf at the water's edge for Nakatsu to stand on
         sh = JS.plane("shelf", 2.4, 1.0, gm); sh.location = (0.2, 2.6, 0.04)
-    C.bird = KB.kingfisher("kf", head_pitch=0.0 if shot == "S4" else 22.0); C.rings = rings_objs(); C.drops = Drops()
+    C.bird = KB.kingfisher("kf", head_pitch=0.0 if shot in ("S1", "S4") else 22.0); C.rings = rings_objs(); C.drops = Drops(); C.wings = []; C.fish = None
+    if shot in ("S1", "S4"):
+        C.wings = KB.wings(C.bird); C.fish = KB.fish(); C.fish.parent = C.bird; C.fish.location = (0.153, 0.0, 0.004); C.fish.scale = (1.15, 1.15, 1.15)
+        C.rings2 = rings_objs(); C.drops2 = Drops(30, seed=9)
+    if shot == "S1":                                                    # the species stays a secret until S3: the diver is a dark shape
+        dk = mat("kfshadow", "#07131a", 0.6, 0.0)
+        for o in all_children(C.bird):
+            if o.type == "MESH" and not o.name.startswith("fish"): o.data.materials.clear(); o.data.materials.append(dk)
     cam = JS.camera((0, -1.4, 0.3), (0.1, 0, 0.1), lens=50); C.cam = cam
 
 def camera(loc, tgt, lens, fstop=3.2, focus=None):
@@ -115,17 +122,41 @@ def all_children(o):
     r = [o]
     for c in o.children: r += all_children(c)
     return r
+def bird_at(t, inn, out, air=0.2, vin=(0.0, 0.0), vout=(0.75, -0.14, 0.85), speed=4.9):
+    """dive in (hits the water at `inn`), stay under, burst out at `out` with the fish and fly off. vin = slant of the dive (m/s in x, y)"""
+    under = inn < t < out; fly = t >= out
+    for o in all_children(C.bird): o.hide_render = under
+    if C.fish:
+        for o in all_children(C.fish): o.hide_render = not fly
+    for w in C.wings:
+        for o in all_children(w): o.hide_render = not fly
+    if under: return
+    if not fly:
+        u = t - inn; vz = -2 * speed * u + 0.9; z = speed * u * u - 0.9 * u                        # u < 0: still falling, already fast
+        C.bird.location = (SPL[0] + vin[0] * u, SPL[1] + vin[1] * u, z + 0.15)
+        C.bird.rotation_euler = (0, math.atan2(-vz, math.hypot(*vin)), math.atan2(vin[1], vin[0]) if any(vin) else math.radians(180))
+        return
+    u = t - out; k = u + 0.3 * u * u
+    C.bird.location = (SPL[0] + vout[0] * k, SPL[1] + vout[1] * k, 0.05 + vout[2] * k)
+    C.bird.rotation_euler = (0, -math.atan2(vout[2], math.hypot(vout[0], vout[1])) * 0.85, math.atan2(vout[1], vout[0]))
+    flap = math.sin(u * 2 * math.pi * 7.5 + 1.2) * 0.95 + 0.12
+    C.wings[0].rotation_euler = (flap, 0, 0); C.wings[1].rotation_euler = (-flap, 0, 0)
+    C.fish.rotation_euler = (0.0, math.radians(90) + 0.45 * math.sin(u * 23.0), 0.0)                  # it wriggles
+
 def pose_S1(shot, t):
-    for ch in all_children(C.bird): ch.hide_render = True
     k = ss(30.08, 33.55, t); camera((-0.15 + 0.2 * k, -1.35 + 0.25 * k, 0.17), (0.1, 0.0, 0.1), 50, 3.6)
+    bird_at(t, SPLASH_T, SPLASH_T + 0.3, vin=(-1.3, 0.0), vout=(-0.8, -0.1, 0.75), speed=4.5)
     ripples(t, C.rings, SPLASH_T, SPL, 1.0, 0.33); C.drops.update(t, SPLASH_T, SPL)
+    ripples(t, C.rings2, SPLASH_T + 0.3, SPL, 0.7, 0.28); C.drops2.update(t, SPLASH_T + 0.3, SPL)
 def pose_S4(shot, t):
-    u = t - 45.79
-    h = 4.9 * u * u if u < 0 else 0.0
-    for ch in all_children(C.bird): ch.hide_render = (u > 0.0)
-    C.bird.location = (SPL[0], SPL[1], h + 0.172); C.bird.rotation_euler = (0, math.radians(90), math.radians(180))   # beak first, straight down
-    camera((-0.1, -1.35, 0.3), (0.1, 0.0, 0.34), 50, 3.6)
+    camera((-0.02, -1.35, 0.3), (0.14, 0.0, 0.32), 60, 3.6)
+    bird_at(t, 45.79, 45.99, vout=(0.5, -0.2, 0.58))
     ripples(t, C.rings, 45.79, SPL, 0.8, 0.3); C.drops.update(t, 45.79, SPL)
+    ripples(t, C.rings2, 45.99, SPL, 0.9, 0.26); C.drops2.update(t, 45.99, SPL)
+
+def movers():
+    """everything that changes during S1 / S4 (the rest of the picture is one still plate)"""
+    return [C.bird] + C.rings + C.rings2 + [d[0] for d in C.drops.o + C.drops2.o]
 def pose_S2(shot, t):
     for ch in all_children(C.bird): ch.hide_render = True
     camera((0.2, -0.3, 0.95), (0.3, 6.0, 1.3), 42, 5.6, 5.5)
