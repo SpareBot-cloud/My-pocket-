@@ -1,0 +1,947 @@
+[
+ {
+  "word": "This",
+  "start": 0.0,
+  "end": 0.2
+ },
+ {
+  "word": "train",
+  "start": 0.2,
+  "end": 0.51
+ },
+ {
+  "word": "just",
+  "start": 0.51,
+  "end": 0.7
+ },
+ {
+  "word": "went",
+  "start": 0.7,
+  "end": 0.87
+ },
+ {
+  "word": "boom",
+  "start": 0.87,
+  "end": 1.25
+ },
+ {
+  "word": "and",
+  "start": 1.25,
+  "end": 1.43
+ },
+ {
+  "word": "it",
+  "start": 1.43,
+  "end": 1.5
+ },
+ {
+  "word": "didn't",
+  "start": 1.5,
+  "end": 1.68
+ },
+ {
+  "word": "hit",
+  "start": 1.68,
+  "end": 1.85
+ },
+ {
+  "word": "anything",
+  "start": 1.85,
+  "end": 2.27
+ },
+ {
+  "word": "Japan",
+  "start": 2.4,
+  "end": 2.77
+ },
+ {
+  "word": "1990s",
+  "start": 2.77,
+  "end": 3.73
+ },
+ {
+  "word": "People",
+  "start": 3.73,
+  "end": 4.08
+ },
+ {
+  "word": "living",
+  "start": 4.08,
+  "end": 4.33
+ },
+ {
+  "word": "four",
+  "start": 4.33,
+  "end": 4.61
+ },
+ {
+  "word": "hundred",
+  "start": 4.61,
+  "end": 4.95
+ },
+ {
+  "word": "meters",
+  "start": 4.95,
+  "end": 5.34
+ },
+ {
+  "word": "from",
+  "start": 5.34,
+  "end": 5.46
+ },
+ {
+  "word": "the",
+  "start": 5.46,
+  "end": 5.54
+ },
+ {
+  "word": "tracks",
+  "start": 5.54,
+  "end": 5.91
+ },
+ {
+  "word": "keep",
+  "start": 5.91,
+  "end": 6.13
+ },
+ {
+  "word": "hearing",
+  "start": 6.13,
+  "end": 6.43
+ },
+ {
+  "word": "it",
+  "start": 6.43,
+  "end": 6.56
+ },
+ {
+  "word": "But",
+  "start": 6.56,
+  "end": 6.77
+ },
+ {
+  "word": "only",
+  "start": 6.77,
+  "end": 7.0
+ },
+ {
+  "word": "when",
+  "start": 7.0,
+  "end": 7.15
+ },
+ {
+  "word": "the",
+  "start": 7.15,
+  "end": 7.22
+ },
+ {
+  "word": "train",
+  "start": 7.22,
+  "end": 7.6
+ },
+ {
+  "word": "enters",
+  "start": 7.6,
+  "end": 7.93
+ },
+ {
+  "word": "a",
+  "start": 7.93,
+  "end": 7.98
+ },
+ {
+  "word": "tunnel",
+  "start": 7.98,
+  "end": 8.43
+ },
+ {
+  "word": "And",
+  "start": 8.43,
+  "end": 8.55
+ },
+ {
+  "word": "the",
+  "start": 8.55,
+  "end": 8.61
+ },
+ {
+  "word": "bang",
+  "start": 8.61,
+  "end": 8.93
+ },
+ {
+  "word": "doesn't",
+  "start": 8.93,
+  "end": 9.18
+ },
+ {
+  "word": "come",
+  "start": 9.18,
+  "end": 9.41
+ },
+ {
+  "word": "from",
+  "start": 9.41,
+  "end": 9.54
+ },
+ {
+  "word": "the",
+  "start": 9.54,
+  "end": 9.61
+ },
+ {
+  "word": "train",
+  "start": 9.61,
+  "end": 10.06
+ },
+ {
+  "word": "It",
+  "start": 10.16,
+  "end": 10.24
+ },
+ {
+  "word": "comes",
+  "start": 10.24,
+  "end": 10.48
+ },
+ {
+  "word": "from",
+  "start": 10.48,
+  "end": 10.6
+ },
+ {
+  "word": "the",
+  "start": 10.6,
+  "end": 10.71
+ },
+ {
+  "word": "other",
+  "start": 10.71,
+  "end": 10.95
+ },
+ {
+  "word": "end",
+  "start": 10.95,
+  "end": 11.08
+ },
+ {
+  "word": "of",
+  "start": 11.08,
+  "end": 11.14
+ },
+ {
+  "word": "the",
+  "start": 11.14,
+  "end": 11.22
+ },
+ {
+  "word": "tunnel",
+  "start": 11.22,
+  "end": 11.61
+ },
+ {
+  "word": "before",
+  "start": 11.61,
+  "end": 11.87
+ },
+ {
+  "word": "the",
+  "start": 11.87,
+  "end": 11.95
+ },
+ {
+  "word": "train",
+  "start": 11.95,
+  "end": 12.23
+ },
+ {
+  "word": "even",
+  "start": 12.23,
+  "end": 12.43
+ },
+ {
+  "word": "gets",
+  "start": 12.43,
+  "end": 12.69
+ },
+ {
+  "word": "there",
+  "start": 12.69,
+  "end": 12.88
+ },
+ {
+  "word": "The",
+  "start": 13.04,
+  "end": 13.12
+ },
+ {
+  "word": "train",
+  "start": 13.12,
+  "end": 13.46
+ },
+ {
+  "word": "is",
+  "start": 13.46,
+  "end": 13.56
+ },
+ {
+  "word": "pushing",
+  "start": 13.56,
+  "end": 13.85
+ },
+ {
+  "word": "the",
+  "start": 13.85,
+  "end": 14.01
+ },
+ {
+  "word": "air",
+  "start": 14.01,
+  "end": 14.15
+ },
+ {
+  "word": "like",
+  "start": 14.15,
+  "end": 14.31
+ },
+ {
+  "word": "a",
+  "start": 14.31,
+  "end": 14.35
+ },
+ {
+  "word": "piston",
+  "start": 14.35,
+  "end": 14.78
+ },
+ {
+  "word": "The",
+  "start": 14.9,
+  "end": 15.04
+ },
+ {
+  "word": "air",
+  "start": 15.04,
+  "end": 15.22
+ },
+ {
+  "word": "races",
+  "start": 15.22,
+  "end": 15.54
+ },
+ {
+  "word": "ahead",
+  "start": 15.54,
+  "end": 15.81
+ },
+ {
+  "word": "and",
+  "start": 15.81,
+  "end": 15.93
+ },
+ {
+  "word": "bursts",
+  "start": 15.93,
+  "end": 16.29
+ },
+ {
+  "word": "out",
+  "start": 16.29,
+  "end": 16.53
+ },
+ {
+  "word": "Boom",
+  "start": 16.53,
+  "end": 17.09
+ },
+ {
+  "word": "Slowing",
+  "start": 17.09,
+  "end": 17.52
+ },
+ {
+  "word": "down",
+  "start": 17.52,
+  "end": 17.75
+ },
+ {
+  "word": "would",
+  "start": 17.75,
+  "end": 17.87
+ },
+ {
+  "word": "fix",
+  "start": 17.87,
+  "end": 18.16
+ },
+ {
+  "word": "it",
+  "start": 18.16,
+  "end": 18.3
+ },
+ {
+  "word": "But",
+  "start": 18.3,
+  "end": 18.5
+ },
+ {
+  "word": "this",
+  "start": 18.5,
+  "end": 18.68
+ },
+ {
+  "word": "has",
+  "start": 18.68,
+  "end": 18.87
+ },
+ {
+  "word": "to",
+  "start": 18.87,
+  "end": 18.97
+ },
+ {
+  "word": "be",
+  "start": 18.97,
+  "end": 19.09
+ },
+ {
+  "word": "one",
+  "start": 19.09,
+  "end": 19.26
+ },
+ {
+  "word": "of",
+  "start": 19.26,
+  "end": 19.33
+ },
+ {
+  "word": "the",
+  "start": 19.33,
+  "end": 19.39
+ },
+ {
+  "word": "fastest",
+  "start": 19.39,
+  "end": 19.91
+ },
+ {
+  "word": "trains",
+  "start": 19.91,
+  "end": 20.26
+ },
+ {
+  "word": "in",
+  "start": 20.26,
+  "end": 20.32
+ },
+ {
+  "word": "the",
+  "start": 20.32,
+  "end": 20.38
+ },
+ {
+  "word": "world",
+  "start": 20.38,
+  "end": 20.77
+ },
+ {
+  "word": "So",
+  "start": 20.89,
+  "end": 21.01
+ },
+ {
+  "word": "engineers",
+  "start": 21.01,
+  "end": 21.48
+ },
+ {
+  "word": "fire",
+  "start": 21.48,
+  "end": 21.76
+ },
+ {
+  "word": "tiny",
+  "start": 21.76,
+  "end": 22.07
+ },
+ {
+  "word": "bullets",
+  "start": 22.07,
+  "end": 22.42
+ },
+ {
+  "word": "into",
+  "start": 22.42,
+  "end": 22.58
+ },
+ {
+  "word": "a",
+  "start": 22.58,
+  "end": 22.61
+ },
+ {
+  "word": "pipe",
+  "start": 22.61,
+  "end": 23.04
+ },
+ {
+  "word": "each",
+  "start": 23.04,
+  "end": 23.23
+ },
+ {
+  "word": "with",
+  "start": 23.23,
+  "end": 23.35
+ },
+ {
+  "word": "a",
+  "start": 23.35,
+  "end": 23.38
+ },
+ {
+  "word": "different",
+  "start": 23.38,
+  "end": 23.69
+ },
+ {
+  "word": "nose",
+  "start": 23.69,
+  "end": 24.13
+ },
+ {
+  "word": "One",
+  "start": 24.24,
+  "end": 24.45
+ },
+ {
+  "word": "barely",
+  "start": 24.45,
+  "end": 24.76
+ },
+ {
+  "word": "disturbs",
+  "start": 24.76,
+  "end": 25.23
+ },
+ {
+  "word": "the",
+  "start": 25.23,
+  "end": 25.37
+ },
+ {
+  "word": "air",
+  "start": 25.37,
+  "end": 25.64
+ },
+ {
+  "word": "It's",
+  "start": 25.75,
+  "end": 25.87
+ },
+ {
+  "word": "long",
+  "start": 25.87,
+  "end": 26.18
+ },
+ {
+  "word": "it's",
+  "start": 26.18,
+  "end": 26.3
+ },
+ {
+  "word": "pointed",
+  "start": 26.3,
+  "end": 26.7
+ },
+ {
+  "word": "and",
+  "start": 26.7,
+  "end": 26.81
+ },
+ {
+  "word": "it",
+  "start": 26.81,
+  "end": 26.87
+ },
+ {
+  "word": "looks",
+  "start": 26.87,
+  "end": 27.11
+ },
+ {
+  "word": "strangely",
+  "start": 27.11,
+  "end": 27.54
+ },
+ {
+  "word": "familiar",
+  "start": 27.54,
+  "end": 28.09
+ },
+ {
+  "word": "Engineer",
+  "start": 28.25,
+  "end": 28.72
+ },
+ {
+  "word": "Eiji",
+  "start": 28.72,
+  "end": 28.93
+ },
+ {
+  "word": "Nakatsu",
+  "start": 28.93,
+  "end": 29.36
+ },
+ {
+  "word": "knows",
+  "start": 29.36,
+  "end": 29.67
+ },
+ {
+  "word": "why",
+  "start": 29.67,
+  "end": 29.98
+ },
+ {
+  "word": "He's",
+  "start": 30.08,
+  "end": 30.21
+ },
+ {
+  "word": "seen",
+  "start": 30.21,
+  "end": 30.41
+ },
+ {
+  "word": "that",
+  "start": 30.41,
+  "end": 30.57
+ },
+ {
+  "word": "shape",
+  "start": 30.57,
+  "end": 30.87
+ },
+ {
+  "word": "before",
+  "start": 30.87,
+  "end": 31.26
+ },
+ {
+  "word": "hitting",
+  "start": 31.26,
+  "end": 31.55
+ },
+ {
+  "word": "water",
+  "start": 31.55,
+  "end": 31.84
+ },
+ {
+  "word": "at",
+  "start": 31.84,
+  "end": 31.91
+ },
+ {
+  "word": "full",
+  "start": 31.91,
+  "end": 32.11
+ },
+ {
+  "word": "speed",
+  "start": 32.11,
+  "end": 32.46
+ },
+ {
+  "word": "with",
+  "start": 32.46,
+  "end": 32.61
+ },
+ {
+  "word": "barely",
+  "start": 32.61,
+  "end": 32.95
+ },
+ {
+  "word": "a",
+  "start": 32.95,
+  "end": 32.99
+ },
+ {
+  "word": "splash",
+  "start": 32.99,
+  "end": 33.48
+ },
+ {
+  "word": "He's",
+  "start": 33.62,
+  "end": 33.75
+ },
+ {
+  "word": "a",
+  "start": 33.75,
+  "end": 33.79
+ },
+ {
+  "word": "birdwatcher",
+  "start": 33.79,
+  "end": 34.41
+ },
+ {
+  "word": "And",
+  "start": 34.53,
+  "end": 34.66
+ },
+ {
+  "word": "that's",
+  "start": 34.66,
+  "end": 34.88
+ },
+ {
+  "word": "the",
+  "start": 34.88,
+  "end": 34.96
+ },
+ {
+  "word": "beak",
+  "start": 34.96,
+  "end": 35.14
+ },
+ {
+  "word": "of",
+  "start": 35.14,
+  "end": 35.22
+ },
+ {
+  "word": "a",
+  "start": 35.22,
+  "end": 35.26
+ },
+ {
+  "word": "kingfisher",
+  "start": 35.26,
+  "end": 35.91
+ },
+ {
+  "word": "So",
+  "start": 35.91,
+  "end": 36.03
+ },
+ {
+  "word": "they",
+  "start": 36.03,
+  "end": 36.14
+ },
+ {
+  "word": "build",
+  "start": 36.14,
+  "end": 36.4
+ },
+ {
+  "word": "a",
+  "start": 36.4,
+  "end": 36.45
+ },
+ {
+  "word": "train",
+  "start": 36.45,
+  "end": 36.85
+ },
+ {
+  "word": "with",
+  "start": 36.85,
+  "end": 36.96
+ },
+ {
+  "word": "a",
+  "start": 36.96,
+  "end": 36.99
+ },
+ {
+  "word": "fifteen-meter",
+  "start": 36.99,
+  "end": 37.59
+ },
+ {
+  "word": "beak",
+  "start": 37.59,
+  "end": 37.99
+ },
+ {
+  "word": "It",
+  "start": 37.99,
+  "end": 38.08
+ },
+ {
+  "word": "should",
+  "start": 38.08,
+  "end": 38.22
+ },
+ {
+  "word": "be",
+  "start": 38.22,
+  "end": 38.33
+ },
+ {
+  "word": "slower",
+  "start": 38.33,
+  "end": 38.81
+ },
+ {
+  "word": "It's",
+  "start": 38.81,
+  "end": 38.97
+ },
+ {
+  "word": "faster",
+  "start": 38.97,
+  "end": 39.49
+ },
+ {
+  "word": "It",
+  "start": 39.49,
+  "end": 39.58
+ },
+ {
+  "word": "should",
+  "start": 39.58,
+  "end": 39.72
+ },
+ {
+  "word": "need",
+  "start": 39.72,
+  "end": 39.91
+ },
+ {
+  "word": "more",
+  "start": 39.91,
+  "end": 40.12
+ },
+ {
+  "word": "power",
+  "start": 40.12,
+  "end": 40.54
+ },
+ {
+  "word": "It",
+  "start": 40.65,
+  "end": 40.75
+ },
+ {
+  "word": "uses",
+  "start": 40.75,
+  "end": 41.04
+ },
+ {
+  "word": "less",
+  "start": 41.04,
+  "end": 41.39
+ },
+ {
+  "word": "And",
+  "start": 41.52,
+  "end": 41.64
+ },
+ {
+  "word": "the",
+  "start": 41.64,
+  "end": 41.7
+ },
+ {
+  "word": "boom",
+  "start": 41.7,
+  "end": 41.99
+ },
+ {
+  "word": "that",
+  "start": 41.99,
+  "end": 42.09
+ },
+ {
+  "word": "a",
+  "start": 42.09,
+  "end": 42.12
+ },
+ {
+  "word": "whole",
+  "start": 42.12,
+  "end": 42.38
+ },
+ {
+  "word": "team",
+  "start": 42.38,
+  "end": 42.63
+ },
+ {
+  "word": "of",
+  "start": 42.63,
+  "end": 42.72
+ },
+ {
+  "word": "engineers",
+  "start": 42.72,
+  "end": 43.19
+ },
+ {
+  "word": "couldn't",
+  "start": 43.19,
+  "end": 43.39
+ },
+ {
+  "word": "silence",
+  "start": 43.39,
+  "end": 43.98
+ },
+ {
+  "word": "was",
+  "start": 43.98,
+  "end": 44.1
+ },
+ {
+  "word": "solved",
+  "start": 44.1,
+  "end": 44.48
+ },
+ {
+  "word": "by",
+  "start": 44.48,
+  "end": 44.65
+ },
+ {
+  "word": "a",
+  "start": 44.65,
+  "end": 44.69
+ },
+ {
+  "word": "bird",
+  "start": 44.69,
+  "end": 45.04
+ },
+ {
+  "word": "that",
+  "start": 45.04,
+  "end": 45.15
+ },
+ {
+  "word": "hates",
+  "start": 45.15,
+  "end": 45.46
+ },
+ {
+  "word": "making",
+  "start": 45.46,
+  "end": 45.76
+ },
+ {
+  "word": "a",
+  "start": 45.76,
+  "end": 45.79
+ },
+ {
+  "word": "splash",
+  "start": 45.79,
+  "end": 46.34
+ }
+]

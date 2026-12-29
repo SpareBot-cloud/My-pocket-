@@ -18,3 +18,5 @@ Stick3D-Pack/engine/public/jetseq/
 Stick3D-Pack/engine/public/icefx/seq/
 Stick3D-Pack/engine/public/boatfx/*
 !Stick3D-Pack/engine/public/boatfx/thumb.jpg
+Stick3D-Pack/engine/public/king/*.wav
+Stick3D-Pack/engine/public/kingfx/seq/

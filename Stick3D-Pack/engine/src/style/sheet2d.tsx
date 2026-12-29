@@ -197,6 +197,7 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
         <g clipPath={`url(#h${id})`}><circle cx={x - R * 0.17} cy={hy - R * 0.09} r={R} fill={SKIN} /></g>
         <circle cx={x} cy={hy} r={R} fill="none" {...S} strokeWidth={ink * 1.2} />
         {eyes}{mouth}
+        {o.glasses ? <g fill="rgba(210,235,255,.18)" stroke="#5a4630" strokeWidth={ink * 0.7}>{[-1, 1].map((q) => <circle key={q} cx={x + q * ex} cy={ey} r={R * 0.27} />)}<path d={`M${x - ex + R * 0.27},${ey} L${x + ex - R * 0.27},${ey}`} fill="none" /></g> : null}
         {o.mustache ? <path d={`M${x},${my - R * 0.24} c${-R * 0.14},${-R * 0.12} ${-R * 0.42},${-R * 0.09} ${-R * 0.5},${R * 0.13} c${R * 0.14},${-R * 0.06} ${R * 0.28},${R * 0.03} ${R * 0.5},${-R * 0.01} c${R * 0.22},${R * 0.04} ${R * 0.36},${-R * 0.05} ${R * 0.5},${R * 0.01} c${-R * 0.08},${-R * 0.22} ${-R * 0.36},${-R * 0.25} ${-R * 0.5},${-R * 0.13} Z`} fill={o.mustache} {...S} strokeWidth={ink * 0.75} /> : null}
         {o.hat === "beanie" ? beanie : o.hat === "cap" ? cap : o.hat === "fedora" ? fedora : o.hat === "hard" ? hard : o.hat === "trapper" ? trapper : o.hat === "bowler" ? bowler : o.hat === "naval" ? naval : null}
         {brows}
