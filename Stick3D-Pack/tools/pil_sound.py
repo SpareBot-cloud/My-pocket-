@@ -34,7 +34,7 @@ def bell(): return ring(2.4, [(660, .9, 2.0), (1320, .5, 2.6), (1745, .35, 3.4),
 def shutter(): k = np.arange(int(0.25 * SR)) / SR; x = band(nz(len(k)), 1500, 9000) * (np.exp(-k * 130) + 0.8 * np.exp(-np.maximum(0, k - 0.075) * 150) * (k > 0.075)); return x
 
 # ---------- beds ----------
-gust = lambda t: 0.35 + 0.65 * np.maximum(0.0, np.sin((t - 18.5) * 2.6)) ** 1.5 * np.clip((t - 18.45) / 0.75, 0, 1)      # same curve as the snow and the rocking car
+gust = lambda t: 0.35 + 0.65 * np.maximum(0.0, np.sin((t - 20.21) * 4.0)) ** 1.5 * np.clip((t - 18.45) / 0.75, 0, 1)      # same curve as the snow and the rocking car
 def cog(v, on, f0=40.0): ph = 2 * np.pi * np.cumsum(v / 0.0857) / SR; return ((np.sin(ph) + .5 * np.sin(2 * ph + 1) + .3 * np.sin(3 * ph)) * 0.45 + lowpass(nz(N), 140) * 1.5 + band(nz(N), 300, 1500) * 0.22 * (0.6 + 0.4 * np.sin(ph))) * on      # cog growl: one push per tooth
 old = cog(np.full(N, 3.4), env(T, [(0, .75), (.9, 1), (1.48, 1), (1.5, .55), (2.7, .55), (2.75, .18), (4.3, .22), (4.36, .8), (5.88, .5), (5.92, 0), (18.3, 0), (18.4, .55), (21.2, .55), (21.24, .35), (23.66, .3), (23.7, 0)]))
 new = cog(3.0 * env(T, [(0, 1), (27.6, 1), (29.3, 0.05), (29.4, 1), (END, 1)]), env(T, [(23.6, 0), (23.75, .35), (26.3, .6), (27.6, .5), (29.2, .1), (29.42, .45), (29.88, .5), (29.92, 0)]) * 0.8) + 0.10 * np.sin(2 * np.pi * np.cumsum(330 * env(T, [(0, 1), (27.6, 1), (29.3, .3), (29.4, 1), (END, 1)])) / SR) * env(T, [(23.6, 0), (23.75, .5), (29.0, .3), (29.3, 0), (29.42, .5), (29.9, 0)])

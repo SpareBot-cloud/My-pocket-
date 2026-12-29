@@ -65,12 +65,15 @@ const Question: React.FC<{ t: number }> = ({ t }) => <div style={{ position: "ab
     return <span key={q} style={{ display: "inline-block", opacity: e, transform: `scale(${0.6 + 0.4 * e})`, marginLeft: q ? "0.24em" : 0 }}>{w}</span>; })}</div>)}</div>;
 
 /* ---------- the gale: snow streaks driven out of the rock side toward us (left to right), same gust curve as the rocking car and the sound ---------- */
-const gust = (t: number) => 0.35 + 0.65 * Math.max(0, Math.sin((t - 18.5) * 2.6)) ** 1.5 * k(t, 18.45, 19.2, inOut);
+const gust = (t: number) => 0.35 + 0.65 * Math.max(0, Math.sin((t - 20.21) * 4.0)) ** 1.5 * k(t, 18.45, 19.2, inOut);
 const gustSum = (t: number) => { let a = 0; for (let x = 18.3; x < t; x += 1 / 60) a += gust(x) / 60; return a; };
-const Gale: React.FC<{ t: number }> = ({ t }) => { const D = gustSum(t), g = gust(t); return <Svg>{Array.from({ length: 170 }, (_, i) => {
-  const r = (q: number) => random(`g${i}-${q}`), z = 0.35 + r(1) * r(1) * 1.5, x = ((r(2) * 1100 + D * 1500 * z) % 1100) - 190, y = r(3) * 1340 - 30 + (x - 360) * 0.16 + Math.sin(t * 5 + i) * 6, len = (26 + 80 * g) * z;
-  return <line key={i} x1={x} y1={y} x2={x - len} y2={y - len * 0.16} stroke="#fff" strokeWidth={1 + 2.1 * z} strokeLinecap="round" opacity={(0.16 + 0.42 * g) * Math.min(1, 0.45 + z * 0.4)} />; })}
-  <defs><linearGradient id="mist" x1="0" x2="1"><stop offset="0" stopColor="#eef3f8" stopOpacity={0.5} /><stop offset="1" stopColor="#eef3f8" stopOpacity={0} /></linearGradient></defs><rect x={0} y={0} width={720} height={1280} fill="url(#mist)" opacity={0.25 + 0.35 * g} /></Svg>; };
+const Gale: React.FC<{ t: number }> = ({ t }) => { const D = gustSum(t), g = gust(t); return <>
+  <AbsoluteFill style={{ background: "linear-gradient(#54616f, #8b97a3 45%, #7d8a92)", mixBlendMode: "multiply", opacity: 0.5 }} />
+  <Svg><defs><filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="34" /></filter></defs>
+  {Array.from({ length: 9 }, (_, i) => { const r = (q: number) => random(`m${i}-${q}`), w = 260 + 260 * r(1), x = ((r(2) * 1700 + D * (620 + 380 * r(3))) % 1700) - 500; return <ellipse key={i} cx={x} cy={120 + r(4) * 1100 + x * 0.16} rx={w} ry={34 + 40 * r(5)} fill="#e9eff5" opacity={(0.10 + 0.26 * g) * (0.5 + 0.5 * r(6))} filter="url(#soft)" transform={`rotate(9 ${x} ${120 + r(4) * 1100 + x * 0.16})`} />; })}
+  {Array.from({ length: 300 }, (_, i) => {
+  const r = (q: number) => random(`g${i}-${q}`), z = 0.3 + r(1) * r(1) * 1.7, x = ((r(2) * 1100 + D * 1500 * z) % 1100) - 190, y = r(3) * 1340 - 30 + (x - 360) * 0.16 + Math.sin(t * 5 + i) * 6, len = (18 + 84 * g) * z, wd = 0.5 + 1.1 * z, a = (0.3 + 0.45 * g) * (0.95 - 0.22 * z);      // a streak = a flake smeared by its own speed: thin tail, round head, near ones fainter
+  return <path key={`l${i}`} d={`M${x} ${y - wd} a${wd} ${wd} 0 0 1 0 ${2 * wd} L${x - len} ${y - len * 0.16} Z`} fill="#fff" opacity={a} />; })}</Svg></>; };
 
 /* ---------- shots ---------- */
 type LK = { motes?: number; streak?: number; sun?: [number, number] };
@@ -79,7 +82,7 @@ const OUT_: LK = { motes: 6 }, IN_: LK = { motes: 12 }, UNDER: LK = { motes: 5 }
 const SHOTS: [number, SH][] = [
   [0, { n: "A", look: { motes: 6, sun: [640, 60], streak: 0.25 } }], [1.48, { n: "G", look: UNDER, shake: (t) => 2.2 * k(t, 1.95, 2.05) * (1 - k(t, 2.5, 2.72)) }], [2.74, { n: "B", look: OUT_ }], [4.34, { n: "B2", look: OUT_ }],
   [5.9, { n: "C", look: UNDER }], [8.82, { n: "D", look: UNDER, shake: (t) => 3 * k(t, 10.35, 10.42) * (1 - k(t, 10.8, 11.05)) }], [11.04, { n: "E", look: IN_ }], [13.58, { n: "F", look: IN_ }], [15.22, { n: "H", look: UNDER }],
-  [18.36, { n: "W", look: { motes: 0 }, shake: (t) => 1.6 * Math.max(0, Math.sin((t - 18.5) * 2.6)) }], [21.22, { n: "I", look: UNDER, shake: (t) => 5 * k(t, 22.05, 22.1) * (1 - k(t, 22.12, 22.5)) }], [23.68, { n: "J", look: OUT_ }], [26.38, { n: "K", look: OUT_ }],
+  [18.36, { n: "W", look: { motes: 0 }, shake: (t) => 2.2 * Math.max(0, Math.sin((t - 20.21) * 4.0)) }], [21.22, { n: "I", look: UNDER, shake: (t) => 5 * k(t, 22.05, 22.1) * (1 - k(t, 22.12, 22.5)) }], [23.68, { n: "J", look: OUT_ }], [26.38, { n: "K", look: OUT_ }],
   [29.4, { n: "L", look: { motes: 0 }, z: [1, 1.07], f: [330, 600] }],
 ];
 export const PIL_CUTS = SHOTS.map(([c]) => c).concat(PIL_FRAMES / 30);

@@ -153,9 +153,9 @@ def build_W():
     w = bpy.data.objects["wallface"].copy(); w.scale = (1, -1, 1); PW.link(w); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=34, fstop=8.0); cam_W(19.8); C.fl = []      # the driven snow is drawn in the comp (Gale in Pilatus.tsx)
     PW.dress(C.sc, C.cam, rocks=60); old_crew(True)
 def cam_W(t): look((22.5, 9.6, 0.2), (12.5, 0, 1.7), 32, 9.0)      # held; the whole car stays in the picture while it creeps up
-def gust(t): return 0.35 + 0.65 * max(0.0, math.sin((t - 18.5) * 2.6)) ** 1.5 * ease(t, 18.45, 19.2)
+def gust(t): return 0.35 + 0.65 * max(0.0, math.sin((t - 20.21) * 4.0)) ** 1.5 * ease(t, 18.45, 19.2)
 def pose_W(shot, t):
-    s = 5.0 + 0.5 * (t - 18.41); g = gust(t); set_at(C.car.root, s, 0.004 * g, math.radians(-1.25 * g + 0.22 * g * math.sin(t * 19))); P.drive(C.car, s); cam_W(t); crew_pose(t)
+    s = 5.0 + 0.5 * (t - 18.41); g = gust(t); set_at(C.car.root, s, 0.004 * g, math.radians(-1.8 * g + 0.25 * g * math.sin(t * 19))); P.drive(C.car, s); cam_W(t); crew_pose(t)
 
 # ---------- E / F: Locher's workshop; the bench model tips over, teeth sideways ----------
 def build_E():

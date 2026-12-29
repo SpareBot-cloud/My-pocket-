@@ -11,7 +11,7 @@ PLAN = ast.literal_eval(re.search(r"^PLAN = (\{.*?\n?.*?\})$", open(os.path.join
 MOOD = {"W": "gale"}
 def fx(a):
     src, out, fs, mood = a; cfg = os.path.join(out, f"_{os.getpid()}_{fs[0]}.json")
-    json.dump({"src": src, "out": out, "files": {f: ({"mood": mood} if f.endswith(".png") else {"mood": mood, "bloom": 0.35, "radial": 0.004}) for f in fs}}, open(cfg, "w")); still_fx.main(cfg); os.remove(cfg)
+    json.dump({"src": src, "out": out, "files": {f: ({"mood": mood} if f.endswith(".png") else {"mood": mood, "bloom": 0.08 if mood == "gale" else 0.35, "radial": 0.004}) for f in fs}}, open(cfg, "w")); still_fx.main(cfg); os.remove(cfg)
 if __name__ == "__main__":
     src = os.path.abspath(sys.argv[1]); pub = os.path.join(here, "..", "engine/public/pilfx/seq"); camf = os.path.join(here, "..", "engine/src/videos/pil_cams.json"); cams = json.load(open(camf)) if os.path.exists(camf) else {}
     tm = lambda f: float(re.findall(r"_(\d+\.\d+)", os.path.basename(f))[0])
