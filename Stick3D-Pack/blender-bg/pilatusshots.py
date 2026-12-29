@@ -48,18 +48,18 @@ def at_window(i, x, y, floor=OLD_FLOOR): return (i, x + LEANX(floor), y, floor)
 LEANX = lambda h: h * P.LEAN                              # the old car's posts lean back up the hill: plumb in the real world
 
 # ---------- A: the old red car climbs past ----------
-A_V = 3.4
+A_V = 2.2
 def build_A():
-    start(80); PW.cliff(-34, 46, 48, 0.26); PW.below(-34, 46, 55, 0.3); PW.wall(-34, 46); PW.masts(-32, 46); PW.valley(); PW.place(P.track(-38, 50).root); C.car = P.classic_car(); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=34, fstop=6.0); cam_A(0.7); PW.dress(C.sc, C.cam); old_crew()
+    start(80); PW.cliff(-34, 46, 48, 0.26); PW.below(-34, 46, 55, 0.3); PW.wall(-34, 46); PW.masts(-32, 46); PW.valley(); PW.place(P.track(-38, 50).root); C.car = P.modern_car(); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=34, fstop=6.0); cam_A(0.7); PW.dress(C.sc, C.cam); new_crew()
 def old_crew(worry=False):
     crew([at_window(1 if worry else 0, 9.36, 0.50), at_window(7 if worry else 3, 7.55, 0.84, 0.92), at_window(8 if worry else 4, 5.95, 0.84, 0.92), at_window(6, 4.35, 0.84, 0.92), at_window(7 if worry else 5, 2.75, 0.84, 0.92)], h=1.68, glow=1.5)
-def cam_A(t): look((21.5 - 0.4 * t, 9.5, 0.6 + 0.1 * t), (8.2 + 1.6 * t, 0.0, 1.2), 44, 8.0)
-def pose_A(shot, t): s = A_V * t; set_at(C.car.root, s, 0.003 * math.sin(t * 31)); P.drive(C.car, s); cam_A(t); crew_pose(t)
+def cam_A(t): look((21.5, 9.8, 0.65), (10.6, 0.0, 1.2), 42, 8.0)      # held: the whole train stays in the picture
+def pose_A(shot, t): s = 0.6 + A_V * t; set_at(C.car.root, s, 0.003 * math.sin(t * 31)); P.drive(C.car, s); cam_A(t); crew_pose(t)
 
 # ---------- G: under the nose, the gears strain ----------
 def build_G():
-    start(95, strength=1.2); PW.cliff(-8, 26, 20, 0.22); PW.below(-8, 26, 14, 0.24); PW.wall(-8, 26); PW.place(P.track(-9, 30).root); C.car = P.classic_car(); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=34, fstop=6.0); cam_G(2.0); sparks_build(); PW.dress(C.sc, C.cam); lamp((-0.7, 1.1, 0.55), (1.1, 0.1, 0.06), 75, 0.7); lamp((-0.5, -1.1, 0.45), (1.1, 0, 0.1), 80, 0.7, (0.75, 0.86, 1.0)); lamp((1.9, 0.0, 0.32), (1.0, 0, 0.05), 14, 0.35, (1.0, 0.75, 0.45))
-def cam_G(t): k = ease(t, 1.45, 2.75); look(lerp((-1.05, 0.52, 0.46), (0.12, 0.27, 0.27), k), lerp((1.12, 0.0, 0.27), (1.12, 0.02, 0.10), k), 36, 7.0)
+    start(95, strength=1.2); PW.cliff(-8, 26, 20, 0.22); PW.below(-8, 26, 14, 0.24); PW.wall(-8, 26); PW.place(P.track(-9, 30).root); C.car = P.classic_car(); [setattr(o, "hide_render", True) for o in bpy.data.objects if any(o.name.startswith("old_" + q) or ("_" + q) in o.name for q in ("lampr", "lens", "no", "pil", "luz", "wip"))]; C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=34, fstop=6.0); cam_G(2.0); sparks_build(); PW.dress(C.sc, C.cam); lamp((-0.7, 1.1, 0.55), (1.1, 0.1, 0.06), 75, 0.7); lamp((-0.5, -1.1, 0.45), (1.1, 0, 0.1), 80, 0.7, (0.75, 0.86, 1.0)); lamp((1.9, 0.0, 0.32), (1.0, 0, 0.05), 14, 0.35, (1.0, 0.75, 0.45))
+def cam_G(t): k = ease(t, 1.45, 2.75); look(lerp((-0.42, 0.40, 0.33), (0.12, 0.27, 0.27), k), lerp((1.12, 0.0, 0.27), (1.12, 0.02, 0.10), k), 36, 7.0)
 def pose_G(shot, t):
     j = 0.006 * max(0.0, math.sin((t - 1.51) * 42)) * ease(t, 1.9, 2.1) * (1 - ease(t, 2.55, 2.75)); s = 0.16 * (t - 1.51) - 0.012 * ease(t, 2.02, 2.08) + 0.012 * ease(t, 2.3, 2.5); set_at(C.car.root, s, j); P.drive(C.car, s); cam_G(t)
     sparks_pose(t, [(2.03, (s + 1.05, 0.10, 0.08), 1.0), (2.20, (s + 1.05, -0.10, 0.08), 0.8), (2.38, (s + 1.05, 0.10, 0.08), 0.9)])
@@ -129,10 +129,10 @@ def pose_I(shot, t): s = 0.03 * (t - 21.28); set_at(C.car.root, s, i_lift(t)); P
 
 # ---------- B: the whole mountain, then the slope board beside the rails ----------
 def build_B():
-    start(62); PW.cliff(-70, 60, 75, 0.36); PW.below(-70, 60, 90, 0.4); PW.wall(-70, 60); PW.masts(-68, 60); PW.valley(); PW.place(P.track(-80, 70).root); C.car = P.modern_car() if C.shot == "L" else P.classic_car(); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=30, fstop=8.0); C.cam.data.dof.use_dof = False; (cam_L if C.shot == "L" else cam_B)(3.4); PW.dress(C.sc, C.cam, near=90, rocks=420); PW.firs(C.cam)
-    if C.shot == "L": new_crew()
-def cam_B(t): k = ease(t, 2.7, 4.6); look(lerp((36, 25, PW.zt(36) - 3.5), (32, 22, PW.zt(32) - 6.0), k), lerp((-6, 4.5, PW.zt(-6) + 1.0), (-3, 4.0, PW.zt(-3) + 1.5), k), 36, track=False)      # from under the plane of the line, or the far, lower end reads as the higher one
-def pose_B(shot, t): s = -2 + 3.4 * (t - 2.76); set_at(C.car.root, s); P.drive(C.car, s); cam_B(t)
+    start(62); PW.cliff(-70, 60, 75, 0.36); PW.below(-70, 60, 90, 0.4); PW.wall(-70, 60); PW.masts(-68, 60); PW.valley(); PW.place(P.track(-80, 70).root); C.car = P.modern_car(); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=30, fstop=8.0); C.cam.data.dof.use_dof = False; (cam_L if C.shot == "L" else cam_B)(3.4); PW.dress(C.sc, C.cam, near=90, rocks=420); PW.firs(C.cam)
+    new_crew()
+def cam_B(t): look((24.0, 17.5, PW.zt(24) - 5.2), (3.0, 2.2, PW.zt(3.0) + 1.5), 41, track=False)      # from under the plane of the line, or the far, lower end reads as the higher one
+def pose_B(shot, t): s = -3.5 + 2.4 * (t - 2.76); set_at(C.car.root, s); P.drive(C.car, s); cam_B(t); crew_pose(t)
 def cam_L(t): look((27.0, 15.5, PW.zt(27) - 4.6), (5.5, 1.0, PW.zt(5.5) + 3.6), 36, track=False)
 def pose_L(shot, t): s = 4.0 + 3.0 * (min(t, 29.90) - 29.45); set_at(C.car.root, s); P.drive(C.car, s); cam_L(t); crew_pose(t)                       # frozen from 29.90 on: the engine holds that frame
 def slope_board(s=3.0, y=1.02):
@@ -143,15 +143,15 @@ def slope_board(s=3.0, y=1.02):
     K(P.text("ent", "48%", 0.235, BK, F @ Matrix.Translation((0, -0.002, 0.008)))); L_ = 0.62; a = P.SLOPE
     K(P.panel("arm", P.fillet([(-L_, -.035), (L_ - .10, -.035), (L_, 0), (L_ - .10, .035), (-L_, .035)], .008), [], EN, 0.012, P.frame3(o(0, 0.86, 0.045), (math.cos(a), 0, math.sin(a)), (-math.sin(a), 0, math.cos(a)), (0, -1, 0)), bevel=0.003)); [K(tube("bolt", o(0, z, 0.03), o(0, z, 0.062), 0.010, PO, n=8)) for z in (0.86,)]; return K
 def build_B2():
-    start(80); PW.cliff(-12, 40, 40, 0.24); PW.below(-12, 40, 30, 0.26); PW.wall(-12, 40); PW.masts(-12, 40); PW.valley(); PW.place(P.track(-14, 44).root); C.car = P.classic_car(); slope_board(); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=40, fstop=5.0); cam_B2(5.0); PW.dress(C.sc, C.cam); old_crew()
+    start(80); PW.cliff(-12, 40, 40, 0.24); PW.below(-12, 40, 30, 0.26); PW.wall(-12, 40); PW.masts(-12, 40); PW.valley(); PW.place(P.track(-14, 44).root); C.car = P.modern_car(); slope_board(); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=40, fstop=5.0); cam_B2(5.0); PW.dress(C.sc, C.cam); new_crew()
 def cam_B2(t): k = ease(t, 4.35, 5.9); look(lerp((0.7, 4.7, 1.2), (1.0, 3.9, 1.0), k), lerp((3.5, 0.6, 1.35), (3.5, 0.7, 1.10), k), 40, 5.0)
 def pose_B2(shot, t): s = -13.5 + 3.4 * (t - 4.42) + 9.0; set_at(C.car.root, s + 5.5); P.drive(C.car, s + 5.5); cam_B2(t); crew_pose(t)
 
 # ---------- W: the gale on the exposed ridge ----------
 def build_W():
-    start(150, strength=0.95, energy=0.8, sky="kloofendal_overcast_puresky"); PW.below(-30, 60, 60, 0.3); PW.wall(-30, 60); PW.masts(-30, 60); PW.valley(); PW.place(P.track(-34, 66).root); C.car = P.classic_car(); o = bpy.data.objects["below"]; q = o.copy(); q.name = "back"; q.scale = (1, -1, 1); PW.link(q)
+    start(150, strength=0.95, energy=0.8, sky="kloofendal_overcast_puresky"); PW.below(-30, 60, 60, 0.3); PW.wall(-30, 60); PW.masts(-30, 60); PW.valley(); PW.place(P.track(-34, 66).root); C.car = P.modern_car(); o = bpy.data.objects["below"]; q = o.copy(); q.name = "back"; q.scale = (1, -1, 1); PW.link(q)
     w = bpy.data.objects["wallface"].copy(); w.scale = (1, -1, 1); PW.link(w); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=34, fstop=8.0); cam_W(19.8); C.fl = []      # the driven snow is drawn in the comp (Gale in Pilatus.tsx)
-    PW.dress(C.sc, C.cam, rocks=60); old_crew(True)
+    PW.dress(C.sc, C.cam, rocks=60); new_crew((7, 8, 6, 7, 8, 7))
 def cam_W(t): look((22.5, 9.6, 0.2), (12.5, 0, 1.7), 32, 9.0)      # held; the whole car stays in the picture while it creeps up
 def gust(t): return 0.35 + 0.65 * max(0.0, math.sin((t - 20.21) * 4.0)) ** 1.5 * ease(t, 18.45, 19.2)
 def pose_W(shot, t):
@@ -173,7 +173,7 @@ def build_J():
     start(48); PW.cliff(-30, 58, 40, 0.30); PW.below(-30, 58, 60, 0.34); PW.wall(-30, 58); PW.masts(-32, 12); PW.valley(); PW.place(P.track(-34, 47.6).root); TP.gatehouse(); TP.platform(); C.flag = TP.flag(); C.car = P.modern_car(); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=30, fstop=8.0); C.TP = TP
     (cam_J if C.shot == "J" else cam_K)(25.3 if C.shot == "J" else 28.0); PW.dress(C.sc, C.cam, rocks=80); PW.firs(C.cam, n=130, n_far=2600, y0=14.0); new_crew()
     C.wait = [(PP.card(i, h, anim=i in (2, 5)), V((x, y, TP.tread(x)))) for i, h, x, y in (((3, 1.74, 21.9, 3.0), (5, 1.70, 22.8, 2.65)) if C.shot == "J" else ((2, 1.72, 34.3, 2.6), (4, 1.70, 33.0, 2.75), (5, 1.74, 24.9, 2.7), (3, 1.72, 23.7, 2.75)))]
-def new_crew(): crew([(i, 1.05 + 1.88 * k + 0.6, 0.72, NEW_FLOOR) for k, i in enumerate((4, 3, 2, 6, 5, 3))], h=1.70, glow=2.6)
+def new_crew(who=(4, 3, 2, 6, 5, 3)): crew([(i, 1.05 + 1.88 * k + 0.6, 0.72, NEW_FLOOR) for k, i in enumerate(who)], h=1.70, glow=2.6)
 def s_top(t): return 4.2 + 3.0 * (t - 23.72) if t < 27.6 else 4.2 + 3.0 * 3.88 + 3.0 * 0.9 * (1 - math.exp(-(t - 27.6) / 0.9))      # rolls in, then eases to a stop
 def cam_J(t): x = 29.5; k = ease(t, 24.9, 26.3); look(lerp((x, 2.9, PW.zt(x) + 2.3), (x + .8, 3.0, PW.zt(x) + 2.5), k), lerp((18.0, 0.2, PW.zt(18) + 6.4), (18.5, 0.4, PW.zt(18) + 2.9), k), 30, 8.0, track=False)
 def cam_K(t): x = 41.0; k = ease(t, 26.3, 29.3); look(lerp((x - 3, 7.4, PW.zt(x - 3) + 1.3), (x - 2, 8.6, PW.zt(x - 2) + 1.7), k), lerp((25.5, 0.8, PW.zt(25.5) + 2.3), (26.0, 1.2, PW.zt(26) + 2.5), k), 32, 9.0, track=False)
