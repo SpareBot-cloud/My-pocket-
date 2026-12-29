@@ -87,7 +87,7 @@ def below(x0=-28, x1=62, depth=60, step=0.26):
 def wall(x0=-28, x1=62):
     """rubble face with real relief, topped by slightly uneven coping blocks; tarred bed between them"""
     xs = np.arange(x0, x1, 0.16); hs = np.linspace(-0.38, -4.4, 30); pts = [(float(x), 0.74 + 0.05 * (-h * 0.35) + 0.035 * fb(x * 2.4, h * 3.0, 0.0, 3), zt(float(x)) + float(h)) for h in hs for x in xs]; grid("wallface", pts, len(xs), len(hs), stone_wall())
-    cp = JS.tex_mat("coping", "concrete_wall_007", 1.6, box_map=True, tint="#bdb8ad", normal=1.4); bed = JS.tex_mat("tarbed", "rocky_gravel", 0.9, box_map=True, tint="#8f8a80", normal=1.6); rng = random.Random(4); out = []; c = 1 / math.cos(P.SLOPE); s = x0 * c
+    cp = JS.tex_mat("coping", "concrete_wall_007", 1.6, box_map=True, tint="#bdb8ad", normal=1.4); bed = JS.tex_mat("tarbed", "gray_rocks", 0.8, box_map=True, tint="#a8a6a0", normal=1.5, sat=0.3); rng = random.Random(4); out = []; c = 1 / math.cos(P.SLOPE); s = x0 * c
     out.append(box("bed", ((x0 + x1) / 2 * c, 0, -0.245), ((x1 - x0) * c, 1.26, 0.10), bed))
     while s < x1 * c:
         w = rng.uniform(0.85, 1.35)

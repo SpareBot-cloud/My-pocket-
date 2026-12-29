@@ -74,14 +74,14 @@ def car_paint(name, color, dirt=0.35, rough=0.2):
     wv = _noise(nt, tc, 1.1, 1.0); bp = _n(nt, "ShaderNodeBump", Strength=0.16, Distance=0.03); nt.links.new(wv, bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"]); nt.links.new(bp.outputs[0], b.inputs["Coat Normal"])
     return m
 
-def window_glass(name="pglass", tint="#0d1518", see=0.72):
+def window_glass(name="pglass", tint="#0d1518", see=0.84, mirror=0.40):
     """thin real window: mirrors the sky at shallow angles, shows the cabin through it"""
     if name in bpy.data.materials: return bpy.data.materials[name]
     m = bpy.data.materials.new(name); m.use_nodes = True; nt, b, out = _nodes(m); nt.nodes.remove(b)
     gl = _n(nt, "ShaderNodeBsdfGlossy", Roughness=0.015); gl.inputs["Color"].default_value = (0.95, 0.98, 1, 1)
     tr = nt.nodes.new("ShaderNodeBsdfTransparent"); c = lin(tint); tr.inputs[0].default_value = tuple(c[i] * (1 - see) + see for i in range(3)) + (1,)
     fr = _n(nt, "ShaderNodeFresnel", IOR=1.55); mx = nt.nodes.new("ShaderNodeMixShader")
-    ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "ADD"; ad.use_clamp = True; ad.inputs[1].default_value = 0.05; nt.links.new(fr.outputs[0], ad.inputs[0])
+    ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "MULTIPLY_ADD"; ad.use_clamp = True; ad.inputs[1].default_value = mirror; ad.inputs[2].default_value = 0.03; nt.links.new(fr.outputs[0], ad.inputs[0])
     nt.links.new(ad.outputs[0], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(gl.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs["Surface"]); return m
 
 GREASE = lambda: iron("grease_iron", "#17130f", "#8d9096", (0.22, 0.6), 0.75, 26, 0.0035, 0.5)
@@ -326,7 +326,7 @@ def running_gear(K, name, L, ax, gs, s, low=0.40):
 
 # ---------- 2023 railcar ----------
 def modern_car(name="mod", number="41", s=0.0, L=12.05):
-    K = Kit(name); RED = car_paint("mod_red", "#c4101c", 0.2, 0.16); GL = window_glass("modglass", "#04070a", 0.26); BLK = mat("modblack", "#08090b", 0.22, 0.0, coat=0.8); U = UNDER(); GRYI = mat("modin", "#8d9296", 0.5); SEAT = mat("modseat", "#7e1218", 0.7); WH = mat("letter", "#f4f4f0", 0.35); RUB = mat("rubberk", "#0b0b0c", 0.75)
+    K = Kit(name); RED = car_paint("mod_red", "#c4101c", 0.2, 0.16); GL = window_glass("modglass", "#10161a", 0.62, 0.40); BLK = mat("modblack", "#08090b", 0.22, 0.0, coat=0.8); U = UNDER(); GRYI = mat("modin", "#8d9296", 0.5); SEAT = mat("modseat", "#7e1218", 0.7); WH = mat("letter", "#f4f4f0", 0.35); RUB = mat("rubberk", "#0b0b0c", 0.75)
     B, T, W = 0.30, 3.02, 1.065; k = math.tan(math.radians(9)); up = V((k, 0, 1))        # the ends lean only a little
     q = lambda i, e: fillet([(i + (B + e) * k, B + e), (L - i + (B + e) * k, B + e), (L - i + (T - e) * k, T - e), (i + (T - e) * k, T - e)], 0.42 - i * 0.8, 12)
     side = frame3((0, 0, 0), (1, 0, 0), (0, 0, 1), (0, -1, 0))
