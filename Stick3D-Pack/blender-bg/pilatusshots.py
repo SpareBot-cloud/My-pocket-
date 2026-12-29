@@ -52,7 +52,7 @@ A_V = 3.4
 def build_A():
     start(80); PW.cliff(-34, 46, 48, 0.26); PW.below(-34, 46, 55, 0.3); PW.wall(-34, 46); PW.masts(-32, 46); PW.valley(); PW.place(P.track(-38, 50).root); C.car = P.classic_car(); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=34, fstop=6.0); cam_A(0.7); PW.dress(C.sc, C.cam); old_crew()
 def old_crew(worry=False):
-    crew([at_window(1 if worry else 0, 9.70, 0.50), at_window(7 if worry else 3, 7.55, 0.84, 0.92), at_window(8 if worry else 4, 5.95, 0.84, 0.92), at_window(6, 4.35, 0.84, 0.92), at_window(7 if worry else 5, 2.75, 0.84, 0.92)], h=1.68, glow=1.5)
+    crew([at_window(1 if worry else 0, 9.36, 0.50), at_window(7 if worry else 3, 7.55, 0.84, 0.92), at_window(8 if worry else 4, 5.95, 0.84, 0.92), at_window(6, 4.35, 0.84, 0.92), at_window(7 if worry else 5, 2.75, 0.84, 0.92)], h=1.68, glow=1.5)
 def cam_A(t): look((21.5 - 0.4 * t, 9.5, 0.6 + 0.1 * t), (8.2 + 1.6 * t, 0.0, 1.2), 44, 8.0)
 def pose_A(shot, t): s = A_V * t; set_at(C.car.root, s, 0.003 * math.sin(t * 31)); P.drive(C.car, s); cam_A(t); crew_pose(t)
 
@@ -150,16 +150,12 @@ def pose_B2(shot, t): s = -13.5 + 3.4 * (t - 4.42) + 9.0; set_at(C.car.root, s +
 # ---------- W: the gale on the exposed ridge ----------
 def build_W():
     start(150, strength=0.95, energy=0.8, sky="kloofendal_overcast_puresky"); PW.below(-30, 60, 60, 0.3); PW.wall(-30, 60); PW.masts(-30, 60); PW.valley(); PW.place(P.track(-34, 66).root); C.car = P.classic_car(); o = bpy.data.objects["below"]; q = o.copy(); q.name = "back"; q.scale = (1, -1, 1); PW.link(q)
-    w = bpy.data.objects["wallface"].copy(); w.scale = (1, -1, 1); PW.link(w); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=34, fstop=8.0); cam_W(19.8); m = mat("snowstreak", "#ffffff", 0.9, 0.0, emit="#dfe8f2", estr=0.9, alpha=0.55); C.fl = []; rng = random.Random(9)
-    me = box("flk", (0, 0, 0), (1, 1, 1), m).data
-    for i in range(700): f = PW.link(bpy.data.objects.new("flk", me)); f.visible_shadow = False; C.fl.append((f, rng.uniform(-9, 26), rng.uniform(0, 34), rng.uniform(-3, 13), rng.uniform(15, 24), rng.uniform(.6, 1.6)))
+    w = bpy.data.objects["wallface"].copy(); w.scale = (1, -1, 1); PW.link(w); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=34, fstop=8.0); cam_W(19.8); C.fl = []      # the driven snow is drawn in the comp (Gale in Pilatus.tsx)
     PW.dress(C.sc, C.cam, rocks=60); old_crew(True)
-def cam_W(t): k = ease(t, 18.3, 21.3); look(lerp((22.5, 8.6, 0.2), (20.0, 7.4, 0.5), k), lerp((9.0, 0, 1.9), (9.4, 0, 1.8), k), 36, 9.0)
+def cam_W(t): look((22.5, 9.6, 0.2), (12.5, 0, 1.7), 32, 9.0)      # held; the whole car stays in the picture while it creeps up
 def gust(t): return 0.35 + 0.65 * max(0.0, math.sin((t - 18.5) * 2.6)) ** 1.5 * ease(t, 18.45, 19.2)
 def pose_W(shot, t):
-    s = 4.0 + 1.1 * (t - 18.41); g = gust(t); set_at(C.car.root, s, 0.004 * g, math.radians(-1.25 * g + 0.22 * g * math.sin(t * 19))); P.drive(C.car, s); cam_W(t); crew_pose(t)
-    for f, x, y0, z, v, k in C.fl:                                                                                   # wind blows from the rock side out over the valley
-        y = (y0 + v * (t - 18)) % 34 - 17; p = V((x, y, PW.zt(x) + z - 0.05 * y)); f.matrix_world = Matrix.LocRotScale(p, V((0.05, 1.0, -0.06)).to_track_quat("X", "Z"), V((0.30 * k, 0.010 * k, 0.010 * k)))
+    s = 5.0 + 0.5 * (t - 18.41); g = gust(t); set_at(C.car.root, s, 0.004 * g, math.radians(-1.25 * g + 0.22 * g * math.sin(t * 19))); P.drive(C.car, s); cam_W(t); crew_pose(t)
 
 # ---------- E / F: Locher's workshop; the bench model tips over, teeth sideways ----------
 def build_E():
@@ -175,7 +171,7 @@ def pose_E(shot, t):
 def build_J():
     import pilatustop as TP
     start(48); PW.cliff(-30, 58, 40, 0.30); PW.below(-30, 58, 60, 0.34); PW.wall(-30, 58); PW.masts(-32, 12); PW.valley(); PW.place(P.track(-34, 47.6).root); TP.gatehouse(); TP.platform(); C.flag = TP.flag(); C.car = P.modern_car(); C.cam = JS.camera((0, 0, 0), (1, 0, 0), lens=30, fstop=8.0); C.TP = TP
-    (cam_J if C.shot == "J" else cam_K)(25.3 if C.shot == "J" else 28.0); PW.dress(C.sc, C.cam, rocks=80); new_crew()
+    (cam_J if C.shot == "J" else cam_K)(25.3 if C.shot == "J" else 28.0); PW.dress(C.sc, C.cam, rocks=80); PW.firs(C.cam, n=130, n_far=2600, y0=14.0); new_crew()
     C.wait = [(PP.card(i, h, anim=i in (2, 5)), V((x, y, TP.tread(x)))) for i, h, x, y in (((3, 1.74, 21.9, 3.0), (5, 1.70, 22.8, 2.65)) if C.shot == "J" else ((2, 1.72, 34.3, 2.6), (4, 1.70, 33.0, 2.75), (5, 1.74, 24.9, 2.7), (3, 1.72, 23.7, 2.75)))]
 def new_crew(): crew([(i, 1.05 + 1.88 * k + 0.6, 0.72, NEW_FLOOR) for k, i in enumerate((4, 3, 2, 6, 5, 3))], h=1.70, glow=2.6)
 def s_top(t): return 4.2 + 3.0 * (t - 23.72) if t < 27.6 else 4.2 + 3.0 * 3.88 + 3.0 * 0.9 * (1 - math.exp(-(t - 27.6) / 0.9))      # rolls in, then eases to a stop

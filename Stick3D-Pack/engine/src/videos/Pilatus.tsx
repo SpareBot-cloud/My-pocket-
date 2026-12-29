@@ -59,8 +59,8 @@ const Locher: React.FC<{ shot: "E" | "F"; t: number }> = ({ shot, t }) => {
 
 /* ---------- the question, word by word, over the frozen train ---------- */
 const at = (i: number) => W[W.length - 8 + i].start;
-const LINES: [string, number, string, number[]][] = [["WHAT WOULD YOU", 82, "#fff", [0, 1, 2]], ["NICKNAME THIS", 86, "#fff", [3, 4]], ["SIDEWAYS-GRIPPING", 64, "#ffd23a", [5]], ["TRAIN?", 112, "#ffd23a", [6]]];
-const Question: React.FC<{ t: number }> = ({ t }) => <div style={{ position: "absolute", left: 0, right: 0, top: 96, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "13px #000", paintOrder: "stroke fill", textShadow: "0 7px 0 rgba(0,0,0,.38)", lineHeight: 1.06 }}>
+const LINES: [string, number, string, number[]][] = [["WHAT WOULD YOU", 65, "#fff", [0, 1, 2]], ["NICKNAME THIS", 74, "#fff", [3, 4]], ["SIDEWAYS-GRIPPING", 58, "#ffd23a", [5]], ["TRAIN?", 116, "#ffd23a", [6]]];
+const Question: React.FC<{ t: number }> = ({ t }) => <div style={{ position: "absolute", left: 0, right: 0, top: 112, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "13px #000", paintOrder: "stroke fill", textShadow: "0 7px 0 rgba(0,0,0,.38)", lineHeight: 1.06 }}>
   {LINES.map(([s, size, color, ids], j) => <div key={j} style={{ fontSize: size, color, whiteSpace: "nowrap" }}>{s.split(" ").map((w, q) => { const e = k(t, at(Math.min(ids[Math.min(q, ids.length - 1)], 6)) - 0.02, at(Math.min(ids[Math.min(q, ids.length - 1)], 6)) + 0.12, out);
     return <span key={q} style={{ display: "inline-block", opacity: e, transform: `scale(${0.6 + 0.4 * e})`, marginLeft: q ? "0.24em" : 0 }}>{w}</span>; })}</div>)}</div>;
 
@@ -106,6 +106,6 @@ export const PilThumb: React.FC = () => (
     <Img src={staticFile(`${FX}/thumb.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280 }} />
     <AbsoluteFill style={{ background: "linear-gradient(rgba(4,10,24,.35), rgba(4,10,24,0) 34%, rgba(0,0,0,0) 55%, rgba(0,0,0,.4))" }} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 170, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.4)", lineHeight: 1.04 }}>
-      <div style={{ fontSize: 92, color: "#fff", whiteSpace: "nowrap" }}>WHY DOESN'T</div><div style={{ fontSize: 128, color: "#ffd23a", whiteSpace: "nowrap" }}>IT FALL?</div></div>
+      <div style={{ fontSize: 84, color: "#fff", whiteSpace: "nowrap" }}>WHY DOESN'T</div><div style={{ fontSize: 128, color: "#ffd23a", whiteSpace: "nowrap" }}>IT FALL?</div></div>
   </AbsoluteFill>
 );

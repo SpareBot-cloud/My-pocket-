@@ -74,7 +74,7 @@ def car_paint(name, color, dirt=0.35, rough=0.2):
     wv = _noise(nt, tc, 1.1, 1.0); bp = _n(nt, "ShaderNodeBump", Strength=0.16, Distance=0.03); nt.links.new(wv, bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"]); nt.links.new(bp.outputs[0], b.inputs["Coat Normal"])
     return m
 
-def window_glass(name="pglass", tint="#0d1518", see=0.84, mirror=0.40):
+def window_glass(name="pglass", tint="#0d1518", see=0.84, mirror=0.20):
     """thin real window: mirrors the sky at shallow angles, shows the cabin through it"""
     if name in bpy.data.materials: return bpy.data.materials[name]
     m = bpy.data.materials.new(name); m.use_nodes = True; nt, b, out = _nodes(m); nt.nodes.remove(b)
