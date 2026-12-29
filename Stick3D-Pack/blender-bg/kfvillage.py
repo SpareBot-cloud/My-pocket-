@@ -103,8 +103,8 @@ def paddy_mat():
     m = bpy.data.materials.new("paddy"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     tc = nt.nodes.new("ShaderNodeTexCoord"); n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 0.35; n.inputs["Detail"].default_value = 3.0
     nt.links.new(tc.outputs["Object"], n.inputs["Vector"]); rp = nt.nodes.new("ShaderNodeValToRGB")
-    rp.color_ramp.elements[0].position = 0.35; rp.color_ramp.elements[0].color = lin("#2f3f1e"); rp.color_ramp.elements[1].position = 0.65; rp.color_ramp.elements[1].color = lin("#4a5f26")
-    nt.links.new(n.outputs["Fac"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.92
+    rp.color_ramp.elements[0].position = 0.35; rp.color_ramp.elements[0].color = lin("#2f421c"); rp.color_ramp.elements[1].position = 0.65; rp.color_ramp.elements[1].color = lin("#4b6229")
+    nt.links.new(n.outputs["Fac"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.92; b.inputs["Specular IOR Level"].default_value = 0.1    # no sky sheen: it read as pale water between the tufts
     return m
 
 def road(x0, y0, x1, y1, wdt=4.0, name="road", z=None, lift=0.07):
@@ -125,6 +125,8 @@ def road(x0, y0, x1, y1, wdt=4.0, name="road", z=None, lift=0.07):
 
 # ---------------------------------------------------------------- tree cards (alpha-cut photo-scanned conifers, rendered once by kftrees.py)
 CARDS = os.path.expanduser("~/.cache/king_gen/trees")
+HAZE, TREE_LIGHT = 0.62, 1.0                                            # kfplate.py clears the haze so far trees stand apart from the hill
+
 def card_library():
     meta = json.load(open(os.path.join(CARDS, "trees.json"))); lib = []
     for c in meta:
@@ -158,6 +160,6 @@ def scatter(lib, cam_loc, n, region, seed=3, hmin=14.0, hmax=24.0, kinds=("fir_t
         c = rng.choice(pool); s = rng.uniform(hmin, hmax) / c["h"]
         o = bpy.data.objects.new("tc", c["mesh"]); bpy.context.scene.collection.objects.link(o); o.location = (x, y, z - 0.3)
         o.rotation_euler = (0, 0, math.atan2(cam.y - y, cam.x - x) - math.pi / 2); o.scale = (s * (1 if rng.random() < 0.5 else -1), s, s)
-        o.color = (rng.uniform(0.75, 1.15), min(1.0, 1 - math.exp(-d / haze_d)) * 0.62, 0, 1); o.visible_shadow = False
+        o.color = (rng.uniform(0.75, 1.15) * TREE_LIGHT, min(1.0, 1 - math.exp(-d / haze_d)) * HAZE, 0, 1); o.visible_shadow = False
         placed += 1; out.append(o)
     return out

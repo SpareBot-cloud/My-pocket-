@@ -7,7 +7,7 @@ import sys, os, json, struct, subprocess, wave
 import numpy as np
 SR = 48000; out = os.path.abspath(sys.argv[1]); os.makedirs(out, exist_ok=True)
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here); rng = np.random.default_rng(23)
-END = 46.9
+END = 47.0
 def save(path, x, peak=0.708):
     x = x / max(1e-9, np.abs(x).max()) * peak
     with wave.open(path, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype("<i2").tobytes())
@@ -69,9 +69,10 @@ for nm, x in (("king_bed", bed), ("king_boom", boom()), ("king_boom_s", boom(2.0
 EV = [(0.0, "king_bed", 0), (0.0, "king_rushin", -2), (0.84, "king_boom", 0), (2.45, "tick", -14)]
 EV += [(6.2, "king_thump", -4), (6.56, "king_rushin", -3), (8.0, "king_thump", -6), (8.45, "king_boom_s", -5), (10.2, "riser", -8), (16.5, "king_boom", 0), (16.9, "king_pass", -12)]
 EV += [(18.3, "king_pass", -3), (22.0, "king_pneu", -4), (22.36, "king_flap", -3), (22.7, "king_pneu", -5), (23.06, "king_flap", -6), (23.35, "king_pneu", -6), (23.71, "king_flap", -9), (24.4, "king_pneu", -4), (24.76, "king_flap", -3), (25.0, "king_pneu", -8), (25.38, "king_flap", -14)]
-EV += [(29.55, "chime", -9), (31.72, "king_plink", -6), (32.2, "king_plink_s", -12), (35.2, "king_chee", -7), (36.0, "whoosh", -10), (37.4, "king_tape", -6), (37.97, "whoosh", -9), (39.2, "ding", -12), (41.7, "king_boom_s", -8), (43.4, "chime", -9), (43.96, "whoosh", -12), (44.9, "king_chee", -12), (45.79, "king_plink_s", -2)]
+EV += [(29.55, "chime", -9), (31.72, "king_plink", -6), (31.45, "whoosh", -15), (32.02, "king_plink_s", -8), (35.2, "king_chee", -7), (36.0, "whoosh", -10), (37.4, "king_tape", -6), (37.97, "whoosh", -9), (39.2, "ding", -12), (41.7, "king_boom_s", -8), (43.4, "chime", -9), (43.96, "whoosh", -12), (44.9, "king_chee", -12), (45.79, "king_plink_s", -2), (45.99, "king_plink", -4), (46.04, "whoosh", -11)]
 ev = f"{out}/events.json"; json.dump([{"t": t, "sfx": s, "db": d} for t, s, d in EV], open(ev, "w"))
-subprocess.run([sys.executable, f"{here}/mix_sfx.py", f"{root}/engine/public/king/voice.wav", ev, f"{out}/voice_sfx.wav", sfx], check=True)
+subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{root}/engine/public/king/voice.wav", "-af", f"apad=whole_dur={END}", f"{out}/voice_long.wav"], check=True)   # the video outlasts the voice
+subprocess.run([sys.executable, f"{here}/mix_sfx.py", f"{out}/voice_long.wav", ev, f"{out}/voice_sfx.wav", sfx], check=True)
 
 # ---------- the score: D minor (the mystery, the boom) -> a driving pulse -> curious plucks in the lab -> a warm D major dawn -> a bright finish ----------
 BPM = 84; TPB = 480

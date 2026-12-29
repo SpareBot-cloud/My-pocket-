@@ -99,9 +99,9 @@ def terrain(x0=-460, x1=460, y0=-330, y1=330, step=2.5):
     for p in me.polygons: p.use_smooth = True
     ob = bpy.data.objects.new("terrain", me); bpy.context.scene.collection.objects.link(ob)
     m = bpy.data.materials.new("terrain"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
-    gc, gr, gn = pbr_nodes(nt, "grass_path_2", 5.0, tint="#92ad66"); rc, rr, rn = pbr_nodes(nt, "brown_mud_02", 4.0, tint="#7a7566")
+    gc, gr, gn = pbr_nodes(nt, "grass_path_2", 5.0, tint="#6d9444" if DETILE else "#92ad66")      # darker under the 3D grass so gaps read as shade; rc, rr, rn = pbr_nodes(nt, "brown_mud_02", 4.0, tint="#7a7566")
     if DETILE:                                                              # second rotated, larger lookup patched in by noise: no visible 5 m grid
-        g2 = pbr_nodes(nt, "grass_path_2", 13.0, rot=0.7, tint="#92ad66")[0]; tc = nt.nodes.new("ShaderNodeTexCoord"); no = nt.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = 0.09; nt.links.new(tc.outputs["Object"], no.inputs["Vector"])
+        g2 = pbr_nodes(nt, "grass_path_2", 13.0, rot=0.7, tint="#6d9444")[0]; tc = nt.nodes.new("ShaderNodeTexCoord"); no = nt.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = 0.09; nt.links.new(tc.outputs["Object"], no.inputs["Vector"])
         sh = nt.nodes.new("ShaderNodeMapRange"); sh.inputs["From Min"].default_value = 0.44; sh.inputs["From Max"].default_value = 0.56; nt.links.new(no.outputs["Fac"], sh.inputs["Value"])
         dm = nt.nodes.new("ShaderNodeMix"); dm.data_type = "RGBA"; nt.links.new(sh.outputs[0], dm.inputs[0]); nt.links.new(gc, dm.inputs[6]); nt.links.new(g2, dm.inputs[7]); gc = dm.outputs[2]
     gc = macro(nt, gc, 0.035, 0.72, 1.18, 1.0); gc = macro(nt, gc, 0.2, 0.88, 1.1, 3.0)

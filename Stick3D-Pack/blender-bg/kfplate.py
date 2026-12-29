@@ -8,11 +8,12 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kfshots as K, kfworld as W, kfgrass, jetscene as JS
+import kfshots as K, kfworld as W, kfgrass, kfvillage as VL, jetscene as JS
 
 T = {"A": (0.0, 0.87), "X": (0.87, 3.0), "V": (2.40, 3.70), "P": (3.73, 6.50), "E": (6.56, 8.43), "T": (18.30, 20.90), "D": (35.91, 37.95), "F": (43.98, 45.35), "S1": (30.08, 33.55), "S4": (45.35, 47.0)}
 REF = {"A": 0.45, "X": 1.6, "V": 2.9, "P": 4.8, "E": 7.4, "T": 19.6, "D": 36.9, "F": 44.6, "S1": 31.5, "S4": 45.6}        # the camera pose that is held
 FPS = {"A": 20, "X": 15, "E": 24, "T": 24, "F": 15, "S1": 30, "S4": 30}                                               # moving shots only
+
 NEAR = {"V": 70.0, "P": 45.0, "D": 30.0}
 
 def state():
@@ -69,7 +70,7 @@ def setup(shot):
     T0 = time.time()
     stream = shot.startswith("S")
     if stream: import kfstream; K.SHOTS.update(kfstream.SHOTS)
-    W.DETILE = True; build, pose, anch, cj = K.SHOTS[shot]; build(); ctx = kfstream.C if stream else K.C; sc = ctx.sc; cam = ctx.cam; tref = REF[shot]
+    W.DETILE = True; VL.HAZE, VL.TREE_LIGHT = 0.3, 0.42; build, pose, anch, cj = K.SHOTS[shot]; build(); ctx = kfstream.C if stream else K.C; sc = ctx.sc; cam = ctx.cam; tref = REF[shot]
     pose(shot, tref); bpy.context.view_layer.update()
     K.camera = lambda *a, **k: None                                                                  # the camera stays where the plate was taken
     if stream: kfstream.camera = lambda *a, **k: None
@@ -90,6 +91,7 @@ def setup(shot):
 def main():
     out, shot = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
     pose, anch, cj, sc, cam, tref, stream, t0, t1, moving, T0 = setup(shot)
+    sc.render.use_persistent_data = True                                                             # keep the BVH of 100k+ tufts between frames
     pose(shot, tref); bpy.context.view_layer.update()
     hid = []
     for o in moving:
@@ -106,7 +108,9 @@ def main():
         save(plate, t0); return
     fps = FPS[shot]
     for i in range(int((t1 - t0) * fps + 1e-6) + 1):
-        t = round(t0 + i / fps, 4); pose(shot, t); bpy.context.view_layer.update(); bx = boxes(sc, cam, moving, stream)
+        t = round(t0 + i / fps, 4)
+        if os.path.exists(os.path.join(out, f"{shot}_{t:07.3f}.jpg")) and not os.environ.get("REDO"): continue       # resumable
+        pose(shot, t); bpy.context.view_layer.update(); bx = boxes(sc, cam, moving, stream)
         if not bx: save(plate, t); continue
         sc.render.use_border = True; sc.render.use_crop_to_border = False; sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = bx
         a = render(sc, os.path.join(out, f"{shot}_tmp.png")); sc.render.use_border = False
