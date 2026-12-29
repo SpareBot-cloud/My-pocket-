@@ -104,7 +104,7 @@ def build(PCT_=None):
     # the key light comes through the open side (from -y, above) so the back wall of the tube is lit
     sun.rotation_euler = Vector((0.15, -0.55, 0.62)).to_track_quat("Z", "Y").to_euler(); sun.data.energy = 3.6
     section(); shell()
-    C.rings = pulse_rings(); C.dust = SP.Puffs("cdust", 160, "#d8d0c0"); C.mist = SP.Puffs("cmist", 60, "#cfe4f5")
+    C.rings = pulse_rings(); C.dust = SP.Puffs("cdust", 160, "#a58e6a"); C.mist = SP.Puffs("cmist", 60, "#cfe4f5")
     C.train = KT.shinkansen("blunt", 3, name="trC"); KT.place(C.train, nose_x(10.16), 2.15, 0.0, 0.0)
     cam = JS.camera((0, -80, 4), (0, 0, 4), lens=28); C.cam = cam
     # a few soft fill lights inside the tube so the train and back wall read
@@ -121,9 +121,14 @@ def camera(cx, span_x, lens=28, zc=3.8, roll=-90.0):
 # ---------- shots
 BURST_T = {"C1": 11.34, "C3": 15.93}
 def pose_C1(shot, t):
-    k = ss(10.16, 13.0, t); loc = camera(L(15.0, 55.0, k), 150.0)
+    # three beats: the train's nose and the pulse leaving it (10.16-11.0), the far exit as the pulse arrives and the air bursts out (11.0-12.3),
+    # then a pull-back to the whole tube: the burst is out at the far end and the train is still far down the tube (12.3-13.04)
+    if t < 11.0: loc = camera(nose_x(t) - 6.0, 60.0)
+    elif t < 12.3: loc = camera(X_OUT - 6.0, 64.0)
+    else:
+        k = ss(12.3, 13.0, t); loc = camera(L(X_OUT - 6.0, 30.0, k), L(64.0, 250.0, k))
     KT.place(C.train, nose_x(t), 2.15, 0.0, 0.0); pulses(t, C.rings, 10.35, 0.9, stop=10.36)
-    tb = BURST_T["C1"]; C.dust.show(FX.burst_parts(t, tb, (X_OUT + 1.0, 0.0, 3.6), aim=(1.0, 0.0, 0.2), n=120, life=2.4, speed=55.0, size0=3.0, size1=17.0, seed=3, alpha=0.95, spread=0.5, lift=1.0), loc); C.mist.show([], loc)
+    tb = BURST_T["C1"]; C.dust.show(FX.burst_parts(t, tb, (X_OUT + 1.0, 0.0, 3.6), aim=(1.0, 0.0, 0.2), n=150, life=2.4, speed=55.0, size0=3.0, size1=17.0, seed=3, alpha=1.0, spread=0.5, lift=1.0), loc); C.mist.show([], loc)
     return loc
 def pose_C2(shot, t):
     nx = nose_x(t) + 0.0; loc = camera(nx + 14.0, 40.0)
@@ -135,7 +140,7 @@ def pose_C2(shot, t):
     C.dust.show(SP.stream(t, 70, 0.9, 7, make), loc); C.mist.show([], loc)
     return loc
 def pose_C3(shot, t):
-    loc = camera(X_OUT - 14.0, 55.0)
+    loc = camera(X_OUT - 6.0, 64.0)
     KT.place(C.train, nose_x(t), 2.15, 0.0, 0.0)           # still far down the tube
     pulses(t, C.rings, 15.4, 1.0, stop=15.41)
     tb = BURST_T["C3"]; C.dust.show(FX.burst_parts(t, tb, (X_OUT + 1.0, 0.0, 3.6), aim=(1.0, 0.0, 0.18), n=150, life=2.2, speed=60.0, size0=3.0, size1=19.0, seed=5, alpha=1.0, spread=0.5, lift=1.0), loc)

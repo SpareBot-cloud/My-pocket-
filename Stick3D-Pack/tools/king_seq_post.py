@@ -32,6 +32,10 @@ for n in sys.argv[2:] or sorted(T0):
         for nm, f in zip(names, fs): os.symlink(f, f"{g}/{nm}")
         with Pool(4) as p: p.map(fx, [(g, d, names[k::4], MOOD.get(n, "day")) for k in range(4) if names[k::4]])
         for k in (len(fs), len(fs) + 1, len(fs) + 2): os.symlink(f"{d}/{names[-1]}", f"{d}/i{k:04d}.jpg")
+        if fps >= 30:                                   # true 30 fps source (shots with hard cuts or whip moves): no interpolation
+            for j in range(round((T1[n] - T0[n]) * 30) + 1):
+                k = max(0, min(len(fs) - 1, round((T0[n] + j / 30 - ts[0]) * fps))); shutil.copy(f"{d}/{names[k]}", f"{o}/f{j:04d}.jpg")
+            print(n, len(glob.glob(o + "/f*.jpg")), "frames (native)", flush=True); continue
         # interpolate to 60 fps, then average pairs: 30 fps with a half-open shutter (motion blur)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(fps), "-i", f"{d}/i%04d.jpg", "-vf", "minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none", "-q:v", "2", f"{h}/o%05d.jpg"], check=True)
         hi = len(glob.glob(f"{h}/o*.jpg"))

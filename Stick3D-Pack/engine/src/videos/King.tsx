@@ -142,7 +142,7 @@ const Q3 = sq("P", { s0: 4.9 }, (st, t) => villagers("P", st, t, -9, [0, 1, 2], 
 
 // 20.89 the lab: two engineers at the bench ends watch the pipe; the ribbon flaps after each bullet (22.36 flat, 23.06 round, 23.71 cone)
 const engA = (t: number, calm: boolean) => (p: Who) => { const w = [22.36, 23.06, 23.71].map((x) => k(t, x, x + 0.12, out) * (1 - k(t, x + 0.5, x + 0.9))).reduce((m, v) => Math.max(m, v), 0);
-  return mk(p, calm ? { look: [0.8, -0.1], mood: "worry", l: [-6, 62], r: [10, 78], el: "up", er: "up", rh: "open", bob: Math.sin(t * 2) * 0.3 } : { look: [0.8, -0.1], mood: w > 0.5 ? "o" : "flat", lean: -2.5 * w, r: [6, 74], er: "up", rh: "fist", l: REST_L }); };
+  return mk(p, calm ? { look: [0.8, -0.1], mood: "worry", l: [-6, 62], r: [10, 78], el: "up", er: "up", rh: "open", bob: Math.sin(t * 2) * 0.3 } : { look: [0.8, -0.1], mood: w > 0.5 ? "o" : "flat", lean: -2.5 * w, r: [8, 66], er: "up", rh: "fist", l: REST_L }); };
 const engB = (t: number, calm: boolean) => (p: Who) => { const sc = k(t, 23.1, 23.3, out) * (1 - k(t, 23.9, 24.1));
   return mk(p, calm ? { look: [-0.8, -0.1], mood: "sad", l: mix2(REST_L, [-24, 52], 1), r: [24, 52], el: "up", er: "up", lh: "open", rh: "open" } : { look: [-0.8, -0.1], mood: sc > 0.5 ? "worry" : "flat", r: mix2(REST_R, [9, 86], sc), er: "up", rh: sc > 0.5 ? "open" : "relaxed", l: REST_L }); };
 const LAB_SHOT = (s0: number | undefined, calm: boolean): SH => sq("LA", { s0, z0: 1.2, z1: 1.2, fx: 360, fy: 700 }, (st, t) => <>
