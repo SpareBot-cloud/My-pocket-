@@ -307,7 +307,7 @@ def classic_car(name="car", number="28", s=0.0, L=10.4):
         a = xs + i * cw; M = frame3((a + cw - 0.10, 0, 0), (0, 1, 0), up); K(panel(f"{name}_back", fillet([(-1.0, 0.75), (1.0, 0.75), (1.0, 1.78), (-1.0, 1.78)], .08), [], WOOD, 0.05, M, bevel=0.012))
         K(loft(f"{name}_seat", [[P(q, y, h - 0.30 * (q - a - cw)) for q, y in ((a + cw - .62, -1.0), (a + cw - .12, -1.0), (a + cw - .12, 1.0), (a + cw - .62, 1.0))] for h in (1.08, 1.15)], [WOOD], crease=30.0))
     for end, sx in ((x0, -1), (x1, 1)): K(loft(f"{name}_desk", [[P(q, y, h) for q, y in ((end - sx * 0.42, -.62), (end - sx * 0.06, -.62), (end - sx * 0.06, .62), (end - sx * 0.42, .62))] for h in (0.75, 1.42, 1.46)], [mat("deskgrey", "#4c5458", 0.5, 0.1)], crease=30.0))
-    running_gear(K, name, L, (1.55, L - 1.55), (2.35, L - 2.35), s); return K
+    running_gear(K, name, L, (2.05, L - 2.05), (1.12, L - 1.12), s); return K
 
 def running_gear(K, name, L, ax, gs, s, low=0.40):
     """under the floor: two frame plates with round holes, finned brake resistors, axles, cogwheel sets, guard plates"""
@@ -373,7 +373,7 @@ def modern_car(name="mod", number="41", s=0.0, L=12.05):
     K(tube(f"{name}_pl", (px - 0.4, 0, T + 0.16), (px + 0.65, 0, T + 0.62), 0.030, PG, n=10)); K(tube(f"{name}_pu", (px + 0.65, 0, T + 0.62), (px - 0.10, 0, T + 1.02), 0.022, PG, n=10)); K(tube(f"{name}_pb", (px - 0.4, -.35, T + .16), (px - 0.4, .35, T + .16), 0.025, PG, n=10))
     for d in (-0.13, 0.13): K(tube(f"{name}_pc", (px - 0.10 + d, -0.60, T + 1.035), (px - 0.10 + d, 0.60, T + 1.035), 0.016, PG, n=8))
     K(tube(f"{name}_pa", (px - 0.25, 0, T + 1.02), (px + 0.05, 0, T + 1.02), 0.014, PG, n=8))
-    running_gear(K, name, L, (2.75, L - 2.75), (2.745 - 0.62, L - 2.745 + 0.62), s); return K
+    running_gear(K, name, L, (3.0, L - 3.0), (2.0, L - 2.0), s); return K
 
 # ---------- the ordinary mountain-railway rack the script warns about: a ladder lying flat, an upright cogwheel biting DOWN into it ----------
 LAD_P = 0.100; LAD_N = 20; LAD_R = LAD_N * LAD_P / (2 * math.pi)       # rung pitch 100 mm, cogwheel of 20 teeth

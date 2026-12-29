@@ -87,7 +87,7 @@ def below(x0=-28, x1=62, depth=60, step=0.26):
 def wall(x0=-28, x1=62):
     """rubble face with real relief, topped by slightly uneven coping blocks; tarred bed between them"""
     xs = np.arange(x0, x1, 0.16); hs = np.linspace(-0.38, -4.4, 30); pts = [(float(x), 0.74 + 0.05 * (-h * 0.35) + 0.035 * fb(x * 2.4, h * 3.0, 0.0, 3), zt(float(x)) + float(h)) for h in hs for x in xs]; grid("wallface", pts, len(xs), len(hs), stone_wall())
-    cp = JS.tex_mat("coping", "concrete_wall_007", 1.6, box_map=True, tint="#bdb8ad", normal=1.4); bed = mat("tarbed", "#2a2622", 0.78, 0.0, grime=0.5); rng = random.Random(4); out = []; c = 1 / math.cos(P.SLOPE); s = x0 * c
+    cp = JS.tex_mat("coping", "concrete_wall_007", 1.6, box_map=True, tint="#bdb8ad", normal=1.4); bed = JS.tex_mat("tarbed", "rocky_gravel", 0.9, box_map=True, tint="#8f8a80", normal=1.6); rng = random.Random(4); out = []; c = 1 / math.cos(P.SLOPE); s = x0 * c
     out.append(box("bed", ((x0 + x1) / 2 * c, 0, -0.245), ((x1 - x0) * c, 1.26, 0.10), bed))
     while s < x1 * c:
         w = rng.uniform(0.85, 1.35)
@@ -106,34 +106,79 @@ def masts(x0=-20, x1=60, gap=14.0, off=3.0, zw=4.095):
         prev = h; x += gap
 
 # ---------- far valley with the lake ----------
-def valley(lake=True, seed=0.0):
-    """ground falling to a green valley floor 1500 m down, a lake, and range behind range fading into blue haze"""
+def valley_z(x, y, floor=-950.0, seed=0.0):
+    d = math.hypot(x, y - 64); u = smooth((d - 30) / 1900.0) ** 0.8; near = zt(max(-34, min(62, x))) * (1 - smooth(d / 300)) - 46
+    z = near + (floor - near) * u + 150 * (fb(x * 0.0022, y * 0.0022, 2.0, 5)) * smooth((d - 250) / 700) * (1 - 0.75 * smooth((d - 1900) / 900))
+    return z + 520 * smooth((d - 2600) / 1500) * max(0.0, rg(x * 0.00042, y * 0.00042, 11.0 + seed, 6) - 1.05) + 2300 * smooth((d - 6500) / 5000) * max(0.0, rg(x * 0.00019, y * 0.00019, 5.0 + seed, 7) - 0.75)
+def firs(cam, n=260, n_far=2600, y0=9.0, seed=6, x=(-60, 50)):
+    """real fir trees in clumps on the slope below the line and thick on the shoulder under it; dark, so they stand out from the turf"""
+    import kfgrass as KG
+    rng = random.Random(seed); before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(JS.PH, "fir_sapling_medium", "fir_sapling_medium.gltf")); me = []
+    for o in set(bpy.data.objects) - before:
+        o.hide_render = True
+        if o.type == "MESH": me.append(o.data)
+    for m in {m for d in me for m in d.materials if m and m.use_nodes}:
+        nt = m.node_tree; pb = [q for q in nt.nodes if q.type == "BSDF_PRINCIPLED"]
+        if pb and pb[0].inputs["Base Color"].links: k = pb[0].inputs["Base Color"].links[0].from_socket; g = nt.nodes.new("ShaderNodeGamma"); g.inputs[1].default_value = 1.35; nt.links.new(k, g.inputs[0]); nt.links.new(g.outputs[0], pb[0].inputs["Base Color"])
+    spots = [[] for _ in me]; c = V(cam.location); f = (cam.matrix_world.to_quaternion() @ V((0, 0, -1))); k = tries = 0
+    while k < n and tries < n * 60:
+        tries += 1; px, py = rng.uniform(*x), rng.uniform(y0, 62)
+        if fb(px * 0.07, py * 0.07, 21.0, 3) < 0.05 - 0.012 * (py - 30): continue
+        p = V((px, py, slope_z(px, py)))
+        if (p - c).length < 15 or (p - c).normalized().dot(f) < 0.5: continue
+        q = rng.uniform(0.35, 0.95); spots[rng.randrange(len(me))].append((*p, rng.uniform(0, 6.28), q, q, q * rng.uniform(0.9, 1.15))); k += 1
+    k = tries = 0
+    while k < n_far and tries < n_far * 40:
+        tries += 1; a = rng.uniform(-math.pi, math.pi); d = 40 + 900 * rng.random() ** 1.4; px, py = d * math.cos(a), 64 + d * math.sin(a)
+        if py < 66 and -60 < px < 60: continue
+        p = V((px, py, valley_z(px, py) - 0.5))
+        if (p - c).normalized().dot(f) < 0.6: continue
+        q = rng.uniform(0.9, 1.9); spots[rng.randrange(len(me))].append((*p, rng.uniform(0, 6.28), q, q, q * 1.2)); k += 1
+    KG.carriers(me, spots); return sum(map(len, spots))
+def valley(lake=True, seed=0.0, floor=-950.0):
+    """forested shoulders falling to a green valley with a long blue lake, farmland patches, then range behind range fading into blue haze (photo 5)"""
     import kfworld as KW
-    n = 260; r = np.linspace(0, 1, n) ** 1.9 * 15000; az = np.linspace(-0.62 * math.pi, 1.62 * math.pi, 420); pts = []; lakey = 3600.0
+    n = 330; r = np.linspace(0, 1, n) ** 2.1 * 21000; az = np.linspace(-0.75 * math.pi, 1.75 * math.pi, 560); pts = []
     for rr in r:
         for a in az:
-            x, y = float(rr * math.cos(a)), float(70 + rr * math.sin(a)); d = math.hypot(x, y); u = smooth((d - 60) / 2600.0); base = zt(max(-28, min(62, x))) * (1 - smooth(d / 400)) - 40 - 1450 * u
-            hills = 330 * max(0, fb(x * 0.0006, y * 0.0006, 2.0, 4) + 0.1) * smooth((d - 900) / 1500); far = smooth((d - 5200) / 4200); rng_ = 1650 * far * max(0.0, rg(x * 0.00021, y * 0.00021, 5.0 + seed, 6) - 0.55)
-            z = base + hills + rng_ + 60 * fb(x * 0.004, y * 0.004, 1.0, 4) * smooth((d - 150) / 500)
+            x, y = float(rr * math.cos(a)), float(64 + rr * math.sin(a)); z = valley_z(x, y, floor, seed)
             pts.append((x, y, z))
-    m = bpy.data.materials.new("valley"); m.use_nodes = True; nt, b, out = P._nodes(m); g = nt.nodes.new("ShaderNodeNewGeometry"); pos = g.outputs["Position"]; n1 = P._noise(nt, pos, 0.0022, 9); n2 = P._noise(nt, pos, 0.012, 9); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(g.outputs["Normal"], sp.inputs[0]); pz = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(pos, pz.inputs[0])
-    pas = P._mix(nt, n2, lin("#7f9a45"), lin("#a4b45c")); wood = P._mix(nt, n2, lin("#1e3319"), lin("#2f4a22")); c = P._mix(nt, P._rng(nt, n1, 0.47, 0.51), pas, wood); c = P._mix(nt, P._rng(nt, sp.outputs["Z"], 0.80, 0.62), c, lin("#8b8a86")); c = P._mix(nt, P._rng(nt, pz.outputs["Z"], 250, 700), c, lin("#aeb0b2"))
-    nt.links.new(c, b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.95; grid("valleyland", pts, len(az), len(r), m); KW.haze_wrap(m, (0.50, 0.66, 0.90, 1), 9000.0)
+    m = bpy.data.materials.new("valley"); m.use_nodes = True; nt, b, out = P._nodes(m); g = nt.nodes.new("ShaderNodeNewGeometry"); pos = g.outputs["Position"]; n1 = P._noise(nt, pos, 0.0040, 12, 0.62); n2 = P._noise(nt, pos, 0.03, 9, 0.7); n3 = P._noise(nt, pos, 0.16, 5, 0.7); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(g.outputs["Normal"], sp.inputs[0]); pz = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(pos, pz.inputs[0])
+    vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 0.0065; nt.links.new(pos, vo.inputs["Vector"]); fld = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(vo.outputs["Color"], fld.inputs[0])       # fields of slightly different green
+    pas = P._mix(nt, fld.outputs[0], lin("#6f8f3a"), lin("#a9b765")); wood = P._mix(nt, P._rng(nt, n3, 0.35, 0.65), lin("#0f2010"), lin("#36522a")); wood = P._mix(nt, P._rng(nt, n2, 0.4, 0.65), wood, lin("#22391c")); c = P._mix(nt, P._rng(nt, n1, 0.485, 0.505), pas, wood); c = P._mix(nt, P._rng(nt, sp.outputs["Z"], 0.90, 0.84), c, wood)
+    c = P._mix(nt, P._rng(nt, sp.outputs["Z"], 0.70, 0.55), c, lin("#77756f")); hi = P._rng(nt, pz.outputs["Z"], 180, 520); c = P._mix(nt, hi, c, P._mix(nt, P._rng(nt, n2, 0.4, 0.6), lin("#6f6e6c"), lin("#8f9092"))); c = P._mix(nt, P._rng(nt, pz.outputs["Z"], 700, 1000), c, lin("#e9edf2"))
+    nt.links.new(c, b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.95; b.inputs["Specular IOR Level"].default_value = 0.1; bp = P._n(nt, "ShaderNodeBump", Strength=0.9, Distance=9.0); nt.links.new(n3, bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"]); grid("valleyland", pts, len(az), len(r), m); KW.haze_wrap(m, (0.42, 0.58, 0.86, 1), 11000.0)
     if lake:
-        w = bpy.data.materials.new("lakewater"); w.use_nodes = True; nt, b, out = P._nodes(w); b.inputs["Base Color"].default_value = lin("#1d4f78"); b.inputs["Roughness"].default_value = 0.08; bp = P._n(nt, "ShaderNodeBump", Strength=0.10, Distance=2.0); nt.links.new(P._noise(nt, nt.nodes.new("ShaderNodeNewGeometry").outputs["Position"], 0.05, 5), bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"]); KW.haze_wrap(w, (0.50, 0.66, 0.90, 1), 9000.0)
-        JS.plane("lake", 15000, 15000, w, loc=(0, 0, -1455))
+        w = bpy.data.materials.new("lakewater"); w.use_nodes = True; nt, b, out = P._nodes(w); b.inputs["Base Color"].default_value = lin("#1b5a86"); b.inputs["Roughness"].default_value = 0.12; bp = P._n(nt, "ShaderNodeBump", Strength=0.10, Distance=2.0); nt.links.new(P._noise(nt, nt.nodes.new("ShaderNodeNewGeometry").outputs["Position"], 0.05, 5), bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"]); KW.haze_wrap(w, (0.42, 0.58, 0.86, 1), 11000.0)
+        JS.plane("lake", 22000, 22000, w, loc=(0, 0, floor + 6.0))
+
+# ---------- the whole mountain for the wide shot ----------
+def massif(x0=-230, x1=420, step=1.5, peak=(170, 235)):
+    """the big face seen from out over the valley: buttresses, gullies and a ragged crest; the line runs across it"""
+    xs = np.arange(x0, x1, step); vs = np.linspace(0, 1, 175); pts = []
+    crest = [peak[1] * math.exp(-((float(x) - peak[0]) / 190.0) ** 2) + 46 * (rg(float(x) * 0.012, 2.0, 1.0, 5) - 0.9) + 40 for x in xs]
+    for v in vs:
+        for x, H in zip(xs, crest):
+            x = float(x); h = -0.42 + max(18.0, H) * v ** 1.15; z = zt(x) + h; a = smooth((h + 0.3) / 7.0); q = (x + 0.5 * z, z - 0.55 * x); y = -1.95 - 0.52 * (h + 0.42)
+            d = a * (15.0 * (rg(q[0] * 0.013, y * 0.012, q[1] * 0.020, 6) - 1.0) + 5.0 * (rg(q[0] * 0.05, y * 0.05, q[1] * 0.09 + 9, 5) - 1.0) + 1.0 * fb(q[0] * 0.3, y * 0.3, q[1] * 0.45, 4)) - 7.0 * a; yy, zz = y + 0.88 * d, z + 0.47 * d
+            if h < 9: yy = min(yy, -1.75 - 0.10 * max(0, h))
+            pts.append((x, yy, zz))
+    grid("massif", pts, len(xs), len(vs), rock_grass("limestone_far", grass=(0.52, 0.70), tile=13.0))
+    ys = [0.80]
+    while ys[-1] < 330: ys.append(ys[-1] + 1.2 + 0.03 * ys[-1])
+    grid("apron", [(float(x), y, slope_z(float(x), y) + 14 * smooth((y - 10) / 60) * (rg(float(x) * 0.012, y * 0.012, 3.0, 5) - 1.0)) for y in ys for x in xs], len(xs), len(ys), rock_grass("apronmat", grass=(0.44, 0.62), scree=0.8, tile=9.0))
 
 # ---------- turf, rocks ----------
-def dress(sc, cam, near=55.0, max_tufts=60000, seed=3, rocks=140):
+def dress(sc, cam, near=55.0, max_tufts=110000, seed=3, rocks=140):
     """scanned grass tufts on every ledge the camera sees, loose photo-scanned rocks on the slope"""
     import kfgrass as KG
     rng = np.random.default_rng(seed); meshes = KG.protos(); spots = [[] for _ in meshes]; cp = np.array(cam.location); bpy.context.view_layer.update(); mv = np.array(cam.matrix_world.inverted()); f = cam.data.lens / 36 * 2; asp = sc.render.resolution_y / sc.render.resolution_x; total = 0; rk = []
-    for nm, lo in (("cliff", 0.60), ("below", 0.52)):
+    for nm, lo in (("cliff", 0.60), ("below", 0.46)):
         o = bpy.data.objects.get(nm)
         if not o: continue
         me = o.data; k = len(me.polygons); c = np.empty(k * 3); me.polygons.foreach_get("center", c); c = c.reshape(-1, 3); nn = np.empty(k * 3); me.polygons.foreach_get("normal", nn); nn = nn.reshape(-1, 3); ar = np.empty(k); me.polygons.foreach_get("area", ar)
         q = c @ mv[:3, :3].T + mv[:3, 3]; dist = np.linalg.norm(c - cp, axis=1); zc = np.maximum(-q[:, 2], 0.01); vis = (q[:, 2] < -0.3) & (np.abs(q[:, 0] / zc * f) < 1.15) & (np.abs(q[:, 1] / zc * f) < 1.15 * asp) & (dist < near) & (dist > 1.6)
-        patch = np.array([noise.noise(V((*p,)) * 0.35) for p in c]) if k < 400000 else 0; ok = vis & (np.abs(nn[:, 2]) + 0.30 * patch > lo) & ((c[:, 1] > 1.2) | (c[:, 1] < -1.62)); dens = np.where(dist < 12, 60.0, np.where(dist < 28, 34.0, 12.0)); num = rng.poisson(ar * dens * ok); ids = np.repeat(np.arange(k), num)
+        patch = np.array([noise.noise(V((*p,)) * 0.35) for p in c]) if k < 400000 else 0; ok = vis & (np.abs(nn[:, 2]) + (0.30 if nm == "cliff" else 0.06) * patch > lo) & ((c[:, 1] > 0.86) | (c[:, 1] < -1.45)); dens = np.where(dist < 12, 95.0, np.where(dist < 28, 48.0, 15.0)); num = rng.poisson(ar * dens * ok); ids = np.repeat(np.arange(k), num)
         if len(ids) > max_tufts: ids = rng.choice(ids, max_tufts, replace=False)
         vi = np.empty(k * 4, np.int64); me.polygons.foreach_get("vertices", vi); vi = vi.reshape(-1, 4); co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3); a, b_ = rng.random((len(ids), 1)), rng.random((len(ids), 1)); v4 = co[vi[ids]]; p = (v4[:, 0] * (1 - a) + v4[:, 1] * a) * (1 - b_) + (v4[:, 3] * (1 - a) + v4[:, 2] * a) * b_
         sz = np.where(dist[ids] < 28, 1.25, 1.9) * rng.uniform(0.6, 1.3, len(ids)); w = rng.integers(0, len(meshes), len(ids)); rot = rng.uniform(0, 6.283, len(ids)); total += len(ids)
