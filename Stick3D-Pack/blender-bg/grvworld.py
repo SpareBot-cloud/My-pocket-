@@ -24,9 +24,12 @@ def field(x, y):
     a = abs(y); roll = (fbm(x * 0.012, y * 0.012, 4) - 0.5) * 2.4 * smooth((a - 10) / 30)
     hills = 40.0 * smooth((a - 150) / 230.0) * (0.45 + fbm(x * 0.006, y * 0.006, 9)) * (1.0 if y > 0 else 0.55)
     return -0.95 + roll + hills
+VALLEY = None                             # (x centre, half width, depth): a river valley across the line (bridge shot)
 def ground(x, y):
     x = np.asarray(x, float); y = np.asarray(y, float); near = np.interp(y, _NY, _NZ); f = np.vectorize(field)(x, y); w = np.vectorize(smooth)((np.abs(y) - 9.5) / 3.0)
-    return near * (1 - w) + f * w
+    g = near * (1 - w) + f * w
+    if VALLEY: xc, wv, dp = VALLEY; g = g - dp * np.exp(-np.abs((x - xc) / wv) ** 4.0)
+    return g
 def zone(y):
     """1 on the formation, ditches and verges, 0 on the open field"""
     return np.vectorize(lambda v: 1.0 - smooth((abs(v) - 8.5) / 4.0))(np.asarray(y, float))
@@ -88,7 +91,7 @@ def wood_ties(y, x0, x1, name="ties", jitter=0.02, seed=4):
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); clips(y, xs, name + "_clips"); return o, xs
 def slab(y, x0, x1, name="slab"):
     """ballastless line: a smooth concrete slab with concrete sleepers cast in (tops 2 cm proud), joints every 6.5 m"""
-    cm = conc("#a8a6a0", 2.0); bm = bmesh.new(); W = 3.3; top = -0.19; panel = 6.5
+    cm = conc("#92959a", 2.0); bm = bmesh.new(); W = 3.3; top = -0.19; panel = 6.5
     x = x0
     while x < x1:
         xe = min(x1, x + panel - 0.03)
@@ -98,13 +101,13 @@ def slab(y, x0, x1, name="slab"):
     ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
     bm2 = bmesh.new(); xs = np.arange(x0 + 0.3, x1, 0.65)
     for xx in xs: bmesh.ops.create_cube(bm2, size=1.0, matrix=Matrix.Translation((xx, y, -0.18)) @ Matrix.Diagonal((0.26, 2.6, 0.04, 1)))
-    me2 = bpy.data.meshes.new(name + "_slp"); bm2.to_mesh(me2); bm2.free(); me2.materials.append(conc("#b4b2ac", 1.4))
+    me2 = bpy.data.meshes.new(name + "_slp"); bm2.to_mesh(me2); bm2.free(); me2.materials.append(conc("#9fa2a6", 1.4))
     for p in me2.polygons: p.use_smooth = False
     o2 = bpy.data.objects.new(name + "_slp", me2); bpy.context.scene.collection.objects.link(o2); clips(y, xs, name + "_clips"); return ob, xs
 def ballast_bed(x0, x1, name="bed"):
     """base mesh under the stones (cheap far field + the part that is never seen close): hero ballast trapezoid, a narrow gravel strip between the lines, shoulders"""
-    m = pbr("ballastbase", "rocky_gravel", 0.5, tint="#8a95a6", rough=1.0, nstr=1.8, wet=WET)
-    prof = [(YH - 2.95, FORM), (YH - 2.1, BAL - 0.03), (YH + 2.1, BAL - 0.03), (YH + 2.85, FORM)]
+    m = pbr("ballastbase", "rocky_gravel", 0.5, tint="#585c63", rough=1.0, nstr=1.8, wet=WET)
+    prof = [(YH - 2.95, FORM), (YH - 2.75, FORM + 0.01), (YH - 2.0, BAL - 0.03), (YH + 2.0, BAL - 0.03), (YH + 2.75, FORM + 0.01), (YH + 2.95, FORM)]
     xs = [x0, x1]; rings = [[V((x, y, z)) for (y, z) in prof] for x in xs]; a = loft(name, rings, [m], closed=False, crease=60.0)
     prof2 = [(-1.5, FORM + 0.02), (-0.7, FORM + 0.03), (0.3, FORM + 0.03), (0.4, FORM + 0.02)]
     rings = [[V((x, y, z)) for (y, z) in prof2] for x in xs]; loft(name + "2", rings, [m], closed=False, crease=60.0); return a
@@ -121,8 +124,8 @@ def ditch_lining(x0, x1):
 def stone_protos(n=7, seed=3):
     """n angular, flat-faced stones (radius 1) built as convex hulls of random points; colour per instance (blue-grey, grey, pink granite, dark)"""
     m = bpy.data.materials.new("granite"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = max(0.35, 0.82 - 0.4 * WET)
-    oi = nt.nodes.new("ShaderNodeObjectInfo"); cr = nt.nodes.new("ShaderNodeValToRGB"); el = cr.color_ramp.elements; el[0].position = 0.0; el[0].color = lin("#4a4f57"); el[1].position = 1.0; el[1].color = lin("#a27f76")
-    for pos, hx in ((0.25, "#757d88"), (0.5, "#8d9096"), (0.72, "#9a9ea3")): e = el.new(pos); e.color = lin(hx)
+    oi = nt.nodes.new("ShaderNodeObjectInfo"); cr = nt.nodes.new("ShaderNodeValToRGB"); el = cr.color_ramp.elements; el[0].position = 0.0; el[0].color = lin("#2c3036"); el[1].position = 1.0; el[1].color = lin("#6c605b")
+    for pos, hx in ((0.25, "#4a515b"), (0.5, "#5d6168"), (0.72, "#6c7075")): e = el.new(pos); e.color = lin(hx)
     nt.links.new(oi.outputs["Random"], cr.inputs["Fac"])
     tc = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 5; nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 0.6; nt.links.new(cr.outputs["Color"], mx.inputs[6]); nt.links.new(nz.outputs["Color"], mx.inputs[7])
@@ -168,7 +171,7 @@ def stone_spots(cells, rnd, nshape, per_m2=420.0, size=(0.022, 0.042), cell=0.5,
                     x = x0 + (i + rnd.random()) * dx; y = y0 + (j + rnd.random()) * dy
                     if skip and skip(x, y): continue
                     s = rnd.uniform(*size); z = (zfun(x, y) if zfun else BAL) + rnd.uniform(-0.012, hmax) * 0.5 - s * 0.25
-                    spots[rnd.randrange(nshape)].append((x, y, z, rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), rnd.uniform(0, 6.283), s * rnd.uniform(0.9, 1.5), s * rnd.uniform(0.8, 1.2), s * rnd.uniform(0.7, 1.1)))
+                    spots[rnd.randrange(nshape)].append((x, y, z, rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), rnd.uniform(0, 6.283), s * rnd.uniform(0.85, 1.25), s * rnd.uniform(0.8, 1.15), s * rnd.uniform(0.7, 1.0)))
     return spots
 def hero_surface(x, y):
     """top of the hero ballast: flat within +-2.0 of the line, then a 1:1.7 shoulder down to the formation; crib ballast sits a little under the tie tops"""
@@ -186,12 +189,12 @@ def ballast_stones(x0, x1, rnd=None, per_m2=420.0, near_x=None, far_per_m2=None,
     carriers(meshes, sp, "stone"); return meshes
 
 # ---------------------------------------------------------------- catenary, poles
-def catenary(x0, x1, spacing=48.0):
+def catenary(x0, x1, spacing=48.0, rival=True):
     steel = KW.steel("#6d7378", 0.55); wire = KW.steel("#2d3033", 0.5)
     for x in np.arange(math.ceil(x0 / spacing) * spacing, x1, spacing):
-        for y, sg in ((8.6, 1), (-5.8, -1)):
+        for y, sg in ((8.6, 1), (-5.8, -1)) if rival else ((8.6, 1),):
             zb = float(ground(x, y)); tube("mast", V((x, y, zb)), V((x, y, 8.2)), 0.15, steel, n=6); tube("arm", V((x, y, 7.4)), V((x, YH if sg > 0 else YR, 7.4)), 0.06, steel, n=6)
-    for yy in (YH, YR):
+    for yy in ((YH, YR) if rival else (YH,)):
         prev = None
         for x in np.arange(x0, x1 + 1e-6, 6.0):
             p = V((x, yy, 5.0))

@@ -19,11 +19,10 @@ def card(i, h=1.72, glow=0.30, anim=False, cut=None):
     nt.links.new(im.outputs["Color"], b.inputs["Base Color"]); nt.links.new(im.outputs["Alpha"], b.inputs["Alpha"]); b.inputs["Roughness"].default_value = 0.95; b.inputs["Specular IOR Level"].default_value = 0.0; nt.links.new(im.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = glow
     me.materials.append(m); o = _link(me); o["i"] = i; CARDS.append((o, im, i, anim)); return o
 def frame(t, hz=1.4):
-    """advance the wavers"""
+    """advance the wavers; a card may switch to another picture by setting o["i"]"""
     for o, im, i, anim in CARDS:
-        if anim:
-            n = i * 12 + int((t * hz) % 1.0 * 12); p = f"{DIR}/element-{n:03d}.png"
-            if im.image.filepath != p: im.image = bpy.data.images.load(p, check_existing=True)
+        n = int(o["i"]) * 12 + (int((t * hz) % 1.0 * 12) if anim else 0); p = f"{DIR}/element-{n:03d}.png"
+        if im.image is None or im.image.filepath != p: im.image = bpy.data.images.load(p, check_existing=True)
 def face(o, loc, toward, turn=1.0, base=0.0):
     """stand at a WORLD point, turned about the plumb line toward the camera (turn 0..1 between compass angle base and the camera)"""
     d = V(toward) - V(loc); a = math.atan2(d.y, d.x) + math.pi / 2; o.matrix_world = Matrix.Translation(V(loc)) @ Matrix.Rotation(base + (a - base) * turn, 4, "Z")

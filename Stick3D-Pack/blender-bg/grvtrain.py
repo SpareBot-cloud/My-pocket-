@@ -62,9 +62,9 @@ def train(kind, ncoach=3, tag="", lamps=True, rim=True, glow=1.0):
             if sx > 0 and sy != 0: beam("beam" + K + str(sy), v.root, (7.2, sy * 0.95, 1.55), (1.0, -sy * 0.03, -0.02), 34.0, 2.1, gain=0.075 * glow)
     else: TT.headlights(v, False)
     return cars
-def train_at(cars, x_front, y, z=0.0):
-    """loco nose at x_front; the cars follow behind (smaller x)"""
-    for v, d in cars: TT.place(v, x_front - d, y, z, 0.0)
+def train_at(cars, x_front, y, z=0.0, rev=False):
+    """loco nose at x_front; the cars follow behind (smaller x). rev=True: the train runs toward -x (charging at a camera that looks +x), cars behind at larger x"""
+    for v, d in cars: TT.place(v, x_front + d if rev else x_front - d, y, z, math.pi if rev else 0.0)
 def hide_train(cars, hide=True):
     for v, d in cars:
         for o in v.parts: o.hide_render = hide
