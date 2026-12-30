@@ -48,6 +48,8 @@ export type Outfit = {
   closed?: boolean;
   /** V2.2: cloth band over the eyes (colour) and gold/black button colour for jackets */
   blindfold?: string; buttonColor?: string;
+  /** V1.2: short beard (colour) around the jaw, neck scarf (colour) with a hanging tail */
+  beard?: string; scarf?: string;
 };
 
 const rad = (d: number) => (d * Math.PI) / 180;

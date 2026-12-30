@@ -190,12 +190,15 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
       {/* neck */}
       <rect x={X(-2.1)} y={hy + R * 0.82} width={4.2 * u} height={Y(69.5) - (hy + R * 0.82)} fill={mixHex(SKIN, -0.1)} {...S} />
       {clothes}
+      {o.scarf ? <g><path d={`M${X(-6.2)},${Y(73)} Q${x},${Y(66.2)} ${X(6.2)},${Y(73)} L${X(5.6)},${Y(68.6)} Q${x},${Y(62.8)} ${X(-5.6)},${Y(68.6)} Z`} fill={o.scarf} {...S} strokeWidth={ink * 0.9} />
+        <path d={`M${X(2.2)},${Y(65.6)} L${X(8.2)},${Y(57)} L${X(4.2)},${Y(55.6)} L${X(0.8)},${Y(63.6)} Z`} fill={mixHex(o.scarf, -0.22)} {...S} strokeWidth={ink * 0.8} /></g> : null}
       <g transform={lean ? `rotate(${-lean * 0.3} ${x} ${hy})` : undefined}>
         {o.hair === "whiteSides" || o.hair === "slick" ? [-1, 1].map((s) => <path key={s} d={`M${x + s * R * 0.88},${hy - R * 0.5} q${s * R * 0.38},${R * 0.3} ${s * R * 0.24},${R * 0.74} q${s * -R * 0.12},${R * 0.12} ${s * -R * 0.26},${R * 0.06} Z`} fill={o.hairColor ?? "#e8e8e4"} {...S} />) : null}
         {/* head with the soft shadow down one side */}
         <circle cx={x} cy={hy} r={R} fill={mixHex(SKIN, -0.13)} />
         <g clipPath={`url(#h${id})`}><circle cx={x - R * 0.17} cy={hy - R * 0.09} r={R} fill={SKIN} /></g>
         <circle cx={x} cy={hy} r={R} fill="none" {...S} strokeWidth={ink * 1.2} />
+        {o.beard ? <path d={`M${x - R * 1.0},${hy + R * 0.1} Q${x - R * 0.98},${hy + R * 0.95} ${x},${hy + R * 1.06} Q${x + R * 0.98},${hy + R * 0.95} ${x + R * 1.0},${hy + R * 0.1} Q${x + R * 0.8},${hy + R * 0.34} ${x + R * 0.5},${hy + R * 0.58} Q${x},${hy + R * 0.76} ${x - R * 0.5},${hy + R * 0.58} Q${x - R * 0.8},${hy + R * 0.34} ${x - R * 1.0},${hy + R * 0.1} Z`} fill={o.beard} {...S} strokeWidth={ink * 0.9} /> : null}
         {eyes}{mouth}
         {o.glasses ? <g fill="rgba(210,235,255,.18)" stroke="#5a4630" strokeWidth={ink * 0.7}>{[-1, 1].map((q) => <circle key={q} cx={x + q * ex} cy={ey} r={R * 0.27} />)}<path d={`M${x - ex + R * 0.27},${ey} L${x + ex - R * 0.27},${ey}`} fill="none" /></g> : null}
         {o.mustache ? <path d={`M${x},${my - R * 0.24} c${-R * 0.14},${-R * 0.12} ${-R * 0.42},${-R * 0.09} ${-R * 0.5},${R * 0.13} c${R * 0.14},${-R * 0.06} ${R * 0.28},${R * 0.03} ${R * 0.5},${-R * 0.01} c${R * 0.22},${R * 0.04} ${R * 0.36},${-R * 0.05} ${R * 0.5},${R * 0.01} c${-R * 0.08},${-R * 0.22} ${-R * 0.36},${-R * 0.25} ${-R * 0.5},${-R * 0.13} Z`} fill={o.mustache} {...S} strokeWidth={ink * 0.75} /> : null}
