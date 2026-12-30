@@ -16,6 +16,7 @@ def fx(a):
 def between(a):
     """in-between pictures of one shot, for the given (time, file) pairs"""
     n, fs, ts, pf, cam, out = a; L = lambda f: np.asarray(Image.open(f).convert("RGB"), np.float32) / 255; cache = {}
+    flags = [(float(re.findall(r"_(\d+\.\d+)", os.path.basename(f))[0]), f) for f in sorted(glob.glob(os.path.join(os.environ.get("FLAGS", "/tmp/pilflag"), f"{n}_*.png")))]      # pilplate.py ONLYFLAG=1
     if n in pil_warp.POSE:
         for t, f in out:                                              # only the two frames around t are needed
             i = max(0, min(len(ts) - 2, int(np.searchsorted(ts, t, "right")) - 1))
@@ -25,7 +26,10 @@ def between(a):
         for t, f in out:
             i = max(0, min(len(ts) - 2, int(np.searchsorted(ts, t, "right")) - 1))
             if cache.get("i") != i: cache = {"i": i, "w": pil_warp.Flow(L(fs[i]), L(fs[i + 1]))}
-            Image.fromarray((np.clip(cache["w"].at((t - ts[i]) / (ts[i + 1] - ts[i])), 0, 1) * 255 + 0.5).astype(np.uint8)).save(f, quality=95)
+            im = cache["w"].at((t - ts[i]) / (ts[i + 1] - ts[i]))
+            for x, g in flags:
+                if abs(x - t) < 0.004: q = np.asarray(Image.open(g), np.float32) / 255; im = im * (1 - q[..., 3:]) + q[..., :3] * q[..., 3:]      # the waving flag: a real picture of every frame
+            Image.fromarray((np.clip(im, 0, 1) * 255 + 0.5).astype(np.uint8)).save(f, quality=95)
 if __name__ == "__main__":
     src = os.path.abspath(sys.argv[1]); pub = os.path.join(here, "..", "engine/public/pilfx/seq"); camf = os.path.join(here, "..", "engine/src/videos/pil_cams.json"); cams = json.load(open(camf)) if os.path.exists(camf) else {}
     tm = lambda f: float(re.findall(r"_(\d+\.\d+)", os.path.basename(f))[0])

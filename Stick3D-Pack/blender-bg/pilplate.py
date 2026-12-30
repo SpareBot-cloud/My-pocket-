@@ -38,9 +38,15 @@ def main():
     if shot == "W":                                       # the snow streaks are drawn in the comp
         for f in C.fl: f[0].hide_render = True
         C.fl = []
+    if os.environ.get("ONLYFLAG"):                        # the waving flag alone (its fold shadows cannot be guessed between two frames), 30 a second with alpha -> pil_seq_post.py lays it over the pictures
+        cam_t = float(os.environ.get("CAMT", tref or t0)); pose(shot, cam_t); S.look = lambda *a, **k: None; sc.render.film_transparent = True; sc.cycles.samples = 24; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"
+        for o in bpy.data.objects: o.hide_render = o.type != "LIGHT" and o is not C.flag
+        bpy.context.view_layer.update(); b = boxes(sc, cam, [C.flag], Vector((0, 0, 1))); r = sc.render; r.use_border, r.use_crop_to_border = True, False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = b
+        for i in range(int((t1 - t0) * 30 + 1e-6) + 1): t = t0 + i / 30; C.TP.flag_pose(C.flag, t); bpy.context.view_layer.update(); sc.render.filepath = os.path.join(out, f"{shot}_{t:07.3f}.png"); bpy.ops.render.render(write_still=True)
+        print("FLAG", round(time.time() - T0, 1), "s", flush=True); return
     smp, msmp = sc.cycles.samples, int(os.environ.get("MSMP", "10")); sun = (C.sun.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized() if hasattr(C, "sun") else Vector((0, 0, 1)); print("BUILD", round(time.time() - T0, 1), "s", flush=True)
     name = lambda t: os.path.join(out, f"{shot}_{t:07.3f}.jpg")
-    times = [t0] if not fps else [round(t0 + i / fps, 4) for i in range(int((t1 - t0) * fps + 1e-6) + 1)] + ([t1] if shot == "L" else []); todo = [t for t in times if not os.path.exists(name(t)) or os.environ.get("REDO")]
+    times = [t0] if not fps else [round(t0 + i / fps, 4) for i in range(int((t1 - t0) * fps + 1e-6) + 1)] + ([t1] if shot == "L" else []); times = sorted(map(float, os.environ["TIMES"].split())) if os.environ.get("TIMES") else times; todo = [t for t in times if not os.path.exists(name(t)) or os.environ.get("REDO")]
     def save(a, t):
         f = name(t); JS.cam_json(f.replace(".jpg", ".json")); Image.fromarray(a.astype(np.uint8)).save(f + ".part", "JPEG", quality=95); os.replace(f + ".part", f); print("DONE", os.path.basename(f), round(time.time() - T0, 1), "s", flush=True)
     def fg(t):

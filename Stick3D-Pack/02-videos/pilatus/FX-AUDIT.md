@@ -27,5 +27,5 @@ Shots: A climb, G gears strain, B wide, B2 48 % board, C ordinary gear, D climbs
 - Train always climbs with the cab uphill; every slope is 48 % in the model; the platform is stepped because the line is.
 - Ordinary gear stands upright on a ladder rail and rides up out of it; Locher's two gears lie flat and grip one double-toothed bar from both sides; discs sit under the rail head (overlap tests: no part touches another).
 - 1889 gate-house with the 2023 train: old building, modern train, as the script says "still carries".
-- The scene that shows the wind has the old car rocking away from the rock side, the way the snow flies.
+- The scene that shows the wind has the glass train rocking (glass train wherever the whole train is seen, so the passengers show; Arghya, 2026-12-30) away from the rock side, the way the snow flies.
 - Not known: what Eduard Locher looked like (no portrait found), so his moustache and brown suit are a guess. The summit station is our own design, not a copy of the real one.
