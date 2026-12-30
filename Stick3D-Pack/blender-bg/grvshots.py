@@ -176,7 +176,7 @@ def cars_lit(kind, ncoach=3, tag="", glow=1.0): return GT.train(kind, ncoach, ta
 @shot("S1", 0.00, 1.95, "full", 30, "storm")
 def build_S1():
     """rail level between the rails, rain: the dark green train charges at the camera over grey granite that shakes and hops"""
-    camkeys([(0.0, (0.0, YH, 0.16), (40.0, YH, 1.1), 28), (1.95, (0.0, YH, 0.16), (40.0, YH, 1.1), 28)], fst=2.2); xn = lambda t: 125.0 - 62.0 * t; C.focus = lambda t: max(2.0, xn(t) * 0.97)
+    camkeys([(0.0, (0.0, YH, 0.16), (40.0, YH, 1.1), 28), (1.95, (0.0, YH, 0.16), (40.0, YH, 1.1), 28)], fst=2.2); xn = lambda t: 125.0 - 62.0 * t; C.shutter = 0.35; C.focus = lambda t: max(2.0, xn(t) * 0.97)
     site(-30.0, 130.0, [0.0, 0.5, 1.0, 1.5, 1.95]); cars = cars_lit("green", 3, "", 1.2); [mover(v.root) for v, d in cars]; C.hops = hop_stones(700, 0.0, 70.0); [mover(o) for o in C.hops]
     fill((-3.0, YH + 3.0, 5.0), (8.0, YH, 0.5), 160, 5.0, (0.7, 0.8, 1.0))
     def pose(t): cam_pose(t); put_train(cars, xn(t), YH, rev=True); hop_pose(C.hops, t, xn); face_trees()
@@ -185,15 +185,15 @@ def build_S1():
 @shot("S2", 1.95, 3.50, "full", 30, "day")
 def build_S2():
     """day: the camera rises from rail level to a high view over the two lines: loose granite on the left, smooth concrete on the right"""
-    camkeys([(1.95, (-8.0, 0.0, 0.8), (40.0, 0.0, 0.3), 26), (3.55, (-5.0, 0.0, 11.0), (32.0, 0.0, -0.5), 28)], fst=None)
-    site(-30.0, 120.0, [1.95, 2.35, 2.75, 3.15, 3.55]); C.pose = lambda t: (cam_pose(t), face_trees())
+    camkeys([(1.95, (-8.0, 0.0, 0.8), (40.0, 0.0, 0.3), 26), (3.50, (-5.0, 0.0, 11.0), (32.0, 0.0, -0.5), 28)], fst=None)
+    site(-30.0, 120.0, [1.95, 2.35, 2.75, 3.15, 3.5]); C.pose = lambda t: (cam_pose(t), face_trees())
 
 # ---------------------------------------------------------------- driver
 def make(name):
     S = SHOTS[name]; C.shot = name; C.fps = S["fps"]; start(S["look"]); S["build"](); C.cam.data.sensor_fit = "HORIZONTAL"; C.sc.camera = C.cam; C.pose(S["t0"]); return S
 def keyed(t, dt=None):
     """pose at t with motion blur: movers keyframed at t-dt, t, t+dt (dt = one frame of this shot), shutter 0.5 (0.75 when the shot runs below 30 fps)"""
-    dt = dt or 1.0 / C.fps; sc = C.sc; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = float(os.environ.get("SHUTTER", "0.5" if C.fps >= 30 else "0.75")); sc.frame_start, sc.frame_end = 0, 2
+    dt = dt or 1.0 / C.fps; sc = C.sc; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = float(os.environ.get("SHUTTER", getattr(C, "shutter", None) or ("0.5" if C.fps >= 30 else "0.75"))); sc.frame_start, sc.frame_end = 0, 2
     for f, tt in enumerate((t - dt, t, t + dt)):
         C.pose(tt); bpy.context.view_layer.update()
         for o in C.movers:

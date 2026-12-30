@@ -40,9 +40,9 @@ const Pic: React.FC<{ n: string; t0: number; t: number }> = ({ n, t0, t }) => {
 type SH = { a: number; b: number; n: string; z?: [number, number]; f?: [number, number]; rain?: number; glass?: number; motes?: number; night?: boolean };
 export const SHOTS: SH[] = [
   { a: 0.0, b: 1.95, n: "S1", z: [1, 1.04], f: [360, 700], rain: 1, night: true },
-  { a: 1.95, b: 3.5, n: "S2", z: [1, 1.03], motes: 5 },
-  { a: 3.5, b: 9.6, n: "S3", motes: 5 },
-  { a: 9.6, b: 13.9, n: "S4", z: [1, 1.05], f: [330, 700], motes: 4 },
+  { a: 1.95, b: 3.5, n: "S2", z: [1, 1.03] },
+  { a: 3.5, b: 9.6, n: "S3" },
+  { a: 9.6, b: 13.9, n: "S4", z: [1, 1.05], f: [330, 700] },
   { a: 13.9, b: 17.4, n: "S5", rain: 1, night: true },
   { a: 17.4, b: 21.0, n: "S6", rain: 1, night: true },
   { a: 21.0, b: 24.2, n: "S7", rain: 0.9, night: true },
@@ -104,7 +104,7 @@ export const Gravel: React.FC<{ noCaps?: boolean; at?: number; frame?: number }>
       {s.rain ? <Rain t={t} amt={s.rain} /> : null}
       <FilmLook t={t} night={s.night} motes={s.motes ?? 0} streak={0} />
       {s.glass ? <Glass t={t} /> : null}
-      <Titles t={t} />
+      {noCaps ? null : <Titles t={t} />}
       {noCaps ? null : <Captions t={t} />}
     </AbsoluteFill>
   </InkScale.Provider></StickLook.Provider>;

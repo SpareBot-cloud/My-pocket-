@@ -74,7 +74,7 @@ def build_S4():
     camkeys([(9.6, (19.8, -6.6, 2.3), (16.4, -3.7, 2.95), 34), (13.9, (19.8, -6.6, 2.3), (16.4, -3.7, 2.95), 34)], fst=2.8, focus_k=1.0)
     C.focus = lambda t: 4.4
     sm = site(-30.0, 90.0, [9.6]); day_fill()
-    sil = GT.train("silver", 2, "r", False, False, 0.0); put_train(sil, 17.6, YR); hero = GT.train("green", 2, "h", False, False, 0.0); put_train(hero, 36.0, YH)
+    sil = GT.train("silver", 2, "r", False, False, 0.0); put_train(sil, 17.6, YR); hide_window_glass(sil[0][0], 6.0); hero = GT.train("green", 2, "h", False, False, 0.0); put_train(hero, 36.0, YH)
     riv = PP.card(8, h=1.5, glow=0.3, anim=True, cut=0.62); wx = 17.6 - 7.6 + 6.0; wy = YR - 1.456
     box("sill", (wx, wy - 0.12, 2.23), (1.15, 0.3, 0.1), mat("sillm", "#9ea3aa", 0.3, 0.9), bevel=0.02)
     def pose(t):
@@ -174,10 +174,10 @@ def build_S8():
     sm = site(-30.0, 90.0, [24.2]); fill((xm + 0.8, -4.6, 1.0), (xm, -3.0, -0.12), 25, 1.2, (0.7, 0.8, 1.0)); fill((xm - 1.2, -3.2, 0.9), (xm, -3.0, -0.14), 6, 0.6, (1.0, 0.75, 0.5), "warm")
     topz = lambda x: -0.158 if abs(x - xm) < 0.13 else -0.188; ym = -3.30; dk = mat("crack", "#050505", 0.8)
     segs = []
-    for pts, r0, order0 in ((jagged((xm - 0.55, ym), (xm + 0.55, ym + 0.03), 28, 0.018, 3), 0.0075, 0.0), (jagged((xm - 0.02, ym), (xm - 0.24, ym + 0.35), 7, 0.015, 5), 0.0045, 0.18), (jagged((xm + 0.04, ym), (xm + 0.3, ym - 0.18), 6, 0.014, 6), 0.0042, 0.22), (jagged((xm + 0.3, ym + 0.01), (xm + 0.52, ym + 0.2), 5, 0.012, 8), 0.0035, 0.5)):
+    for pts, r0, order0 in ((jagged((xm - 0.135, ym), (xm + 0.135, ym + 0.02), 12, 0.008, 3), 0.0048, 0.0), (jagged((xm - 0.02, ym), (xm - 0.10, ym + 0.22), 6, 0.007, 5), 0.003, 0.18), (jagged((xm + 0.04, ym), (xm + 0.11, ym - 0.16), 5, 0.006, 6), 0.003, 0.22), (jagged((xm - 0.1, ym + 0.003), (xm - 0.13, ym - 0.09), 4, 0.005, 8), 0.0025, 0.5)):
         for a, b in zip(pts, pts[1:]):
             o = tube("crackseg", V((a[0], a[1], topz(a[0]) + 0.0015)), V((b[0], b[1], topz(b[0]) + 0.0015)), r0, dk, n=5); o.hide_render = True
-            mid = (a[0] + b[0]) / 2 - xm; segs.append((o, abs(mid) / 0.55 * 0.7 + order0 * 0.5 + (abs(a[1] - ym) * 0.8)))
+            mid = (a[0] + b[0]) / 2 - xm; segs.append((o, abs(mid) / 0.14 * 0.7 + order0 * 0.5 + (abs(a[1] - ym) * 0.8)))
     rail = bpy.data.objects.get("R_r-1"); clips = [o for o in bpy.data.objects if o.name.startswith("slab_clips")]; shak = [o for o in [rail] + clips if o]
     for o in shak: o["z0"] = o.location.z; mover(o)
     chips = concrete_chips(); [mover(o) for o in chips]; rnd = random.Random(2); cinfo = [(xm + rnd.uniform(-0.3, 0.3), ym + rnd.uniform(-0.04, 0.12), rnd.uniform(-0.5, 0.5), rnd.uniform(0.4, 0.9), rnd.uniform(0.6, 1.6), rnd.uniform(0, 0.25)) for _ in chips]
@@ -230,10 +230,10 @@ def build_S9a():
 # ================================================================ S9b: inside the rival's cab, he slams the brake lever (32.38); sparks light the cab at the screech (33.04)
 @shot("S9b", 32.00, 33.50, "full", 15, "storm")
 def build_S9b():
-    cab = PR.cab_room("#aeb4bd", "rcab"); cab.location = (0, 0, 0); camfn(lambda t: ((0.0, -2.45, 1.45), (0.0, 0.25, 1.3), 52), fst=3.5); C.focus = lambda t: 2.7
+    cab = PR.cab_room("#7b828c", "rcab"); cab.location = (0, 0, 0); camfn(lambda t: ((0.0, -2.45, 1.45), (0.0, 0.25, 1.3), 52), fst=3.5); C.focus = lambda t: 2.7
     riv = PP.card(10, h=1.72, glow=0.32, anim=True); riv.location = (0.0, 0.25, 0.0); mover(riv); mover(cab.lever)
     ob = bpy.data.objects
-    warm = fill((0.0, -0.6, 2.2), (0.0, 0.2, 1.2), 150, 1.2, (1.0, 0.82, 0.55), "cablamp"); spark = fill((0.0, 0.9, 0.5), (0.0, 0.1, 1.2), 0, 1.0, (1.0, 0.6, 0.25), "sparklight")
+    warm = fill((0.0, -0.6, 2.2), (0.0, 0.2, 1.2), 70, 1.2, (1.0, 0.82, 0.55), "cablamp"); spark = fill((0.0, 0.9, 0.5), (0.0, 0.1, 1.2), 0, 1.0, (1.0, 0.6, 0.25), "sparklight")
     fill((-1.3, -1.8, 1.8), (0.0, 0.2, 1.3), 30, 1.5, (0.6, 0.75, 1.0), "coolkey")
     def pose(t):
         cam_pose(t); riv["i"] = 10 if t < 32.38 else 11; PP.frame(t); riv.location = (0.0, 0.25, 0.0); ang = -0.05 - 0.75 * smooth((t - 32.33) / 0.12)
@@ -257,8 +257,8 @@ def wheel_xs(cars): return [v.root.location.x + xx for v, d in cars for (w, xx) 
 
 @shot("S10", 33.50, 38.80, "full", 15, "stage")
 def build_S10():
-    xs = xray_stage(); camfn(lambda t: ((0.0, -4.5, 0.3), (0.0, 0.0, 0.3), 40), fst=None)
-    fill((-3.0, -6.0, 3.0), (0.0, -1.3, -0.6), 500, 4.0, (0.95, 0.97, 1.0), "key"); fill((3.5, -4.0, -2.0), (0.0, -1.3, -0.8), 180, 3.0, (0.55, 0.75, 1.0), "rimx")
+    xs = xray_stage(); camfn(lambda t: ((0.0, -4.5, 0.0), (0.0, 0.0, 0.0), 40), fst=None)
+    fill((-3.0, -6.0, 3.0), (0.0, -1.3, -0.6), 500, 4.0, (0.95, 0.97, 1.0), "key"); fill((3.5, -4.0, -2.0), (0.0, -1.3, -0.8), 180, 3.0, (0.55, 0.75, 1.0), "rimx"); fill((-1.5, -3.4, 0.5), (0.0, -0.7, 0.5), 260, 2.2, (0.92, 0.96, 1.0), "wheelfill")
     cars = GT.train("green", 3, "x", False, False, 0.0); [mover(c.root) for c, d in cars]; xn = lambda t: -4.0 + 6.0 * (t - 33.5)
     drops = PR.Sparks(110, "#8fd2ff", 7.0); [mover(o) for o in drops.objs]; jet = PR.Sparks(40, "#8fd2ff", 7.0); [mover(o) for o in jet.objs]
     bed = C.bed; bx = bed.base[:, 0]; N = len(bed.base); rr = np.random.default_rng(5); jit = rr.normal(0, 1, (N, 3)).astype(np.float32)
@@ -326,9 +326,9 @@ def build_S11b():
 def build_S12():
     xs_ = 40.0; xw = xs_ + 6.0; xg = lambda t: 150.0 + 32.0 * (t - 44.2)
     def cam12(t):
-        u = smooth((t - 46.9) / 1.0); a = (V((xw - 2.3, -4.4, 2.5)), V((xw + 1.0, -1.1, 2.55)), 40.0); b = (V((xw - 6.0, -5.6, 2.4)), V((xw + 20.0, -0.5, 2.2)), 30.0)
+        u = smooth((t - 47.2) / 0.8); a = (V((xw - 3.0, -8.2, 2.7)), V((xw, -3.87, 2.75)), 52.0); b = (V((xw - 7.0, -7.5, 2.4)), V((xw + 30.0, -1.0, 2.2)), 30.0)
         return tuple(a[i].lerp(b[i], u) for i in (0, 1)) + (lerp(a[2], b[2], u),)
-    camfn(cam12, fst=2.8); C.focus = lambda t: lerp(4.3, 12.0, smooth((t - 46.9) / 1.0))
+    camfn(cam12, fst=2.8); C.focus = lambda t: lerp(5.2, 14.0, smooth((t - 47.2) / 0.8))
     sm = site(0.0, 260.0, [44.2, 46.0, 48.1]); fill((xw - 3.0, -8.0, 5.0), (xw, -3.7, 2.8), 220, 3.0, (1.0, 0.82, 0.6), "cabglow")
     s_ = GT.train("silver", 2, "r", True, True, 1.0); put_train(s_, xs_ + 7.6 - 0.0, YR); hide_window_glass(s_[0][0], 6.0)
     riv = cab_card(s_[0][0], 9, 6.0, 0.0, h=1.5); g = GT.train("green", 3, "h", True, True, 1.0); [mover(c.root) for c, d in g]; tail_lights(g[-1][0]); fl = lightning([45.6, 47.0])
@@ -341,7 +341,7 @@ def build_S12():
 def build_S13():
     cab = PR.cab_room("#1d4a36", "gcab", lever=False); camfn(lambda t: ((0.0, -2.45, 1.45), (0.0, 0.25, 1.3), 52), fst=3.5); C.focus = lambda t: 2.7
     eng = PP.card(6, h=1.72, glow=0.32, anim=True); eng.location = (0.0, 0.25, 0.0)
-    fill((0.0, -0.6, 2.2), (0.0, 0.2, 1.2), 120, 1.2, (1.0, 0.82, 0.55), "cablamp"); fill((-1.3, -1.8, 1.8), (0.0, 0.2, 1.3), 30, 1.5, (0.6, 0.75, 1.0), "coolkey")
+    fill((0.0, -0.6, 2.2), (0.0, 0.2, 1.2), 75, 1.2, (1.0, 0.82, 0.55), "cablamp"); fill((-1.3, -1.8, 1.8), (0.0, 0.2, 1.3), 30, 1.5, (0.6, 0.75, 1.0), "coolkey")
     hs = box("handset", (0.0, -0.62, 1.31), (0.16, 0.05, 0.05), mat("hsblack", "#0d0e10", 0.5), bevel=0.01); T_ = tube("hscord", V((0.0, -0.62, 1.3)), V((0.6, -0.62, 1.27)), 0.008, mat("hsblack", "#0d0e10", 0.5), n=6)
     def pose(t):
         cam_pose(t); eng["i"] = 6 if t < 49.73 else 7; PP.frame(t); eng.location = (0.0, 0.25, 0.0)
@@ -351,7 +351,7 @@ def build_S13():
 @shot("S14", 53.70, 57.50, "full", 15, "dawn")
 def build_S14():
     xc = 120.0; xa, xb = xc - 42.0, xc + 42.0; xn = lambda t: xc - 38.0 + 18.0 * (t - 53.7)
-    camfn(lambda t: ((xc - 40.0 + 3.0 * (t - 53.7), -26.0, 8.5 - 0.4 * (t - 53.7)), (xc + 14.0, YH, -2.0), 38), fst=None)
+    camfn(lambda t: ((xn(t) - 36.0, -30.0 + 1.0 * (t - 53.7), 7.5 - 0.4 * (t - 53.7)), (xn(t) - 12.0, YH, 0.8), 34), fst=None)
     sm = site(xc - 150.0, xc + 150.0, [53.7, 55.0, 57.5], rival=False, valley=(xc, 34.0, 11.8), xskip=(xa, xb), tx=(xc - 330.0, xc + 330.0), trees=True, grass_n=130000)
     PR.bridge(xa, xb, GW.YH, -11.0); PR.river(xc - 330.0, xc + 330.0, -11.0); fill((xc - 40.0, -40.0, 25.0), (xc, YH, -2.0), 600, 20.0, (1.0, 0.85, 0.7), "warmfill")
     cars = GT.train("green", 3, "h", True, True, 0.9); [mover(c.root) for c, d in cars]

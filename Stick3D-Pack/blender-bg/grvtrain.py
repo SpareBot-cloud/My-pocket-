@@ -59,7 +59,7 @@ def train(kind, ncoach=3, tag="", lamps=True, rim=True, glow=1.0):
             rl = bpy.data.lights.new("rim" + K, "SPOT"); rl.energy = 2600; rl.spot_size = math.radians(52); rl.spot_blend = 0.8; rl.color = (0.66, 0.78, 1.0); rl.shadow_soft_size = 0.6
             ro = bpy.data.objects.new("rim" + K, rl); bpy.context.scene.collection.objects.link(ro); ro.parent = v.root; ro.location = (-5.0, 0.0, 7.5); ro.rotation_euler = (0, math.radians(-122), 0)
         for (sx, sy), l in v.lamps.items():
-            if sx > 0 and sy != 0: beam("beam" + K + str(sy), v.root, (7.2, sy * 0.95, 1.55), (1.0, -sy * 0.03, -0.02), 34.0, 2.1, gain=0.075 * glow)
+            if sx > 0 and sy != 0: beam("beam" + K + str(sy), v.root, (7.2, sy * 0.95, 1.55), (1.0, -sy * 0.03, -0.02), 26.0, 1.35, gain=0.055 * glow)
     else: TT.headlights(v, False)
     return cars
 def train_at(cars, x_front, y, z=0.0, rev=False):
