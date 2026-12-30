@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """usage: still_fx.py config.json  -- camera effects baked into background stills (free at render time).
-config = {"src": dir, "out": dir, "files": {"name.jpg": {"mood": day|gale|night|dawn, "bloom": 0-1, "dof": [radius, y1, y2], "radial": 0-0.03, "in": other source file}}}
+config = {"src": dir, "out": dir, "files": {"name.jpg": {"mood": day|gale|night|dawn, "bloom": 0-1, "dof": [radius, y1, y2], "radial": 0-0.03, "haze": 0-0.2, "in": other source file}}}
 dof: blur radius (px of the still), fully blurred above y1, sharp below y2 (y as a 0-1 fraction of height) so feet stay sharp.
 PNG alpha layers get the grade only (same colour as their background)."""
 import sys, json, os
@@ -41,6 +41,9 @@ def main(cfg):
             m = np.clip((y2 - np.arange(h) / h) / (y2 - y1), 0, 1).astype(np.float32)[:, None, None]
             a = a * (1 - m) + b * m
         if o.get("radial"): a = radial(a, o["radial"])
+        if o.get("haze"):                                                    # night haze: a cool lifted band around the horizon (no depth pass, so by picture height), lamps stay bright
+            h = a.shape[0]; yy = np.arange(h, dtype=np.float32) / h; band = np.exp(-(((yy - o.get("haze_y", .52)) / .14) ** 2))[:, None, None]
+            lum = (a @ LUM)[..., None]; w = o["haze"] * band * (1 - np.clip((lum - .6) / .4, 0, 1)); a = a * (1 - w) + np.array([.30, .34, .42], np.float32) * w
         k = o.get("bloom", .6)
         if k:
             hi = a * np.clip((a @ LUM - .80) / .20, 0, 1)[..., None]
