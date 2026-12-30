@@ -7,13 +7,13 @@ import { Sheet2D } from "../style/sheet2d";
 import { Who, arm } from "./OreKit";
 
 const BOOT = { shoes: "#2b2622", shoeStyle: "boot" as const, brows: "#2b2622" };
-/** hero's crew: lime hi-vis jacket with silver bands, blue hard hat. rival's crew: orange hi-vis, white hard hat */
+/** hero's crew: lime hi-vis jacket with silver bands, blue hard hat. rival's crew: orange hi-vis, red hard hat (the red train) */
 const LIME = "#c6e000", ORANGE = "#ff7a14", SILVER = "#e6e9ec";
 export const HERO: Outfit = { shirt: "#22304a", collar: true, sleeve: "long", jacket: LIME, stripe: SILVER, pants: "#222833", belt: "#16171a", ...BOOT, hat: "hard", hatColor: "#1d5fc4", brows: "#4a4a4a" };
 const MATE: Outfit = { shirt: "#3d4a5e", collar: true, sleeve: "long", jacket: LIME, stripe: SILVER, pants: "#2c313a", belt: "#16171a", ...BOOT, hat: "hard", hatColor: "#1d5fc4" };
 const MATE2: Outfit = { ...MATE, shirt: "#6a4a3a", pants: "#3a3f4a", glasses: true };
-const FORE: Outfit = { shirt: "#cfd3d8", collar: true, sleeve: "long", jacket: ORANGE, stripe: SILVER, pants: "#3a3a3d", belt: "#16171a", ...BOOT, hat: "hard", hatColor: "#f2f2ee", mustache: "#b9b4aa", brows: "#9a968e" };
-const RC: Outfit = { shirt: "#7a2f1e", collar: true, sleeve: "long", jacket: ORANGE, stripe: SILVER, pants: "#2f3238", belt: "#16171a", ...BOOT, hat: "hard", hatColor: "#f2f2ee" };
+const FORE: Outfit = { shirt: "#cfd3d8", collar: true, sleeve: "long", jacket: ORANGE, stripe: SILVER, pants: "#3a3a3d", belt: "#16171a", ...BOOT, hat: "hard", hatColor: "#c8221b", mustache: "#b9b4aa", brows: "#9a968e" };
+const RC: Outfit = { shirt: "#7a2f1e", collar: true, sleeve: "long", jacket: ORANGE, stripe: SILVER, pants: "#2f3238", belt: "#16171a", ...BOOT, hat: "hard", hatColor: "#c8221b" };
 const RC2: Outfit = { ...RC, shirt: "#2d4a3a", pants: "#453a2c", glasses: true };
 
 type P2 = [number, number];

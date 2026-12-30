@@ -14,7 +14,7 @@ def at(s, off, z=0.0):
     x, y, a = W.cl(s, off); return V((float(x), float(y), z)), float(a)
 def put(o, s, off, z=0.0, turn=0.0):
     """root empty of a prop at (s, off) with its local +x along the line toward the portal... local -x = direction of travel away from the portal"""
-    p, a = at(s, off, z); o.matrix_world = Matrix.Translation(p) @ Matrix.Rotation(a + turn, 4, "Z"); return o
+    p, a = at(s, off, z); o.matrix_world = Matrix.Translation(p) @ Matrix.Rotation(-a + turn, 4, "Z"); return o
 def root(name): r = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(r); return r
 def kid(r, o): o.parent = r; o.matrix_parent_inverse = Matrix.Identity(4); return o
 
@@ -27,16 +27,16 @@ def semaphore(s, off, name="sema", face=1.0):
     kid(o.root, box("foot", (0, 0, 0.12), (0.5, 0.5, 0.24), KW.concrete("#8d8a84", 1.5), bevel=0.03))
     o.piv = root(name + "_piv"); o.piv.parent = o.root; o.piv.location = (0.09, 0.0, 6.0)
     kid(o.piv, box("arm", (0, 1.0 * face, 0), (0.05, 2.0, 0.34), redm, bevel=0.01)); kid(o.piv, box("armband", (0.027, 1.0 * face, 0), (0.005, 1.4, 0.08), whitem)); kid(o.piv, tube("armend", V((0.02, 2.0 * face, 0)), V((0.04, 2.0 * face, 0)), 0.17, whitem, n=18))
-    kid(o.piv, tube("armcounter", V((0.0, -0.4 * face, 0)), V((0.05, -0.4 * face, 0)), 0.1, dark, n=10))
-    kid(o.root, box("lantern", (0.19, 0, 5.05), (0.34, 0.34, 0.6), dark, bevel=0.03)); kid(o.root, tube("hood", V((0.36, 0, 5.28)), V((0.42, 0, 5.28)), 0.14, dark, n=14))
+    kid(o.piv, box("armtail", (0.0, -0.22 * face, 0), (0.05, 0.46, 0.09), dark, bevel=0.01)); kid(o.piv, tube("armcounter", V((0.0, -0.46 * face, 0)), V((0.06, -0.46 * face, 0)), 0.1, dark, n=10))
+    kid(o.root, box("lantern", (0.19, 0, 5.05), (0.34, 0.34, 0.6), dark, bevel=0.03)); kid(o.root, tube("hood", V((0.33, 0, 5.28)), V((0.37, 0, 5.28)), 0.15, dark, n=14)); kid(o.root, tube("hoodg", V((0.33, 0, 4.86)), V((0.37, 0, 4.86)), 0.15, dark, n=14))
     o.red = mat("semalamp_r" + name, "#ff2a1c", 0.2, emit="#ff2a1c", estr=0.0); o.green = mat("semalamp_g" + name, "#2bff7a", 0.2, emit="#2bff7a", estr=0.0)
-    kid(o.root, tube("lensr", V((0.36, 0, 5.28)), V((0.38, 0, 5.28)), 0.1, o.red, n=16)); kid(o.root, tube("lensg", V((0.36, 0, 4.86)), V((0.38, 0, 4.86)), 0.1, o.green, n=16))
+    kid(o.root, tube("lensr", V((0.37, 0, 5.28)), V((0.40, 0, 5.28)), 0.1, o.red, n=16)); kid(o.root, tube("lensg", V((0.37, 0, 4.86)), V((0.40, 0, 4.86)), 0.1, o.green, n=16))
     o.ld = bpy.data.lights.new(name + "_light", "POINT"); o.ld.energy = 0; o.ld.shadow_soft_size = 0.05; o.lo = root(name + "_lo"); o.lo.parent = o.root; o.lo.location = (0.7, 0, 5.1); o.lo.name = name + "_lo"
     lt = bpy.data.objects.new(name + "_lt", o.ld); bpy.context.scene.collection.objects.link(lt); lt.parent = o.root; lt.location = (0.7, 0, 5.1); o.lt = lt
     return o
 def set_sema(o, clear):
     """clear = 0 (arm up, red lamp) .. 1 (arm 45 degrees down, green lamp); fractional values are a moving arm"""
-    o.piv.rotation_euler = (math.radians(-45) * clear * o.face, 0, 0)
+    o.piv.rotation_euler = (math.radians(45) * clear * o.face, 0, 0)
     cl = clear > 0.5; o.red.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.0 if cl else 40.0; o.green.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 40.0 if cl else 0.0
     o.ld.color = (0.2, 1.0, 0.45) if cl else (1.0, 0.15, 0.1); o.ld.energy = 25.0
 
@@ -59,7 +59,7 @@ def cabin(s, off, name="cabin", lit=True):
 
 # ---------------------------------------------------------------- floodlight on a tripod (area light aimed at a target point)
 def floodlight(pos, target, energy=2500.0, name="flood", size=0.5, color=(1.0, 0.9, 0.76)):
-    r = root(name); r.location = pos; steel = mat("tripod", "#53575c", 0.4, 0.8); body = mat("floodbody", "#2a2c2f", 0.5, 0.5); lens = mat("floodlens", "#fff0d0", 0.2, emit="#fff0d0", estr=30.0)
+    r = root(name); r.location = pos; steel = mat("tripod", "#53575c", 0.4, 0.8); body = mat("floodbody", "#2a2c2f", 0.5, 0.5); lens = mat("floodlens", "#fff0d0", 0.2, emit="#fff0d0", estr=9.0)
     for k in range(3):
         a = k * 2.094; kid(r, tube("leg", V((0, 0, 2.3)), V((math.cos(a) * 0.85, math.sin(a) * 0.85, 0.0)), 0.025, steel, n=6))
     kid(r, tube("mast", V((0, 0, 2.3)), V((0, 0, 3.0)), 0.035, steel, n=8)); head = root(name + "_head"); head.parent = r; head.location = (0, 0, 3.1)
@@ -104,14 +104,13 @@ def set_speed(b, txt):
     me = b.face.data; uv = me.uv_layers[0]
     for poly in me.polygons:
         for li in poly.loop_indices:
-            v = me.vertices[me.loops[li].vertex_index].co; uv.data[li].uv = (0.5 - v.y / 1.36, 0.5 + (v.z) / 1.02)
+            v = me.vertices[me.loops[li].vertex_index].co; uv.data[li].uv = (0.5 + v.y / 1.36, 0.5 + (v.z - 2.75) / 1.02)
     b.face.data.materials.clear(); b.face.data.materials.append(m)
 
 # ---------------------------------------------------------------- concrete slab wall (the "concrete wall" demo)
 def slab_wall(s, off, name="slab", length=7.0, height=3.2, turn=math.pi / 2):
     r = root(name); m = KW.concrete("#b4b0a8", 1.6)
     kid(r, box("slab", (0, 0, height / 2), (0.45, length, height), m, bevel=0.03))
-    for sy in (-1, 1): kid(r, box("buttress", (0.0, sy * (length / 2 - 0.4), height / 2 - 0.2), (1.2, 0.3, height - 0.4), m, bevel=0.03))
     put(r, s, off, turn=turn); return r
 
 # ---------------------------------------------------------------- crossover between the two lines (the junction): diagonal track + switch blades + point lever
@@ -122,4 +121,4 @@ def crossover():
     W.track(cross_off, S_X0, S_X1, "xover", sleepers=True, step=0.6)
     for off in (W.HERO, W.RIVAL):                                                       # a lighter polished tongue rail at each switch
         pass
-    p, a = at(S_X0 + 1.5, W.HERO - 0.7, 0.0); lev = root("lever"); kid(lev, tube("stand", V((0, 0, 0)), V((0, 0, 0.5)), 0.05, mat("levst", "#26282b", 0.5, 0.6), n=8)); kid(lev, tube("lamp", V((0, 0, 0.6)), V((0.0, 0.0, 0.9)), 0.12, mat("levlamp", "#e8e8e4", 0.3, emit="#9cffc0", estr=6.0), n=12)); lev.location = p
+    return None
