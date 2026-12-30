@@ -95,7 +95,7 @@ def blockroom():
     box("rback", (r.x, r.y + 1.8, r.z + 1.5), (5.2, 0.1, 3.0), w); box("rl", (r.x - 2.6, r.y, r.z + 1.5), (0.1, 3.6, 3.0), w); box("rr", (r.x + 2.6, r.y, r.z + 1.5), (0.1, 3.6, 3.0), w); box("rfront", (r.x, r.y - 1.8, r.z + 1.5), (5.2, 0.1, 3.0), w)
     p = "/tmp/_block_board.png"; blockboard_tex(p); m = bpy.data.materials.new("blockboard"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; im = nt.nodes.new("ShaderNodeTexImage"); im.image = bpy.data.images.load(p)
     nt.links.new(im.outputs["Color"], b.inputs["Base Color"]); nt.links.new(im.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 0.9; b.inputs["Roughness"].default_value = 0.5
-    me = bpy.data.meshes.new("boardmesh"); W2, H2 = 1.2, 0.6; zc = r.z + 1.65; yy = r.y + 1.70
+    me = bpy.data.meshes.new("boardmesh"); W2, H2 = 1.2, 0.6; zc = r.z + 2.05; yy = r.y + 1.70
     bx = r.x + 0.45; me.from_pydata([(bx - W2, yy, zc - H2), (bx + W2, yy, zc - H2), (bx + W2, yy, zc + H2), (bx - W2, yy, zc + H2)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name="UVMap"); uv.data.foreach_set("uv", [0, 0, 1, 0, 1, 1, 0, 1]); me.materials.append(m)
     ob = bpy.data.objects.new("board", me); bpy.context.scene.collection.objects.link(ob)
     box("boardframe", (r.x + 0.45, yy + 0.06, zc), (W2 * 2 + 0.16, 0.06, H2 * 2 + 0.16), dk)
@@ -108,7 +108,7 @@ def blockroom():
     # the lever frame: a steel rail with a row of levers (rod, ball handle, colour-coded), as in a real signal box
     steel = mat("levsteel", "#44474c", 0.35, 0.8); box("levframe", (r.x - 0.5, r.y + 0.98, r.z + 0.98), (3.2, 0.12, 0.06), steel, bevel=0.01)
     for k in range(9):
-        x = r.x - 1.4 + k * 0.35; lm = mat("lev%d" % k, ["#b3231d", "#1d5fc4", "#d9d9d4"][k % 3], 0.4); lean = 0.05 if k % 3 == 0 else 0.0
+        x = r.x - 1.0 + k * 0.35; lm = mat("lev%d" % k, ["#b3231d", "#1d5fc4", "#d9d9d4"][k % 3], 0.4); lean = 0.05 if k % 3 == 0 else 0.0
         tube("levrod", V((x, r.y + 0.98, r.z + 0.99)), V((x, r.y + 0.98 - lean, r.z + 1.38)), 0.014, steel, n=8)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(x, r.y + 0.98 - lean, r.z + 1.41), segments=12, ring_count=8); bl = bpy.context.object; bl.data.materials.append(lm); bpy.ops.object.shade_smooth()
     # a round wall clock: white face, dark steel ring, two hands
@@ -331,7 +331,7 @@ def build_S9():
 def build_S10():
     """a chest-high concrete wall seen across the view: the listener cups his ear on the camera side, the caller shouts behind it (head and shoulders show above)"""
     PR.slab_wall(33.0, HC + 11.5, "slab", length=9.0, height=1.25, turn=0.0); camkeys([(t, (36.6, HC + 11.5, 1.3), (32.0, HC + 11.5, 1.15), 32) for t in (42.62, 46.02)], fst=3.0)
-    person(13, 34.3, HC + 10.5, 1.76, anim=True); person(14, 32.1, HC + 12.3, 1.76, anim=True)
+    person(13, 34.3, HC + 11.0, 1.76, anim=True); person(14, 32.1, HC + 12.3, 1.76, anim=True)
     fill(L(36.0, HC + 10.0, 3.0), L(33.5, HC + 11.5, 1.2), 600, 3.0, (0.85, 0.9, 1.0)); sema(0.0, 0.0); C.pose = pose_with(lambda t: None)
 
 @shot("S11", 49.40, 52.00, "plate", 15)
