@@ -59,14 +59,16 @@ def cabin(s, off, name="cabin", lit=True):
 
 # ---------------------------------------------------------------- floodlight on a tripod (area light aimed at a target point)
 def floodlight(pos, target, energy=2500.0, name="flood", size=0.5, color=(1.0, 0.9, 0.76)):
-    r = root(name); r.location = pos; steel = mat("tripod", "#53575c", 0.4, 0.8); body = mat("floodbody", "#2a2c2f", 0.5, 0.5); lens = mat("floodlens", "#fff0d0", 0.2, emit="#fff0d0", estr=9.0)
+    r = root(name); r.location = pos; steel = mat("tripod", "#53575c", 0.4, 0.8); body = mat("floodbody", "#2a2c2f", 0.5, 0.5); lens = mat("floodlens", "#fff0d0", 0.2, emit="#fff0d0", estr=5.0)
     for k in range(3):
         a = k * 2.094; kid(r, tube("leg", V((0, 0, 2.3)), V((math.cos(a) * 0.85, math.sin(a) * 0.85, 0.0)), 0.025, steel, n=6))
     kid(r, tube("mast", V((0, 0, 2.3)), V((0, 0, 3.0)), 0.035, steel, n=8)); head = root(name + "_head"); head.parent = r; head.location = (0, 0, 3.1)
     tgt = V(target); d = (tgt - V(pos) - V((0, 0, 3.1))); head.rotation_euler = (-d).to_track_quat("Z", "Y").to_euler() if False else d.to_track_quat("-Z", "Y").to_euler()
-    kid(head, box("hbody", (0, 0, 0.0), (0.7, 0.5, 0.22), body, bevel=0.03)); kid(head, box("hlens", (0, 0, -0.12), (0.62, 0.42, 0.02), lens))
+    kid(head, tube("hbody", V((0, 0, -0.08)), V((0, 0, 0.28)), 0.27, body, n=28, r2=0.19)); kid(head, tube("hrim", V((0, 0, -0.14)), V((0, 0, -0.07)), 0.295, steel, n=28)); kid(head, tube("hlens", V((0, 0, -0.145)), V((0, 0, -0.135)), 0.245, lens, n=28))
+    for sx in (-1, 1): kid(r, tube("yoke", V((sx * 0.33, 0, 3.1)), V((sx * 0.33, 0, 3.02)), 0.02, steel, n=6))
+    kid(r, tube("yokebar", V((-0.33, 0, 3.02)), V((0.33, 0, 3.02)), 0.02, steel, n=6))
     ld = bpy.data.lights.new(name + "_a", "AREA"); ld.energy = energy; ld.size = size; ld.size_y = size * 0.7; ld.color = color; ld.spread = math.radians(110); lo = bpy.data.objects.new(name + "_a", ld); bpy.context.scene.collection.objects.link(lo)
-    lo.parent = head; lo.location = (0, 0, -0.15); lo.visible_camera = False
+    lo.parent = head; lo.location = (0, 0, -0.16); lo.visible_camera = False
     return r
 
 # ---------------------------------------------------------------- jersey barrier row (concrete, orange lamps on top)

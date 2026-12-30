@@ -17,11 +17,11 @@ const RC: Outfit = { shirt: "#7a2f1e", collar: true, sleeve: "long", jacket: ORA
 const RC2: Outfit = { ...RC, shirt: "#2d4a3a", pants: "#453a2c", glasses: true };
 
 type P2 = [number, number];
-type Sp = { l?: P2; r?: P2; look?: P2; mood?: Mood; bob?: number; lean?: number; lh?: Grip; rh?: Grip; talk?: boolean; blink?: boolean; el?: "down" | "up"; er?: "down" | "up" };
+type Sp = { drop?: number; ll?: P2; rl?: P2; l?: P2; r?: P2; look?: P2; mood?: Mood; bob?: number; lean?: number; lh?: Grip; rh?: Grip; talk?: boolean; blink?: boolean; el?: "down" | "up"; er?: "down" | "up" };
 /** pose from hand targets in 1 % of body height: x from the body centre, y up from the feet */
 export const mk = (p: Who, s: Sp): Pose => {
   const u = p.h / 100, g = (v: P2): P2 => [p.x + v[0] * u, p.y - v[1] * u], l = g(s.l ?? [-14, 40]), r = g(s.r ?? [14, 40]);
-  return { mood: s.mood ?? "flat", look: s.look ?? [0, 0], bob: s.bob ?? 0, lean: s.lean ?? 0, la: arm(p, "l", l[0], l[1], 0, s.el ?? "down"), ra: arm(p, "r", r[0], r[1], 0, s.er ?? "down"), lh: s.lh ?? "relaxed", rh: s.rh ?? "relaxed", ll: [2, 0], rl: [2, 0], talk: s.talk, blink: s.blink };
+  return { mood: s.mood ?? "flat", look: s.look ?? [0, 0], bob: s.bob ?? 0, lean: s.lean ?? 0, la: arm(p, "l", l[0], l[1], 0, s.el ?? "down"), ra: arm(p, "r", r[0], r[1], 0, s.er ?? "down"), lh: s.lh ?? "relaxed", rh: s.rh ?? "relaxed", ll: s.ll ?? [2, 0], rl: s.rl ?? [2, 0], talk: s.talk, blink: s.blink };
 };
 const br = (q: number, a = 0.5) => a * Math.sin(q * 2 * Math.PI);          // slow breathing, loops in 12 frames
 /** every card: 12 frames that loop */
@@ -38,12 +38,12 @@ export const CARDS: [string, Outfit, (q: number) => Sp][] = [
   ["rival ear 2", RC2, (q) => ({ mood: "smirk", look: [0.1, 0], bob: br(q), l: [-12, 79], el: "up", lh: "open" })],
   ["spotter ear", RC2, (q) => ({ mood: "flat", look: [-0.5, 0], bob: br(q, 0.3), r: [13, 79], er: "up", rh: "open" })],
   ["spotter slam", RC2, (q) => ({ mood: "shock", look: [-0.4, 0.1], bob: br(q, 0.8), r: [14, 48], rh: "fist", l: [-12, 66] })],
-  ["rival kneel", RC, (q) => ({ mood: "o", look: [0.3, -0.5], bob: br(q, 0.3), lean: 14, l: [-14, 34], r: [22, 22], rh: "open" })],
+  ["rival kneel", RC, (q) => ({ mood: "o", look: [0.4, -0.7], bob: br(q, 0.3), lean: 0, drop: 15, ll: [78, -6], rl: [78, -6], l: [-20, 38], r: [20, 38], lh: "open", rh: "open", el: "up", er: "up" })],
   ["wall listen", MATE2, (q) => ({ mood: "worry", look: [-0.4, 0], bob: br(q, 0.3), l: [-12, 79], el: "up", lh: "open" })],
   ["wall call", MATE, (q) => ({ mood: "o", look: [0.4, 0.1], bob: br(q, 0.6), l: [-12, 70], r: [12, 70], el: "up", er: "up", lh: "open", rh: "open", talk: q < 0.7 })],
   ["rival brag", RC, (q) => ({ mood: "grin", look: [0.5, 0], bob: br(q), r: [34, 74], er: "up", rh: "point" })],
 ];
 export const TunCards: React.FC = () => {
-  const f = useCurrentFrame(), [, o, sp] = CARDS[Math.floor(f / 12) % CARDS.length], p: Who = { x: 360, y: 1235, h: 1000 };
-  return <StickLook.Provider value="v1.1"><InkScale.Provider value={V2_INK}><AbsoluteFill><svg width={720} height={1280}><Sheet2D x={p.x} y={p.y} h={p.h} o={o} pose={mk(p, sp((f % 12) / 12))} /></svg></AbsoluteFill></InkScale.Provider></StickLook.Provider>;
+  const f = useCurrentFrame(), [, o, fn] = CARDS[Math.floor(f / 12) % CARDS.length], sp = fn((f % 12) / 12), p: Who = { x: 360, y: 1235 + (sp.drop ?? 0) * 10, h: 1000 };
+  return <StickLook.Provider value="v1.1"><InkScale.Provider value={V2_INK}><AbsoluteFill><svg width={720} height={1280}><Sheet2D x={p.x} y={p.y} h={p.h} o={o} pose={mk(p, sp)} /></svg></AbsoluteFill></InkScale.Provider></StickLook.Provider>;
 };

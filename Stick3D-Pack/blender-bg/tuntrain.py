@@ -44,11 +44,21 @@ def panto(v, x, dark, steel, raised=True):
     else:
         for sy in (-0.5, 0.5): T(v, "pfold", V((x - 0.85, sy, 4.1)), V((x + 0.55, sy, 4.25)), 0.03, dark, n=6)
         B(v, "pbar", (x + 0.55, 0, 4.27), (0.1, 1.9, 0.04), steel)
+def hull(v, name, xe, W, z0, zs, zt, R, mats, n=8):
+    """rounded vehicle body: flat sides up to zs, an elliptic roof arc up to zt, ends rounded in plan and roof (radius R) round a flat end face; mats = [side paint, roof]"""
+    def ring(c):
+        w = (W - R) + R * c; top = (zt - R) + R * c; H = top - zs; pts = [(-w, z0 + 0.1), (-w + 0.1, z0)]; pts += [(w - 0.1, z0), (w, z0 + 0.1), (w, zs)]
+        for k in range(1, n): a = math.pi * k / n; pts.append((w * math.cos(a), zs + H * math.sin(a)))
+        pts.append((-w, zs)); return [Vector((0, y, z)) for y, z in pts]
+    ph = [0.0, 0.3, 0.6, 0.9, 1.15, 1.35, math.pi / 2]; ring_at = lambda x, c: [q + Vector((x, 0, 0)) for q in ring(c)]
+    rings = [ring_at(-(xe - R + R * math.sin(f)), math.cos(f)) for f in reversed(ph)] + [ring_at(xe - R + R * math.sin(f), math.cos(f)) for f in ph]
+    arc0 = 4; roof = lambda i, j: 1 if arc0 <= j <= arc0 + n - 1 else 0
+    return add(v, loft(name, rings, mats, mat_fn=roof, crease=50.0))
 def loco(color="#b3231d", tag="", lamp_front=True, raised=True, number="1042"):
     v = _mk("loco" + tag); K = tag
     paint = mat("paint" + color + K, color, 0.26, 0.0, coat=0.7, coat_rough=0.05, grime=0.35); cream = mat("cream", CREAM, 0.4, coat=0.3); dark = mat("trdark", "#1a1b1e", 0.55, 0.5, grime=0.3)
     steel = mat("trsteel", "#9a9da3", 0.3, 0.9, grime=0.15); roofm = mat("roofgrey", "#767a80", 0.55, 0.3, grime=0.5); gl = glass(); tread = mat("wheelsteel", "#4a4c50", 0.35, 0.9, grime=0.5)
-    B(v, "body", (0, 0, 2.28), (14.0, 2.9, 2.5), paint, bevel=0.2); B(v, "roof", (0, 0, 3.7), (13.4, 2.45, 0.42), roofm, bevel=0.2); B(v, "roofmid", (0, 0, 3.94), (7.5, 1.7, 0.22), roofm, bevel=0.1)
+    hull(v, "body", 7.0, 1.45, 1.03, 3.35, 3.98, 0.3, [paint, roofm])
     for x in (-3.2, 0.0, 3.2): B(v, "roofbox", (x, 0, 4.05), (1.6, 1.2, 0.16), dark, bevel=0.03)
     for sy in (-1, 1):                                                    # sides: cream stripe, machine room windows, grilles, cab windows
         yy = sy * 1.456
@@ -64,7 +74,7 @@ def loco(color="#b3231d", tag="", lamp_front=True, raised=True, number="1042"):
         for sy in (-1, 1):
             B(v, "wsf", (x + sx * 0.004, sy * 0.58, 2.78), (0.05, 1.06, 0.78), dark, bevel=0.015); B(v, "wsg", (x + sx * 0.03, sy * 0.58, 2.78), (0.03, 0.94, 0.66), gl, bevel=0.01)
             T(v, "wiper", V((x + sx * 0.04, sy * 0.58, 2.5)), V((x + sx * 0.04, sy * 0.58 + 0.4, 2.85)), 0.012, dark, n=4)
-        B(v, "headframe", (x + sx * 0.003, 0, 1.38), (0.04, 2.9, 0.3), dark); B(v, "numplate", (x + sx * 0.02, 0, 3.22), (0.03, 0.62, 0.2), mat("numplate", "#101012", 0.5)); buffers(v, 7.0, sx, steel, dark)
+        B(v, "headframe", (x + sx * 0.003, 0, 1.38), (0.04, 2.3, 0.3), dark); B(v, "numplate", (x + sx * 0.02, 0, 3.22), (0.03, 0.62, 0.2), mat("numplate", "#101012", 0.5)); buffers(v, 7.0, sx, steel, dark)
     for sx in (-1, 1):
         for sy in (-1, 1):
             m = mat("lampw" + K, "#fff6df", 0.2, emit="#fff1cf", estr=0.0) if sx > 0 else mat("lampr" + K, "#ff2a1c", 0.2, emit="#ff2a1c", estr=0.0)
@@ -81,7 +91,7 @@ def coach(color="#2b4f9c", tag="", length=20.4):
     paint = mat("cpaint" + color + K, color, 0.32, 0.0, coat=0.5, coat_rough=0.07, grime=0.35); cream = mat("cream", CREAM, 0.4, coat=0.3); dark = mat("trdark", "#1a1b1e", 0.55, 0.5, grime=0.3)
     steel = mat("trsteel", "#9a9da3", 0.3, 0.9, grime=0.15); roofm = mat("roofgrey", "#767a80", 0.55, 0.3, grime=0.5); gl = glass(); tread = mat("wheelsteel", "#4a4c50", 0.35, 0.9, grime=0.5)
     warm = mat("cwin", "#ffd9a0", 0.6, emit="#ffc06a", estr=3.0)
-    B(v, "cbody", (0, 0, 2.2), (length, 2.82, 2.7), paint, bevel=0.18); B(v, "croof", (0, 0, 3.66), (length - 0.5, 2.4, 0.4), roofm, bevel=0.2)
+    hull(v, "cbody", L, 1.41, 0.85, 3.25, 3.88, 0.2, [paint, roofm])
     for sy in (-1, 1):
         yy = sy * 1.416; B(v, "cstripe", (0, yy, 1.35), (length - 0.1, 0.012, 0.16), cream); B(v, "cstripe2", (0, yy, 3.08), (length - 0.1, 0.012, 0.06), cream)
         for k in range(10):

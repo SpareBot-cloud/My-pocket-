@@ -41,7 +41,7 @@ def main():
     seen = set(); a = None
     for i in range(9):
         C.pose(t0 + (t1 - t0) * i / 8); bpy.context.view_layer.update(); b = state(); seen |= {k for k in b if a and a.get(k) != b[k]}; a = b
-    moving = [bpy.data.objects[k] for k in seen] + [o for o, im, i, anim in PP.CARDS if anim and o.name not in seen and not o.parent]; moving = [o for o in dict.fromkeys(moving)]; print("MOVING", len(moving), flush=True)
+    moving = [bpy.data.objects[k] for k in seen] + [o for o, im, i, anim in PP.CARDS if anim and o.name not in seen]; moving = [o for o in dict.fromkeys(moving)]; print("MOVING", len(moving), flush=True)
     C.pose(t0); bpy.context.view_layer.update(); pf = os.path.join(out, f"{shot}.plate.png")
     if os.path.exists(pf): plate = np.asarray(Image.open(pf).convert("RGB"), np.int16)
     else:

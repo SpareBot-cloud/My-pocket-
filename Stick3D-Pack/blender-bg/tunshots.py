@@ -218,7 +218,7 @@ def build_S4():
 
 @shot("S5", 16.05, 19.12, "plate", 15)
 def build_S5():
-    camkeys([(16.05, ("w", 4.0, 0.0, 15.5), ("w", -42.0, 0.0, 2.0), 50), (19.12, ("w", 4.0, 0.0, 15.5), ("w", -42.0, 0.0, 2.0), 50)], fst=None)
+    camkeys([(16.05, (17.0, 0.0, 8.6), (44.0, 0.0, 0.4), 34), (19.12, (17.0, 0.0, 8.6), (44.0, 0.0, 0.4), 34)], fst=None)
     for (i, s, off, h) in ((0, 42.0, HC + 8.3, 1.78), (5, 45.0, HC + 8.7, 1.74), (3, 39.5, HC + 8.5, 1.74), (6, 41.0, RK - 8.3, 1.82), (8, 44.5, RK - 8.0, 1.76), (9, 37.5, RK - 8.6, 1.74)): person(i, s, off, h, anim=True)
     sema(0.0, 0.0); C.pose = pose_with(lambda t: None)
 
@@ -277,7 +277,7 @@ def build_S8b():
 @shot("S9", 36.35, 42.62, "full", 30)
 def build_S9():
     camkeys([(36.35, (50.0, HC + 8.6, 1.6), (62.0, HC + 0.5, 2.2), 30), (42.62, (50.0, HC + 8.6, 1.6), (62.0, HC + 0.5, 2.2), 30)], fst=None)
-    cars = train(HERO_C, "H"); C.movers = [v.root for v, d in cars]; person(3, 46.0, HC + 8.3, 1.74, anim=True); person(0, 48.4, HC + 8.8, 1.78, anim=True)
+    cars = train(HERO_C, "H"); C.movers = [v.root for v, d in cars]; cab_card(cars[0][0], 0, 1); cab_card(cars[0][0], 3, -1)
     def s_h(t): a = max(0.0, t - 38.0); return 66.0 - 0.5 * 2.0 * a * a
     def ex(t):
         train_at(cars, s_h(t), HC); k = min(1.0, max(0.0, (t - 37.3) / 1.0)); sema(k, 0.0)
@@ -318,9 +318,9 @@ def build_S13():
 
 @shot("S14", 61.27, 65.70, "plate", 15)
 def build_S14():
-    stopped_rival(); camkeys([(61.27, (87.6, RK - 3.2, 0.8), (92.0, RK - 1.0, 1.0), 45), (65.70, (87.6, RK - 3.2, 0.8), (92.0, RK - 1.0, 1.0), 45)], fst=2.6)
-    person(12, 92.0, RK - 1.0, 1.75, anim=True, sink=0.55); person(8, 97.0, RK - 5.5, 1.76, anim=True)
-    fill(L(84.0, RK - 6.5, 3.0), L(92.0, RK - 1.5, 0.8), 700, 3.0, (1.0, 0.88, 0.7)); sema(1.0, 0.0); C.pose = pose_with(lambda t: None)
+    stopped_rival(); camkeys([(61.27, (87.4, RK - 4.7, 0.8), (92.0, RK - 2.3, 1.0), 45), (65.70, (87.4, RK - 4.7, 0.8), (92.0, RK - 2.3, 1.0), 45)], fst=2.6)
+    person(12, 92.0, RK - 2.3, 1.75, anim=True); person(8, 97.0, RK - 7.5, 1.76, anim=True)
+    fill(L(84.0, RK - 6.5, 3.0), L(92.0, RK - 2.6, 0.8), 700, 3.0, (1.0, 0.88, 0.7)); sema(1.0, 0.0); C.pose = pose_with(lambda t: None)
 
 def make(name):
     S = SHOTS[name]; C.shot = name; C.movers = []; start(); world(); forest(); S["build"](); C.cam.data.sensor_fit = "HORIZONTAL"; C.sc.camera = C.cam
