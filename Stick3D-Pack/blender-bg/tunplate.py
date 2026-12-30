@@ -41,22 +41,35 @@ def main():
     seen = set(); a = None
     for i in range(9):
         C.pose(t0 + (t1 - t0) * i / 8); bpy.context.view_layer.update(); b = state(); seen |= {k for k in b if a and a.get(k) != b[k]}; a = b
-    moving = [bpy.data.objects[k] for k in seen] + [o for o, im, i, anim in PP.CARDS if anim and o.name not in seen]; moving = [o for o in dict.fromkeys(moving)]; print("MOVING", len(moving), flush=True)
+    cardobj = {o.name: (o, im, anim) for o, im, i, anim in PP.CARDS}; others = [k for k in seen if k not in cardobj]
+    if others: print("WARNING: non-card movers (camera not held?)", len(others), others[:4], flush=True)
+    moving = [o for o in dict.fromkeys([cardobj[k][0] for k in seen if k in cardobj] + [o for o, im, i, anim in PP.CARDS if anim])]; print("MOVING", len(moving), flush=True)
     C.pose(t0); bpy.context.view_layer.update(); pf = os.path.join(out, f"{shot}.plate.png")
     if os.path.exists(pf): plate = np.asarray(Image.open(pf).convert("RGB"), np.int16)
     else:
         for o in moving: o.hide_render = True
         sc.cycles.samples = smp; plate = render(sc, os.path.join(out, f"{shot}_tmp.png")); Image.fromarray(plate.astype(np.uint8)).save(pf)
     for o in moving: o.hide_render = False
-    print("PLATE", round(time.time() - T0, 1), "s", flush=True); last = None
+    print("PLATE", round(time.time() - T0, 1), "s", flush=True); cache = {}; plate_f = plate.astype(np.float32)
+    def mkpatch(o):
+        """one person in one pose, rendered alone in a small box: (y0, y1, x0, x1, picture, mask) -- every pose is rendered once and reused all through the shot"""
+        saved = [(m, m.hide_render) for m in moving]
+        for m in moving: m.hide_render = m is not o
+        bx = boxes(sc, cam, [o]); res = None
+        if bx:
+            r = sc.render; sc.cycles.samples = msmp; r.use_border, r.use_crop_to_border = True, False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = bx
+            a = render(sc, os.path.join(out, f"{shot}_tmp.png")); r.use_border = False; sc.cycles.samples = smp
+            H, Wd = a.shape[:2]; e = round(EDGE * Wd / 1080); x0, x1 = int(bx[0] * Wd) + (e if bx[0] > 0 else 0), int(bx[1] * Wd) - (e if bx[1] < 1 else 0); y0, y1 = int((1 - bx[3]) * H) + (e if bx[3] < 1 else 0), int((1 - bx[2]) * H) - (e if bx[2] > 0 else 0)
+            d = np.zeros((H, Wd), np.uint8); A, B = (q[y0:y1, x0:x1].astype(np.float32) / 255 for q in (a, plate)); g = (Wd / max(1, x1 - x0)) ** 2; d[y0:y1, x0:x1] = np.maximum(moved(A, B, 0.024, 250 * g), moved(A, B, 0.12, 8 * g))
+            m = Image.fromarray(d).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(3)); w = np.asarray(m, np.float32)[..., None] / 255.0; res = (y0, y1, x0, x1, a[y0:y1, x0:x1].astype(np.float32), w[y0:y1, x0:x1])
+        for m, h in saved: m.hide_render = h
+        return res
     for t in todo:
-        C.pose(t); bpy.context.view_layer.update(); st = state(); key = tuple(st[o.name] for o in moving) + tuple(o.get("vis", 1) for o in moving) + tuple(round(float(PP.CARDS[k][1].image.name.__hash__() % 997), 0) if False else PP.CARDS[k][1].image.filepath for k in range(len(PP.CARDS)) if PP.CARDS[k][3])
-        if last and last[0] == key: save(last[1], t); continue
-        bx = boxes(sc, cam, [o for o in moving if o.matrix_world.translation.z > -500])
-        if not bx: save(plate, t); last = (key, plate); continue
-        r = sc.render; sc.cycles.samples = msmp; r.use_border, r.use_crop_to_border = True, False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = bx
-        a = render(sc, os.path.join(out, f"{shot}_tmp.png")); r.use_border = False; sc.cycles.samples = smp
-        H, Wd = a.shape[:2]; e = round(EDGE * Wd / 1080); x0, x1 = int(bx[0] * Wd) + (e if bx[0] > 0 else 0), int(bx[1] * Wd) - (e if bx[1] < 1 else 0); y0, y1 = int((1 - bx[3]) * H) + (e if bx[3] < 1 else 0), int((1 - bx[2]) * H) - (e if bx[2] > 0 else 0)
-        d = np.zeros((H, Wd), np.uint8); A, B = (q[y0:y1, x0:x1].astype(np.float32) / 255 for q in (a, plate)); g = (Wd / max(1, x1 - x0)) ** 2; d[y0:y1, x0:x1] = np.maximum(moved(A, B, 0.024, 250 * g), moved(A, B, 0.12, 8 * g))
-        m = Image.fromarray(d).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(3)); w = np.asarray(m, np.float32)[..., None] / 255.0; comp = (plate + (a - plate) * w).round(); save(comp, t); last = (key, comp)
+        C.pose(t); bpy.context.view_layer.update(); comp = plate_f.copy(); cl = cam.matrix_world.translation
+        for o in sorted([o for o in moving if not o.hide_render], key=lambda o: -(o.matrix_world.translation - cl).length):
+            key = (o.name, cardobj[o.name][1].image.filepath, tuple(round(v, 3) for row in o.matrix_world for v in row))
+            if key not in cache: cache[key] = mkpatch(o); print("PATCH", len(cache), round(time.time() - T0, 1), "s", flush=True)
+            p = cache[key]
+            if p: y0, y1, x0, x1, pa, pw = p; comp[y0:y1, x0:x1] = comp[y0:y1, x0:x1] * (1 - pw) + pa * pw
+        save(comp.round(), t)
 if __name__ == "__main__": main()

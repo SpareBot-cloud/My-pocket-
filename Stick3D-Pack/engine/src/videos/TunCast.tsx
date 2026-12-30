@@ -10,14 +10,14 @@ const BOOT = { shoes: "#2b2622", shoeStyle: "boot" as const, brows: "#2b2622" };
 /** hero's crew: lime hi-vis jacket with silver bands, blue hard hat. rival's crew: orange hi-vis, red hard hat (the red train) */
 const LIME = "#c6e000", ORANGE = "#ff7a14", SILVER = "#e6e9ec";
 export const HERO: Outfit = { shirt: "#22304a", collar: true, sleeve: "long", jacket: LIME, stripe: SILVER, pants: "#222833", belt: "#16171a", ...BOOT, hat: "hard", hatColor: "#1d5fc4", brows: "#4a4a4a" };
-const MATE: Outfit = { shirt: "#3d4a5e", collar: true, sleeve: "long", jacket: LIME, stripe: SILVER, pants: "#2c313a", belt: "#16171a", ...BOOT, hat: "hard", hatColor: "#1d5fc4" };
-const MATE2: Outfit = { ...MATE, shirt: "#6a4a3a", pants: "#3a3f4a", glasses: true };
+export const MATE: Outfit = { shirt: "#3d4a5e", collar: true, sleeve: "long", jacket: LIME, stripe: SILVER, pants: "#2c313a", belt: "#16171a", ...BOOT, hat: "hard", hatColor: "#1d5fc4" };
+export const MATE2: Outfit = { ...MATE, shirt: "#6a4a3a", pants: "#3a3f4a", glasses: true };
 const FORE: Outfit = { shirt: "#cfd3d8", collar: true, sleeve: "long", jacket: ORANGE, stripe: SILVER, pants: "#3a3a3d", belt: "#16171a", ...BOOT, hat: "hard", hatColor: "#c8221b", mustache: "#b9b4aa", brows: "#9a968e" };
-const RC: Outfit = { shirt: "#7a2f1e", collar: true, sleeve: "long", jacket: ORANGE, stripe: SILVER, pants: "#2f3238", belt: "#16171a", ...BOOT, hat: "hard", hatColor: "#c8221b" };
+export const RC: Outfit = { shirt: "#7a2f1e", collar: true, sleeve: "long", jacket: ORANGE, stripe: SILVER, pants: "#2f3238", belt: "#16171a", ...BOOT, hat: "hard", hatColor: "#c8221b" };
 const RC2: Outfit = { ...RC, shirt: "#2d4a3a", pants: "#453a2c", glasses: true };
 
 type P2 = [number, number];
-type Sp = { drop?: number; ll?: P2; rl?: P2; l?: P2; r?: P2; look?: P2; mood?: Mood; bob?: number; lean?: number; lh?: Grip; rh?: Grip; talk?: boolean; blink?: boolean; el?: "down" | "up"; er?: "down" | "up" };
+type Sp = { lie?: boolean; drop?: number; ll?: P2; rl?: P2; l?: P2; r?: P2; look?: P2; mood?: Mood; bob?: number; lean?: number; lh?: Grip; rh?: Grip; talk?: boolean; blink?: boolean; el?: "down" | "up"; er?: "down" | "up" };
 /** pose from hand targets in 1 % of body height: x from the body centre, y up from the feet */
 export const mk = (p: Who, s: Sp): Pose => {
   const u = p.h / 100, g = (v: P2): P2 => [p.x + v[0] * u, p.y - v[1] * u], l = g(s.l ?? [-14, 40]), r = g(s.r ?? [14, 40]);
@@ -38,12 +38,14 @@ export const CARDS: [string, Outfit, (q: number) => Sp][] = [
   ["rival ear 2", RC2, (q) => ({ mood: "smirk", look: [0.1, 0], bob: br(q), l: [-12, 79], el: "up", lh: "open" })],
   ["spotter ear", RC2, (q) => ({ mood: "flat", look: [-0.5, 0], bob: br(q, 0.3), r: [13, 79], er: "up", rh: "open" })],
   ["spotter slam", RC2, (q) => ({ mood: "shock", look: [-0.4, 0.1], bob: br(q, 0.8), r: [14, 48], rh: "fist", l: [-12, 66] })],
-  ["rival kneel", RC, (q) => ({ mood: "o", look: [0.4, -0.7], bob: br(q, 0.3), lean: 0, drop: 15, ll: [78, -6], rl: [78, -6], l: [-20, 38], r: [20, 38], lh: "open", rh: "open", el: "up", er: "up" })],
+  ["rival on rail", RC, (q) => ({ lie: true, mood: "o", look: [0.7, 0.1], bob: br(q, 0.4), l: [-12, 34], lh: "relaxed", r: [10, 34], rh: "relaxed" })],
   ["wall listen", MATE2, (q) => ({ mood: "worry", look: [-0.4, 0], bob: br(q, 0.3), l: [-12, 79], el: "up", lh: "open" })],
   ["wall call", MATE, (q) => ({ mood: "o", look: [0.4, 0.1], bob: br(q, 0.6), l: [-12, 70], r: [12, 70], el: "up", er: "up", lh: "open", rh: "open", talk: q < 0.7 })],
   ["rival brag", RC, (q) => ({ mood: "grin", look: [0.5, 0], bob: br(q), r: [34, 74], er: "up", rh: "point" })],
 ];
 export const TunCards: React.FC = () => {
-  const f = useCurrentFrame(), [, o, fn] = CARDS[Math.floor(f / 12) % CARDS.length], sp = fn((f % 12) / 12), p: Who = { x: 360, y: 1235 + (sp.drop ?? 0) * 10, h: 1000 };
-  return <StickLook.Provider value="v1.1"><InkScale.Provider value={V2_INK}><AbsoluteFill><svg width={720} height={1280}><Sheet2D x={p.x} y={p.y} h={p.h} o={o} pose={mk(p, sp)} /></svg></AbsoluteFill></InkScale.Provider></StickLook.Provider>;
+  const f = useCurrentFrame(), [, o, fn] = CARDS[Math.floor(f / 12) % CARDS.length], sp = fn((f % 12) / 12);
+  /** a lying man is the standing sheet turned 90 degrees (feet left, head right, resting on his side) at 64 % size so that he fits the card; the 3D card is taller by 1/0.64 to make up */
+  const H = sp.lie ? 640 : 1000, p: Who = { x: 360, y: sp.lie ? 1130 + H / 2 : 1235 + (sp.drop ?? 0) * 10, h: H };
+  return <StickLook.Provider value="v1.1"><InkScale.Provider value={V2_INK}><AbsoluteFill><svg width={720} height={1280}><g transform={sp.lie ? "rotate(90 360 1130)" : undefined}><Sheet2D x={p.x} y={p.y} h={p.h} o={o} pose={mk(p, sp)} /></g></svg></AbsoluteFill></InkScale.Provider></StickLook.Provider>;
 };

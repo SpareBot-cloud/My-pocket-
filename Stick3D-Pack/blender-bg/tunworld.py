@@ -42,6 +42,9 @@ def ground(x, y):
     return np.where(trench, np.minimum(nat, cut), nat)
 
 # ---------------------------------------------------------------- materials
+def moss(x, y):
+    """patchy green cover on the cutting walls (same field drives the moss tint of the rock and the grass tufts)"""
+    return np.vectorize(lambda a, b: fbm(a * 0.05 + 7.0, b * 0.05 - 3.0, 3))(x, y)
 def pbr(name, folder, scale, tint=None, rough=1.0, nstr=1.0, wet=0.0, rot=0.0):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     c, r, n = pbr_nodes(nt, folder, scale, rot=rot, tint=tint)
@@ -50,6 +53,10 @@ def pbr(name, folder, scale, tint=None, rough=1.0, nstr=1.0, wet=0.0, rot=0.0):
         if wet: mx = nt.nodes.new("ShaderNodeMath"); mx.operation = "MINIMUM"; mx.inputs[1].default_value = 0.5 - 0.35 * wet; nt.links.new(r, mx.inputs[0]); r = mx.outputs[0]
     nt.links.new(c, b.inputs["Base Color"]); nt.links.new(r, b.inputs["Roughness"]); nt.links.new(n, b.inputs["Normal"]); return m
 
+def desat(m, sat=0.4, val=1.0):
+    """the scanned gravel is reddish-brown: pull it toward grey so the ground reads as railway ballast"""
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]; l = b.inputs["Base Color"].links[0]; hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = sat; hs.inputs["Value"].default_value = val
+    nt.links.new(l.from_socket, hs.inputs["Color"]); nt.links.new(hs.outputs["Color"], b.inputs["Base Color"]); return m
 def _cap(ob):
     """the hill over the tunnel: a roof of ground above the hole in the terrain (heights follow the hill, stepped up from the portal top)"""
     xs = np.arange(3.0, 93.0, 3.0); ys = np.linspace(-5.8, 5.8, 5); X, Y = np.meshgrid(xs, ys); Zn = ground(X, Y); Z = np.minimum(Zn, 9.6 + 0.9 * (X - 3.0)); nx = len(xs)
@@ -62,11 +69,14 @@ def terrain(x0=-440, x1=150, y0=-140, y1=300, step=2.0):
     f = np.array([(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)])
     cx = X.ravel()[f].mean(1); cy = Y.ravel()[f].mean(1); f = f[~((np.abs(cy) < 5.8) & (cx > 0.2) & (cx < 92.0))]                 # the tunnel's footprint is a hole in the hill, otherwise the slope plugs the arch
     me = bpy.data.meshes.new("terrain"); me.from_pydata(verts.tolist(), [], f.tolist()); me.update()
+    ma = me.attributes.new("moss", "FLOAT", "POINT"); ma.data.foreach_set("value", moss(X, Y).ravel().astype(np.float32))
     for p in me.polygons: p.use_smooth = True
     ob = bpy.data.objects.new("terrain", me); bpy.context.scene.collection.objects.link(ob); _cap(ob)
     m = bpy.data.materials.new("terrain"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     rc, rr, rn = pbr_nodes(nt, "rock_face_03", 5.5, tint="#8c8a86"); gc, gr, gn = pbr_nodes(nt, "forrest_ground_01", 4.0, tint="#6f6a58")
     rc = macro(nt, rc, 0.06, 0.6, 1.2, 1.0); gc = macro(nt, gc, 0.08, 0.6, 1.2, 4.0)
+    at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "moss"; mrm = nt.nodes.new("ShaderNodeMapRange"); mrm.inputs["From Min"].default_value = 0.47; mrm.inputs["From Max"].default_value = 0.58; nt.links.new(at.outputs["Fac"], mrm.inputs["Value"])
+    gm = nt.nodes.new("ShaderNodeMix"); gm.data_type = "RGBA"; gm.inputs[7].default_value = lin("#3f5a24"); nt.links.new(mrm.outputs[0], gm.inputs[0]); nt.links.new(rc, gm.inputs[6]); rc = gm.outputs[2]      # mossy green patches on the rock
     geo = nt.nodes.new("ShaderNodeNewGeometry"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(geo.outputs["Normal"], sp.inputs[0])
     mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.70; mr.inputs["From Max"].default_value = 0.90; nt.links.new(sp.outputs["Z"], mr.inputs["Value"])   # flat -> forest floor, steep -> rock
     for src, dst in ((rc, "c"), (gc, "c")): pass
@@ -99,15 +109,15 @@ def track(off_fn, s0, s1, name, bed=True, sleepers=True, step=1.0):
         for nm, bm_, mm in ((name + "_slp", bms, KW.concrete("#b7b3aa", 1.4)), (name + "_clip", bmc, mat("clip", "#6a3a22", 0.5, 0.6))):
             me = bpy.data.meshes.new(nm); bm_.to_mesh(me); bm_.free(); me.materials.append(mm); bpy.context.scene.collection.objects.link(bpy.data.objects.new(nm, me))
 def ballast_bed(s0, s1, half=5.9, name="bed", step=2.0):
-    ss = np.arange(s0, s1 + 1e-6, step); m = pbr("ballast", "rocky_gravel", 0.55, tint="#8a97aa", rough=1.0, nstr=1.4)
+    ss = np.arange(s0, s1 + 1e-6, step); m = desat(pbr("ballast", "rocky_gravel", 0.42, tint="#8a97aa", rough=1.0, nstr=1.8), 0.45)
     prof = [(-half - 0.9, BED - 0.8), (-half, BED - 0.02), (-half + 0.6, BED + 0.04), (half - 0.6, BED + 0.04), (half, BED - 0.02), (half + 0.9, BED - 0.8)]
     rings = []
     for s in ss:
         x, y, a = cl(s, 0.0); nx_, ny_ = -math.sin(a), -math.cos(a); rings.append([V((float(x) + nx_ * u, float(y) + ny_ * u, z)) for (u, z) in prof])
     return loft(name, rings, [m], closed=False, crease=60.0)
-def floor_strip(s0, s1, half=HALF, name="floor", step=2.0, z=BED - 0.12):
+def floor_strip(s0, s1, half=HALF - 0.1, name="floor", step=2.0, z=BED + 0.02):
     """the flat gravel floor of the cutting beside the ballast"""
-    ss = np.arange(s0, s1 + 1e-6, step); m = pbr("floorgrav", "rocky_gravel", 2.6, tint="#6c6a64", rough=0.9, wet=0.3)
+    ss = np.arange(s0, s1 + 1e-6, step); m = desat(pbr("floorgrav", "rocky_gravel", 0.8, tint="#8c97a8", rough=0.95, nstr=2.0), 0.35)
     rings = []
     for s in ss:
         x, y, a = cl(s, 0.0); nx_, ny_ = -math.sin(a), -math.cos(a); rings.append([V((float(x) + nx_ * u, float(y) + ny_ * u, z)) for u in (-half, half)])

@@ -131,7 +131,7 @@ def ppl(spec):
 HC, RK = W.HERO, W.RIVAL                         # hero line offset, rival line offset
 HB, RB = HC + 6.6, RK - 6.6                      # the barriers; crews stand behind them
 # ---------------------------------------------------------------- alpha-cut fir cards on the slopes (tuntrees.py renders them once); faced to the camera per shot
-def forest(n=330, seed=5, hmin=7.0, hmax=15.0, near=15.0, far=230.0):
+def forest(n=640, seed=5, hmin=6.0, hmax=15.0, near=9.0, far=230.0):
     lib = [c for c in KV.card_library() if c["kind"] == "fir_tree_01"]; rnd = random.Random(seed); C.trees = []
     xs = np.array([rnd.uniform(-430, 120) for _ in range(n * 12)]); ys = np.array([rnd.uniform(-130, 290) for _ in range(n * 12)])
     d, s = W.nearest(xs, ys); z = W.ground(xs, ys); e = 1.5
@@ -156,7 +156,7 @@ def grass(times, max_n=110000, seed=21, step=4.0, far=420.0):
             if n.type == 'HUE_SAT': n.inputs['Value'].default_value = float(os.environ.get('GV', '1.7')); spots = [[] for _ in meshes]
     xs = np.arange(-440, 150, step); ys = np.arange(-130, 290, step); X, Y = np.meshgrid(xs + step / 2, ys + step / 2); X, Y = X.ravel(), Y.ravel(); d_line, _s = W.nearest(X, Y); Z = W.ground(X, Y); e = 1.5
     gx = (W.ground(X + e, Y) - W.ground(X - e, Y)) / (2 * e); gy = (W.ground(X, Y + e) - W.ground(X, Y - e)) / (2 * e); slope = np.hypot(gx, gy)
-    ok = (d_line > 6.3) & (slope < 0.8) & (Z > W.BED - 0.3) & ~((X > -12) & (X < 34) & (np.abs(Y) < 24))
+    mo = W.moss(X, Y); patch = mo > 0.50; ok = (d_line > 6.3) & ((slope < 0.8) | (patch & (slope < 1.45))) & (Z > W.BED - 0.3) & ~((X > -12) & (X < 34) & (np.abs(Y) < 24))
     vis = np.zeros(len(X), bool); near = np.zeros(len(X), bool)
     for t in times:
         cam_pose(t); bpy.context.view_layer.update(); cp = cam.location
@@ -169,6 +169,8 @@ def grass(times, max_n=110000, seed=21, step=4.0, far=420.0):
         d = float(np.hypot(X[i] - cp[0], Y[i] - cp[1]))
         if d > far: break
         dens = 18.0 if d < 25 else 8.0 if d < 50 else 3.0 if d < 100 else 1.4 if d < 180 else 1.1; size = 2.3 if d < 50 else 3.2 if d < 100 else 4.4 if d < 180 else 5.6
+        if slope[i] >= 0.8: dens *= 0.8                                       # patches of grass on the cutting walls
+        elif d_line[i] < 13.0: dens *= 0.45                                    # the floor of the cutting stays mostly gravel
         k = dens * step * step; k = int(k) + (1 if rnd.random() < k - int(k) else 0)
         for _ in range(k):
             px, py = X[i] - step / 2 + rnd.uniform(0, step), Y[i] - step / 2 + rnd.uniform(0, step)
@@ -177,6 +179,30 @@ def grass(times, max_n=110000, seed=21, step=4.0, far=420.0):
         if n >= max_n: break
     KG.carriers(meshes, spots); return n
 from bpy_extras.object_utils import world_to_camera_view
+
+import tunstones as TS
+def pebbles(times, max_n=200000, seed=8):
+    """railway pebbles on the ballast shoulders, between the lines and on the gravel floor, wherever the camera can see them (and always close to it)"""
+    sc, cam = C.sc, C.cam; meshes = TS.protos(); rnd = random.Random(seed); spots = [[] for _ in meshes]
+    st = 1.0; xs = np.arange(-190, 1.0, st); ys = np.arange(-40, 40, st); X, Y = np.meshgrid(xs + st / 2, ys + st / 2); X, Y = X.ravel(), Y.ravel(); d, s_ = W.nearest(X, Y)
+    xo = (s_ > 10) & (s_ < 58); zone = (((d < 0.84) & ~xo) | ((d > 3.6) & (d < 14.8)))
+    ok = zone; X, Y, d = X[ok], Y[ok], d[ok]; Z = np.where(d < 5.3, W.BED + 0.04, W.BED + 0.02); zs = np.zeros(len(X), bool)
+    seen = np.zeros(len(X), bool); dm = np.full(len(X), 1e9)
+    for t in times:
+        cam_pose(t); bpy.context.view_layer.update(); cp = cam.location; dd = np.hypot(X - cp.x, Y - cp.y); dm = np.minimum(dm, dd)
+        for i in np.flatnonzero(~seen & (dd < 32.0)):
+            q = world_to_camera_view(sc, cam, Vector((X[i], Y[i], Z[i] + 0.05)))
+            if (q.z > 0 and -0.15 < q.x < 1.15 and -0.15 < q.y < 1.15) or dd[i] < 5.0: seen[i] = True
+    n = 0
+    for i in np.flatnonzero(seen)[np.argsort(dm[seen])]:
+        dd = dm[i]; dens, size = (930.0, 0.022) if dd < 5 else (440.0, 0.032) if dd < 10 else (180.0, 0.05) if dd < 18 else (80.0, 0.075)
+        if zs[i]: dens *= 0.35
+        k = dens * st * st; k = int(k) + (1 if rnd.random() < k - int(k) else 0)
+        for _ in range(k):
+            px, py = X[i] - st / 2 + rnd.uniform(0, st), Y[i] - st / 2 + rnd.uniform(0, st); r_ = size * rnd.uniform(0.7, 1.35); zz = Z[i] if not zs[i] else float(W.ground(px, py)); h = r_ * rnd.uniform(0.55, 0.9)
+            spots[rnd.randrange(len(meshes))].append((px, py, zz + 0.25 * h, rnd.uniform(0, 6.283), r_ * rnd.uniform(0.9, 1.3), r_, h)); n += 1
+        if n >= max_n: break
+    KG.carriers(meshes, spots); return n
 
 # ---------------------------------------------------------------- shot builders. Times = voice time (trimmed voice, 64.7 s). Each leaves camkeys, people, trains and C.pose(t)
 HERO_C, RIVAL_C = HERO_RED, RIVAL_RED
@@ -191,7 +217,7 @@ def pose_with(extra):
 
 @shot("S1", 0.00, 3.54, "plate", 15)
 def build_S1():
-    camkeys([(0.0, (11.8, 1.2, 1.55), (4.0, HC + 1.3, 2.2), 30), (3.54, (11.2, 1.2, 1.55), (4.0, HC + 1.3, 2.2), 30)], fst=3.5)
+    camkeys([(0.0, (11.5, 1.2, 1.55), (4.0, HC + 1.3, 2.2), 30), (3.54, (11.5, 1.2, 1.55), (4.0, HC + 1.3, 2.2), 30)], fst=3.5)
     a = person(2, 5.2, HC + 1.9, 1.8, anim=True); b = person(0, 5.2, HC + 1.9, 1.8, anim=True); person(3, 8.4, HC + 3.8, 1.75, anim=True); person(4, 7.0, HC + 4.6, 1.72, anim=True)
     fill(L(14.0, 0.6, 3.8), L(6.0, HC + 2.5, 1.3), 700, 4.0, (0.8, 0.88, 1.0))
     sema(0.0, 0.0)
@@ -213,7 +239,7 @@ def build_S3():
 
 @shot("S4", 13.47, 16.05, "plate", 15)
 def build_S4():
-    r = blockroom(); camkeys([(13.47, ("w", r.x - 0.15, r.y - 1.7, r.z + 1.5), ("w", r.x - 0.25, r.y + 1.7, r.z + 1.6), 28), (16.05, ("w", r.x + 0.05, r.y - 1.7, r.z + 1.5), ("w", r.x - 0.25, r.y + 1.7, r.z + 1.6), 28)], fst=4.0)
+    r = blockroom(); camkeys([(13.47, ("w", r.x - 0.05, r.y - 1.7, r.z + 1.5), ("w", r.x - 0.25, r.y + 1.7, r.z + 1.6), 28), (16.05, ("w", r.x - 0.05, r.y - 1.7, r.z + 1.5), ("w", r.x - 0.25, r.y + 1.7, r.z + 1.6), 28)], fst=4.0)
     o = person(0, 0, 0, 1.78, anim=True); o["loc"] = (r.x - 1.45, r.y + 1.0, r.z); C.pose = pose_with(lambda t: None)
 
 @shot("S5", 16.05, 19.12, "plate", 15)
@@ -313,18 +339,19 @@ def build_S12():
 
 @shot("S13", 57.22, 61.27, "plate", 15)
 def build_S13():
-    camkeys([(57.22, (50.4, HC + 5.2, 1.62), (53.5, HC + 4.0, 1.6), 55), (61.27, (50.6, HC + 5.2, 1.62), (53.5, HC + 4.0, 1.6), 55)], fst=1.8)
+    camkeys([(57.22, (50.5, HC + 5.2, 1.62), (53.5, HC + 4.0, 1.6), 55), (61.27, (50.5, HC + 5.2, 1.62), (53.5, HC + 4.0, 1.6), 55)], fst=1.8)
     person(1, 53.5, HC + 4.0, 1.8, anim=True); fill(L(49.0, HC + 7.0, 2.8), L(53.5, HC + 4.0, 1.5), 500, 2.5, (1.0, 0.9, 0.78)); sema(1.0, 0.0); C.pose = pose_with(lambda t: None)
 
 @shot("S14", 61.27, 65.70, "plate", 15)
 def build_S14():
-    stopped_rival(); camkeys([(61.27, (87.4, RK - 4.7, 0.8), (92.0, RK - 2.3, 1.0), 45), (65.70, (87.4, RK - 4.7, 0.8), (92.0, RK - 2.3, 1.0), 45)], fst=2.6)
-    person(12, 92.0, RK - 2.3, 1.75, anim=True); person(8, 97.0, RK - 7.5, 1.76, anim=True)
-    fill(L(84.0, RK - 6.5, 3.0), L(92.0, RK - 2.6, 0.8), 700, 3.0, (1.0, 0.88, 0.7)); sema(1.0, 0.0); C.pose = pose_with(lambda t: None)
+    """a rival crewman lies between the rails on the sleepers with his ear on the near rail (the joke: 'lick the rails to hear a train'); camera low and square to the line so he lies parallel to the rail, the near rail in front of his chin"""
+    stopped_rival(); k = (RK - 3.3, 0.24), (RK - 0.35, 0.62); camkeys([(t, (92.0, k[0][0], k[0][1]), (92.0, k[1][0], k[1][1]), 40) for t in (61.27, 65.70)], fst=2.4)
+    person(12, 92.0, RK - 0.35, 2.73, anim=True, z=-0.17)
+    fill(L(90.0, RK - 3.0, 1.6), L(92.0, RK - 0.35, 0.2), 220, 2.0, (1.0, 0.88, 0.7)); sema(1.0, 0.0); C.pose = pose_with(lambda t: None)
 
 def make(name):
     S = SHOTS[name]; C.shot = name; C.movers = []; start(); world(); forest(); S["build"](); C.cam.data.sensor_fit = "HORIZONTAL"; C.sc.camera = C.cam
-    ts = [S["t0"] + (S["t1"] - S["t0"]) * k / 4 for k in range(5)]; print("GRASS", grass(ts), flush=True); C.pose(S["t0"]); return S
+    ts = [S["t0"] + (S["t1"] - S["t0"]) * k / 4 for k in range(5)]; print("GRASS", grass(ts), "PEBBLES", pebbles(ts), flush=True); C.pose(S["t0"]); return S
 def keyed(t, dt=1.0 / 30):
     """pose at t with motion blur: movers keyframed at t-dt, t, t+dt (one Blender frame = 1/30 s), shutter 0.5"""
     sc = C.sc; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5; sc.frame_start, sc.frame_end = 0, 2
