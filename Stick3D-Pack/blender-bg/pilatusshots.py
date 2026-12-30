@@ -135,10 +135,10 @@ def cam_B(t): look((24.0, 17.5, PW.zt(24) - 5.2), (3.0, 2.2, PW.zt(3.0) + 1.5), 
 def pose_B(shot, t): s = -3.5 + 2.4 * (t - 2.76); set_at(C.car.root, s); P.drive(C.car, s); cam_B(t); crew_pose(t)
 def cam_L(t): look((27.0, 15.5, PW.zt(27) - 4.6), (5.5, 1.0, PW.zt(5.5) + 3.6), 36, track=False)
 def pose_L(shot, t): s = 4.0 + 3.0 * (min(t, 29.90) - 29.45); set_at(C.car.root, s); P.drive(C.car, s); cam_L(t); crew_pose(t)                       # frozen from 29.90 on: the engine holds that frame
-def slope_board(s=3.0, y=1.02):
+def slope_board(s=3.0, y=1.08):
     """white enamel gradient board on an iron post, plumb beside the sloping rails; the arm under it lies along the real 48 % line"""
     K = P.Kit("board"); PO = mat("postiron", "#3b4044", 0.5, 0.6, grime=0.4); EN = mat("enamel", "#f3f1ea", 0.12, 0.0, coat=0.8, grime=0.18); BK = mat("enblack", "#111213", 0.25, 0.0, coat=0.5); b = W((s, y, -0.2)); o = lambda x, z, d=0.0: V((b.x + x, b.y + d, b.z + z))
-    for z in (-0.62, -0.92): K(box("arm", tuple(o(0, z, -0.11)), (0.07, 0.30, 0.05), PO, bevel=0.004)); K(box("clamp", tuple(o(0, z, 0.0)), (0.12, 0.09, 0.075), PO, bevel=0.006)); [K(tube("cbolt", o(x, z, 0.04), o(x, z, 0.062), 0.012, PO, n=8)) for x in (-0.042, 0.042)]      # the post is clamped to the wall
+    for z in (-0.62, -0.92): K(box("arm", tuple(o(0, z, -0.14)), (0.07, 0.36, 0.05), PO, bevel=0.004)); K(box("clamp", tuple(o(0, z, 0.0)), (0.12, 0.09, 0.075), PO, bevel=0.006)); [K(tube("cbolt", o(x, z, 0.04), o(x, z, 0.062), 0.012, PO, n=8)) for x in (-0.042, 0.042)]      # the post is clamped to the wall
     K(tube("post", o(0, -1.06), o(0, 1.62), 0.030, PO, n=16), tube("cap", o(0, 1.62), o(0, 1.66), 0.036, PO, n=16, r2=0.01)); F = P.frame3(o(0, 1.22, 0.045), (-1, 0, 0), (0, 0, 1), (0, 1, 0)); w, h = 0.36, 0.17
     K(P.panel("en", P.fillet([(-w, -h), (w, -h), (w, h), (-w, h)], .035), [], EN, 0.014, F, bevel=0.004)); K(P.panel("enb", P.fillet([(-w + .018, -h + .018), (w - .018, -h + .018), (w - .018, h - .018), (-w + .018, h - .018)], .025), [P.fillet([(-w + .032, -h + .032), (w - .032, -h + .032), (w - .032, h - .032), (-w + .032, h - .032)], .02)], BK, 0.002, F @ Matrix.Translation((0, 0, 0.008))))
     K(P.text("ent", "48%", 0.235, BK, F @ Matrix.Translation((0, -0.002, 0.008)))); L_ = 0.62; a = P.SLOPE

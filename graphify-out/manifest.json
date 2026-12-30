@@ -3750,9 +3750,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/pilatus.py": {
-    "mtime": 1798572933.822522,
-    "seen": 1798574011.9357543,
-    "ast_hash": "6a9e1a51ce68b1c3259f960333acd942",
+    "mtime": 1798577062.655345,
+    "seen": 1798594229.584339,
+    "ast_hash": "2cbc33363b80e289b62f8691cd35dd9a",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/pilatuspeople.py": {
@@ -3762,9 +3762,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/pilatusshots.py": {
-    "mtime": 1798573397.8865416,
-    "seen": 1798574011.9357567,
-    "ast_hash": "e2dfe727e3e3a16c4c7ad542c43cf7ec",
+    "mtime": 1798593163.5890126,
+    "seen": 1798594229.5843422,
+    "ast_hash": "60ee090ecfc738b9a843a467629d3d9b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/pilatustest.py": {
@@ -3792,9 +3792,9 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/blender-bg/pilplate.py": {
-    "mtime": 1798573583.504626,
-    "seen": 1798574011.9357643,
-    "ast_hash": "9dbafefc9e7838202ddf07527cd18e4f",
+    "mtime": 1798592123.666527,
+    "seen": 1798594229.5843487,
+    "ast_hash": "5c76aad7fb2f344fcf63ebaae6aee51b",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/public/pilatus/script.json": {
@@ -3828,15 +3828,15 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/Pilatus.tsx": {
-    "mtime": 1798573870.7146697,
-    "seen": 1798574011.9359367,
-    "ast_hash": "140ee421a714357be9ed971f7a46ed44",
+    "mtime": 1798575574.5979447,
+    "seen": 1798594229.584522,
+    "ast_hash": "5ab9dc8bdafcf481cb60959bf8e5d1e7",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/src/videos/pil_cams.json": {
-    "mtime": 1798573982.3333218,
-    "seen": 1798574011.9359772,
-    "ast_hash": "3a9fa7ced8c7b4ab7443b26e83b9b2a1",
+    "mtime": 1798593895.8750339,
+    "seen": 1798594229.584563,
+    "ast_hash": "29b9378f5c2851b77eb421a82f8fcb60",
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/pil_assemble.sh": {
@@ -3852,21 +3852,21 @@
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/pil_seq_post.py": {
-    "mtime": 1798573936.6545727,
-    "seen": 1798574011.9360502,
-    "ast_hash": "3167282487657f41ae74ca627f9208e0",
+    "mtime": 1798592003.6465228,
+    "seen": 1798594229.5846338,
+    "ast_hash": "73308a91d8f92078feda9f1970a56ff9",
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/pil_sound.py": {
-    "mtime": 1798573817.54596,
-    "seen": 1798574011.9360514,
-    "ast_hash": "aaf8f3d68b147c085e63e9b822c32e7a",
+    "mtime": 1798575544.888831,
+    "seen": 1798594229.584635,
+    "ast_hash": "e15d902784210a47cfc7c71d31bc6808",
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/pil_stills.py": {
-    "mtime": 1798573979.0426464,
-    "seen": 1798574011.9360526,
-    "ast_hash": "d60c99f3c332dfe78d58eae797b6498c",
+    "mtime": 1798575544.9272342,
+    "seen": 1798594229.5846362,
+    "ast_hash": "a4beedb7a68958fc40eb639f72819bcb",
     "semantic_hash": ""
   },
   "Stick3D-Pack/tools/pilatus_fetch.py": {
@@ -3885,6 +3885,18 @@
     "mtime": 1798569492.354142,
     "seen": 1798574011.9361627,
     "ast_hash": "75b2ffd850e9241311dc0f39be1e5764",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/tools/pil_warp.py": {
+    "mtime": 1798578753.7855182,
+    "seen": 1798594229.5846379,
+    "ast_hash": "66795ccf9a620f2e629d6a8c588a6f28",
+    "semantic_hash": ""
+  },
+  "Stick3D-Pack/02-videos/pilatus/FX-AUDIT.md": {
+    "mtime": 1798583596.5367188,
+    "seen": 1798594229.5847476,
+    "ast_hash": "910fcf957264310eea2599c91d2ef974",
     "semantic_hash": ""
   },
   "Stick3D-Pack/engine/package-lock.json": {
