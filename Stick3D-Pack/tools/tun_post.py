@@ -10,7 +10,7 @@ import still_fx
 PLAN = {m[1]: (float(m[2]), float(m[3]), int(m[5])) for m in re.finditer(r'^@shot\("(\w+)", ([\d.]+), ([\d.]+), "(\w+)", (\d+)\)', open(os.path.join(here, "../blender-bg/tunshots.py")).read(), re.M)}
 def fx(a):
     src, out, fs = a; cfg = os.path.join(out, f"_{os.getpid()}_{fs[0]}.json")
-    json.dump({"src": src, "out": out, "files": {f: {"mood": "night", "bloom": 0.4, "radial": 0.004} for f in fs}}, open(cfg, "w")); still_fx.main(cfg); os.remove(cfg)
+    json.dump({"src": src, "out": out, "files": {f: {"mood": "night", "bloom": 0.4, "radial": 0.004, "haze": 0.09} for f in fs}}, open(cfg, "w")); still_fx.main(cfg); os.remove(cfg)
 if __name__ == "__main__":
     src = os.path.abspath(sys.argv[1]); pub = os.path.join(here, "..", "engine/public/tunfx/seq"); tm = lambda f: float(re.findall(r"_(\d+\.\d+)\.jpg", os.path.basename(f))[0])
     for n in sys.argv[2:] or PLAN:

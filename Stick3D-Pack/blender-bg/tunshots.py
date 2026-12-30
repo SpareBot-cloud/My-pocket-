@@ -38,6 +38,8 @@ def world(extra=True):
     PR.set_sema(C.sH, 0.0); PR.set_sema(C.sR, 0.0)
     C.cabin = PR.cabin(70.0, W.HERO + 9.5); PR.barrier(12, 62, W.HERO + 6.6, "barH"); PR.barrier(12, 62, W.RIVAL - 6.6, "barR")
     C.floods = [PR.floodlight(L(52.0, W.HERO + 10.8, W.BED), L(44.0, W.HERO + 8.2, 1.2), 800, "floodH"), PR.floodlight(L(52.0, W.RIVAL - 10.8, W.BED), L(42.0, W.RIVAL - 8.2, 1.2), 800, "floodR")]
+    for nm, a, b in (("floodH", L(52.0, W.HERO + 10.8, W.BED), L(44.0, W.HERO + 8.2, 1.2)), ("floodR", L(52.0, W.RIVAL - 10.8, W.BED), L(42.0, W.RIVAL - 8.2, 1.2))):
+        p0 = a + V((0, 0, 2.95)); d = b - p0; beam("beam" + nm, None, p0, d, d.length * 1.15, 2.2, gain=0.09, color=(1.0, 0.92, 0.78), r0=0.25)    # fake light beam out of each floodlight
 def L(s, off, z=0.0): return PR.at(s, off, z)[0]
 def person(i, s, off, h=1.75, glow=0.45, anim=False, sink=0.0, z=None):
     o = PP.card(i, h=h, glow=glow, anim=anim); p = L(s, off, (W.BED if z is None else z) - sink); o["loc"] = tuple(p); return o
@@ -56,6 +58,28 @@ def smoothstep_keys(keys, t):
 
 # ---------------------------------------------------------------- trains: the classic electric loco + coaches, running on the line (inbound = toward the portal = s falling)
 NOSE, GAP = 7.6, 0.6
+def beam(name, parent, p0, d, length, r1, gain=0.22, color=(1.0, 0.9, 0.72), r0=0.12):
+    """a fake light beam (no volumetric fog): an open cone of transparent emission from p0 along direction d (parent-local), bright at the lamp, fading to the far end and to the sides; invisible to shadows, bounces and reflections"""
+    d = Vector(d).normalized(); me = bpy.data.meshes.new(name); n, m = 28, 10; vs, fs = [], []
+    for j in range(m + 1):
+        k = j / m; r = r0 + (r1 - r0) * k
+        for i in range(n): a = 2 * math.pi * i / n; vs.append((k * length, r * math.cos(a), r * math.sin(a)))
+    for j in range(m):
+        for i in range(n): fs.append((j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i))
+    me.from_pydata(vs, [], fs); me.update(); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    for a in ("visible_shadow", "visible_glossy", "visible_diffuse", "visible_transmission", "visible_volume_scatter"): setattr(o, a, False)
+    mm = bpy.data.materials.new(name); mm.use_nodes = True; nt = mm.node_tree; nt.nodes.clear(); N = nt.nodes.new; Lk = nt.links.new
+    tc = N("ShaderNodeTexCoord"); sp = N("ShaderNodeSeparateXYZ"); Lk(tc.outputs["Object"], sp.inputs[0])
+    t = N("ShaderNodeMath"); t.operation = "DIVIDE"; t.use_clamp = True; Lk(sp.outputs["X"], t.inputs[0]); t.inputs[1].default_value = length
+    inv = N("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0; Lk(t.outputs[0], inv.inputs[1])
+    ax = N("ShaderNodeMath"); ax.operation = "POWER"; Lk(inv.outputs[0], ax.inputs[0]); ax.inputs[1].default_value = 1.8
+    lw = N("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5; fc = N("ShaderNodeMath"); fc.operation = "SUBTRACT"; fc.inputs[0].default_value = 1.0; Lk(lw.outputs["Facing"], fc.inputs[1])
+    sd = N("ShaderNodeMath"); sd.operation = "POWER"; Lk(fc.outputs[0], sd.inputs[0]); sd.inputs[1].default_value = 1.4
+    f = N("ShaderNodeMath"); f.operation = "MULTIPLY"; f.use_clamp = True; Lk(ax.outputs[0], f.inputs[0]); Lk(sd.outputs[0], f.inputs[1])
+    g = N("ShaderNodeMath"); g.operation = "MULTIPLY"; g.use_clamp = True; Lk(f.outputs[0], g.inputs[0]); g.inputs[1].default_value = gain
+    tr = N("ShaderNodeBsdfTransparent"); em = N("ShaderNodeEmission"); em.inputs["Color"].default_value = (*color, 1.0); em.inputs["Strength"].default_value = 1.0
+    mx = N("ShaderNodeMixShader"); Lk(g.outputs[0], mx.inputs[0]); Lk(tr.outputs[0], mx.inputs[1]); Lk(em.outputs[0], mx.inputs[2]); out = N("ShaderNodeOutputMaterial"); Lk(mx.outputs[0], out.inputs[0]); me.materials.append(mm)
+    q = Vector((1.0, 0.0, 0.0)).rotation_difference(d); o.parent = parent; o.matrix_parent_inverse = Matrix.Identity(4); o.location = Vector(p0); o.rotation_euler = q.to_euler(); return o
 def train(color, kind, ncoach=2, tag="", lamps=True):
     v = TT.loco(color, tag + kind, raised=True); cars = [(v, NOSE)]; pos = NOSE + 7.6 + GAP
     for k in range(ncoach):
@@ -64,6 +88,10 @@ def train(color, kind, ncoach=2, tag="", lamps=True):
         sp = bpy.data.lights.new("head" + tag + kind, "SPOT"); sp.energy = 6000; sp.spot_size = math.radians(34); sp.spot_blend = 0.6; sp.color = (1.0, 0.92, 0.78); sp.shadow_soft_size = 0.25
         so = bpy.data.objects.new("head" + tag + kind, sp); bpy.context.scene.collection.objects.link(so); so.parent = v.root; so.location = (NOSE + 0.2, 0, 2.2); so.rotation_euler = (0, math.radians(-86), 0)
         TT.headlights(v, True, 40.0)
+        rl = bpy.data.lights.new("rim" + tag + kind, "SPOT"); rl.energy = 2600; rl.spot_size = math.radians(52); rl.spot_blend = 0.8; rl.color = (0.66, 0.78, 1.0); rl.shadow_soft_size = 0.6
+        ro = bpy.data.objects.new("rim" + tag + kind, rl); bpy.context.scene.collection.objects.link(ro); ro.parent = v.root; ro.location = (-5.0, 0.0, 7.5); ro.rotation_euler = (0, math.radians(-122), 0)      # cool rim light from behind and above: lights the roof and nose edges against the dark rock
+        for (sx, sy), l in v.lamps.items():
+            if sx > 0 and sy != 0: beam("beam" + tag + kind + str(sy), v.root, (7.2, sy * 0.95, 1.55), (1.0, -sy * 0.03, -0.02), 34.0, 2.1, gain=0.075)
     return cars
 def train_at(cars, s_front, off, z=0.0, outbound=False):
     """loco nose at line distance s_front; the cars follow behind (larger s)"""
@@ -350,11 +378,24 @@ def cab_card(v, i, side, glow=0.9):
 def stopped_rival():
     cars = train(RIVAL_C, "R"); train_at(cars, 14.0, RK); return cars
 
+def radio_post(s, off):
+    """a lineside radio post: steel post, grey-green cabinet with a horn speaker, a lit lamp, a handset in its cradle, a whip antenna (the rival's voice comes out of it)"""
+    r = PR.root("radio"); body = mat("radbody", "#4f5f56", 0.5, 0.15, coat=0.2); dark = mat("raddark", "#15171a", 0.5); steel = mat("radsteel", "#8a9096", 0.35, 0.6); lamp = mat("radlamp", "#ffb040", 0.4, emit="#ff9a20", estr=9.0)
+    PR.kid(r, tube("post", V((0, 0, 0)), V((0, 0, 1.2)), 0.045, steel, n=10)); PR.kid(r, box("foot", (0, 0, 0.03), (0.3, 0.3, 0.06), steel, bevel=0.01))
+    PR.kid(r, box("cab", (0, 0, 1.5), (0.36, 0.48, 0.62), body, bevel=0.025)); PR.kid(r, box("hood", (0, 0, 1.83), (0.42, 0.54, 0.05), dark, bevel=0.01))
+    PR.kid(r, tube("horn", V((0.17, 0, 1.62)), V((0.30, 0, 1.62)), 0.075, dark, n=20, r2=0.17)); PR.kid(r, tube("hornin", V((0.299, 0, 1.62)), V((0.31, 0, 1.62)), 0.1, mat("radcone", "#2e3338", 0.6), n=20))
+    lp = tube("lamp", V((0.17, 0.13, 1.36)), V((0.2, 0.13, 1.36)), 0.035, lamp, n=12); PR.kid(r, lp)
+    PR.kid(r, box("cradle", (0.2, -0.1, 1.33), (0.05, 0.12, 0.16), dark, bevel=0.01)); PR.kid(r, tube("handset", V((0.235, -0.1, 1.27)), V((0.235, -0.1, 1.4)), 0.022, dark, n=10)); PR.kid(r, tube("cable", V((0.235, -0.1, 1.27)), V((0.12, -0.12, 1.05)), 0.008, dark, n=6))
+    PR.kid(r, tube("whip", V((-0.1, 0.1, 1.85)), V((-0.1, 0.1, 3.0)), 0.008, steel, n=6))
+    ld = bpy.data.lights.new("radio_lamp", "POINT"); ld.energy = 30; ld.color = (1.0, 0.7, 0.35); ld.shadow_soft_size = 0.05; lo = bpy.data.objects.new("radio_lamp", ld); bpy.context.scene.collection.objects.link(lo); lo.parent = r; lo.location = (0.4, 0.13, 1.36)
+    PR.put(r, s, off); return r
+
 @shot("S12", 52.00, 57.22, "plate", 15)
 def build_S12():
-    camkeys([(52.00, (3.0, HC + 0.3, 1.55), (14.0, RK, 2.3), 42), (57.22, (3.0, HC + 0.3, 1.55), (14.0, RK, 2.3), 42)], fst=3.0, focus_k=0.8)
-    cars = stopped_rival(); a = cab_card(cars[0][0], 7, 1); b = cab_card(cars[0][0], 11, -1); person(2, 9.2, 0.7, 1.8, anim=True)
-    fill(L(1.0, HC + 2.5, 3.0), L(9.2, 0.7, 1.3), 500, 2.5, (0.8, 0.88, 1.0)); sema(1.0, 0.0); C.pose = pose_with(lambda t: None)
+    """our engineer beside his own blue train, which stopped after clearing the switch; the rival's voice comes out of the lineside radio post behind him"""
+    camkeys([(52.00, (3.0, HC + 3.4, 1.55), (11.5, HC + 0.6, 2.0), 42), (57.22, (3.0, HC + 3.4, 1.55), (11.5, HC + 0.6, 2.0), 42)], fst=3.0, focus_k=0.8)
+    cars = train(HERO_C, "H"); train_at(cars, 12.0, HC); cab_card(cars[0][0], 0, 1); cab_card(cars[0][0], 3, -1); person(2, 8.0, HC + 2.7, 1.8, anim=True); radio_post(9.6, HC + 3.2)
+    fill(L(1.0, HC + 5.0, 3.0), L(8.0, HC + 2.7, 1.3), 500, 2.5, (0.8, 0.88, 1.0)); sema(1.0, 0.0); C.pose = pose_with(lambda t: None)
 
 @shot("S13", 57.22, 61.27, "plate", 15)
 def build_S13():
