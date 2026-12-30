@@ -1,0 +1,767 @@
+[
+ {
+  "word": "Why",
+  "start": 0.0,
+  "end": 0.23
+ },
+ {
+  "word": "do",
+  "start": 0.23,
+  "end": 0.4
+ },
+ {
+  "word": "trains",
+  "start": 0.4,
+  "end": 0.87
+ },
+ {
+  "word": "run",
+  "start": 0.87,
+  "end": 1.22
+ },
+ {
+  "word": "on",
+  "start": 1.22,
+  "end": 1.43
+ },
+ {
+  "word": "loose",
+  "start": 1.43,
+  "end": 1.69
+ },
+ {
+  "word": "rocks",
+  "start": 1.69,
+  "end": 2.13
+ },
+ {
+  "word": "instead",
+  "start": 2.13,
+  "end": 2.48
+ },
+ {
+  "word": "of",
+  "start": 2.48,
+  "end": 2.57
+ },
+ {
+  "word": "concrete",
+  "start": 2.57,
+  "end": 3.26
+ },
+ {
+  "word": "One",
+  "start": 3.55,
+  "end": 3.78
+ },
+ {
+  "word": "engineer",
+  "start": 3.78,
+  "end": 4.38
+ },
+ {
+  "word": "refused",
+  "start": 4.38,
+  "end": 5.0
+ },
+ {
+  "word": "to",
+  "start": 5.0,
+  "end": 5.08
+ },
+ {
+  "word": "pour",
+  "start": 5.08,
+  "end": 5.37
+ },
+ {
+  "word": "concrete",
+  "start": 5.37,
+  "end": 6.17
+ },
+ {
+  "word": "He",
+  "start": 6.17,
+  "end": 6.31
+ },
+ {
+  "word": "dumped",
+  "start": 6.31,
+  "end": 6.72
+ },
+ {
+  "word": "sharp",
+  "start": 6.72,
+  "end": 7.1
+ },
+ {
+  "word": "granite",
+  "start": 7.1,
+  "end": 7.53
+ },
+ {
+  "word": "stones",
+  "start": 7.53,
+  "end": 8.1
+ },
+ {
+  "word": "under",
+  "start": 8.1,
+  "end": 8.29
+ },
+ {
+  "word": "his",
+  "start": 8.29,
+  "end": 8.42
+ },
+ {
+  "word": "tracks",
+  "start": 8.42,
+  "end": 8.88
+ },
+ {
+  "word": "instead",
+  "start": 8.88,
+  "end": 9.5
+ },
+ {
+  "word": "His",
+  "start": 9.73,
+  "end": 9.9
+ },
+ {
+  "word": "rival",
+  "start": 9.9,
+  "end": 10.31
+ },
+ {
+  "word": "laughs",
+  "start": 10.31,
+  "end": 10.87
+ },
+ {
+  "word": "Did",
+  "start": 10.96,
+  "end": 11.13
+ },
+ {
+  "word": "you",
+  "start": 11.13,
+  "end": 11.26
+ },
+ {
+  "word": "build",
+  "start": 11.26,
+  "end": 11.57
+ },
+ {
+  "word": "a",
+  "start": 11.57,
+  "end": 11.6
+ },
+ {
+  "word": "railroad",
+  "start": 11.6,
+  "end": 12.37
+ },
+ {
+  "word": "or",
+  "start": 12.37,
+  "end": 12.57
+ },
+ {
+  "word": "a",
+  "start": 12.57,
+  "end": 12.6
+ },
+ {
+  "word": "gravel",
+  "start": 12.6,
+  "end": 13.09
+ },
+ {
+  "word": "driveway",
+  "start": 13.09,
+  "end": 13.77
+ },
+ {
+  "word": "Then",
+  "start": 14.06,
+  "end": 14.24
+ },
+ {
+  "word": "one",
+  "start": 14.24,
+  "end": 14.43
+ },
+ {
+  "word": "stormy",
+  "start": 14.43,
+  "end": 14.83
+ },
+ {
+  "word": "night",
+  "start": 14.83,
+  "end": 15.16
+ },
+ {
+  "word": "both",
+  "start": 15.16,
+  "end": 15.51
+ },
+ {
+  "word": "trains",
+  "start": 15.51,
+  "end": 15.97
+ },
+ {
+  "word": "race",
+  "start": 15.97,
+  "end": 16.31
+ },
+ {
+  "word": "side",
+  "start": 16.31,
+  "end": 16.64
+ },
+ {
+  "word": "by",
+  "start": 16.64,
+  "end": 16.81
+ },
+ {
+  "word": "side",
+  "start": 16.81,
+  "end": 17.4
+ },
+ {
+  "word": "At",
+  "start": 17.62,
+  "end": 17.76
+ },
+ {
+  "word": "sixty-five",
+  "start": 17.76,
+  "end": 18.54
+ },
+ {
+  "word": "miles",
+  "start": 18.54,
+  "end": 18.96
+ },
+ {
+  "word": "an",
+  "start": 18.96,
+  "end": 19.09
+ },
+ {
+  "word": "hour",
+  "start": 19.09,
+  "end": 19.65
+ },
+ {
+  "word": "the",
+  "start": 19.65,
+  "end": 19.72
+ },
+ {
+  "word": "rival",
+  "start": 19.72,
+  "end": 20.15
+ },
+ {
+  "word": "pulls",
+  "start": 20.15,
+  "end": 20.51
+ },
+ {
+  "word": "ahead",
+  "start": 20.51,
+  "end": 20.99
+ },
+ {
+  "word": "At",
+  "start": 21.21,
+  "end": 21.35
+ },
+ {
+  "word": "eighty-five",
+  "start": 21.35,
+  "end": 22.25
+ },
+ {
+  "word": "heavy",
+  "start": 22.25,
+  "end": 22.55
+ },
+ {
+  "word": "steel",
+  "start": 22.55,
+  "end": 23.01
+ },
+ {
+  "word": "pounds",
+  "start": 23.01,
+  "end": 23.39
+ },
+ {
+  "word": "the",
+  "start": 23.39,
+  "end": 23.47
+ },
+ {
+  "word": "rails",
+  "start": 23.47,
+  "end": 24.11
+ },
+ {
+  "word": "On",
+  "start": 24.31,
+  "end": 24.45
+ },
+ {
+  "word": "the",
+  "start": 24.45,
+  "end": 24.52
+ },
+ {
+  "word": "concrete",
+  "start": 24.52,
+  "end": 25.03
+ },
+ {
+  "word": "line",
+  "start": 25.03,
+  "end": 25.51
+ },
+ {
+  "word": "the",
+  "start": 25.51,
+  "end": 25.6
+ },
+ {
+  "word": "shaking",
+  "start": 25.6,
+  "end": 26.1
+ },
+ {
+  "word": "has",
+  "start": 26.1,
+  "end": 26.31
+ },
+ {
+  "word": "nowhere",
+  "start": 26.31,
+  "end": 26.78
+ },
+ {
+  "word": "to",
+  "start": 26.78,
+  "end": 26.9
+ },
+ {
+  "word": "go",
+  "start": 26.9,
+  "end": 27.32
+ },
+ {
+  "word": "and",
+  "start": 27.32,
+  "end": 27.52
+ },
+ {
+  "word": "a",
+  "start": 27.52,
+  "end": 27.55
+ },
+ {
+  "word": "sleeper",
+  "start": 27.55,
+  "end": 27.99
+ },
+ {
+  "word": "cracks",
+  "start": 27.99,
+  "end": 28.62
+ },
+ {
+  "word": "At",
+  "start": 28.92,
+  "end": 29.05
+ },
+ {
+  "word": "one",
+  "start": 29.05,
+  "end": 29.3
+ },
+ {
+  "word": "hundred",
+  "start": 29.3,
+  "end": 29.97
+ },
+ {
+  "word": "rain",
+  "start": 29.97,
+  "end": 30.33
+ },
+ {
+  "word": "turns",
+  "start": 30.33,
+  "end": 30.71
+ },
+ {
+  "word": "the",
+  "start": 30.71,
+  "end": 30.78
+ },
+ {
+  "word": "ground",
+  "start": 30.78,
+  "end": 31.18
+ },
+ {
+  "word": "to",
+  "start": 31.18,
+  "end": 31.27
+ },
+ {
+  "word": "mud",
+  "start": 31.27,
+  "end": 31.74
+ },
+ {
+  "word": "The",
+  "start": 31.74,
+  "end": 31.94
+ },
+ {
+  "word": "rival",
+  "start": 31.94,
+  "end": 32.38
+ },
+ {
+  "word": "slams",
+  "start": 32.38,
+  "end": 32.96
+ },
+ {
+  "word": "the",
+  "start": 32.96,
+  "end": 33.04
+ },
+ {
+  "word": "brakes",
+  "start": 33.04,
+  "end": 33.63
+ },
+ {
+  "word": "But",
+  "start": 33.63,
+  "end": 33.93
+ },
+ {
+  "word": "the",
+  "start": 33.93,
+  "end": 34.01
+ },
+ {
+  "word": "gravel",
+  "start": 34.01,
+  "end": 34.47
+ },
+ {
+  "word": "shifts",
+  "start": 34.47,
+  "end": 35.11
+ },
+ {
+  "word": "drains",
+  "start": 35.11,
+  "end": 35.72
+ },
+ {
+  "word": "the",
+  "start": 35.72,
+  "end": 35.8
+ },
+ {
+  "word": "water",
+  "start": 35.8,
+  "end": 36.33
+ },
+ {
+  "word": "and",
+  "start": 36.33,
+  "end": 36.57
+ },
+ {
+  "word": "the",
+  "start": 36.57,
+  "end": 36.73
+ },
+ {
+  "word": "engineer",
+  "start": 36.73,
+  "end": 37.29
+ },
+ {
+  "word": "rolls",
+  "start": 37.29,
+  "end": 37.74
+ },
+ {
+  "word": "straight",
+  "start": 37.74,
+  "end": 38.16
+ },
+ {
+  "word": "through",
+  "start": 38.16,
+  "end": 38.63
+ },
+ {
+  "word": "Sharp",
+  "start": 38.88,
+  "end": 39.25
+ },
+ {
+  "word": "stones",
+  "start": 39.25,
+  "end": 39.73
+ },
+ {
+  "word": "lock",
+  "start": 39.73,
+  "end": 40.0
+ },
+ {
+  "word": "together",
+  "start": 40.0,
+  "end": 40.62
+ },
+ {
+  "word": "soak",
+  "start": 40.62,
+  "end": 40.9
+ },
+ {
+  "word": "up",
+  "start": 40.9,
+  "end": 41.04
+ },
+ {
+  "word": "the",
+  "start": 41.04,
+  "end": 41.14
+ },
+ {
+  "word": "shock",
+  "start": 41.14,
+  "end": 41.63
+ },
+ {
+  "word": "and",
+  "start": 41.63,
+  "end": 41.89
+ },
+ {
+  "word": "let",
+  "start": 41.89,
+  "end": 42.11
+ },
+ {
+  "word": "crews",
+  "start": 42.11,
+  "end": 42.62
+ },
+ {
+  "word": "lift",
+  "start": 42.62,
+  "end": 42.88
+ },
+ {
+  "word": "the",
+  "start": 42.88,
+  "end": 42.97
+ },
+ {
+  "word": "rails",
+  "start": 42.97,
+  "end": 43.37
+ },
+ {
+  "word": "back",
+  "start": 43.37,
+  "end": 43.66
+ },
+ {
+  "word": "level",
+  "start": 43.66,
+  "end": 44.06
+ },
+ {
+  "word": "On",
+  "start": 44.33,
+  "end": 44.45
+ },
+ {
+  "word": "the",
+  "start": 44.45,
+  "end": 44.52
+ },
+ {
+  "word": "radio",
+  "start": 44.52,
+  "end": 45.13
+ },
+ {
+  "word": "the",
+  "start": 45.13,
+  "end": 45.24
+ },
+ {
+  "word": "rival",
+  "start": 45.24,
+  "end": 45.64
+ },
+ {
+  "word": "barks",
+  "start": 45.64,
+  "end": 46.29
+ },
+ {
+  "word": "How",
+  "start": 46.29,
+  "end": 46.48
+ },
+ {
+  "word": "did",
+  "start": 46.48,
+  "end": 46.62
+ },
+ {
+  "word": "that",
+  "start": 46.62,
+  "end": 46.83
+ },
+ {
+  "word": "gravel",
+  "start": 46.83,
+  "end": 47.28
+ },
+ {
+  "word": "hold",
+  "start": 47.28,
+  "end": 47.89
+ },
+ {
+  "word": "The",
+  "start": 48.15,
+  "end": 48.35
+ },
+ {
+  "word": "engineer",
+  "start": 48.35,
+  "end": 48.87
+ },
+ {
+  "word": "grins",
+  "start": 48.87,
+  "end": 49.55
+ },
+ {
+  "word": "At",
+  "start": 49.73,
+  "end": 49.89
+ },
+ {
+  "word": "least",
+  "start": 49.89,
+  "end": 50.15
+ },
+ {
+  "word": "my",
+  "start": 50.15,
+  "end": 50.31
+ },
+ {
+  "word": "tracks",
+  "start": 50.31,
+  "end": 50.84
+ },
+ {
+  "word": "don't",
+  "start": 50.84,
+  "end": 51.12
+ },
+ {
+  "word": "tremble",
+  "start": 51.12,
+  "end": 51.64
+ },
+ {
+  "word": "every",
+  "start": 51.64,
+  "end": 51.96
+ },
+ {
+  "word": "time",
+  "start": 51.96,
+  "end": 52.34
+ },
+ {
+  "word": "the",
+  "start": 52.34,
+  "end": 52.4
+ },
+ {
+  "word": "weather",
+  "start": 52.4,
+  "end": 52.73
+ },
+ {
+  "word": "changes",
+  "start": 52.73,
+  "end": 53.45
+ },
+ {
+  "word": "So",
+  "start": 53.76,
+  "end": 54.14
+ },
+ {
+  "word": "what",
+  "start": 54.14,
+  "end": 54.36
+ },
+ {
+  "word": "would",
+  "start": 54.36,
+  "end": 54.49
+ },
+ {
+  "word": "you",
+  "start": 54.49,
+  "end": 54.61
+ },
+ {
+  "word": "build",
+  "start": 54.61,
+  "end": 54.92
+ },
+ {
+  "word": "your",
+  "start": 54.92,
+  "end": 55.07
+ },
+ {
+  "word": "railroad",
+  "start": 55.07,
+  "end": 55.68
+ },
+ {
+  "word": "on",
+  "start": 55.68,
+  "end": 55.98
+ }
+]
