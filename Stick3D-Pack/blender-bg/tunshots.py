@@ -77,16 +77,16 @@ def hide_train(cars, hide=True):
 RC0 = Vector((420.0, 420.0, 5.0))
 def blockboard_tex(path):
     from PIL import Image, ImageDraw, ImageFont
-    im = Image.new("RGB", (2048, 1024), (118, 132, 120)); d = ImageDraw.Draw(im); fb = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 84); fs = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 54)
+    im = Image.new("RGB", (2048, 1024), (118, 132, 120)); d = ImageDraw.Draw(im); fb = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 84); fs = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 50)
     d.rectangle([14, 14, 2033, 1009], outline=(40, 46, 42), width=14)
     for row, (name, state) in enumerate((("BLOCK 1", "CLEAR"), ("BLOCK 2", "OCCUPIED"))):
         y = 250 + row * 440; d.text((150, y - 150), name, font=fb, fill=(20, 24, 22), anchor="lm")
-        for dy in (-7, 7): d.line([(150, y + dy), (1500, y + dy)], fill=(236, 238, 232), width=10)         # the two rails of the block as drawn on the diagram
-        for k in range(1, 9): d.line([(150 + k * 150, y - 30), (150 + k * 150, y + 30)], fill=(60, 66, 62), width=6)
+        for dy in (-7, 7): d.line([(150, y + dy), (1330, y + dy)], fill=(236, 238, 232), width=10)         # the two rails of the block as drawn on the diagram
+        for k in range(1, 8): d.line([(150 + k * 150, y - 30), (150 + k * 150, y + 30)], fill=(60, 66, 62), width=6)
         occ = state == "OCCUPIED"; col = (255, 48, 36) if occ else (60, 255, 120); dim = (70, 90, 72)
         for k, (lbl, lit, c) in enumerate((("CLEAR", not occ, (60, 255, 120)), ("OCCUPIED", occ, (255, 48, 36)))):
-            cx = 1700; cy = y - 62 + k * 124; d.ellipse([cx - 44, cy - 44, cx + 44, cy + 44], fill=c if lit else dim, outline=(30, 34, 30), width=8); d.text((cx + 78, cy), lbl, font=fs, fill=(20, 24, 22), anchor="lm")
-        if occ: d.rectangle([700, y - 24, 1000, y + 24], fill=(255, 48, 36))                                 # a train sitting in the block
+            cx = 1480; cy = y - 62 + k * 124; d.ellipse([cx - 44, cy - 44, cx + 44, cy + 44], fill=c if lit else dim, outline=(30, 34, 30), width=8); d.text((cx + 78, cy), lbl, font=fs, fill=(20, 24, 22), anchor="lm")
+        if occ: d.rectangle([600, y - 24, 900, y + 24], fill=(255, 48, 36))                                 # a train sitting in the block
     im.save(path)
 def blockroom():
     from jet import box
@@ -99,9 +99,23 @@ def blockroom():
     bx = r.x + 0.45; me.from_pydata([(bx - W2, yy, zc - H2), (bx + W2, yy, zc - H2), (bx + W2, yy, zc + H2), (bx - W2, yy, zc + H2)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name="UVMap"); uv.data.foreach_set("uv", [0, 0, 1, 0, 1, 1, 0, 1]); me.materials.append(m)
     ob = bpy.data.objects.new("board", me); bpy.context.scene.collection.objects.link(ob)
     box("boardframe", (r.x + 0.45, yy + 0.06, zc), (W2 * 2 + 0.16, 0.06, H2 * 2 + 0.16), dk)
-    box("desk", (r.x, r.y + 1.3, r.z + 0.5), (3.4, 0.7, 1.0), desk, bevel=0.03)                                      # the lever frame and desk under the board
-    for k in range(9): box("lev", (r.x - 1.4 + k * 0.35, r.y + 0.98, r.z + 1.12), (0.05, 0.05, 0.3), mat("lev%d" % k, ["#b3231d", "#1d5fc4", "#d9d9d4"][k % 3], 0.4))
-    cl_m = mat("clockw", "#f1efe6", 0.5, emit="#f1efe6", estr=0.5); box("clock", (r.x + 2.0, yy - 0.0, r.z + 2.3), (0.5, 0.05, 0.5), cl_m)
+    # the desk: carcass, overhanging top, kick board, drawer fronts with brass knobs (a real piece of furniture, not one block)
+    brass = mat("brass", "#b08a3c", 0.3, 0.9); wood2 = mat("rdesk2", "#4a3623", 0.45, 0.0, coat=0.3); dyc = r.y + 1.3
+    box("desk", (r.x, dyc, r.z + 0.47), (3.3, 0.62, 0.86), desk, bevel=0.03); box("desktop", (r.x, dyc - 0.02, r.z + 0.93), (3.5, 0.8, 0.07), wood2, bevel=0.025); box("deskkick", (r.x, dyc - 0.02, r.z + 0.04), (3.2, 0.56, 0.08), dk, bevel=0.01)
+    for k in range(4):
+        x = r.x - 1.2 + k * 0.8; box("drawer", (x, dyc - 0.325, r.z + 0.5), (0.7, 0.02, 0.5), wood2, bevel=0.01)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.025, location=(x, dyc - 0.345, r.z + 0.6), segments=12, ring_count=8); kb = bpy.context.object; kb.data.materials.append(brass); bpy.ops.object.shade_smooth()
+    # the lever frame: a steel rail with a row of levers (rod, ball handle, colour-coded), as in a real signal box
+    steel = mat("levsteel", "#44474c", 0.35, 0.8); box("levframe", (r.x - 0.5, r.y + 0.98, r.z + 0.98), (3.2, 0.12, 0.06), steel, bevel=0.01)
+    for k in range(9):
+        x = r.x - 1.4 + k * 0.35; lm = mat("lev%d" % k, ["#b3231d", "#1d5fc4", "#d9d9d4"][k % 3], 0.4); lean = 0.05 if k % 3 == 0 else 0.0
+        tube("levrod", V((x, r.y + 0.98, r.z + 0.99)), V((x, r.y + 0.98 - lean, r.z + 1.38)), 0.014, steel, n=8)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(x, r.y + 0.98 - lean, r.z + 1.41), segments=12, ring_count=8); bl = bpy.context.object; bl.data.materials.append(lm); bpy.ops.object.shade_smooth()
+    # a round wall clock: white face, dark steel ring, two hands
+    cx, cy, cz = r.x + 2.0, yy - 0.03, r.z + 2.3; fm = mat("clockface", "#f1efe6", 0.5, emit="#f1efe6", estr=0.4)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.25, depth=0.04, location=(cx, cy, cz), rotation=(math.pi / 2, 0, 0), vertices=48); c = bpy.context.object; c.data.materials.append(fm)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.26, minor_radius=0.025, location=(cx, cy, cz), rotation=(math.pi / 2, 0, 0), major_segments=48, minor_segments=12); t_ = bpy.context.object; t_.data.materials.append(dk); bpy.ops.object.shade_smooth()
+    box("handH", (cx + 0.05, cy - 0.03, cz + 0.07), (0.035, 0.015, 0.17), dk, rot=(0, math.radians(-30), 0)); box("handM", (cx - 0.02, cy - 0.03, cz - 0.02), (0.025, 0.015, 0.22), dk, rot=(0, math.radians(110), 0))
     for lx, ly in ((-1.2, -0.6), (1.2, -0.6)): fill((r.x + lx, r.y + ly, r.z + 2.3), (r.x, r.y + 1.7, r.z + 1.3), 90, 0.8, (1.0, 0.82, 0.58), "roomlamp")
     return r
 
@@ -212,7 +226,7 @@ def sema(h=None, r=None, t=None):
     if r is not None: PR.set_sema(C.sR, r)
 def show(o, on): o["vis"] = 1 if on else 0; o.hide_render = not on
 def pose_with(extra):
-    def pose(t): default_pose(t); extra(t)
+    def pose(t): default_pose(t); extra(t); face_people()          # again after extra(): show() flips o['vis'] and the card must move at once, not one frame late
     return pose
 
 @shot("S1", 0.00, 3.54, "plate", 15)
@@ -248,8 +262,12 @@ def build_S5():
     for (i, s, off, h) in ((0, 42.0, HC + 8.3, 1.78), (5, 45.0, HC + 8.7, 1.74), (3, 39.5, HC + 8.5, 1.74), (6, 41.0, RK - 8.3, 1.82), (8, 44.5, RK - 8.0, 1.76), (9, 37.5, RK - 8.6, 1.74)): person(i, s, off, h, anim=True)
     sema(0.0, 0.0); C.pose = pose_with(lambda t: None)
 
-def board(txt, s=40.0):
-    b = PR.speedboard(s, RK - 3.4, txt, "board" + txt); PR.put(b.root, s, RK - 3.4, W.BED, turn=math.pi / 2); PR.set_speed(b, txt); return b
+def board(txt, s=40.0, off=None, toward=None):
+    """speed board; default faces across the line (readable from the far side, as in shot 6). toward=(s, off) turns its face to a camera at that line-space point"""
+    off = RK - 3.4 if off is None else off; b = PR.speedboard(s, off, txt, "board" + txt); PR.put(b.root, s, off, W.BED, turn=math.pi / 2); PR.set_speed(b, txt)
+    if toward is not None:
+        p, q = L(s, off, W.BED), L(toward[0], toward[1], W.BED); b.root.matrix_world = Matrix.Translation(p) @ Matrix.Rotation(math.atan2(q[1] - p[1], q[0] - p[0]), 4, "Z")
+    return b
 
 @shot("S6", 19.12, 23.88, "full", 30)
 def build_S6():
@@ -262,7 +280,7 @@ def build_S6():
 @shot("S7", 27.30, 30.15, "full", 30)
 def build_S7():
     camkeys([(27.30, (38.0, RK - 5.8, 1.7), (110.0, HC + 6.0, 3.5), 32), (30.15, (38.0, RK - 5.8, 1.7), (110.0, HC + 6.0, 3.5), 32)], fst=None)
-    person(10, 40.0, RK - 8.2, 1.76, anim=True); person(8, 43.5, RK - 8.8, 1.76, anim=True); board("70", 31.0)
+    person(10, 46.0, RK - 8.2, 1.76, anim=True); person(8, 50.0, RK - 8.8, 1.76, anim=True); board("70", 47.0, toward=(38.0, RK - 5.8))
     cars = train(RIVAL_C, "R"); C.movers = [v.root for v, d in cars]; sema(0.0, 0.0)
     def ex(t): train_at(cars, 150.0 - 31.3 * (t - 27.3), RK)
     C.pose = pose_with(ex)
@@ -295,7 +313,7 @@ def build_S8a():
 @shot("S8b", 33.30, 36.35, "full", 30)
 def build_S8b():
     camkeys([(33.30, (44.0, HC + 4.6, 1.4), (28.0, RK - 0.5, 1.6), 24), (36.35, (44.0, HC + 4.6, 1.4), (28.0, RK - 0.5, 1.6), 24)], fst=None)
-    cars = train(RIVAL_C, "R"); C.movers = [v.root for v, d in cars]; sparks_build(); C.movers += C.sp; board("90", 56.0); sema(0.0, 0.0)
+    cars = train(RIVAL_C, "R"); C.movers = [v.root for v, d in cars]; sparks_build(); C.movers += C.sp; board("90", 36.0, HC + 3.2, toward=(44.0, HC + 4.6)); sema(0.0, 0.0)
     person(10, 40.0, RK - 8.3, 1.76, anim=True); person(8, 36.0, RK - 8.8, 1.76, anim=True)
     def ex(t): train_at(cars, s_skid(t), RK); sparks_pose(t, 33.5, 36.2, s_skid, RK, v_skid)
     C.pose = pose_with(ex)
@@ -311,9 +329,10 @@ def build_S9():
 
 @shot("S10", 42.62, 46.02, "plate", 15)
 def build_S10():
-    PR.slab_wall(30.0, HC + 11.5, "slab"); camkeys([(42.62, (41.0, HC + 11.5, 1.65), (31.0, HC + 11.5, 1.7), 32), (46.02, (41.0, HC + 11.5, 1.65), (31.0, HC + 11.5, 1.7), 32)], fst=4.0)
-    person(13, 34.2, HC + 10.2, 1.76, anim=True); person(14, 34.2, HC + 12.8, 1.76, anim=True)
-    fill(L(40.0, HC + 11.5, 3.5), L(34.2, HC + 11.5, 1.2), 700, 3.0, (0.85, 0.9, 1.0)); sema(0.0, 0.0); C.pose = pose_with(lambda t: None)
+    """a chest-high concrete wall seen across the view: the listener cups his ear on the camera side, the caller shouts behind it (head and shoulders show above)"""
+    PR.slab_wall(33.0, HC + 11.5, "slab", length=9.0, height=1.25, turn=0.0); camkeys([(t, (36.6, HC + 11.5, 1.3), (32.0, HC + 11.5, 1.15), 32) for t in (42.62, 46.02)], fst=3.0)
+    person(13, 34.3, HC + 10.5, 1.76, anim=True); person(14, 32.1, HC + 12.3, 1.76, anim=True)
+    fill(L(36.0, HC + 10.0, 3.0), L(33.5, HC + 11.5, 1.2), 600, 3.0, (0.85, 0.9, 1.0)); sema(0.0, 0.0); C.pose = pose_with(lambda t: None)
 
 @shot("S11", 49.40, 52.00, "plate", 15)
 def build_S11():

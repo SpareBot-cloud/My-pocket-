@@ -37,7 +37,9 @@ def semaphore(s, off, name="sema", face=1.0):
 def set_sema(o, clear):
     """clear = 0 (arm up, red lamp) .. 1 (arm 45 degrees down, green lamp); fractional values are a moving arm"""
     o.piv.rotation_euler = (math.radians(45) * clear * o.face, 0, 0)
-    cl = clear > 0.5; o.red.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.0 if cl else 40.0; o.green.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 40.0 if cl else 0.0
+    cl = clear > 0.5
+    for lens, on, lit, dark in ((o.red, not cl, (1.0, 0.16, 0.11, 1), (0.07, 0.012, 0.01, 1)), (o.green, cl, (0.17, 1.0, 0.48, 1), (0.01, 0.05, 0.025, 1))):      # a lamp that is off is a dark lens, not a pale one
+        b = lens.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Strength"].default_value = 14.0 if on else 0.0; b.inputs["Base Color"].default_value = lit if on else dark
     o.ld.color = (0.2, 1.0, 0.45) if cl else (1.0, 0.15, 0.1); o.ld.energy = 25.0
 
 # ---------------------------------------------------------------- signal cabin (outside)

@@ -129,7 +129,7 @@ def _black():
     m = bpy.data.materials.new("tunblack"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); out = nt.nodes.new("ShaderNodeOutputMaterial"); em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 0.0; nt.links.new(em.outputs[0], out.inputs[0]); return m
 def portal(width=9.5, top=9.4, tun_len=90.0):
     stone = pbr("portalstone", "large_sandstone_blocks", 3.0, tint="#b9b2a2", rough=0.95); brick = pbr("tunbrick", "large_red_bricks", 2.4, tint="#6a463c", rough=0.9, wet=0.3)
-    dy = 0.2; bm = bmesh.new()
+    dy = 0.04; bm = bmesh.new()
     def arch(y): return Z_C + math.sqrt(max(0.0, R_T * R_T - y * y)) if abs(y) < R_T else None
     for i in range(int(2 * width / dy)):
         y0 = -width + i * dy; y1 = y0 + dy; a = arch(0.5 * (y0 + y1)); bot = a if a is not None else BED - 0.4
@@ -161,6 +161,7 @@ def catenary(s0, s1, spacing=48.0):
             a = P(s, off); b = P(s, off * 0.62); tube("mast", V((a.x, a.y, BED)), V((a.x, a.y, 7.9)), 0.15, steel, n=6); tube("arm", V((a.x, a.y, 7.3)), V((b.x, b.y, 7.3)), 0.06, steel, n=6)
     for off in (HERO, RIVAL):
         prev = None
+        q = P(s0 + 8, off, 5.0); tube("anchor", q, V((q.x, q.y, 8.0)), 0.025, wire, n=4)             # the wires end on the portal gantry (bottom chord at 8 m), not in mid-air
         for s in np.arange(s0 + 8, s1, 6.0):
             p = P(s, off, 5.0)
             if prev is not None: tube("cw", prev, p, 0.014, wire, n=4)
