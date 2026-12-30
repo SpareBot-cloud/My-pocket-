@@ -26,3 +26,8 @@
 | Spray, mist, vapour (brake dust, rail mist) | - | X | X | X | X | X | - | - | X |
 | Radial blur (very light, corners) | X | X | X | X | X | X | X | X | X |
 | Film grain (faint, last) | X | X | X | X | X | X | X | X | X |
+
+## As made (2026-12-31)
+- Done: bloom + halation, film grade (night), depth of field, radial blur (corners), film grain, dust motes, small lens-flare ghosts in shot 6 only, haze (a cool lifted band at the horizon, in the grade: `still_fx.py` "haze"), fake light beams (transparent emission cones from the loco headlights and the two floodlights: `tunshots.beam()`), rim light (a cool spot behind each loco: roof and nose edges), real grass, alpha-cut trees, rough/normal-mapped rock, ballast and concrete, weathered paint and rails, real glass with the spotter behind it, motion blur on the pass-bys, sparks at the skid.
+- Not done, on purpose: wet reflections, puddles, animated normals, spray and mist (the ground is dry gravel in this story; the rails are glossy steel and already catch the lamps); water caustics (no water); subsurface scattering on leaves (the trees are alpha-cut cards seen far away); lens flare in shots other than 6.
+- Sound (rule from main's CLAUDE.md): earshot recordings for train horn, pass-by, crickets, wind, clunks; the skid is built from tyre screech + grinder + thunder roll; pings, radio static and steam are synthesised (earshot has none). Music: an own dark ambient bed (tools/tun_music.py), because earshot read the saved cheerful tune as 82% "cheerful upbeat party music" against 17% "tense suspense".

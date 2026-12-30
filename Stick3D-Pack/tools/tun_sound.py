@@ -9,7 +9,7 @@ import numpy as np
 SR = 48000; out = os.path.abspath(sys.argv[1]); os.makedirs(out, exist_ok=True)
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here); rng = np.random.default_rng(65)
 END = 65.7
-VOICE = f"{root}/engine/public/tunnel/voice.wav"; TUNE = os.environ.get("TUNE", "/mnt/project-files/music/deliberate-concealment-no-credit.mp3")
+VOICE = f"{root}/engine/public/tunnel/voice.wav"; TUNE = os.environ.get("TUNE", "/mnt/project-files/music/night-tunnel-dark-ambient-no-credit.wav")
 if not os.path.exists(f"{root}/sfx/chime.wav"): subprocess.run([sys.executable, f"{here}/voice/make_sfx.py", f"{root}/sfx"], check=True)
 def save(path, x, peak=0.708):
     x = x / max(1e-9, np.abs(x).max()) * peak
@@ -62,30 +62,32 @@ def ping(f=700.0, dur=1.3): k = K(dur); return (np.sin(2 * np.pi * f * k) + 0.3 
 def railhum(dur): k = K(dur); return (np.sin(2 * np.pi * 1180 * k) + 0.6 * np.sin(2 * np.pi * 1770 * k) * (1 + 0.3 * np.sin(2 * np.pi * 7 * k))) * np.clip(k / dur, 0, 1) ** 2 * np.exp(-np.clip(k - dur + 0.4, 0, 1) * 6)
 def steam(dur=1.8): k = K(dur); return band(nz(len(k)), 1500, 7500) * np.exp(-k * 1.7) * np.clip(k / 0.05, 0, 1)
 
-# ---------- the night bed: wind, crickets, a sleeping railway; it sinks to almost nothing while the whistle is muted ----------
-wind = lowpass(nz(N), 500) * 0.8 + band(nz(N), 900, 3000) * 0.05
-cr = band(nz(N), 3900, 4700) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 5.5 * T))) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.3 * T)) * 0.5
+# ---------- sounds: real recordings made with earshot (learned from public-domain recordings: train/horn, train/pass, night/crickets, wind/mountain, metal/drop; the skid is built from tyres/screech + grinder/angle + thunder/roll) ----------
+ES = os.environ.get("ES", "/mnt/project-files/tunnel/sfx-earshot")      # made once: earshot make --spec (see 02-videos/tunnel/SOUND.md); the screech/radio/ping sounds below stay synthesised (earshot has none)
+def rd(name): return np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f"{ES}/{name}", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, "<f4").astype(np.float64)
+def cut(x, d, fade=0.2): y = x[:int(d * SR)].copy(); k = np.arange(len(y)) / SR; return y * np.clip((d - k) / fade, 0, 1)
+def rms(x): return float(np.sqrt(np.mean(x ** 2)) + 1e-12)
+# the night bed: wind and crickets (70 s loops), it sinks to almost nothing while the whistle is muted
+wind = rd("wind.wav"); cr = rd("crickets.wav"); wind = wind[:N] / rms(wind[:N]); cr = cr[:N] / rms(cr[:N]); wind = np.pad(wind, (0, N - len(wind))); cr = np.pad(cr, (0, N - len(cr)))
 level = env(T, [(0, 1), (26.4, 1), (27.0, .12), (29.7, .12), (30.1, .5), (30.4, .22), (33.7, .22), (33.8, .9), (36.4, .5), (37.0, 1), (END, 1)])
-bed = (wind * 0.45 + cr * 0.12) * level
-# the cold silence in shot 7 and 8a is deliberately thin: a high thin tone only your ears invent
-hum = np.sin(2 * np.pi * 220 * T) * 0.02 * env(T, [(26.5, 0), (27.5, 1), (29.6, 1), (29.8, 0), (END, 0)]) + np.sin(2 * np.pi * 55 * T) * 0.05 * env(T, [(31.0, 0), (33.6, 1), (33.85, 0), (END, 0)])
-bed = bed + hum
+bed = (wind * 1.0 + cr * 0.45) * level
+horn_r, pass_r, clunk_r, skid_r = rd("horn.wav"), rd("pass.wav"), rd("clunk.wav"), rd("skid.wav")
 sfx = f"{root}/sfx"
-load = {"tun_bed": bed, "tun_horn": horn(1.6), "tun_horn_s": horn(0.7), "tun_horn_far": echo(horn(1.3, far=True)), "tun_horn_long": horn(2.2, 330.0), "tun_pass": passby(6.4, 3.3, True), "tun_approach": passby(4.0, 3.6, True),
-        "tun_screech": screech(2.4), "tun_thud": thud(), "tun_clunk": clunk(), "tun_clunk_l": clunk(0.7), "tun_points": points(), "tun_sq": squelch(), "tun_sq_s": squelch(0.2, False), "tun_radio": radio_bed(3.4),
-        "tun_ping": ping(), "tun_ping_l": ping(520.0), "tun_hum": railhum(2.6), "tun_steam": steam(), "tun_pass_h": passby(5.0, 2.2, False), "tun_ping_h": ping(990.0, 1.0)}
+load = {"tun_bed": bed, "tun_horn": cut(horn_r, 1.2), "tun_horn_a": cut(horn_r, 0.85), "tun_horn_s": cut(horn_r, 0.6), "tun_horn_far": echo(lowpass(cut(horn_r, 1.3), 650) * 0.5), "tun_horn_long": cut(horn_r, 2.4, 0.4),
+        "tun_pass": pass_r, "tun_skid": skid_r, "tun_clunk": cut(clunk_r, 0.6), "tun_thud": cut(clunk_r, 0.9, 0.3),
+        "tun_sq": squelch(), "tun_sq_s": squelch(0.2, False), "tun_radio": radio_bed(3.4), "tun_ping": ping(), "tun_ping_l": ping(520.0), "tun_steam": steam(), "tun_ping_h": ping(990.0, 1.0)}
 for nm, x in load.items(): save(f"{sfx}/{nm}.wav", x)
-EV = [(0.0, "tun_bed", -4), (1.05, "tun_horn_far", -7), (4.15, "tun_horn", 0), (4.9, "tun_horn_s", -2)]                  # S1: a faint horn from inside the mountain; S2: a parked loco sounds, nobody looks up
-EV += [(15.35, "tun_clunk", 0), (15.62, "tun_clunk_l", -3), (15.92, "tun_clunk", -2)]                                  # S4: he checks the block board, relays throw over
-EV += [(19.6, "tun_approach", 3), (20.55, "tun_horn_long", 2), (22.1, "tun_pass", 5), (22.45, "tun_horn_s", -3)]       # S6: the rival train blasts in and goes by (50 mph)
+# the peak of each file is where it hits (earshot: horn 0.15 s, pass 2.0 s, clunk 0.16 s, skid 0.43 s into the file), so every event starts that much before the picture's moment
+EV = [(0.0, "tun_bed", -4), (0.9, "tun_horn_far", -7), (4.0, "tun_horn_a", 0), (4.95, "tun_horn_s", -2)]                  # S1: a faint horn from inside the mountain; S2: a parked loco sounds, nobody looks up
+EV += [(15.2, "tun_clunk", 3), (15.47, "tun_clunk", 0), (15.77, "tun_clunk", 1)]                                    # S4: he checks the block board, relays throw over
+EV += [(20.4, "tun_horn_long", 5), (21.0, "tun_pass", 8)]                                                            # S6: the rival train blasts in (50 mph): the horn first, the nose reaches the camera at 22.9 s and the pass-by peaks at 23.0
 EV += [(24.35, "tun_ping", -6), (25.2, "tun_ping", -9), (26.0, "tun_ping_l", -13)]                                      # D7: the whistle's pings bend off the wall and fade
-EV += [(29.72, "tun_horn", 3), (29.78, "tun_approach", 5), (30.15, "tun_pass_h", 0)]                                    # S7: ...until the headlight hits the rock: the horn and rumble arrive all at once
-EV += [(33.82, "tun_screech", 6), (33.9, "tun_thud", 3), (36.1, "tun_thud", -3), (36.2, "tun_steam", -4)]               # S8b: brakes slammed too late, the skid, the stop
-EV += [(37.25, "tun_clunk", 2), (37.3, "chime", -6), (38.4, "tun_hum", -9), (39.95, "tun_points", 0)]                  # S9: the signal clears, our train hums away over the switch
+EV += [(29.57, "tun_horn", 6), (29.75, "tun_pass", 5)]                                                               # S7: ...until the headlight hits the rock: the horn and rumble arrive all at once
+EV += [(33.4, "tun_skid", 8), (36.0, "tun_thud", 0), (36.2, "tun_steam", -4)]                                       # S8b: brakes slammed too late, the skid (peak 33.83), the stop
+EV += [(37.1, "tun_clunk", -2), (40.0, "tun_pass", -4)]                                                              # S9: the signal arm moves, our train rolls away
 EV += [(46.5, "tun_ping_h", -8), (47.1, "tun_ping_h", -11), (47.8, "tun_ping_l", -14)]                                  # D11: sound drops into the shadow zone
-EV += [(50.4, "tun_clunk_l", -6), (50.9, "chime", -9)]                                                                   # S11: the signal stays red-green, quiet
+EV += [(50.25, "tun_clunk", -9)]                                                                                     # S11: the signal stays red-green, quiet
 EV += [(53.55, "tun_sq", -1), (53.6, "tun_radio", -11), (57.0, "tun_sq_s", -5)]                                          # S12: the radio crackles to life under the rival's bark
-EV += [(57.3, "chime", -11), (62.1, "tun_hum", -14), (64.75, "ding", -10)]                                               # S13, S14: a rail hum, then the tiny ding on the joke
 ev = f"{out}/events.json"; json.dump([{"t": t, "sfx": s, "db": d} for t, s, d in EV], open(ev, "w"))
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", VOICE, "-af", f"apad=whole_dur={END}", "-ar", str(SR), "-ac", "1", f"{out}/voice_long.wav"], check=True)
 subprocess.run([sys.executable, f"{here}/mix_sfx.py", f"{out}/voice_long.wav", ev, f"{out}/voice_sfx.wav", sfx], check=True)
