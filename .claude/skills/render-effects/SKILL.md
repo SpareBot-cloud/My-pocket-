@@ -4,8 +4,12 @@ description: Realism render effects for Once Animated 3D videos (HDRI sky, PBR m
 ---
 # Render effects
 
-## Before every render
-Check each effect against the script and the user's style. Use it only if it fits; if it fits only a little, use only a little. No effect just because it is on this list.
+## Before every render (standard rule)
+Check each effect against the script and the user's style.
+- Fits, even a little: use it.
+- Full strength would hurt the scene: use only a little.
+- Full strength does not hurt the scene: use it without limit.
+- Does not fit at all: leave it out.
 
 Status: saved from reference reels, NOT yet tested in Stick3D-Pack. Test on one scene, show the user a still, then use.
 
