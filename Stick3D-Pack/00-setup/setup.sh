@@ -6,6 +6,7 @@ echo "== env report =="; bash tools/env_report.sh > ENV-REPORT.md 2>&1 || true; 
 command -v node >/dev/null || { echo "NODE MISSING: install Node 18+ (nvm install 22 / apt install nodejs npm) then rerun"; exit 1; }
 command -v ffmpeg >/dev/null || { echo "ffmpeg missing: apt-get install -y ffmpeg (or brew install ffmpeg)"; exit 1; }
 echo "== python libs =="; (python3 -m pip install -q pocketsphinx numpy pillow 2>&1 || python3 -m pip install -q --break-system-packages pocketsphinx numpy pillow 2>&1) | tail -1 || true
+echo "== earshot (extra sounds) =="; (python3 -c "import earshot, torch, transformers" 2>/dev/null || python3 -m pip install -q --break-system-packages "earshot[listen] @ git+https://github.com/Leonxlnx/earshot" 2>&1 | tail -1) || echo "earshot install failed; continuing with the built-in SFX"
 echo "== engine deps =="; cd engine && npm install --no-audit --no-fund --loglevel=error && cd ..
 echo "== SFX library (synth, no downloads) =="; python3 tools/voice/make_sfx.py sfx >/dev/null && ls sfx | wc -l
 echo "== render flags + benchmark =="
