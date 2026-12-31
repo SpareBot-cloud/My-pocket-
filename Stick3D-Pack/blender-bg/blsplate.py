@@ -59,12 +59,17 @@ def main():
         ys, xs, ra, rz = r; h, w = rz.shape; y, x = np.minimum(np.arange(h), np.arange(h)[::-1]), np.minimum(np.arange(w), np.arange(w)[::-1]); m = np.clip((np.minimum(y[:, None], x[None]) + 1) / 9.0, 0, 1)[..., None]; a[ys, xs] = (a[ys, xs] * (1 - m) + ra * m + 0.5).astype(np.uint8); z[ys, xs] = rz
     P, Z = read(pf); print("PLATE", round(time.time() - T, 1), flush=True); cache = {}
     for t in todo:
-        K.pose(t); bpy.context.view_layer.update(); a, z = P.copy(), Z.copy()
+        if mode == "cab": keyed(t, 1 / fps)                                                             # the world outside streaks by, the cab moves with the camera and stays sharp
+        else: K.pose(t); bpy.context.view_layer.update()
+        a, z = P.copy(), Z.copy()
         if mode == "held":
             movers = [q["o"] for q in C.people] + [o for o in getattr(C, "extra", []) if not o.hide_render]; key = tuple(q["im"].image.filepath for q in C.people) + tuple(o.name for o in movers)
             if key not in cache: b = box_of(movers, 0.03) if movers else None; cache[key] = region(b, tmp, msmp) if b else None; print("POSE", len(cache), round(time.time() - T, 1), flush=True)
             if cache[key]: lay(a, z, cache[key])
         else:
-            for b in [box_of([q["o"] for q in C.people], 0.02)] + list(getattr(C, "windows", None) or []): lay(a, z, region(b, tmp, msmp))
+            key = tuple(q["im"].image.filepath for q in C.people)                                        # twelve looping poses: each is rendered once; windows and gauges every time, on top
+            if key not in cache: cache[key] = region(box_of([q["o"] for q in C.people], 0.02), tmp, msmp)
+            lay(a, z, cache[key])
+            for b in C.windows: lay(a, z, region(b, tmp, msmp))
         put(t, a, z)
 if __name__ == "__main__": main()
