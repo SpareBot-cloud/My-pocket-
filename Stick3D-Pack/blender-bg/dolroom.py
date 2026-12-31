@@ -70,10 +70,10 @@ def kitchen(after=False, opened=0.0):
     hw = pbr("yellow_plaster", 1.6, grime=0.7, sat=0.7); K.wall("hall", (-1.0, 5.2), (3.0, 5.2), 0, 2.7, hw); K.wall("hallL", (-1.0, 3.6), (-1.0, 5.2), 0, 2.7, hw, [], -0.1); K.wall("hallR", (3.0, 5.2), (3.0, 3.6), 0, 2.7, hw, [], -0.1); K.ground("hc", -1, 3, 3.6, 5.2, ceil, z=2.7)
     if after: K.area((1.0, 4.4, 2.6), (1.0, 4.2, 0), 0.8, 28, "#ffe2b0")
     # light: sunny afternoon from the left window
-    K.world("kloofendal_48d_partly_cloudy_puresky", 1.0, rot=20); K.sun(166, 31, 16.0, 0.6, "#ffe9c2"); K.area((WX - 0.35, 1.75, 1.65), (0.4, 1.7, 1.0), 1.2, 110, "#e8f1ff", 1.3); K.area((0.5, -1.9, 2.2), (-0.1, 2.2, 1.0), 1.8, 90, "#fff0dc"); K.sc.view_settings.exposure = 1.65
+    K.world("kloofendal_48d_partly_cloudy_puresky", 1.0, rot=20); K.sun(166, 31, 12.5, 0.6, "#ffe9c2"); K.area((WX - 0.35, 1.75, 1.65), (0.4, 1.7, 1.0), 1.2, 110, "#e8f1ff", 1.3); K.area((0.5, -1.9, 2.2), (-0.1, 2.2, 1.0), 1.8, 90, "#fff0dc"); K.sc.view_settings.exposure = 1.65
     d = V((0.832, -0.207, -0.515))
     for y0, y1 in ((WY0 + 0.08, 1.71), (1.79, WY1 - 0.08)):
-        for z0, z1 in ((WZ0 + 0.10, 1.56), (1.66, WZ1 - 0.08)): K.beam([(WX + 0.02, y0, z0), (WX + 0.02, y1, z0), (WX + 0.02, y1, z1), (WX + 0.02, y0, z1)], d, 2.6, gain=0.022 if after else 0.05, fall=1.3)
+        for z0, z1 in ((WZ0 + 0.10, 1.56), (1.66, WZ1 - 0.08)): K.beam([(WX + 0.02, y0, z0), (WX + 0.02, y1, z0), (WX + 0.02, y1, z1), (WX + 0.02, y0, z1)], d, 2.6, gain=0.018 if after else 0.035, fall=2.0)
     # neighbours seen through the window: brick wall across the airshaft, only a strip so that sky still shows
     K.wall("across", (-7.5, -2.0), (-7.5, 7.0), -4, 1.35, pbr("red_brick_03", 1.5)); return dr
 def fixtures(after=False):
@@ -86,7 +86,7 @@ def fixtures(after=False):
 def bills_on_line(t, y=2.75, z=1.98):
     pass
 def s3():
-    kitchen(); fixtures(); K.fog("air", (0.2, 1.2, 1.35), (3.08, 4.3, 2.68), 0.022)
+    kitchen(); fixtures(); K.fog("air", (0.2, 1.2, 1.35), (3.08, 4.3, 2.68), 0.012)
     ph("painted_wooden_cabinet", (-0.72, 3.12, 0), 0.0, size=0.98); ph("wooden_broom", (0.32, 3.3, 0.0), (math.radians(-6), 0, 0), 1.0)
     tw = pbr("wood_table_worn", 0.9, rough=0.8); T = 0.74                                                                                     # the work table
     box("ttop", (0.05, 1.45, T - 0.02), (1.55, 0.72, 0.04), tw, bevel=0.006); [box("tleg", (0.05 + sx * 0.69, 1.45 + sy * 0.28, (T - 0.04) / 2), (0.065, 0.065, T - 0.04), tw, bevel=0.006) for sx in (-1, 1) for sy in (-1, 1)]; box("apron", (0.05, 1.13, T - 0.09), (1.4, 0.025, 0.10), tw)
@@ -156,7 +156,7 @@ def s2():
     K.world("kloofendal_48d_partly_cloudy_puresky", 1.0, rot=20); K.sun(164, 33, 10.0, 0.6, "#ffeccb"); K.area((X0 - 0.4, 2.2, 2.0), (0.4, 3.0, 1.2), 2.2, 260, "#eaf2ff", 4.2); K.area((0.6, -2.6, 2.9), (0, 4, 1.6), 2.4, 260, "#fff1de"); K.sc.view_settings.exposure = 1.7; K.fog("air", (0, 0.8, HH / 2), (X1 - X0 - 0.03, 7.4, HH - 0.02), 0.028)
     # wall calendar + flying year sheets
     cal = V((1.42, Y1 - 0.05, 2.35)); box("calb", cal + V((0, 0.02, 0)), (0.52, 0.02, 0.62), fr, bevel=0.004); ys = list(range(1938, 1949)); sheets = []
-    for i, y in enumerate(ys): o = K.sheet("yr", 0.46, 0.56, K.pic(year_png(y), 0.8, sss=0.25), lambda u, v, i=i: ((u - 0.5) * 0.46, 0.035 * math.sin(u * 3.4 + i) * (1 - v) * 1.6 + 0.03 * (1 - v) ** 2, (v - 0.5) * 0.56), 12, 12); sheets.append(o)
+    for i, y in enumerate(ys): o = K.sheet("yr", 0.46, 0.56, K.pic(year_png(y), 0.8, sss=0.25), lambda u, v, i=i: ((u - 0.5) * 0.46, 0.035 * math.sin(u * 3.4 + i) * (1 - v) * 1.6 + 0.03 * (1 - v) ** 2, (v - 0.5) * 0.56), 12, 12); o.visible_shadow = False; sheets.append(o)
     tall, short = Person("tall", -0.70, 3.45, 1.88, glow=0.16), Person("short", 0.55, 3.25, 1.60, glow=0.16); T0, T1 = 2.35, 4.95; rr = random.Random(5); dest = [(rr.uniform(-0.8, 0.9), rr.uniform(0.6, 2.0), rr.uniform(2.1, 3.0), rr.uniform(-2, 2), rr.uniform(-1.4, 1.4), rr.uniform(-1.6, 1.6)) for _ in ys]
     def pose(t):
         z = ease(2.3, 5.25, t)

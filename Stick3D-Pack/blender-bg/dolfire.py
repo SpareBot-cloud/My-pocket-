@@ -55,7 +55,7 @@ def site(snow=False, burnt=False, fireglow=False):
     # lot
     gm = snowm() if snow else pbr("brown_mud_dry", 2.4, grime=0.5, sat=0.45, tint="#b9b2a6"); K.ground("lot", -14, 14, -16, 0.02, gm, fn=lambda x, y: bump(x, y, 0.13 if snow else 0.10) * min(1, max(0.12, -y / 1.2)), step=0.14)
     if not snow:
-        K.ground("lot2", -14, 14, -16, 0.02, pbr("gravelly_sand", 1.6, tint="#a39a8c", sat=0.7), z=-0.045, fn=lambda x, y: bump(x + 3, y, 0.16) * min(1, max(0.1, -y / 1.2)), step=0.22); bm = pbr("red_brick", 0.5, local=True); rr = random.Random(9)
+        K.ground("lot2", -14, 14, -16, 0.02, pbr("gravelly_sand", 1.6, tint="#a39a8c", sat=0.7), z=-0.045, fn=lambda x, y: bump(x + 3, y, 0.16) * min(1, max(0.1, -y / 1.2)), step=0.22); bm = mat("oldbrick", "#9a4a36", 0.9, grime=0.8); rr = random.Random(9)
         for i in range(90): x, y = rr.uniform(-6, 6), rr.uniform(-7.5, -0.5); box("brk", (x, y, bump(x, y) + 0.02), (0.21, 0.10, 0.065), bm, rot=(rr.uniform(-0.4, 0.4), rr.uniform(-0.4, 0.4), rr.uniform(0, 6)), bevel=0.006)
         for i in range(70): x, y = rr.uniform(-7, 7), rr.uniform(-9, -0.4); ph("grass_medium_01", (x, y, bump(x, y) - 0.02), rr.uniform(0, 6), rr.uniform(1.2, 2.2), only="_a" if False else None) if i % 5 == 0 else ph("dry_branches_medium_01", (x, y, bump(x, y)), (rr.uniform(-0.2, 0.2), rr.uniform(-0.2, 0.2), rr.uniform(0, 6)), rr.uniform(0.35, 0.7)) if i % 9 == 0 else None
     fence(3.4, 12.0, 0.35, snow=snow); block(4.4, 12.6, 9.0, 9.4, "brown_brick_02", 3, s); block(-20, -9.3, 1.0, 11.0, "brick_wall_02", 5, s); block(12.8, 24, 13.0, 15.5, "red_brick", 8, s); tank((7.6, 12.5, 9.4)); tank((17.5, 16.5, 15.5), 1.5, 3.0)
@@ -82,18 +82,18 @@ def s7():
     A = thing(lambda: ph("cardboard_box_01", (0, 0, -0.17), 0, size=0.36)); B = thing(lambda: ph("wooden_crate_01", (0, 0, -0.17), 0, size=0.34)); C, g = D.press(); C.scale = (1.15,) * 3; P1, P2 = D.plate(), D.plate(); P1.scale = P2.scale = (1.35,) * 3; E = thing(lambda: ph("cardboard_box_01", (0, 0, -0.17), 0.5, size=0.30)); Bd = D.bundle(3); Bd.scale = (1.4,) * 3; S = thing(lambda: ph("vintage_suitcase", (0, 0, -0.1), 0, 0.7))
     #      thing thrower throw-time hold-place            velocity          spin              rest height rest turn
     TB = []
-    for o, who, t0, x0, z0, vz, (lx, ly), w, fl in ((A, 0, 17.42, -0.42, 10.36, 1.3, (-0.80, -2.75), (3.0, 1.0, 0.6), 0.20), (B, 1, 17.72, 0.44, 10.36, 1.2, (0.85, -2.70), (-2.6, 0.8, 0.5), 0.19), (C, 0, 18.12, -0.40, 10.30, 0.8, (0.08, -3.45), (1.7, 0.3, 0.45), 0.05), (P1, 1, 18.30, 0.52, 10.36, 1.7, (0.66, -3.95), (6.0, 2.0, 1.0), 0.09), (P2, 1, 18.42, 0.36, 10.34, 1.4, (-0.42, -4.05), (5.0, -2.0, -0.3), 0.09), (E, 0, 18.62, -0.42, 10.36, 1.1, (-0.30, -2.35), (2.0, 1.0, 1.0), 0.17), (S, 1, 18.95, 0.42, 10.36, 0.6, (1.25, -3.45), (3.0, 1.0, 0.5), 0.12), (Bd, 0, 19.02, -0.40, 10.36, 0.5, (0.12, -4.25), (3.0, 1.0, 0.5), 0.07)):
+    for o, who, t0, x0, z0, vz, (lx, ly), w, fl in ((A, 0, 17.42, -0.42, 10.36, 1.3, (-0.80, -2.75), (3.0, 1.0, 0.6), 0.20), (B, 1, 17.72, 0.44, 10.36, 1.2, (0.85, -2.70), (-2.6, 0.8, 0.5), 0.19), (C, 0, 18.12, -0.40, 10.30, 0.8, (0.08, -3.45), (1.7, 0.3, 0.45), 0.05), (P1, 1, 18.08, 0.52, 10.36, 1.6, (0.60, -4.10), (6.0, 2.0, 1.0), 0.09), (P2, 1, 18.18, 0.36, 10.34, 1.3, (-0.38, -4.20), (5.0, -2.0, -0.3), 0.09), (E, 0, 18.62, -0.42, 10.36, 1.1, (-0.30, -2.35), (2.0, 1.0, 1.0), 0.17), (S, 1, 18.60, 0.42, 10.36, 0.6, (1.25, -3.45), (3.0, 1.0, 0.5), 0.12), (Bd, 0, 18.36, -0.40, 10.36, 0.5, (0.12, -4.45), (3.0, 1.0, 0.5), 0.07)):
         th = (vz + math.sqrt(vz * vz + 18.0 * (z0 - fl))) / 9.0; TB.append((o, who, t0, (x0, 0.0, z0), ((lx - x0) / th, ly / th, vz), w, fl))
     loose = [(D.note(s=i * 1.7, curl=2.2), 18.3 + 0.13 * i, -1.1 + 0.26 * i + 0.1 * (i % 3), -2.5 - 0.42 * (i % 5)) for i in range(10)]; [setattr(n, "scale", (1.5,) * 3) for n, *_ in loose]
     sm = K.pic(puff_png(), 1.0, alpha=True); dust = [(K.quad("dust", (0, 0, -50), 1.0, 1.0, sm.copy()), i, j) for i in range(len(TB)) for j in range(3)]
     for d, i, j in dust: d.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0
     def pose(t):
-        z = ease(18.55, 19.75, t); q = ease(16.75, 18.6, t); K.camera(V((0.85 - 0.2 * q, -3.35 + 0.12 * q, 10.55)).lerp(V((1.15, -6.75, 1.55)), z), V((0.0, 0.0, 10.62)).lerp(V((0.10, -3.2, 0.52)), z), 44, 5.0, 3.6 - 0.1 * z); hold = [None, None]; info = []
+        K.sc.view_settings.exposure = 0.6 + 0.45 * ease(18.7, 19.6, t); z = ease(18.55, 19.70, t); q = ease(16.75, 18.6, t); K.camera(V((0.85 - 0.2 * q, -3.35 + 0.12 * q, 10.55)).lerp(V((0.80, -6.35, 1.30)), z), V((0.0, 0.0, 10.62)).lerp(V((0.10, -3.4, 0.40)), z), 44, 5.0, 3.6 - 1.1 * z); hold = [None, None]; info = []
         for o, who, t0, p, v, w, fl in TB:
             pos, a, dt = fall(t, t0, p, v, w, fl)
             if t < t0: up = ease(t0 - 0.42, t0 - 0.10, t); pos = V(p) + V((0, 0.10 + 0.0 * up, -0.95 * (1 - up))); hold[who] = hold[who] or (pos, up, t0); o.location = pos if up > 0.02 else (0, 5, 0); a = [0, 0, 0]
             else: o.location = pos + V((0, 0, 0.10 * abs(math.sin(min(1, max(0, dt) / 0.28) * math.pi)) if dt > 0 else 0)); 
-            if dt > 0: a = [round(a[0] / math.pi) * math.pi * 0 + 0.08 * who, 0.06, a[2]] if o not in (P1, P2) else [math.radians(-78), 0.1, a[2]]
+            if dt > 0: a = [round(a[0] / math.pi) * math.pi * 0 + 0.08 * who, 0.06, a[2]] if o not in (P1, P2) else [math.radians(-52), 0.10, (0.25, -0.3)[o is P1]]
             o.rotation_euler = a; info.append((pos, dt))
         for d, i, j in dust:
             pos, dt = info[i]; k = dt / 0.7
