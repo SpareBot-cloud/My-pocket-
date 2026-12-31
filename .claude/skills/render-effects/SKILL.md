@@ -4,6 +4,9 @@ description: Realism render effects for Once Animated 3D videos (HDRI sky, PBR m
 ---
 # Render effects
 
+## Before every render
+Check each effect against the script and the user's style. Use it only if it fits; if it fits only a little, use only a little. No effect just because it is on this list.
+
 Status: saved from reference reels, NOT yet tested in Stick3D-Pack. Test on one scene, show the user a still, then use.
 
 Rules: daytime only (no night scenes). Keep stick figures and their acting. Animate from useCurrentFrame(), never a clock, so renders repeat exactly.
