@@ -218,7 +218,11 @@ def splat(im, z, fa, fm):
 def tween(A, B, fa, fb, fm, u):
     """picture at the moment fm between A and B (u = 0..1): both are carried there along their true motion and mixed; where they disagree the nearer thing wins, where one saw nothing the other fills in"""
     (ia, da, ha, ta), (ib, db, hb, tb) = splat(*A, fa, fm), splat(*B, fb, fm); r = np.log(da / db); wa = np.where(np.abs(r) < 0.06, 1 - u, (r < 0).astype(np.float32)); wa = np.where(ha, 0.0, np.where(hb, 1.0, wa)).astype(np.float32); w = cv2.GaussianBlur(wa, (0, 0), 0.7); w = np.where(ha, 0.0, np.where(hb, 1.0, w))[..., None]; im = ia * w + ib * (1 - w); z = np.where(w[..., 0] > 0.5, ta, tb); no = (ha & hb).astype(np.uint8)
-    if no.any(): im = cv2.inpaint((np.clip(im, 0, 1) * 255).astype(np.uint8), no, 3, cv2.INPAINT_TELEA).astype(np.float32) / 255 * no[..., None] + im * (1 - no[..., None]); z = np.where(no, cv2.erode(np.maximum(ta, tb), np.ones((5, 5))), z)
+    if no.any():                                                           # a spot neither picture saw (ground sliding past under a train): colour from the edge inward, distance of the farthest neighbour
+        im = cv2.inpaint((np.clip(im, 0, 1) * 255).astype(np.uint8), no, 3, cv2.INPAINT_TELEA).astype(np.float32) / 255 * no[..., None] + im * (1 - no[..., None]); z = np.where(no, 0, z).astype(np.float32)
+        for _ in range(200):
+            if (z > 0).all(): break
+            z = np.where(z > 0, z, cv2.dilate(z, np.ones((3, 3), np.uint8)))
     return im, z
 def load(base):
     im = cv2.imread(base + ".png", cv2.IMREAD_UNCHANGED); im = im[..., :3][..., ::-1].astype(np.float32) / (65535 if im.dtype == np.uint16 else 255); z = np.nan_to_num(np.load(base + ".npz")["z"].astype(np.float32), posinf=2500.0)
