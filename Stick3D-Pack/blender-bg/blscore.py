@@ -12,7 +12,7 @@ SHOTS = {}
 def shot(name, t0, t1, mode="full", fps=15):
     def deco(fn): SHOTS[name] = (fn, t0, t1, mode, fps); return fn
     return deco
-LOOKS = {"rain": dict(wet=0.75, hdr="overcast_soil_puresky", ws=0.62, sun=0.9, dir=(-0.35, -0.55, 0.76), ang=0.6, col=(0.93, 0.97, 1.0), exp=0.15, lit=0.50, sat=0.78),
+LOOKS = {"rain": dict(wet=0.75, hdr="overcast_soil_puresky", ws=0.62, sun=0.9, dir=(-0.35, -0.55, 0.76), ang=0.6, col=(0.95, 0.98, 1.0), exp=0.38, lit=0.50, sat=0.84),
          "dry": dict(wet=0.0, hdr="overcast_soil_puresky", ws=0.85, sun=1.6, dir=(-0.3, 0.45, 0.84), ang=0.35, col=(1.0, 0.97, 0.92), exp=0.35, lit=0.62, sat=0.8),
          "sun": dict(wet=0.35, hdr="kloofendal_48d_partly_cloudy_puresky", ws=0.75, sun=3.6, dir=(0.60, -0.62, 0.42), ang=0.02, col=(1.0, 0.86, 0.66), exp=0.0, lit=0.95, sat=0.95),
          "yard": dict(wet=0.0, hdr="kloofendal_48d_partly_cloudy_puresky", ws=0.8, sun=4.2, dir=(-0.45, -0.55, 0.62), ang=0.02, col=(1.0, 0.92, 0.80), exp=0.0, lit=1.0, sat=1.0),
@@ -22,7 +22,7 @@ def start(look, **kw):
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = float(os.environ.get("EXPO", L["exp"])); JS.world(L["hdr"], strength=L["ws"])
     if L["sun"]: JS.sun_light(V(L["dir"]).normalized(), L["sun"], L["ang"], L["col"])
     vl = sc.view_layers[0]; vl.use_pass_mist = True; ms = sc.world.mist_settings; ms.start, ms.depth, ms.falloff = 0.0, MIST, "LINEAR"
-    C.cam = JS.camera((0, 0, 3), (10, 0, 3), lens=28); C.cam.data.clip_end = 60000; C.fst = C.focus = C.camfn = None; C.focus_k = 1.0; C.engine = None; C.anim = []; C.emit = []; C.people = []; C.lights = {}; C.pts = {}; BW.SIDING = None; BW.TIES.clear()
+    C.cam = JS.camera((0, 0, 3), (10, 0, 3), lens=28); C.cam.data.clip_end = 60000; C.fst = C.focus = C.camfn = None; C.focus_k = 1.0; C.engine = None; C.anim = []; C.emit = []; C.people = []; C.lights = {}; C.pts = {}; C.extra = []; C.trains = []; C.windows = []; BW.SIDING = None; BW.TIES.clear()
 def on(fn): C.anim.append(fn); return fn
 def pose(t):
     for f in C.anim: f(t)
@@ -48,7 +48,7 @@ def run(kind, sfront, nvan=4, *, off=None, tag="", fire=0.6, dull=False, power=1
         s = sfront(t)
         for v, o in cars: BW.place(v.root, s - o, offf)
         BL.drive(cars[0][0], s)
-    on(go); e = cars[0][0]
+    on(go); e = cars[0][0]; C.trains.append(dict(d=d, siding=off is BW.off_siding, s=sfront, length=cars[-1][1] + 9.0))
     if steam: emitter(kind + tag, lambda t: chim(e, sfront(t) - cars[0][1], offf), power=power, speed=lambda t: (sfront(t + 0.05) - sfront(t - 0.05)) / 0.1, dr=e.S["dr"], dist=sfront, r=e.rm, **SMOKE[kind])
     return cars
 def chim(e, s, off, x=None, h=0.0):
@@ -57,20 +57,21 @@ def chim(e, s, off, x=None, h=0.0):
 def emitter(name, pos, **kw): C.emit.append(dict(name=name, pos=pos, **kw))
 # ---------------------------------------------------------------- people: sheet characters as cut-out cards (engine comp BlsCards, 12 looping frames each)
 H_PX, FOOT, HEAD, W2 = 1280.0, 1235.0, 1000.0, 540.0
-def person(i, at, h=1.72, *, cut=None, flip=False, glow=0.25, hz=1.3, toward=None, lean=0.0, parent=None, loop=True, frame=None):
+def person(i, at, h=1.72, *, piv=None, cut=None, flip=False, glow=0.25, hz=1.3, toward=None, lean=0.0, parent=None, loop=True, frame=None):
     """card i with its feet at `at` (world, or local to parent), turned about the plumb line to look at `toward` (default the camera). cut = show only what is above this fraction of the body height; lean = degrees to its own right"""
     k = h / HEAD; w, z0, z1 = W2 * k, (FOOT - H_PX) * k, FOOT * k; v0 = 0.0
     if cut is not None: yc = (FOOT - HEAD) + (1 - cut) * HEAD; z0 = (FOOT - yc) * k; v0 = 1.0 - yc / H_PX
-    me = bpy.data.meshes.new("card"); me.from_pydata([(-w, 0, z0), (w, 0, z0), (w, 0, z1), (-w, 0, z1)], [], [(0, 1, 2, 3)]); a, b = (1, 0) if flip else (0, 1); me.uv_layers.new(name="UVMap").data.foreach_set("uv", [a, v0, b, v0, b, 1, a, 1])
+    dz = w * math.tan(math.radians(lean)) if cut is not None else 0.0; dv = dz / k / H_PX                                      # the cut stays level when the body leans: it rests on the window sill
+    me = bpy.data.meshes.new("card"); me.from_pydata([(-w, 0, z0 - dz), (w, 0, z0 + dz), (w, 0, z1), (-w, 0, z1)], [], [(0, 1, 2, 3)]); a, b = (1, 0) if flip else (0, 1); me.uv_layers.new(name="UVMap").data.foreach_set("uv", [a, v0 - dv, b, v0 + dv, b, 1, a, 1])
     m = bpy.data.materials.new("card"); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes["Principled BSDF"]; im = nt.nodes.new("ShaderNodeTexImage"); im.image = bpy.data.images.load(f"{CARDDIR}/element-{i * 12:03d}.png", check_existing=True); im.extension = "CLIP"
-    nt.links.new(im.outputs["Color"], bs.inputs["Base Color"]); nt.links.new(im.outputs["Alpha"], bs.inputs["Alpha"]); bs.inputs["Roughness"].default_value = 0.95; bs.inputs["Specular IOR Level"].default_value = 0.0; nt.links.new(im.outputs["Color"], bs.inputs["Emission Color"]); bs.inputs["Emission Strength"].default_value = glow
-    me.materials.append(m); o = bpy.data.objects.new("card", me); bpy.context.scene.collection.objects.link(o); C.people.append(dict(o=o, im=im, i=i, at=at, hz=hz, toward=toward, lean=lean, parent=parent, z0=z0, frame=frame)); return o
+    nt.links.new(im.outputs["Color"], bs.inputs["Base Color"]); nt.links.new(VG.cutout(nt, im.outputs["Alpha"]), bs.inputs["Alpha"]); bs.inputs["Roughness"].default_value = 0.95; bs.inputs["Specular IOR Level"].default_value = 0.0; nt.links.new(im.outputs["Color"], bs.inputs["Emission Color"]); bs.inputs["Emission Strength"].default_value = glow
+    me.materials.append(m); o = bpy.data.objects.new("card", me); bpy.context.scene.collection.objects.link(o); C.people.append(dict(o=o, im=im, i=i, at=at, hz=hz, toward=toward, lean=lean, parent=parent, z0=z0 if piv is None else piv[1], px=0.0 if piv is None else piv[0], frame=frame)); return o
 def _cards(t):
     for q in C.people:
         n = q["frame"](t) if q["frame"] else int((t * q["hz"]) % 1.0 * 12); p = f"{CARDDIR}/element-{q['i'] * 12 + n:03d}.png"
         if q["im"].image.filepath != p: q["im"].image = bpy.data.images.load(p, check_existing=True)
         at = q["at"](t) if callable(q["at"]) else V(q["at"]); at = q["parent"].matrix_world @ V(at) if q["parent"] else V(at); to = C.cam.location if q["toward"] is None else V(q["toward"]); d = to - at; a = math.atan2(d.y, d.x) + math.pi / 2
-        piv = Matrix.Translation((0, 0, q["z0"])); q["o"].matrix_world = Matrix.Translation(at) @ Matrix.Rotation(a, 4, "Z") @ piv @ Matrix.Rotation(math.radians(q["lean"]), 4, "Y") @ piv.inverted()
+        piv = Matrix.Translation((q["px"], 0, q["z0"])); q["o"].matrix_world = Matrix.Translation(at) @ Matrix.Rotation(a, 4, "Z") @ piv @ Matrix.Rotation(math.radians(q["lean"]), 4, "Y") @ piv.inverted()
 # ---------------------------------------------------------------- what the 2D pass needs: camera, emitter tracks, named points
 def meta(t0, t1, pre=7.0, dt=1 / 30):
     ts = np.arange(t0 - pre, t1 + 0.2, dt); em = []
@@ -80,5 +81,6 @@ def meta(t0, t1, pre=7.0, dt=1 / 30):
             if callable(e.get(k)): r[k] = [(round(float(v), 3) if not hasattr(v, "__len__") else [round(float(w), 3) for w in v]) for v in (e[k](float(t)) for t in ts)]
         em.append(r)
     return em
+def trainjson(t): return [dict(d=q["d"], siding=q["siding"], s=round(float(q["s"](t)), 4), length=round(q["length"], 1)) for q in C.trains]
 def camjson(t):
-    pose(t); bpy.context.view_layer.update(); M = C.cam.matrix_world; return dict(t=t, M=[[round(v, 6) for v in r] for r in M], lens=C.cam.data.lens, pts={k: [round(float(v), 4) for v in np.atleast_1d(f(t) if callable(f) else f)] for k, f in C.pts.items()}, eng=[[round(v, 6) for v in r] for r in C.engine.root.matrix_world] if getattr(C, "engine", None) else None)
+    pose(t); bpy.context.view_layer.update(); M = C.cam.matrix_world; return dict(t=t, trains=trainjson(t), M=[[round(v, 6) for v in r] for r in M], lens=C.cam.data.lens, pts={k: [round(float(v), 4) for v in np.atleast_1d(f(t) if callable(f) else f)] for k, f in C.pts.items()}, eng=[[round(v, 6) for v in r] for r in C.engine.root.matrix_world] if getattr(C, "engine", None) else None)

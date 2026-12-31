@@ -43,20 +43,20 @@ def water_crane(s, d):
     m = mat("wcrane", "#2f5a3a", 0.4, coat=0.4, grime=0.4); p = BW.P(s, d); p.z += BW.FORM; a = float(BW.at(s)[3]); u = V((-math.sin(a), math.cos(a), 0)) * (-1 if d > 0 else 1); tube("wc", p, p + V((0, 0, 3.7)), 0.14, m, n=20); tube("wc2", p + V((0, 0, 3.55)), p + u * 1.9 + V((0, 0, 3.75)), 0.10, m, n=16); tube("wc3", p + u * 1.9 + V((0, 0, 3.75)), p + u * 1.9 + V((0, 0, 2.9)), 0.09, mat("wleather", "#2a2320", 0.8), n=14); J.revolve("wcb", [(0.0, 0.30), (0.10, 0.30), (0.16, 0.2), (0.5, 0.15)], m, n=24, axis="z", c=tuple(p)); J.revolve("wct", [(3.7, 0.16), (3.85, 0.10), (4.0, 0.03)], m, n=20, axis="z", c=tuple(p))
 @shot("S3", 7.60, 11.85, "held")
 def s3():
-    start("dry"); sv, gr = 40.0, 40.0 - 4.4; A = run("silver", lambda t: sv + HS, 1, fire=0.5, power=0.55); B = run("green", lambda t: gr + HL, 1, fire=0.7, power=0.25); offs = BW.off_main(-GD); loc, tgt = engine_cam(sv, offs, (-8.7, 2.55, 3.08), (0.0, 2.12, 3.30)); camkeys([(7.6, loc, tgt, 37)], fst=8.0); C.focus = lambda t: 3.0
-    cabin_people(A[0][0], [(1, 0.42, 0.30, True, -9)]); shed(150, 196, -27, -12); water_crane(sv + 40, -6.4)
+    start("dry"); sv, gr = 40.0, 40.0 - 4.4; A = run("silver", lambda t: sv + HS, 1, fire=0.5, power=0.55); B = run("green", lambda t: gr + HL, 1, fire=0.7, power=0.25); offs = BW.off_main(-GD); loc, tgt = engine_cam(sv, offs, (-8.35, 2.45, 3.08), (0.0, 2.05, 3.30)); camkeys([(7.6, loc, tgt, 37)], fst=8.0); C.focus = lambda t: 3.0
+    cabin_people(A[0][0], [(1, 0.42, 0.13, True, -22)]); shed(150, 196, -27, -12); water_crane(sv + 40, -6.4)
     world((7.6,), -40, 330, trees=0.8, poles=False, clear=14, keep=lambda x, y, s, d: ~(((s > 140) & (s < 205) & (d < -7) & (d > -31)) | ((np.abs(d) < 11) & (s < 200))))
 # ---------------------------------------------------------------- S4: drone, both mail trains wind toward the misty pass
 @shot("S4", 11.85, 17.15)
 def s4():
-    start("rain"); run("green", lambda t: 330 + 9.0 * (t - 11.85), 8, power=1.0); run("silver", lambda t: 336 + 9.0 * (t - 11.85), 8, power=1.0)
-    camfn(lambda t: (lambda q: (BW.P(232 + 7.0 * q, 31 - 0.6 * q, 25 + 0.7 * q), BW.P(385 + 8.0 * q, -4, 9), 36))(t - 11.85)); world((11.85, 14.5, 17.1), 90, 1250, poles=True, stream=True, stone_scale=0.6, mid=500, far=2400, gfar=520)
+    start("rain"); run("green", lambda t: 330 + 9.0 * (t - 11.85), 8, power=1.0); run("silver", lambda t: 362 + 9.0 * (t - 11.85), 8, power=1.0)
+    camfn(lambda t: (lambda q: (BW.P(258 + 7.6 * q, 27 - 0.4 * q, 21 + 0.7 * q), BW.P(385 + 8.0 * q, -2.5, 5), 36))(t - 11.85)); world((11.85, 14.5, 17.1), 90, 1250, poles=True, stream=True, stone_scale=0.6, mid=500, far=2400, gfar=520)
 # ---------------------------------------------------------------- S5: the silver express pulls ahead on the flat
 @shot("S5", 17.15, 19.90)
 def s5():
     start("rain"); s = lambda t: 60 + 15.0 * (t - 17.15); A = run("silver", lambda t: s(t) + HS, 6, fire=0.6, power=0.8); run("green", lambda t: s(t) + HL - 21 - 2.6 * (t - 17.15), 5, fire=0.8, power=1.0); offs = BW.off_main(-GD); e = A[0][0]
-    cabin_people(e, [(2, 0.80, 0.40, False, 8), (3, 0.20, 0.02, False, 0)]); glow_cab(e, 0.12); camfn(lambda t: (lambda q: (*engine_cam(s(t), offs, (-2.2 + 0.2 * q, 3.35, 3.28), (-9.5, 2.25, 2.85)), 34))(t - 17.15), fst=7.0); C.focus = lambda t: 4.0
-    world((17.15, 18.5, 19.9), -170, 260, clear=13, trees=0.9, posts=((63, 5.9, 10),))
+    cabin_people(e, [(2, 0.95, 0.20, False, 22), (3, 0.34, -0.03, False, 0)]); glow_cab(e, 0.12); camfn(lambda t: (lambda q: (*engine_cam(s(t), offs, (-2.2 + 0.2 * q, 3.30, 3.28), (-9.5, 1.95, 2.80)), 39))(t - 17.15), fst=7.0); C.focus = lambda t: 4.0
+    world(np.arange(17.15, 19.95, 0.35), -170, 260, clear=13, trees=0.9, posts=((63, 5.9, 10),))
 # ---------------------------------------------------------------- S6a: the climb steepens
 @shot("S6a", 19.90, 22.20)
 def s6a():
@@ -66,13 +66,13 @@ def s6a():
 SID = (770.0, 62.0, 4.7)
 @shot("S8", 26.25, 30.75)
 def s8():
-    start("rain"); BW.SIDING = SID; q = lambda t: 26.0 * (t - 26.25) / 4.5 * 0.42; s = lambda t: 838 + q(t); A = run("silver", lambda t: s(t) + HS, 6, off=BW.off_siding, dull=True, fire=1.0, power=0.30); e = A[0][0]; blsin().backhead(e, None, dull=True); x = lambda t, l, g: engine_cam(s(t), BW.off_siding, l, g)
-    person(5, (e.S["cab"][0] - 0.95, -0.55, e.S["cabz"] - 0.02), 1.72, parent=e.root); l0, l1 = V((-8.7, 3.0, 3.05)), V((-24.0, 13.0, 9.5)); g0, g1 = V((-4.9, 0.05, 2.45)), V((-3.0, -1.0, 2.0))
+    start("rain"); BW.SIDING = SID; q = lambda t: 26.0 * (t - 26.25) / 4.5 * 0.42; s = lambda t: 838 + q(t); A = run("silver", lambda t: s(t) + HS, 6, off=BW.off_siding, dull=True, fire=1.0, power=0.30); e = A[0][0]; blsin().backhead(e, lambda t: 58 + 2 * math.sin(3 * t), dull=True); x = lambda t, l, g: engine_cam(s(t), BW.off_siding, l, g)
+    person(5, (e.S["cab"][0] - 0.95, -0.55, e.S["cabz"] - 0.02), 1.72, parent=e.root, glow=0.42); l0, l1 = V((-7.75, 2.62, 3.0)), V((-24.0, 13.0, 9.5)); g0, g1 = V((-4.9, -0.12, 2.50)), V((-3.0, -1.0, 2.0))
     camfn(lambda t: (lambda u: (*x(t, l0.lerp(l1, u), g0.lerp(g1, u)), lerp(44, 30, u)))(ease(t, 28.45, 30.2)), fst=6.0); C.focus = lambda t: lerp(4.4, 26, ease(t, 28.45, 30.2)); world((26.3, 29.2, 30.7), 600, 1150, clear=13, posts=((846, 5.9, 40),))
 @shot("S12", 41.75, 46.40, "held")
 def s12():
-    start("rain"); BW.SIDING = SID; sv = 862.0; A = run("silver", lambda t: sv + HS, 4, off=BW.off_siding, dull=True, fire=0.4, power=0.12); e = A[0][0]; loc, tgt = engine_cam(sv, BW.off_siding, (-8.7, 2.75, 3.10), (0.0, 2.35, 3.62)); camkeys([(41.75, loc, tgt, 37)], fst=9.0); C.focus = lambda t: 3.2
-    cabin_people(e, [(6, 0.42, 0.32, True, -8)]); emitter("pass", lambda t: BW.P(1215 + 9 * (t - 41.75), GD, 4.0), kind="jet", power=1.6, r=0.2, dr=1.0, dist=lambda t: 9 * t, speed=lambda t: 9.0, col=(0.98, 0.99, 1.0)); world((41.75,), 640, 1420, clear=13)
+    start("rain"); BW.SIDING = SID; sv = 862.0; A = run("silver", lambda t: sv + HS, 4, off=BW.off_siding, dull=True, fire=0.4, power=0.12); e = A[0][0]; loc, tgt = engine_cam(sv, BW.off_siding, (-8.35, 2.62, 3.10), (0.0, 2.22, 3.55)); camkeys([(41.75, loc, tgt, 37)], fst=9.0); C.focus = lambda t: 3.2
+    cabin_people(e, [(6, 0.42, 0.13, True, -20)]); emitter("pass", lambda t: BW.P(1180 + 9 * (t - 41.75), GD, 15.0), kind="jet", power=6.0, r=0.8, dr=1.0, dist=lambda t: 9 * t, speed=lambda t: 9.0, col=(0.98, 0.99, 1.0)); world((41.75,), 640, 1420, clear=13)
 # ---------------------------------------------------------------- S10: over the top
 @shot("S10", 36.05, 38.15)
 def s10():
@@ -80,7 +80,7 @@ def s10():
 # ---------------------------------------------------------------- S14: the sun comes out
 @shot("S14", 51.85, 55.60)
 def s14():
-    start("sun"); run("green", lambda t: 1650 + 10.0 * (t - 51.85), 8, fire=0.6, power=0.9); camfn(lambda t: (lambda q: (BW.P(1764 + 5 * q, 25 + 0.5 * q, 9 + 1.7 * q), BW.P(1664 + 8 * q, 1.5, 9.5), 37))(t - 51.85)); world((51.9, 53.7, 55.5), 1360, 1960, stream=True, stone_scale=0.6, mid=1650, far=2600, gfar=520)
+    start("sun"); run("green", lambda t: 1688 + 10.0 * (t - 51.85), 8, fire=0.6, power=0.9); camfn(lambda t: (lambda q: (BW.P(1766 + 4 * q, 15 + 0.6 * q, 5.6 + 1.5 * q), BW.P(1690 + 9 * q, 1.5, 7.5), 37))(t - 51.85)); world((51.9, 53.7, 55.5), 1360, 1960, stream=True, poles=False, stone_scale=0.6, mid=1650, far=2600, gfar=520)
 
 # ----------------------------------------------------------------
 def make(name):

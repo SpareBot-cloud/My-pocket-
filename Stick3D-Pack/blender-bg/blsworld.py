@@ -62,8 +62,8 @@ def ground(x, y, wantsd=False):
     x = np.asarray(x, float); y = np.asarray(y, float); s, d = sd(x, y); z = np.interp(s, SS, _Z); a = np.abs(d); hr = np.where(d < 0, bed_half_right(s), 5.5)
     form = np.where(a < hr + 0.7, FORM, FORM - 0.55 * sm((a - hr - 0.7) / 0.9) + 0.40 * sm((a - hr - 2.2) / 1.0)); w = sm((a - hr - 2.6) / 7.0); g = z + form * (1 - w) + natural(s, d, x, y) * w
     return (g, s, d) if wantsd else g
-def hue(x, y): return np.clip(0.46 + (fbm(x / 58.0, y / 58.0, 301, 4) - 0.5) * 2.6 + (fbm(x / 9.0, y / 9.0, 311, 3) - 0.5) * 1.1, 0.0, 1.0)      # 0 olive grass .. 0.6 straw .. 1 russet bracken
-HUES = ((0.0, "#56632f"), (0.30, "#74753a"), (0.58, "#99894f"), (0.80, "#8b6638"), (1.0, "#6c4125"))
+def hue(x, y): return np.clip(0.36 + (fbm(x / 58.0, y / 58.0, 301, 4) - 0.5) * 2.2 + (fbm(x / 9.0, y / 9.0, 311, 3) - 0.5) * 1.1, 0.0, 1.0)      # 0 olive grass .. 0.6 straw .. 1 russet bracken
+HUES = ((0.0, "#4c6a2a"), (0.34, "#667a33"), (0.62, "#8f8a48"), (0.84, "#8f6c3a"), (1.0, "#70462a"))
 def ramp(nt, fac, gain=1.0):
     cr = nt.nodes.new("ShaderNodeValToRGB"); e = cr.color_ramp.elements; e[0].position, e[1].position = 0.0, 1.0
     for i, (pos, hx) in enumerate(HUES): q = e[0] if i == 0 else e[len(e) - 1] if i == len(HUES) - 1 else e.new(pos); c = lin(hx); q.color = (c[0] * gain, c[1] * gain, c[2] * gain, 1)
@@ -74,14 +74,14 @@ def water_level(s): return np.interp(s, SS, _Z) - 14.2
 def _hill_mat(name="hill"):
     """autumn hillside: tawny grass, olive grass and russet bracken in patches, grey rock where it is steep, dark earth on the formation"""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; N = nt.nodes.new; Lk = nt.links.new
-    gc, gr, gn = pbr_nodes(nt, "aerial_grass_rock", 14.0, tint="#c9b88a"); lc, lr, ln = pbr_nodes(nt, "forest_leaves_02", 3.0, tint="#8d7358"); rc, rr, rn = pbr_nodes(nt, "rock_face_03", 9.0, tint="#a9a7a2"); ec, er, en = pbr_nodes(nt, "brown_mud_leaves_01", 3.0, tint="#8d7a66")
+    gc, gr, gn = pbr_nodes(nt, "aerial_grass_rock", 14.0, tint="#c9b88a"); lc, lr, ln = pbr_nodes(nt, "forest_leaves_02", 3.0, tint="#8d7358"); rc, rr, rn = pbr_nodes(nt, "rock_face_03", 9.0, tint="#8b99a8"); ec, er, en = pbr_nodes(nt, "brown_mud_leaves_01", 3.0, tint="#8d7a66")
     def noise(scale, lo, hi, w):
         tc = N("ShaderNodeTexCoord"); n = N("ShaderNodeTexNoise"); n.noise_dimensions = "4D"; n.inputs["Scale"].default_value = scale; n.inputs["Detail"].default_value = 6; n.inputs["W"].default_value = w; Lk(tc.outputs["Object"], n.inputs["Vector"]); r = N("ShaderNodeMapRange"); r.inputs["From Min"].default_value = lo; r.inputs["From Max"].default_value = hi; Lk(n.outputs["Fac"], r.inputs["Value"]); return r.outputs[0]
     def mix(f, a, b_, t="RGBA"):
         x = N("ShaderNodeMix"); x.data_type = t; i = {"RGBA": (6, 7, 2), "FLOAT": (2, 3, 0), "VECTOR": (4, 5, 1)}[t]; Lk(f, x.inputs[0]) if not isinstance(f, float) else setattr(x.inputs[0], "default_value", f); Lk(a, x.inputs[i[0]]) if not isinstance(a, tuple) else setattr(x.inputs[i[0]], "default_value", a); Lk(b_, x.inputs[i[1]]) if not isinstance(b_, tuple) else setattr(x.inputs[i[1]], "default_value", b_); return x.outputs[i[2]]
     def mul(a, c): x = N("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1.0; Lk(a, x.inputs[6]); Lk(c, x.inputs[7]) if not isinstance(c, tuple) else setattr(x.inputs[7], "default_value", c); return x.outputs[2]
     ah = N("ShaderNodeAttribute"); ah.attribute_name = "hue"; c3 = ramp(nt, ah.outputs["Fac"], 0.80)
-    bw = N("ShaderNodeRGBToBW"); Lk(gc, bw.inputs[0]); g = N("ShaderNodeMapRange"); g.inputs["From Max"].default_value = 0.30; g.inputs["To Min"].default_value = 0.45; g.inputs["To Max"].default_value = 1.5; Lk(bw.outputs[0], g.inputs["Value"]); hc = mul(c3, g.outputs[0]); spk = noise(0.34, 0.36, 0.64, 21.0); sg = N("ShaderNodeMapRange"); sg.inputs["To Min"].default_value = 0.55; sg.inputs["To Max"].default_value = 1.35; Lk(spk, sg.inputs["Value"]); hc = mul(hc, sg.outputs[0]); hc = mix(noise(0.05, 0.56, 0.70, 11.0), hc, lc)
+    bw = N("ShaderNodeRGBToBW"); Lk(gc, bw.inputs[0]); g = N("ShaderNodeMapRange"); g.inputs["From Max"].default_value = 0.30; g.inputs["To Min"].default_value = 0.45; g.inputs["To Max"].default_value = 1.5; Lk(bw.outputs[0], g.inputs["Value"]); hc = mul(c3, g.outputs[0]); spk = noise(0.34, 0.36, 0.64, 21.0); sg = N("ShaderNodeMapRange"); sg.inputs["To Min"].default_value = 0.55; sg.inputs["To Max"].default_value = 1.35; Lk(spk, sg.inputs["Value"]); hc = mul(hc, sg.outputs[0]); hc = mix(noise(0.05, 0.62, 0.74, 11.0), hc, lc)
     geo = N("ShaderNodeNewGeometry"); sp = N("ShaderNodeSeparateXYZ"); Lk(geo.outputs["Normal"], sp.inputs[0]); st = N("ShaderNodeMapRange"); st.inputs["From Min"].default_value = 0.84; st.inputs["From Max"].default_value = 0.70; Lk(sp.outputs["Z"], st.inputs["Value"]); rk = macro(nt, rc, 0.05, 0.75, 1.15, 2.0)
     at_ = N("ShaderNodeAttribute"); at_.attribute_name = "zone"; col = mix(st.outputs[0], hc, rk); col = mix(at_.outputs["Fac"], col, ec); Lk(col, b.inputs["Base Color"]); r = mix(st.outputs[0], gr, rr, "FLOAT"); r = mix(at_.outputs["Fac"], r, er, "FLOAT"); wet = N("ShaderNodeMath"); wet.operation = "MULTIPLY"; wet.inputs[1].default_value = 1.0 - 0.25 * GW.WET; Lk(r, wet.inputs[0]); Lk(wet.outputs[0], b.inputs["Roughness"]); n = mix(st.outputs[0], gn, rn, "VECTOR"); n = mix(at_.outputs["Fac"], n, en, "VECTOR"); Lk(n, b.inputs["Normal"]); b.inputs["Specular IOR Level"].default_value = 0.25; return m
 def _mesh(name, X, Y, Z, zone, m, keep=None):
@@ -98,6 +98,7 @@ def terrain(s0, s1, cx, cy, fine=60.0):
         gx = np.arange(cx - R, cx + R + 1e-6, step); gy = np.arange(cy - R, cy + R + 1e-6, step); X, Y = np.meshgrid(gx, gy); Z, S_, D_ = ground(X, Y, True); inn = (np.abs(D_) < fine - 6) & (S_ > s0 + 3) & (S_ < s1 - 3)
         if nm == "far": q = np.maximum(np.abs(X - cx), np.abs(Y - cy)); Z = Z - 6.0 * (q < 620); k = ~((q < 590))
         else: k = ~inn
+        for _ in range(3): q = np.pad(Z, 1, mode="edge"); Z = np.minimum(Z, (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:]) / 4 + 0.3 * step)          # no single needle points on the crags
         Z = Z - np.where(inn, 4.0, 0.0) - drop * (nm == "far"); hr = np.where(D_ < 0, bed_half_right(S_), 5.5); _mesh(nm, X, Y, Z, 1 - sm((np.abs(D_) - hr - 0.7) / 1.3), m, k)
 def stream(s0, s1):
     """the burn at the foot of the right-hand slope: a rough dark ribbon with bright riffles"""
@@ -161,4 +162,4 @@ def fence(s0, s1, d, gap=2.6):
 def milepost(s, d, n, h=2.0):
     """white iron post with the number of miles (faces oncoming trains)"""
     import blsloco as BL
-    p = P(s, d); p.z = gz(p.x, p.y); a = float(at(s)[3]); m = mat("mpwhite", "#e8e6de", 0.4, coat=0.3, grime=0.3); k = mat("mpblack", "#121316", 0.4); J.box("mp", p + V((0, 0, h / 2)), (0.09, 0.09, h), k); J.box("mpb", p + V((0, 0, h)), (0.06, 0.8, 0.55), m, rot=(0, 0, a), bevel=0.02); t = V((math.cos(a), math.sin(a), 0)); [BL.text(str(n), 0.42, p + V((0, 0, h)) - t * 0.034 * q, (math.radians(90), 0, a - q * math.radians(90)), k) for q in (1, -1)]
+    p = P(s, d); p.z = gz(p.x, p.y); a = float(at(s)[3]); m = mat("mpwhite", "#e8e6de", 0.4, coat=0.3, grime=0.3); k = mat("mpblack", "#121316", 0.4); J.box("mp", p + V((0, 0, h / 2 - 0.13)), (0.09, 0.09, h - 0.26), k); J.box("mpb", p + V((0, 0, h)), (0.06, 0.8, 0.55), m, rot=(0, 0, a), bevel=0.02); t = V((math.cos(a), math.sin(a), 0)); [BL.text(str(n), 0.42, p + V((0, 0, h)) - t * 0.034 * q, (math.radians(90), 0, a - q * math.radians(90)), k) for q in (1, -1)]

@@ -7,7 +7,7 @@ from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import jetscene as JS, blsworld as BW, grvworld as GW, kfgrass as KG
 from jet import lin
-RNG = np.random.default_rng; SAT = 0.8
+RNG = np.random.default_rng; SAT = 0.8; HUE = 0.5
 def seen(Pw, samples, margin=1.12, near=0.0):
     """points (N,3) -> visible in any sample view, smallest distance to a sample camera"""
     vis = np.zeros(len(Pw), bool); dmin = np.full(len(Pw), 1e9); H = np.concatenate([Pw, np.ones((len(Pw), 1))], 1)
@@ -33,10 +33,13 @@ def library():
     lib = []
     for f in sorted(glob.glob(os.path.join(BW.CARDS, "*.json"))): lib += json.load(open(f))
     return lib
+def cutout(nt, sock):
+    """alpha cut hard at one half: every sample is leaf or no leaf, so the distance picture is exact on foliage edges (a half-transparent leaf would count as endlessly far)"""
+    m = nt.nodes.new("ShaderNodeMath"); m.operation = "GREATER_THAN"; m.inputs[1].default_value = 0.5; nt.links.new(sock, m.inputs[0]); return m.outputs[0]
 def _card(c):
     """upright card with the pre-lit picture; instancer attribute lit = brightness"""
     m = bpy.data.materials.new("vc_" + c["name"]); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new; Lk = nt.links.new; im = bpy.data.images.load(os.path.join(BW.CARDS, c["name"] + ".exr"), check_existing=True); im.alpha_mode = "PREMUL"; t = N("ShaderNodeTexImage"); t.image = im; t.extension = "CLIP"
-    a = N("ShaderNodeAttribute"); a.attribute_type = "INSTANCER"; a.attribute_name = "lit"; hs = N("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = SAT; Lk(t.outputs["Color"], hs.inputs["Color"]); dv = N("ShaderNodeVectorMath"); dv.operation = "SCALE"; Lk(hs.outputs[0], dv.inputs[0]); Lk(a.outputs["Fac"], dv.inputs["Scale"]); em = N("ShaderNodeEmission"); Lk(dv.outputs[0], em.inputs["Color"]); tr = N("ShaderNodeBsdfTransparent"); ms = N("ShaderNodeMixShader"); out = N("ShaderNodeOutputMaterial"); Lk(t.outputs["Alpha"], ms.inputs[0]); Lk(tr.outputs[0], ms.inputs[1]); Lk(em.outputs[0], ms.inputs[2]); Lk(ms.outputs[0], out.inputs["Surface"])
+    a = N("ShaderNodeAttribute"); a.attribute_type = "INSTANCER"; a.attribute_name = "lit"; hs = N("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = SAT; hs.inputs["Hue"].default_value = HUE; Lk(t.outputs["Color"], hs.inputs["Color"]); dv = N("ShaderNodeVectorMath"); dv.operation = "SCALE"; Lk(hs.outputs[0], dv.inputs[0]); Lk(a.outputs["Fac"], dv.inputs["Scale"]); em = N("ShaderNodeEmission"); Lk(dv.outputs[0], em.inputs["Color"]); tr = N("ShaderNodeBsdfTransparent"); ms = N("ShaderNodeMixShader"); out = N("ShaderNodeOutputMaterial"); Lk(cutout(nt, t.outputs["Alpha"]), ms.inputs[0]); Lk(tr.outputs[0], ms.inputs[1]); Lk(em.outputs[0], ms.inputs[2]); Lk(ms.outputs[0], out.inputs["Surface"])
     me = bpy.data.meshes.new("vc_" + c["name"]); w, h = c["w"], c["h"]; me.from_pydata([(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, 0, h), (-w / 2, 0, h)], [], [(0, 1, 2, 3)]); me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.array([0, 0, 1, 0, 1, 1, 0, 1], np.float32)); me.materials.append(m); o = bpy.data.objects.new("vc_" + c["name"], me); return o
 def _cells(samples, rings, near=0.0, margin=1.1, zup=3.0, seed=5):
     """jittered cells the cameras can see: [(cell size, max distance), ...] -> x, y, z, s, d, camera distance, cell size"""
@@ -67,7 +70,7 @@ def undergrowth(samples, n_max=14000, clear=8.4, far=190.0, seed=8, lit=1.0, kee
     """small shrubs in brown and olive: thick on the banks beside the line, as on the reference photo"""
     lib = library(); loc = np.mean([s[2] for s in samples], 0); rg = RNG(seed); T = _cells(samples, ((1.7, 40.0), (2.6, 90.0), (4.2, far)), zup=0.6, margin=1.12); x, y, z, s, d, cd, st = T.T; hr = np.where(d < 0, BW.bed_half_right(s), 5.5); m = BW.hue(x, y); p = BW.sm((m - 0.50) / 0.30) * (np.abs(d) > clear + hr - 5.5) * (slope(x, y) < 1.3) * (cd > 4.0); ok = rg.random(len(x)) < 0.62 * p
     if keep is not None: ok &= keep(x, y, s, d)
-    x, y, z, cd, st = [q[ok][:n_max] for q in (x, y, z, cd, st)]; shr = np.array([i for i, c in enumerate(lib) if c["kind"] in ("shrub_01", "shrub_02", "shrub_04")]); pick = shr[rg.integers(0, len(shr), len(x))]; H = rg.uniform(0.45, 1.5, len(x)) * np.where(st > 4, 1.5, 1.0); n = _stand(lib, pick, x, y, z, H, loc, rg, lit, "under"); print("UNDER", n, flush=True); return n
+    x, y, z, cd, st = [q[ok][:n_max] for q in (x, y, z, cd, st)]; grp = [[i for i, c in enumerate(lib) if (c["kind"], c["tint"]) in g] for g in ((("shrub_01", 0),), (("shrub_02", 1),), (("shrub_01", 1), ("shrub_04", 0)))]; pick = np.array([grp[g][int(q * len(grp[g]))] for g, q in zip(np.searchsorted((0.45, 0.80), rg.random(len(x))), rg.random(len(x)))], int); H = rg.uniform(0.45, 1.5, len(x)) * np.where(st > 4, 1.5, 1.0); n = _stand(lib, pick, x, y, z, H, loc, rg, lit * 1.2, "under"); print("UNDER", n, flush=True); return n
 # ---------------------------------------------------------------- grass tufts (real blades)
 def tuft_protos():
     """scanned tufts; every tuft picks its own autumn colour (olive green, straw, tawny, russet) from its instance number"""
@@ -78,9 +81,10 @@ def tuft_protos():
     for m in {m for o in out for m in o.data.materials}:
         nt = m.node_tree; b = [n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"][0]; src = b.inputs["Base Color"].links[0].from_socket; N = nt.nodes.new; Lk = nt.links.new; bw = N("ShaderNodeRGBToBW"); Lk(src, bw.inputs[0]); mr = N("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.0; mr.inputs["From Max"].default_value = 0.12; mr.inputs["To Min"].default_value = 0.45; mr.inputs["To Max"].default_value = 1.15; Lk(bw.outputs[0], mr.inputs["Value"])
         ia = N("ShaderNodeAttribute"); ia.attribute_type = "INSTANCER"; ia.attribute_name = "hue"; col = BW.ramp(nt, ia.outputs["Fac"], 1.15); mu = N("ShaderNodeMix"); mu.data_type = "RGBA"; mu.blend_type = "MULTIPLY"; mu.inputs[0].default_value = 1.0; Lk(col, mu.inputs[6]); Lk(mr.outputs[0], mu.inputs[7]); Lk(mu.outputs[2], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.55
+        if b.inputs["Alpha"].links: Lk(cutout(nt, b.inputs["Alpha"].links[0].from_socket), b.inputs["Alpha"])
     return sorted(out, key=lambda o: o.name)
-def grass(samples, n_max=260000, clear=6.2, far=420.0, seed=21, keep=None, dens=2):
-    protos = tuft_protos(); rg = RNG(seed); T = np.concatenate([_cells(samples, ((0.20, 13.0), (0.29, 28.0), (0.46, 55.0), (0.80, 110.0), (1.4, 210.0), (2.4, far)), zup=0.2, margin=1.08, seed=5 + q) for q in range(dens)]); x, y, z, s, d, cd, st = T.T; hr = np.where(d < 0, BW.bed_half_right(s), 5.5); a = np.abs(d); sl = slope(x, y, 0.7); p = BW.sm((a - (clear + hr - 5.5)) / 1.5) ** 0.6 * (1 - BW.sm((sl - 0.95) / 0.35)); ok = rg.random(len(x)) < p * 0.96
+def grass(samples, n_max=260000, clear=5.85, far=420.0, seed=21, keep=None, dens=2):
+    protos = tuft_protos(); rg = RNG(seed); T = np.concatenate([_cells(samples, ((0.20, 13.0), (0.29, 28.0), (0.46, 55.0), (0.80, 110.0), (1.4, 210.0), (2.4, far)), zup=0.2, margin=1.08, seed=5 + q) for q in range(dens)]); x, y, z, s, d, cd, st = T.T; hr = np.where(d < 0, BW.bed_half_right(s), 5.5); a = np.abs(d); sl = slope(x, y, 0.7); p = BW.sm((a - (clear + hr - 5.5)) / 0.9) ** 0.6 * (1 - BW.sm((sl - 0.95) / 0.35)); ok = rg.random(len(x)) < p * 0.96
     if keep is not None: ok &= keep(x, y, s, d)
     x, y, z, cd, st = [q[ok] for q in (x, y, z, cd, st)]; o = np.argsort(cd)[:n_max]; x, y, z, cd, st = [q[o] for q in (x, y, z, cd, st)]
     size = np.interp(cd, [0, 13, 28, 55, 110, 210, 420], [1.35, 1.6, 2.0, 2.6, 3.7, 5.6, 8.0]) * rg.uniform(0.7, 1.3, len(x)); k = rg.integers(0, len(protos), len(x)); r = rg.uniform(0, 6.283, len(x))
@@ -99,9 +103,9 @@ def boulders(samples, seed=17, far=320.0, dens=1.0):
     print("ROCKS", len(x), flush=True)
 def stones(samples, seed=11, cap=300000, scale=1.0, s0=None, s1=None):
     """real angular ballast stones over the tracks where the cameras are close"""
-    meshes = GW.stone_protos(); rg = RNG(seed); loc = np.mean([q[2] for q in samples], 0); sc = float(BW.sd(np.array([loc[0]]), np.array([loc[1]]))[0][0]); a, b = (s0 if s0 is not None else sc - 70, s1 if s1 is not None else sc + 70); hrm = float(np.max(BW.bed_half_right(np.arange(a, b, 5.0)))); C = 0.5; S, D = np.meshgrid(np.arange(a, b, C) + C / 2, np.arange(-hrm - 2.0, 7.5, C) + C / 2); S, D = S.ravel(), D.ravel()
+    meshes = GW.stone_protos(); [setattr(e, "color", lin(c)) for e, c in zip([n for n in meshes[0].materials[0].node_tree.nodes if n.type == "VALTORGB"][0].color_ramp.elements, ("#2f2c2a", "#524e49", "#66615a", "#777168", "#6d5b4f"))]; rg = RNG(seed); loc = np.mean([q[2] for q in samples], 0); sc = float(BW.sd(np.array([loc[0]]), np.array([loc[1]]))[0][0]); a, b = (s0 if s0 is not None else sc - 70, s1 if s1 is not None else sc + 70); hrm = float(np.max(BW.bed_half_right(np.arange(a, b, 5.0)))); C = 0.5; S, D = np.meshgrid(np.arange(a, b, C) + C / 2, np.arange(-hrm - 2.0, 7.5, C) + C / 2); S, D = S.ravel(), D.ravel()
     x, y, z, h, g = BW.at(S); vis, dm = seen(np.stack([x - D * np.sin(h), y + D * np.cos(h), z + BAL], 1), samples, 1.2, 3.5); k = vis & (dm < 75); S, D, dm = S[k], D[k], dm[k]; o = np.argsort(dm); S, D, dm = S[o], D[o], dm[o]
-    dens = np.interp(dm, [3, 6, 12, 25, 50, 75], [1000, 620, 300, 130, 55, 35]) * scale; sz = np.interp(dm, [3, 6, 12, 25, 50, 75], [0.019, 0.027, 0.04, 0.062, 0.092, 0.115]); out = np.abs(D) - np.where(D < 0, BW.bed_half_right(S), 5.5); dens = np.where(out > 0, dens * 0.16 * np.exp(-out / 0.7), dens); n = rg.poisson(dens * C * C); cs = np.cumsum(n); n[cs > cap] = 0; S, D, sz = np.repeat(S, n) + rg.uniform(-C / 2, C / 2, n.sum()), np.repeat(D, n) + rg.uniform(-C / 2, C / 2, n.sum()), np.repeat(sz, n)
+    dens = np.interp(dm, [3, 6, 12, 25, 50, 75], [1000, 620, 300, 130, 55, 35]) * scale; sz = np.interp(dm, [3, 6, 12, 25, 50, 75], [0.019, 0.027, 0.04, 0.062, 0.092, 0.115]); out = np.abs(D) - np.where(D < 0, BW.bed_half_right(S), 5.5); dens = np.where(out > 0, dens * 0.12 * np.exp(-out / 0.32), dens); n = rg.poisson(dens * C * C); cs = np.cumsum(n); n[cs > cap] = 0; S, D, sz = np.repeat(S, n) + rg.uniform(-C / 2, C / 2, n.sum()), np.repeat(D, n) + rg.uniform(-C / 2, C / 2, n.sum()), np.repeat(sz, n)
     ok = np.abs(D) <= np.where(D < 0, BW.bed_half_right(S), 5.5) + 2.0
     for off, t0, t1 in BW.TIES: q = (S - t0) / 0.62; ok &= ~((np.abs(D - off(S)) < 1.36) & (np.abs(q - np.round(q)) * 0.62 < 0.15) & (S > t0 - 0.2) & (S < t1 + 0.2))
     S, D, sz = S[ok], D[ok], sz[ok]; m = len(S); r = sz * rg.uniform(0.72, 1.3, m); x, y, z, h, g = BW.at(S); X, Y = x - D * np.sin(h), y + D * np.cos(h); Z = np.maximum(z + BW.surf(S, D), BW.ground(X, Y)) + rg.uniform(-0.006, 0.026, m) - r * 0.25; A = np.stack([X, Y, Z, rg.uniform(-.5, .5, m), rg.uniform(-.5, .5, m), rg.uniform(0, 6.283, m), r * rg.uniform(.85, 1.25, m), r * rg.uniform(.8, 1.15, m), r * rg.uniform(.7, 1.0, m)], 1); w = rg.integers(0, len(meshes), m)
