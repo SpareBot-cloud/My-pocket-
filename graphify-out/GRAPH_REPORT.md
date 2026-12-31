@@ -1,7 +1,7 @@
 # Graph Report - My-pocket-  (2026-12-31)
 
 ## Corpus Check
-- 672 files · ~707,905 words
+- 672 files · ~708,444 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 6, .geojson 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `697a01d3`
+- Built from commit: `351f7276`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -297,16 +297,16 @@
 10. `CanvasPlane()` - 147 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Compose the result` --references--> `glow()`  [INFERRED]
-  .claude/skills/remotion-best-practices/remotion-markup/video-matting.md → Stick3D-Pack/blender-bg/ore.py
 - `Usage` --references--> `sphere()`  [INFERRED]
   .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/blender-bg/oa.py
+- `Compose the result` --references--> `glow()`  [INFERRED]
+  .claude/skills/remotion-best-practices/remotion-markup/video-matting.md → Stick3D-Pack/blender-bg/ore.py
 - `Available effects` --references--> `noise()`  [INFERRED]
   .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/tools/boat_sound.py
 - `Available effects` --references--> `noise()`  [INFERRED]
   .claude/skills/remotion-best-practices/remotion-markup/REFERENCE.md → Stick3D-Pack/tools/boat_sound.py
-- `Available effects` --references--> `glow()`  [INFERRED]
-  .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/blender-bg/ore.py
+- `Available effects` --references--> `scale()`  [INFERRED]
+  .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/blender-bg/tungsten.py
 
 ## Import Cycles
 - None detected.
@@ -1126,7 +1126,7 @@ Cohesion: 0.50
 Nodes (3): Compose the result, Generate the layers, Video matting
 
 ## Knowledge Gaps
-- **21 isolated node(s):** `SMP`, `PCT`, `SMP`, `PCT`, `SMP` (+16 more)
+- **21 isolated node(s):** `PCT`, `SMP`, `PCT`, `SMP`, `PCT` (+16 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2734 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **65 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -1134,16 +1134,16 @@ Nodes (3): Compose the result, Generate the layers, Video matting
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `The rule (owner, 2026-12-27, replaces "pick what fits")` connect `Blastpipe.tsx` to `glob`, `BridgeBg.tsx`, `bmesh`?**
-  _High betweenness centrality (0.390) - this node is a cross-community bridge._
-- **What connects `SMP`, `PCT`, `SMP` to the rest of the system?**
+  _High betweenness centrality (0.426) - this node is a cross-community bridge._
+- **What connects `PCT`, `SMP`, `PCT` to the rest of the system?**
   _21 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `IceRoad.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06557377049180328 - nodes in this community are weakly interconnected._
 - **Why does `radial()` connect `glob` to `Blastpipe.tsx`, `numpy`?**
-  _High betweenness centrality (0.248) - this node is a cross-community bridge._
+  _High betweenness centrality (0.268) - this node is a cross-community bridge._
 - **Should `orereal.py` be split into smaller, more focused modules?**
   _Cohesion score 0.14587737843551796 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `Box` to `IceRoad.tsx`, `Sucralose.tsx`, `TungstenPH.tsx`, `YellowYellow.tsx`, `King.tsx`, `Skyscraper.tsx`, `BridgeBg.tsx`, `seg`, `Sarajevo.tsx`, `NvidiaV4.tsx`, `Vasa.tsx`, `Cam`, `Stratton.tsx`, `SkyBg.tsx`, `Alkemade.tsx`, `Glow`, `Root.tsx`, `Lacquer.tsx`, `package.json`, `Tungsten.tsx`, `Pilatus.tsx`, `Person`, `k`, `Blastpipe.tsx`, `JetWindmill.tsx`, `Boat.tsx`, `flat2d.tsx`, `Ore.tsx`, `alkemade.tsx`, `Zeigarnik.tsx`, `Ore3D.tsx`, `RichardIII.tsx`, `LacquerLeaves.tsx`, `remotion-best-practices/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx`, `remotion-markup/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx`, `StickSheet.tsx`, `stratton.tsx`?**
-  _High betweenness centrality (0.148) - this node is a cross-community bridge._
+- **Why does `cab_glass()` connect `bmesh` to `Blastpipe.tsx`, `lin`?**
+  _High betweenness centrality (0.157) - this node is a cross-community bridge._
 - **Should `Sucralose.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.11809923130677848 - nodes in this community are weakly interconnected._
