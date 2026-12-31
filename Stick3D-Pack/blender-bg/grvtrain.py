@@ -30,25 +30,25 @@ def beam(name, parent, p0, d, length, r1, gain=0.22, color=(1.0, 0.9, 0.72), r0=
     mx = N("ShaderNodeMixShader"); Lk(g.outputs[0], mx.inputs[0]); Lk(tr.outputs[0], mx.inputs[1]); Lk(em.outputs[0], mx.inputs[2]); out = N("ShaderNodeOutputMaterial"); Lk(mx.outputs[0], out.inputs[0]); me.materials.append(mm)
     q = Vector((1.0, 0.0, 0.0)).rotation_difference(d); o.parent = parent; o.matrix_parent_inverse = Matrix.Identity(4); o.location = Vector(p0); o.rotation_euler = q.to_euler(); return o
 
-GREEN, SILVER = "#1d4a36", "#c9ced6"
+GREEN, SILVER = "#2d8f56", "#b8202a"  # hero = clear green, rival = red (kind name "silver" kept in the shots); Arghya 2026-12-31: the two must read as different colours at night
 def _recolour(v, stripe_hex):
     """give a loco/coach its own stripe colour (tuntrain shares one cream material)"""
     sm = mat("stripe" + stripe_hex, stripe_hex, 0.4, coat=0.3)
     for o in v.parts:
         if o.name.startswith(("stripe", "cstripe")): o.data.materials.clear(); o.data.materials.append(sm)
-def _metal(color, tag):
+def _metal(color, tag, met=0.88):
     for nm in ("paint" + color + tag, "cpaint" + color + tag):
         m = bpy.data.materials.get(nm)
         if m:
-            b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = 0.88; b.inputs["Roughness"].default_value = 0.2; b.inputs["Coat Weight"].default_value = 0.5
+            b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = met; b.inputs["Roughness"].default_value = 0.2; b.inputs["Coat Weight"].default_value = 0.5
 def train(kind, ncoach=3, tag="", lamps=True, rim=True, glow=1.0):
     """kind 'green' or 'silver'. returns cars"""
     col = GREEN if kind == "green" else SILVER; K = tag + kind
     v = TT.loco(col, K, raised=True); cars = [(v, NOSE)]; pos = NOSE + 7.6 + GAP
     for k in range(ncoach): c = TT.coach(col, K + str(k)); cars.append((c, pos + 10.7)); pos += 21.4 + GAP
     if kind == "silver":
-        _metal(col, K)
-        for k, (veh, d) in enumerate(cars): _metal(col, K + (str(k - 1) if k else "")); _recolour(veh, "#1c2f66")
+        _metal(col, K, 0.3)
+        for k, (veh, d) in enumerate(cars): _metal(col, K + (str(k - 1) if k else ""), 0.3); _recolour(veh, "#e8e2d0")
     else:
         for veh, d in cars: _recolour(veh, "#d8cfa4")
     if lamps:

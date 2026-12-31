@@ -230,7 +230,7 @@ def build_S9a():
 # ================================================================ S9b: inside the rival's cab, he slams the brake lever (32.38); sparks light the cab at the screech (33.04)
 @shot("S9b", 32.00, 33.50, "full", 15, "storm")
 def build_S9b():
-    cab = PR.cab_room("#7b828c", "rcab"); cab.location = (0, 0, 0); camfn(lambda t: ((0.0, -2.45, 1.45), (0.0, 0.25, 1.3), 52), fst=3.5); C.focus = lambda t: 2.7
+    cab = PR.cab_room("#9c2a30", "rcab"); cab.location = (0, 0, 0); camfn(lambda t: ((0.0, -2.45, 1.45), (0.0, 0.25, 1.3), 52), fst=3.5); C.focus = lambda t: 2.7
     riv = PP.card(10, h=1.72, glow=0.32, anim=True); riv.location = (0.0, 0.25, 0.0); mover(riv); mover(cab.lever)
     ob = bpy.data.objects
     warm = fill((0.0, -0.6, 2.2), (0.0, 0.2, 1.2), 70, 1.2, (1.0, 0.82, 0.55), "cablamp"); spark = fill((0.0, 0.9, 0.5), (0.0, 0.1, 1.2), 0, 1.0, (1.0, 0.6, 0.25), "sparklight")
