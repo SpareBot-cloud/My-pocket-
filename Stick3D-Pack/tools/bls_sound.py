@@ -79,12 +79,12 @@ load_ = {"bed": bed, "ch1": chuffs(0.0, 2.85, gs["S1"], bright=1.2), "whistle": 
 for nm, x in load_.items(): save(f"{sfxd}/{nm}.wav", x)
 # ---------- cue list: story time (s), extra dB (mix_sfx puts everything 14 dB under the voice, then ducks it) ----------
 EV = [(0.0, "bed", -3), (0.0, "ch1", 0), (0.25, "whistle", -4)]                                                     # S1 rain, tight chuffs, whistle
-EV += [(3.3, "clank", -5), (3.95, "ratchet", -3), (6.35, "clank", -7)]                                              # S2 the nozzle is bolted tight
-EV += [(7.6, "idle_ch", -8)]                                                                                        # S3 both engines simmer
-EV += [(11.9, "ch4", -9), (12.2, "whistle_far", -10), (11.9, "rum", -11)]                                           # S4 the race from above
-EV += [(17.15, "ch5", -5), (19.9, "ch6", -2)]                                                                       # S5, S6a hard work on the climb
+EV += [(3.3, "clank", -2), (3.95, "ratchet", -3), (6.35, "clank", -4)]                                              # S2 the nozzle is bolted tight
+EV += [(7.6, "idle_ch", -4)]                                                                                        # S3 both engines simmer
+EV += [(11.9, "ch4", -5), (12.2, "whistle_far", -10), (11.9, "rum", -11)]                                           # S4 the race from above
+EV += [(17.15, "ch5", -3), (19.9, "ch6", -2)]                                                                       # S5, S6a hard work on the climb
 EV += [(22.45, "sigh", -5), (22.3, "small", -9)]                                                                    # S6b the pressure falls
-EV += [(24.0, "small", -3), (26.25, "ch8", -9), (28.2, "sigh", -9)]                                                 # S7, S8 a weak sputtering fire, he crawls aside
+EV += [(24.0, "small", -3), (26.25, "ch8", -6), (28.2, "sigh", -9)]                                                 # S7, S8 a weak sputtering fire, he crawls aside
 EV += [(30.75, "ch9", -1), (33.95, "whoosh", -3), (33.6, "large", -2)]                                              # S9 the blast, the fire roars
 EV += [(36.05, "ch10", 0), (36.3, "whistle", -7), (35.6, "rum2", -9)]                                               # S10 over the top
 EV += [(38.15, "trick", -5), (38.6, "hose", -2)]                                             # S11 a trickle, then a hard jet
