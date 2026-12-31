@@ -27,6 +27,7 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
   const u = h / 100, bob = pose.bob ?? 0, ink = Math.max(1.6, 0.95 * u), id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const Y = (v: number) => y - v * u + bob * u; // height above the feet, in u
   const X = (v: number) => x + v * u;
+  const SK = o.skin ?? SKIN; // optional head colour (the blastpipe Short asks for round white heads)
   const R = 13.8 * u, hy = Y(86), lean = pose.lean ?? 0;
   const S = { stroke: INK, strokeWidth: ink, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
   const mood = pose.mood ?? "smile", [lx, ly] = pose.look ?? [0, 0];
@@ -158,9 +159,9 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
     <path d={`M${x - R * 0.85},${hy - R * 0.52} Q${x},${hy - R * 0.74} ${x + R * 0.85},${hy - R * 0.52} Q${x},${hy - R * 0.22} ${x - R * 0.85},${hy - R * 0.52} Z`} fill={mixHex(hc, -0.12)} {...S} />
     <path d={`M${x - R * 0.68},${hy - R * 0.98} Q${x},${hy - R * 1.18} ${x + R * 0.68},${hy - R * 0.98}`} stroke="rgba(0,0,0,.25)" strokeWidth={ink * 0.8} fill="none" /></g>;
   const hard = <g><path d={`M${x - R * 1.1},${hy - R * 0.42} C${x - R * 1.16},${hy - R * 1.5} ${x + R * 1.16},${hy - R * 1.5} ${x + R * 1.1},${hy - R * 0.42} Z`} fill={hc} {...S} />
-    <path d={`M${x - R * 0.2},${hy - R * 1.4} L${x - R * 0.2},${hy - R * 0.55} L${x + R * 0.2},${hy - R * 0.55} L${x + R * 0.2},${hy - R * 1.4}`} fill={mixHex(hc, 0.1)} {...S} strokeWidth={ink * 0.7} />
+    <path d={`M${x - R * 0.2},${hy - R * 0.55} L${x - R * 0.2},${hy - R * 1.22} Q${x},${hy - R * 1.42} ${x + R * 0.2},${hy - R * 1.22} L${x + R * 0.2},${hy - R * 0.55} Z`} fill={mixHex(hc, 0.1)} {...S} strokeWidth={ink * 0.7} />
     <path d={`M${x - R * 1.32},${hy - R * 0.4} Q${x},${hy - R * 0.72} ${x + R * 1.32},${hy - R * 0.4} Q${x},${hy - R * 0.5} ${x - R * 1.32},${hy - R * 0.4} Z`} fill={mixHex(hc, -0.12)} {...S} />
-    <path d={`M${x - R * 0.8},${hy - R * 1.1} Q${x - R * 0.7},${hy - R * 1.3} ${x - R * 0.45},${hy - R * 1.36}`} stroke="rgba(255,255,255,.5)" strokeWidth={ink * 0.9} fill="none" strokeLinecap="round" /></g>;
+    <path d={`M${x - R * 0.84},${hy - R * 0.78} Q${x - R * 0.74},${hy - R * 1.0} ${x - R * 0.44},${hy - R * 1.1}`} stroke="rgba(255,255,255,.5)" strokeWidth={ink * 0.9} fill="none" strokeLinecap="round" /></g>;
   const fedora = <g><ellipse cx={x} cy={hy - R * 0.68} rx={R * 1.45} ry={R * 0.22} fill={hc} {...S} />
     <path d={`M${x - R * 0.86},${hy - R * 0.72} L${x - R * 0.74},${hy - R * 1.45} Q${x},${hy - R * 1.24} ${x + R * 0.74},${hy - R * 1.45} L${x + R * 0.86},${hy - R * 0.72} Z`} fill={hc} {...S} />
     <path d={`M${x - R * 0.83},${hy - R * 0.9} L${x + R * 0.83},${hy - R * 0.9}`} stroke="#7a1a1a" strokeWidth={2.2 * u} /></g>;
@@ -188,15 +189,15 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
       <path d={`M${x},${Y(40.5)} L${x},${Y(37)}`} stroke={INK} strokeWidth={ink * 0.8} />
       {boot(lf, pose.feet ?? -1)}{boot(rf, pose.feet ?? 1)}
       {/* neck */}
-      <rect x={X(-2.1)} y={hy + R * 0.82} width={4.2 * u} height={Y(69.5) - (hy + R * 0.82)} fill={mixHex(SKIN, -0.1)} {...S} />
+      <rect x={X(-2.1)} y={hy + R * 0.82} width={4.2 * u} height={Y(69.5) - (hy + R * 0.82)} fill={mixHex(SK, -0.1)} {...S} />
       {clothes}
       {o.scarf ? <g><path d={`M${X(-6.2)},${Y(73)} Q${x},${Y(66.2)} ${X(6.2)},${Y(73)} L${X(5.6)},${Y(68.6)} Q${x},${Y(62.8)} ${X(-5.6)},${Y(68.6)} Z`} fill={o.scarf} {...S} strokeWidth={ink * 0.9} />
         <path d={`M${X(2.2)},${Y(65.6)} L${X(8.2)},${Y(57)} L${X(4.2)},${Y(55.6)} L${X(0.8)},${Y(63.6)} Z`} fill={mixHex(o.scarf, -0.22)} {...S} strokeWidth={ink * 0.8} /></g> : null}
       <g transform={lean ? `rotate(${-lean * 0.3} ${x} ${hy})` : undefined}>
         {o.hair === "whiteSides" || o.hair === "slick" ? [-1, 1].map((s) => <path key={s} d={`M${x + s * R * 0.88},${hy - R * 0.5} q${s * R * 0.38},${R * 0.3} ${s * R * 0.24},${R * 0.74} q${s * -R * 0.12},${R * 0.12} ${s * -R * 0.26},${R * 0.06} Z`} fill={o.hairColor ?? "#e8e8e4"} {...S} />) : null}
         {/* head with the soft shadow down one side */}
-        <circle cx={x} cy={hy} r={R} fill={mixHex(SKIN, -0.13)} />
-        <g clipPath={`url(#h${id})`}><circle cx={x - R * 0.17} cy={hy - R * 0.09} r={R} fill={SKIN} /></g>
+        <circle cx={x} cy={hy} r={R} fill={mixHex(SK, -0.13)} />
+        <g clipPath={`url(#h${id})`}><circle cx={x - R * 0.17} cy={hy - R * 0.09} r={R} fill={SK} /></g>
         <circle cx={x} cy={hy} r={R} fill="none" {...S} strokeWidth={ink * 1.2} />
         {o.beard ? <path d={`M${x - R * 1.0},${hy + R * 0.1} Q${x - R * 0.98},${hy + R * 0.95} ${x},${hy + R * 1.06} Q${x + R * 0.98},${hy + R * 0.95} ${x + R * 1.0},${hy + R * 0.1} Q${x + R * 0.8},${hy + R * 0.34} ${x + R * 0.5},${hy + R * 0.58} Q${x},${hy + R * 0.76} ${x - R * 0.5},${hy + R * 0.58} Q${x - R * 0.8},${hy + R * 0.34} ${x - R * 1.0},${hy + R * 0.1} Z`} fill={o.beard} {...S} strokeWidth={ink * 0.9} /> : null}
         {eyes}{mouth}
