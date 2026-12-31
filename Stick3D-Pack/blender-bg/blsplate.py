@@ -43,6 +43,7 @@ def main():
     out, name = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True); T = time.time(); S = X.make(name); t0, t1, fps, mode = S["t0"], S["t1"], S["fps"], S["mode"]; sc = C.sc; msmp = int(os.environ.get("MSMP", "20")); tmp = f"{out}/.{name}_tmp"; print("BUILD", round(time.time() - T, 1), flush=True)
     times = [round(t0 + i / fps, 3) for i in range(int(math.ceil((t1 - t0) * fps)) + 1)]; tj = sorted(set(times) | {round(t0 + i / 30, 3) for i in range(int((t1 - t0) * 30) + 3)}); path = lambda t: f"{out}/{name}_{t:07.3f}"
     if not os.path.exists(f"{out}/{name}.json"): json.dump(dict(name=name, mode=mode, fps=fps, t0=t0, t1=t1, emit=K.meta(t0, t1), look=C.look, frames={f"{t:07.3f}": K.camjson(t) for t in tj}), open(f"{out}/{name}.json", "w"))
+    if os.environ.get("FPS"): f_ = float(os.environ["FPS"]); times = sorted({round(t0 + i / f_, 3) for i in range(int((t1 - t0) * f_) + 1)} | {times[-1]})     # calm wide shots need fewer true pictures: bls_post.py --seq fills in between
     if os.environ.get("TIMES"): times = [float(v) for v in os.environ["TIMES"].split()]
     todo = [t for t in times if not os.path.exists(path(t) + ".npz")]; keep = lambda t: (os.replace(tmp + ".png", path(t) + ".png"), os.replace(tmp + ".npz", path(t) + ".npz"), print("DONE", name, t, round(time.time() - T, 1), flush=True))
     def put(t, a, z): Image.fromarray(a).save(tmp + ".png"); np.savez_compressed(tmp + ".npz", z=z); keep(t)
