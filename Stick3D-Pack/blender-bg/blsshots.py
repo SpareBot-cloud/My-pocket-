@@ -89,7 +89,7 @@ def make(name):
 def grab(path, png=True):
     """render the current scene: picture (view transform applied) + distance (m, float16) to <path>.png/.npz"""
     import OpenEXR
-    sc = C.sc; r = sc.render; bpy.ops.render.render(write_still=False); im = bpy.data.images["Render Result"]; q = r.image_settings; q.media_type = "IMAGE"; q.file_format = "PNG"; q.color_mode = "RGBA" if r.film_transparent else "RGB"; q.compression = 15; im.save_render(path + ".png", scene=sc); q.media_type = "MULTI_LAYER_IMAGE"; q.file_format = "OPEN_EXR_MULTILAYER"; q.color_depth = "32"; im.save_render(path + ".exr", scene=sc)
+    sc = C.sc; r = sc.render; bpy.ops.render.render(write_still=False); im = bpy.data.images["Render Result"]; q = r.image_settings; q.media_type = "IMAGE"; q.file_format = "PNG"; q.color_depth = "8"; q.color_mode = "RGBA" if r.film_transparent else "RGB"; q.compression = 15; im.save_render(path + ".png", scene=sc); q.media_type = "MULTI_LAYER_IMAGE"; q.file_format = "OPEN_EXR_MULTILAYER"; q.color_depth = "32"; im.save_render(path + ".exr", scene=sc)
     f = OpenEXR.File(path + ".exr"); p = [p for p in f.parts if "Mist" in p.name()][0]; a = list(p.channels.values())[0].pixels * K.MIST; np.savez_compressed(path + ".npz", z=np.asarray(a, np.float16)); os.remove(path + ".exr"); q.media_type = "IMAGE"
 def main():
     out, name, times = sys.argv[1], sys.argv[2], [float(v) for v in sys.argv[3:]]; os.makedirs(out, exist_ok=True); T = time.time(); S = make(name); times = times or [(S["t0"] + S["t1"]) / 2]; print("BUILD", round(time.time() - T, 1), "s", flush=True)

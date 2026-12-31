@@ -18,7 +18,7 @@ LOOKS = {"rain": dict(wet=0.75, hdr="overcast_soil_puresky", ws=0.62, sun=0.9, d
          "yard": dict(wet=0.0, hdr="kloofendal_48d_partly_cloudy_puresky", ws=0.8, sun=4.2, dir=(-0.45, -0.55, 0.62), ang=0.02, col=(1.0, 0.92, 0.80), exp=0.0, lit=1.0, sat=1.0),
          "stage": dict(wet=0.0, hdr="overcast_soil_puresky", ws=0.35, sun=0.0, dir=(0, 0, 1), ang=0.5, col=(1, 1, 1), exp=0.2, lit=0.5, sat=0.9)}
 def start(look, **kw):
-    L = C.L = dict(LOOKS[look], **kw); C.look = look; GW.WET = L["wet"]; C.sc = sc = JS.setup(int(os.environ.get("PCT", "100")), int(os.environ.get("SMP", "16")), 1080, 1920); sc.render.use_persistent_data = True; sc.cycles.max_bounces = 7; sc.cycles.transparent_max_bounces = 24; sc.cycles.adaptive_threshold = 0.03
+    L = C.L = dict(LOOKS[look], **kw); C.look = look; GW.WET = L["wet"]; C.sc = sc = JS.setup(int(os.environ.get("PCT", "100")), int(os.environ.get("SMP", "16")), 1080, 1920); sc.render.use_persistent_data = True; sc.cycles.max_bounces = 7; sc.cycles.transparent_max_bounces = 96; sc.cycles.adaptive_threshold = 0.03
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = float(os.environ.get("EXPO", L["exp"])); JS.world(L["hdr"], strength=L["ws"])
     if L["sun"]: JS.sun_light(V(L["dir"]).normalized(), L["sun"], L["ang"], L["col"])
     vl = sc.view_layers[0]; vl.use_pass_mist = True; ms = sc.world.mist_settings; ms.start, ms.depth, ms.falloff = 0.0, MIST, "LINEAR"

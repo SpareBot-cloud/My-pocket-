@@ -39,7 +39,9 @@ class Cam:
 MISTS = {"rain": dict(base=1 / 1500, low=1 / 420, top=26, col=None), "dry": dict(base=1 / 2600, low=1 / 1700, top=30, col=None), "sun": dict(base=1 / 3600, low=1 / 1100, top=22, col=(0.80, 0.82, 0.84), sky=0.93), "yard": None, "stage": None}
 def layers(z, r=9):
     """leaves in front of far hills: one pixel holds both. returns near and far distance round each pixel and the share of the far one, so fog and steam are mixed by layer and no pale rim is left on foliage"""
-    k = np.ones((r, r), np.uint8); zn = cv2.erode(z, k); zf = cv2.dilate(z, k); return zn, zf, np.clip((z - zn) / np.maximum(zf - zn, 1e-3), 0, 1)
+    k = np.ones((r, r), np.uint8); mix = lambda n, f: np.clip((z - n) / np.maximum(f - n, 1e-3), 0, 1); zn, zf = cv2.erode(z, k), cv2.dilate(z, k); a = mix(zn, zf)
+    far = cv2.erode(z, np.ones((5, 5), np.uint8)) > 28; n2 = cv2.erode(np.where(far, z, 1e6).astype(np.float32), k); g = lambda q: cv2.GaussianBlur(q.astype(np.float32), (0, 0), 2.2)     # distance is grainy where leaves are motion-blurred (the picture is not): even it out beyond the trains
+    return np.where(far, n2, zn), zf, np.where(far, g(mix(n2, zf) * far) / (g(far) + 1e-4), a)
 def mist(img, zl, cam, P, t, zref):
     """P = dict(base, low = density in the mist layer, top = layer height above zref); the mist is summed once on a coarse grid of view rays and depth steps, then looked up per pixel"""
     sc, n, far, pw = 12, 28, 1800.0, 1.8; d = cam.ray(sc); e = ((np.arange(n + 1) / n) ** pw) * far; tau = [np.zeros(d.shape[:2], np.float32)]
@@ -65,16 +67,17 @@ def stamp(img, z, cam, P, r, alpha, col, var, rot, stretch=1.0, vdir=None, soft=
     M = cv2.getRotationMatrix2D((128, 128), ang, 1.0); c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang)); M = np.array([[c * sx, s * sy, 0], [-s * sx, c * sy, 0]], np.float64); q = M[:, :2] @ np.array([128, 128]); hw, hh = abs(M[0, 0]) * 128 + abs(M[0, 1]) * 128, abs(M[1, 0]) * 128 + abs(M[1, 1]) * 128
     x0, x1, y0, y1 = max(0, int(u - hw) - 1), min(W, int(u + hw) + 2), max(0, int(v - hh) - 1), min(H, int(v + hh) + 2)
     if x1 <= x0 or y1 <= y0: return
-    M[:, 2] = np.array([u - x0, v - y0]) - q; sz = (x1 - x0, y1 - y0); A = cv2.warpAffine(PA[var], M, sz, flags=cv2.INTER_LINEAR); A = (np.clip((A - ero) / max(1e-3, 1 - ero), 0, 1) if ero else A) * alpha; L = cv2.warpAffine(PL[var], M, sz, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); zn, zf, fa = [q[y0:y1, x0:x1] for q in cam.zl]; vis = lambda q: np.clip((q + dz - d + 0.6 * r * soft) / (1.2 * r * soft + 1e-3), 0, 1); A = A * (vis(zn) * (1 - fa) + vis(zf) * fa); A = A[..., None]
+    M[:, 2] = np.array([u - x0, v - y0]) - q; sz = (x1 - x0, y1 - y0); A = cv2.warpAffine(PA[var], M, sz, flags=cv2.INTER_LINEAR); A = (np.clip((A - ero) / max(1e-3, 1 - ero), 0, 1) if ero else A) * alpha; L = cv2.warpAffine(PL[var], M, sz, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); zn, zf, fa = [q[y0:y1, x0:x1] for q in cam.zl]; dd = float(np.linalg.norm(np.asarray(P, float) - cam.c)); vis = lambda q: np.clip((q + dz - dd + 0.6 * r * soft) / (1.2 * r * soft + 1e-3), 0, 1); A = A * (vis(zn) * (1 - fa) + vis(zf) * fa); A = A[..., None]
     c = np.asarray(col, np.float32) * (lum[0] + lum[1] * L[..., None])
     if getattr(cam, "fog", None): k = math.exp(-cam.fog[0] * d * 0.8 * fogk); c = c * k + cam.fog[1] * (1 - k)
     img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - A) + c * A
 LIGHT = {"rain": 0.80, "dry": 0.86, "sun": 1.0, "yard": 1.0, "stage": 0.8}; WIND = np.array([-1.2, 1.9, 0.0])
+def track(p, x): x = min(len(p) - 1.0, max(0.0, x)); i = min(len(p) - 2, int(x)); return p[i] + (p[i + 1] - p[i]) * (x - i)     # smooth place between two samples: rounding put the steam up to half a metre in front of a fast chimney
 def steam(img, z, cam, em, t, look, boost=1.0):
     """steam from every chimney: sharp white chuffs that shoot up (jet) or a slow grey drift that lies back over the train (lazy)"""
     todo = []
     for e in em:
-        p = np.array(e["p"]); t0, dt = e["t0"], e["dt"]; at = lambda q: p[min(len(p) - 1, max(0, int(round((q - t0) / dt))))]; val = lambda k, q: (e[k][min(len(e[k]) - 1, max(0, int(round((q - t0) / dt))))] if isinstance(e.get(k), list) else e.get(k, 0)); jet = e["kind"] == "jet"; far = np.linalg.norm(at(t) - cam.c); rate = (70 if jet else 17) * (1.5 if far < 12 else 1.0 if far < 90 else 0.62); life = (4.6 if jet else 6.0); i1 = int(t * rate); i0 = int((t - life) * rate) + 1; pw = val("power", t); lit = LIGHT[look]; seed = sum(map(ord, e["name"])) % 97
+        p = np.array(e["p"]); t0, dt = e["t0"], e["dt"]; at = lambda q: track(p, (q - t0) / dt); val = lambda k, q: (e[k][min(len(e[k]) - 1, max(0, int(round((q - t0) / dt))))] if isinstance(e.get(k), list) else e.get(k, 0)); jet = e["kind"] == "jet"; far = np.linalg.norm(at(t) - cam.c); rate = (70 if jet else 17) * (1.5 if far < 12 else 1.0 if far < 90 else 0.62); life = (4.6 if jet else 6.0); i1 = int(t * rate); i0 = int((t - life) * rate) + 1; pw = val("power", t); lit = LIGHT[look]; seed = sum(map(ord, e["name"])) % 97
         for i in range(i0, i1 + 1):
             tb = i / rate + 0.6 / rate * rnd(i, seed); a = t - tb
             if a < 0 or a > life: continue
@@ -87,7 +90,7 @@ def steam(img, z, cam, em, t, look, boost=1.0):
 # ---------------------------------------------------------------- light things: sparks, arrows, flames, water
 def add_glow(img, lay, r, k): h = cv2.resize(lay, (W // 4, H // 4), interpolation=cv2.INTER_AREA); h = cv2.GaussianBlur(h, (0, 0), r / 4); img += cv2.resize(h, (W, H), interpolation=cv2.INTER_LINEAR) * k
 def sparks(img, z, cam, em, t, n=60, k=1.0):
-    e = [e for e in em if e["kind"] == "jet"][0]; p = np.array(e["p"]); at = lambda q: p[min(len(p) - 1, max(0, int(round((q - e["t0"]) / e["dt"]))))]; lay = np.zeros_like(img); rate = n / 1.1
+    e = [e for e in em if e["kind"] == "jet"][0]; p = np.array(e["p"]); at = lambda q: track(p, (q - e["t0"]) / e["dt"]); lay = np.zeros_like(img); rate = n / 1.1
     for i in range(int((t - 1.1) * rate), int(t * rate) + 1):
         a = t - i / rate
         if a < 0 or rnd(i, 9) < 0.25: continue
@@ -191,23 +194,30 @@ def film(a, look, r=None):
 def carry(z, a, b):
     """where every point of picture a (distance z, camera/trains a) lies in the camera of moment b: hills and track stand still, whatever is inside a train's outline has moved along the line with it"""
     import blsworld as BW
-    sc = 2; zz = z[::sc, ::sc]; ca, cb = Cam(a), Cam(b); X = ca.c + ca.ray(1)[::sc, ::sc] * np.minimum(zz, 2400.0)[..., None]; near = zz < 420
+    ca, cb = Cam(a), Cam(b); X = ca.c + ca.ray(1) * np.minimum(z, 2400.0)[..., None]; near = z < 420
     if a.get("trains"):
-        BW.SIDING = (770.0, 62.0, 4.7) if any(q["siding"] for q in a["trains"]) else None; p = X[near]; s, d = BW.sd(p[:, 0], p[:, 1]); h = p[:, 2] - BW.at(s)[2]; q = p.copy()
+        BW.SIDING = (770.0, 62.0, 4.7) if any(q["siding"] for q in a["trains"]) else None; p = X[near]; s, d = BW.sd(p[:, 0], p[:, 1]); h = p[:, 2] - BW.at(s)[2]
+        def pos(s_, o): x, y, zt, hd, _ = BW.at(s_); return np.stack([x - o * np.sin(hd), y + o * np.cos(hd), zt], 1)
         for u, v in zip(a["trains"], b["trains"]):
-            of = BW.off_siding if u["siding"] else BW.off_main(u["d"]); m = (np.abs(d - of(s)) < 1.85) & (h > 0.03) & (h < 4.7) & (s < u["s"] + 0.4) & (s > u["s"] - u["length"]); s1 = s[m] + v["s"] - u["s"]; x, y, zt, hd, _ = BW.at(s1); d1 = d[m] - of(s[m]) + of(s1); q[m] = np.stack([x - d1 * np.sin(hd), y + d1 * np.cos(hd), zt + h[m]], 1)
-        X[near] = q
-    x, y, dd = cb.px(X); f = lambda q: cv2.resize(q.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR); return f(x), f(y), f(np.linalg.norm(X - cb.c, axis=-1))
+            of = BW.off_siding if u["siding"] else BW.off_main(u["d"]); m = (np.abs(d - of(s)) < 1.95) & (h > 0.10) & (h < 4.9) & (s < u["s"] + 0.6) & (s > u["s"] - u["length"]); s0 = s[m]; s1 = s0 + v["s"] - u["s"]; r = d[m] - of(s0); p[m] += pos(s1, of(s1) + r) - pos(s0, of(s0) + r)
+        X[near] = p
+    x, y, dd = cb.px(X); return x.astype(np.float32), y.astype(np.float32), np.where(dd > 0.05, np.linalg.norm(X - cb.c, axis=-1), np.inf).astype(np.float32)
+def splat(im, z, fa, fm):
+    """picture a seen from the moment fm: every point is thrown to its new place, near things over far ones; returns picture, distance, and where nothing landed"""
+    z = cv2.erode(z, np.ones((7, 7), np.uint8)); x, y, d = carry(z, fa, fm); o = np.argsort(-d, axis=None, kind="stable"); o = o[np.isfinite(d.ravel()[o])]; xf, yf = x.ravel()[o], y.ravel()[o]; x0, y0 = np.floor(xf - 0.5).astype(np.int64), np.floor(yf - 0.5).astype(np.int64)
+    ok = (x0 >= -1) & (x0 < W) & (y0 >= -1) & (y0 < H); o, x0, y0 = o[ok], x0[ok], y0[ok]
+    best = np.full((H + 2) * (W + 2), -1, np.int64); dist = np.full((H + 2) * (W + 2), np.inf, np.float32); dr = d.ravel()
+    for k in range(4):
+        q = (y0 + 1 + k // 2) * (W + 2) + x0 + 1 + k % 2; t = np.full((H + 2) * (W + 2), -1, np.int64); t[q] = o; dk = np.where(t >= 0, dr[np.maximum(t, 0)], np.inf); w = dk < dist; best = np.where(w, t, best); dist = np.where(w, dk, dist)
+    best = best.reshape(H + 2, W + 2)[1:-1, 1:-1]; hole = best < 0; b = np.maximum(best, 0); gy, gx = np.mgrid[0:H, 0:W].astype(np.float32); sx = (b % W) + gx + 0.5 - x.ravel()[b]; sy = (b // W) + gy + 0.5 - y.ravel()[b]
+    return cv2.remap(im, sx.astype(np.float32), sy.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), np.where(hole, 2500.0, dr[b]).astype(np.float32), hole
 def tween(A, B, fa, fb, fm, u):
-    """picture at the moment fm between A and B (u = 0..1): both are carried there along their true motion and mixed; where they disagree the nearer thing wins"""
-    gx, gy = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32)); res = []
-    for (im, z), f in ((A, fa), (B, fb)):
-        x, y, d = carry(z, f, fm); fx, fy = x - gx - 0.5, y - gy - 0.5; sx, sy = gx - fx, gy - fy
-        for _ in range(2): sx, sy = gx - cv2.remap(fx, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), gy - cv2.remap(fy, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        ok = ((sx > -1) & (sx < W) & (sy > -1) & (sy < H)).astype(np.float32); res.append((cv2.remap(im, sx, sy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), cv2.remap(d, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), cv2.GaussianBlur(ok, (0, 0), 4) * ok + 1e-3))
-    (ia, da, oa), (ib, db, ob) = res; r = np.log(np.maximum(da, 0.1) / np.maximum(db, 0.1)); near = 1 / (1 + np.exp(np.clip(r * 14, -20, 20))); near = np.where(np.abs(r) > 0.12, near, 0.5); wa = (1 - u) * oa * near; wb = u * ob * (1 - near); w = cv2.GaussianBlur((wa / (wa + wb)).astype(np.float32), (0, 0), 1.2)[..., None]; return ia * w + ib * (1 - w), da * w[..., 0] + db * (1 - w[..., 0])
+    """picture at the moment fm between A and B (u = 0..1): both are carried there along their true motion and mixed; where they disagree the nearer thing wins, where one saw nothing the other fills in"""
+    (ia, da, ha), (ib, db, hb) = splat(*A, fa, fm), splat(*B, fb, fm); r = np.log(da / db); wa = np.where(np.abs(r) < 0.06, 1 - u, (r < 0).astype(np.float32)); wa = np.where(ha, 0.0, np.where(hb, 1.0, wa)).astype(np.float32); w = cv2.GaussianBlur(wa, (0, 0), 0.7); w = np.where(ha, 0.0, np.where(hb, 1.0, w))[..., None]; im = ia * w + ib * (1 - w); z = np.where(w[..., 0] > 0.5, da, db); no = (ha & hb).astype(np.uint8)
+    if no.any(): im = cv2.inpaint((np.clip(im, 0, 1) * 255).astype(np.uint8), no, 3, cv2.INPAINT_TELEA).astype(np.float32) / 255 * no[..., None] + im * (1 - no[..., None]); z = np.where(no, cv2.erode(np.maximum(da, db), np.ones((5, 5))), z)
+    return im, z
 def load(base):
-    im = cv2.imread(base + ".png", cv2.IMREAD_UNCHANGED)[..., :3][..., ::-1].astype(np.float32) / 255; z = np.nan_to_num(np.load(base + ".npz")["z"].astype(np.float32), posinf=2500.0)
+    im = cv2.imread(base + ".png", cv2.IMREAD_UNCHANGED); im = im[..., :3][..., ::-1].astype(np.float32) / (65535 if im.dtype == np.uint16 else 255); z = np.nan_to_num(np.load(base + ".npz")["z"].astype(np.float32), posinf=2500.0)
     if im.shape[0] != H: im = np.clip(cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC), 0, 1); z = cv2.resize(z, (W, H), interpolation=cv2.INTER_LINEAR)
     return im, z
 def finish(name, t, meta, im, z): cam = Cam(meta["frames"][f"{t:07.3f}"]); cam.zl = layers(z); return film(np.clip(shot_fx(name, np.clip(im, 0, 1) ** GAM, z, cam, meta, t), 0, None) ** (1 / GAM), meta["look"])
