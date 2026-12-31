@@ -98,7 +98,11 @@ def boulders(samples, seed=17, far=320.0, dens=1.0):
         before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(JS.PH, a, a + ".gltf")); bpy.context.view_layer.update()
         for o in set(bpy.data.objects) - before:
             o.hide_render = True
-            if o.type == "MESH": s = max(o.dimensions); obs.append((o, 1.0 / max(s, 0.01)))
+            if o.type != "MESH": continue
+            s = max(o.dimensions); obs.append((o, 1.0 / max(s, 0.01)))
+            for m in o.data.materials:                                    # the scans are pinkish: plain grey rock looks right in a meadow
+                t = m.node_tree; q = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"]
+                if q.is_linked and q.links[0].from_node.type != "HUE_SAT": h = t.nodes.new("ShaderNodeHueSaturation"); h.inputs["Saturation"].default_value, h.inputs["Value"].default_value = 0.22, 0.62; t.links.new(q.links[0].from_socket, h.inputs["Color"]); t.links.new(h.outputs[0], q)
     rg = RNG(seed); T = _cells(samples, ((3.2, 60.0), (6.0, 150.0), (11.0, far)), zup=0.5); x, y, z, s, d, cd, st = T.T; m = BW.ridged(x / 23.0, y / 23.0, 77, 4); p = 0.5 * BW.sm((m - 0.55) / 0.12) * (np.abs(d) > 9.5) + 0.02 * (np.abs(d) > 8.5); ok = rg.random(len(x)) < p * dens; x, y, z, st = [q[ok] for q in (x, y, z, st)]; size = rg.uniform(0.5, 1.7, len(x)) ** 1.6 * np.where(st > 5, 1.8, 1.0); k = rg.integers(0, len(obs), len(x)); r = rg.uniform(0, 6.283, len(x))
     for i, (o, u) in enumerate(obs): q = k == i; _instance(f"boulder{i}", o, np.stack([x[q], y[q], z[q] - 0.18 * size[q]], 1), np.stack([rg.uniform(-.3, .3, q.sum()), rg.uniform(-.3, .3, q.sum()), r[q]], 1), np.stack([size[q] * u] * 3, 1))
     print("ROCKS", len(x), flush=True)
