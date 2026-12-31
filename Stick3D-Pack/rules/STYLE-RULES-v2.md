@@ -9,3 +9,5 @@
 6. Color: raise saturation, richer grade (warm/cool split), closer to reference.
 7. Process: keep rules; iterate on the existing draft (src/Video.tsx + src/style/*), partial renders only for changed scenes.
 Target: ~80% identical to reference.
+
+8. Realism effects (HDRI sky, PBR, grading, motion blur, terrain, water): see .claude/skills/render-effects/SKILL.md (test before first use).
