@@ -204,17 +204,18 @@ def carry(z, a, b):
     x, y, dd = cb.px(X); return x.astype(np.float32), y.astype(np.float32), np.where(dd > 0.05, np.linalg.norm(X - cb.c, axis=-1), np.inf).astype(np.float32)
 def splat(im, z, fa, fm):
     """picture a seen from the moment fm: every point is thrown to its new place, near things over far ones; returns picture, distance, and where nothing landed"""
-    z = cv2.erode(z, np.ones((7, 7), np.uint8)); x, y, d = carry(z, fa, fm); o = np.argsort(-d, axis=None, kind="stable"); o = o[np.isfinite(d.ravel()[o])]; xf, yf = x.ravel()[o], y.ravel()[o]; x0, y0 = np.floor(xf - 0.5).astype(np.int64), np.floor(yf - 0.5).astype(np.int64)
+    # edges travel with the thing in front; the distance handed on stays the true one, or haze and steam leave a rim round everything
+    z0 = z; z = cv2.erode(z, np.ones((7, 7), np.uint8)); x, y, d = carry(z, fa, fm); o = np.argsort(-d, axis=None, kind="stable"); o = o[np.isfinite(d.ravel()[o])]; xf, yf = x.ravel()[o], y.ravel()[o]; x0, y0 = np.floor(xf - 0.5).astype(np.int64), np.floor(yf - 0.5).astype(np.int64)
     ok = (x0 >= -1) & (x0 < W) & (y0 >= -1) & (y0 < H); o, x0, y0 = o[ok], x0[ok], y0[ok]
     best = np.full((H + 2) * (W + 2), -1, np.int64); dist = np.full((H + 2) * (W + 2), np.inf, np.float32); dr = d.ravel()
     for k in range(4):
         q = (y0 + 1 + k // 2) * (W + 2) + x0 + 1 + k % 2; t = np.full((H + 2) * (W + 2), -1, np.int64); t[q] = o; dk = np.where(t >= 0, dr[np.maximum(t, 0)], np.inf); w = dk < dist; best = np.where(w, t, best); dist = np.where(w, dk, dist)
     best = best.reshape(H + 2, W + 2)[1:-1, 1:-1]; hole = best < 0; b = np.maximum(best, 0); gy, gx = np.mgrid[0:H, 0:W].astype(np.float32); sx = (b % W) + gx + 0.5 - x.ravel()[b]; sy = (b // W) + gy + 0.5 - y.ravel()[b]
-    return cv2.remap(im, sx.astype(np.float32), sy.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), np.where(hole, 2500.0, dr[b]).astype(np.float32), hole
+    return cv2.remap(im, sx.astype(np.float32), sy.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), np.where(hole, 2500.0, dr[b]).astype(np.float32), hole, np.where(hole, 2500.0, z0.ravel()[b] * dr[b] / np.maximum(z.ravel()[b], 0.01)).astype(np.float32)
 def tween(A, B, fa, fb, fm, u):
     """picture at the moment fm between A and B (u = 0..1): both are carried there along their true motion and mixed; where they disagree the nearer thing wins, where one saw nothing the other fills in"""
-    (ia, da, ha), (ib, db, hb) = splat(*A, fa, fm), splat(*B, fb, fm); r = np.log(da / db); wa = np.where(np.abs(r) < 0.06, 1 - u, (r < 0).astype(np.float32)); wa = np.where(ha, 0.0, np.where(hb, 1.0, wa)).astype(np.float32); w = cv2.GaussianBlur(wa, (0, 0), 0.7); w = np.where(ha, 0.0, np.where(hb, 1.0, w))[..., None]; im = ia * w + ib * (1 - w); z = np.where(w[..., 0] > 0.5, da, db); no = (ha & hb).astype(np.uint8)
-    if no.any(): im = cv2.inpaint((np.clip(im, 0, 1) * 255).astype(np.uint8), no, 3, cv2.INPAINT_TELEA).astype(np.float32) / 255 * no[..., None] + im * (1 - no[..., None]); z = np.where(no, cv2.erode(np.maximum(da, db), np.ones((5, 5))), z)
+    (ia, da, ha, ta), (ib, db, hb, tb) = splat(*A, fa, fm), splat(*B, fb, fm); r = np.log(da / db); wa = np.where(np.abs(r) < 0.06, 1 - u, (r < 0).astype(np.float32)); wa = np.where(ha, 0.0, np.where(hb, 1.0, wa)).astype(np.float32); w = cv2.GaussianBlur(wa, (0, 0), 0.7); w = np.where(ha, 0.0, np.where(hb, 1.0, w))[..., None]; im = ia * w + ib * (1 - w); z = np.where(w[..., 0] > 0.5, ta, tb); no = (ha & hb).astype(np.uint8)
+    if no.any(): im = cv2.inpaint((np.clip(im, 0, 1) * 255).astype(np.uint8), no, 3, cv2.INPAINT_TELEA).astype(np.float32) / 255 * no[..., None] + im * (1 - no[..., None]); z = np.where(no, cv2.erode(np.maximum(ta, tb), np.ones((5, 5))), z)
     return im, z
 def load(base):
     im = cv2.imread(base + ".png", cv2.IMREAD_UNCHANGED); im = im[..., :3][..., ::-1].astype(np.float32) / (65535 if im.dtype == np.uint16 else 255); z = np.nan_to_num(np.load(base + ".npz")["z"].astype(np.float32), posinf=2500.0)
