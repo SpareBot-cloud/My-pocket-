@@ -41,7 +41,7 @@ def layers(z, r=9):
     """leaves in front of far hills: one pixel holds both. returns near and far distance round each pixel and the share of the far one, so fog and steam are mixed by layer and no pale rim is left on foliage"""
     k = np.ones((r, r), np.uint8); mix = lambda n, f: np.clip((z - n) / np.maximum(f - n, 1e-3), 0, 1); zn, zf = cv2.erode(z, k), cv2.dilate(z, k); a = mix(zn, zf)
     far = cv2.erode(z, np.ones((5, 5), np.uint8)) > 28; n2 = cv2.erode(np.where(far, z, 1e6).astype(np.float32), k); g = lambda q: cv2.GaussianBlur(q.astype(np.float32), (0, 0), 2.2)     # distance is grainy where leaves are motion-blurred (the picture is not): even it out beyond the trains
-    return np.where(far, n2, zn), zf, np.where(far, g(mix(n2, zf) * far) / (g(far) + 1e-4), a)
+    m = far & (zf - n2 > 0.01 * zf); return np.where(far, n2, zn), zf, np.where(m, g(mix(n2, zf) * m) / (g(m) + 1e-4), a)     # only where two layers really meet: an even spot has no share to pass on
 def mist(img, zl, cam, P, t, zref):
     """P = dict(base, low = density in the mist layer, top = layer height above zref); the mist is summed once on a coarse grid of view rays and depth steps, then looked up per pixel"""
     sc, n, far, pw = 12, 28, 1800.0, 1.8; d = cam.ray(sc); e = ((np.arange(n + 1) / n) ** pw) * far; tau = [np.zeros(d.shape[:2], np.float32)]

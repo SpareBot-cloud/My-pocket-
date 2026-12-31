@@ -49,7 +49,7 @@ def _cells(samples, rings, near=0.0, margin=1.1, zup=3.0, seed=5):
         Z = np.zeros(len(X)); Z, S, D = BW.ground(X, Y, True); Z = BW.settled(X, Y, Z, D); vis, dm = seen(np.stack([X, Y, Z + zup], 1), samples, margin, near); out.append(np.stack([X[vis], Y[vis], Z[vis], S[vis], D[vis], dm[vis], np.full(vis.sum(), step)], 1)); r0 = r1
     return np.concatenate(out)
 def slope(X, Y, e=1.5): return np.hypot(BW.ground(X + e, Y) - BW.ground(X - e, Y), BW.ground(X, Y + e) - BW.ground(X, Y - e)) / (2 * e)
-def woods(samples, density=1.0, clear=11.5, far=1500.0, seed=3, lit=1.0, keep=None, near_trees=True):
+def woods(samples, density=1.0, clear=11.5, far=1500.0, seed=3, lit=1.0, keep=None, near_trees=True, drop=None):
     """broadleaf woods in gold / orange / russet / olive with dark firs among them, thinning out up the mountain; bracken and shrubs along the line"""
     lib = library(); loc = np.mean([s[2] for s in samples], 0); rg = RNG(seed); T = _cells(samples, ((5.0, 90.0), (6.2, 220.0), (8.0, 480.0), (11.5, 950.0), (18.0, far)), near=0.0, zup=6.0, margin=1.18)
     x, y, z, s, d, cd, st = T.T; zl = np.interp(s, BW.SS, BW._Z); hgt = z - zl; mask = BW.fbm(x / 70.0, y / 70.0, 91, 4); hr = np.where(d < 0, BW.bed_half_right(s), 5.5); lim = clear + (hr - 5.5)
@@ -59,6 +59,7 @@ def woods(samples, density=1.0, clear=11.5, far=1500.0, seed=3, lit=1.0, keep=No
     x, y, z, s, d, cd, st, hgt = [q[ok] for q in (x, y, z, s, d, cd, st, hgt)]; fir = rg.random(len(x)) < 0.10 + 0.25 * BW.sm((BW.fbm(x / 120.0, y / 120.0, 55, 3) - 0.5) / 0.1); broad = [i for i, c in enumerate(lib) if c["kind"] in ("tree_small_02", "island_tree_01", "jacaranda_tree")]; con = [i for i, c in enumerate(lib) if c["kind"].startswith(("fir", "pine"))]
     # neighbouring trees share a colour: pick the card by a slow noise, so the wood is patched in gold and russet and not confetti
     pn = BW.fbm(x / 34.0, y / 34.0, 23, 3) * 2.2 + rg.random(len(x)) * 0.55; pick = np.where(fir, np.array(con)[rg.integers(0, len(con), len(x))], np.array(broad)[(pn * len(broad)).astype(int) % len(broad)]); H = np.where(fir, rg.uniform(9, 17, len(x)), rg.uniform(6.5, 12.5, len(x))) * np.where(np.abs(d) < 24, 0.75, 1.0) * np.where(st > 11, 1.2, 1.0) * np.where(st > 17, 1.3, 1.0)
+    if drop is not None: k = ~drop(x, y, s, d, H); pick, x, y, z, H = [q[k] for q in (pick, x, y, z, H)]     # single trees in the camera's way, taken out after all the dice: the rest of the wood stays as it was
     n = _stand(lib, pick, x, y, z, H, loc, rg, lit, "wood"); print("TREES", n, flush=True); return n
 def _stand(lib, pick, x, y, z, H, loc, rg, lit, name):
     n = 0; yaw = np.arctan2(loc[1] - y, loc[0] - x) - math.pi / 2 + math.pi + rg.uniform(-.25, .25, len(x))

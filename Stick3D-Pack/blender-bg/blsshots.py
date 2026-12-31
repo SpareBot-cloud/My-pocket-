@@ -80,7 +80,7 @@ def s10():
 # ---------------------------------------------------------------- S14: the sun comes out
 @shot("S14", 51.85, 55.60)
 def s14():
-    start("sun"); run("green", lambda t: 1688 + 10.0 * (t - 51.85), 8, fire=0.6, power=0.9); camfn(lambda t: (lambda q: (BW.P(1766 + 4 * q, 15 + 0.6 * q, 5.6 + 1.5 * q), BW.P(1690 + 9 * q, 1.5, 7.5), 37))(t - 51.85)); world((51.9, 53.7, 55.5), 1360, 1960, stream=True, poles=False, stone_scale=0.6, mid=1650, far=2600, gfar=520)
+    start("sun"); run("green", lambda t: 1688 + 10.0 * (t - 51.85), 8, fire=0.6, power=0.9); camfn(lambda t: (lambda q: (BW.P(1766 + 4 * q, 15 + 0.6 * q, 5.6 + 1.5 * q), BW.P(1690 + 9 * q, 1.5, 7.5), 37))(t - 51.85)); world((51.9, 53.7, 55.5), 1360, 1960, stream=True, poles=False, stone_scale=0.6, mid=1650, far=2600, gfar=520, drop=lambda x, y, s, d, H: (s > 1752) & (s < 1800) & (d > 6) & (d < 26))   # no tree in the way of the rising camera
 
 # ----------------------------------------------------------------
 def make(name):

@@ -18,7 +18,7 @@ LOOKS = {"rain": dict(wet=0.75, hdr="overcast_soil_puresky", ws=0.62, sun=0.9, d
          "yard": dict(wet=0.0, hdr="kloofendal_48d_partly_cloudy_puresky", ws=0.8, sun=4.2, dir=(-0.45, -0.55, 0.62), ang=0.02, col=(1.0, 0.92, 0.80), exp=0.0, lit=1.0, sat=1.0),
          "stage": dict(wet=0.0, hdr="overcast_soil_puresky", ws=0.35, sun=0.0, dir=(0, 0, 1), ang=0.5, col=(1, 1, 1), exp=0.2, lit=0.5, sat=0.9)}
 def start(look, **kw):
-    L = C.L = dict(LOOKS[look], **kw); C.look = look; GW.WET = L["wet"]; C.sc = sc = JS.setup(int(os.environ.get("PCT", "100")), int(os.environ.get("SMP", "16")), 1080, 1920); sc.render.use_persistent_data = True; sc.cycles.max_bounces = 7; sc.cycles.transparent_max_bounces = 96; sc.cycles.adaptive_threshold = 0.03
+    L = C.L = dict(LOOKS[look], **kw); C.look = look; GW.WET = L["wet"]; C.sc = sc = JS.setup(int(os.environ.get("PCT", "100")), int(os.environ.get("SMP", "16")), 1080, 1920); sc.render.use_persistent_data = True; sc.cycles.max_bounces = 7; sc.cycles.transparent_max_bounces = int(os.environ.get("TB", "96")); sc.cycles.adaptive_threshold = 0.03
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = float(os.environ.get("EXPO", L["exp"])); JS.world(L["hdr"], strength=L["ws"])
     if L["sun"]: JS.sun_light(V(L["dir"]).normalized(), L["sun"], L["ang"], L["col"])
     vl = sc.view_layers[0]; vl.use_pass_mist = True; ms = sc.world.mist_settings; ms.start, ms.depth, ms.falloff = 0.0, MIST, "LINEAR"
@@ -28,14 +28,14 @@ def pose(t):
     for f in C.anim: f(t)
     cam_pose(t); _cards(t)
 # ---------------------------------------------------------------- the mountain line
-def world(times, s0, s1, *, trees=1.0, grass=True, stones=True, poles=True, stream=False, fences=(), posts=(), ground0=None, keep=None, clear=11.5, dens=2, far=1500.0, gfar=420.0, mid=None, stone_scale=1.0):
+def world(times, s0, s1, *, trees=1.0, grass=True, stones=True, poles=True, stream=False, fences=(), posts=(), ground0=None, keep=None, clear=11.5, dens=2, far=1500.0, gfar=420.0, mid=None, stone_scale=1.0, drop=None):
     """terrain, tracks, stones, grass, shrubs, trees for the cameras of this shot"""
     S = cam_samples(times); loc = np.mean([q[2] for q in S], 0) if mid is None else BW.P(mid); BW.terrain(s0, s1, loc[0], loc[1]); BW.track(s0, s1, wet=C.L["wet"])
     if stream: BW.stream(s0, s1)
     if poles: BW.poles(s0, s1)
     for f in fences: BW.fence(*f)
     for p in posts: BW.milepost(*p)
-    if trees: VG.SAT = C.L["sat"]; VG.woods(S, density=trees, clear=clear, far=far, lit=C.L["lit"], keep=keep); VG.undergrowth(S, lit=C.L["lit"], keep=keep)
+    if trees: VG.SAT = C.L["sat"]; VG.woods(S, density=trees, clear=clear, far=far, lit=C.L["lit"], keep=keep, drop=drop); VG.undergrowth(S, lit=C.L["lit"], keep=keep)
     if grass: VG.grass(S, keep=keep, dens=dens, far=gfar); VG.boulders(S)
     if stones: VG.stones(S, scale=stone_scale)
     return S
