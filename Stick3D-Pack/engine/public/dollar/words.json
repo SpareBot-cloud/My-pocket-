@@ -1,0 +1,652 @@
+[
+ {
+  "word": "His",
+  "start": 0.0,
+  "end": 0.19
+ },
+ {
+  "word": "fake",
+  "start": 0.19,
+  "end": 0.41
+ },
+ {
+  "word": "money",
+  "start": 0.41,
+  "end": 0.71
+ },
+ {
+  "word": "spelled",
+  "start": 0.71,
+  "end": 1.04
+ },
+ {
+  "word": "Washington",
+  "start": 1.04,
+  "end": 1.63
+ },
+ {
+  "word": "wrong",
+  "start": 1.63,
+  "end": 2.06
+ },
+ {
+  "word": "Yet",
+  "start": 2.32,
+  "end": 2.48
+ },
+ {
+  "word": "the",
+  "start": 2.48,
+  "end": 2.56
+ },
+ {
+  "word": "Secret",
+  "start": 2.56,
+  "end": 2.99
+ },
+ {
+  "word": "Service",
+  "start": 2.99,
+  "end": 3.42
+ },
+ {
+  "word": "couldn't",
+  "start": 3.42,
+  "end": 3.67
+ },
+ {
+  "word": "catch",
+  "start": 3.67,
+  "end": 3.96
+ },
+ {
+  "word": "him",
+  "start": 3.96,
+  "end": 4.12
+ },
+ {
+  "word": "for",
+  "start": 4.12,
+  "end": 4.27
+ },
+ {
+  "word": "ten",
+  "start": 4.27,
+  "end": 4.56
+ },
+ {
+  "word": "years",
+  "start": 4.56,
+  "end": 5.04
+ },
+ {
+  "word": "His",
+  "start": 5.28,
+  "end": 5.4
+ },
+ {
+  "word": "secret",
+  "start": 5.4,
+  "end": 5.91
+ },
+ {
+  "word": "He",
+  "start": 5.91,
+  "end": 6.09
+ },
+ {
+  "word": "only",
+  "start": 6.09,
+  "end": 6.35
+ },
+ {
+  "word": "faked",
+  "start": 6.35,
+  "end": 6.66
+ },
+ {
+  "word": "one",
+  "start": 6.66,
+  "end": 6.91
+ },
+ {
+  "word": "dollar",
+  "start": 6.91,
+  "end": 7.26
+ },
+ {
+  "word": "bills",
+  "start": 7.26,
+  "end": 7.76
+ },
+ {
+  "word": "Who",
+  "start": 7.98,
+  "end": 8.1
+ },
+ {
+  "word": "checks",
+  "start": 8.1,
+  "end": 8.42
+ },
+ {
+  "word": "a",
+  "start": 8.42,
+  "end": 8.48
+ },
+ {
+  "word": "dollar",
+  "start": 8.48,
+  "end": 9.02
+ },
+ {
+  "word": "And",
+  "start": 9.02,
+  "end": 9.23
+ },
+ {
+  "word": "he",
+  "start": 9.23,
+  "end": 9.31
+ },
+ {
+  "word": "never",
+  "start": 9.31,
+  "end": 9.6
+ },
+ {
+  "word": "used",
+  "start": 9.6,
+  "end": 9.91
+ },
+ {
+  "word": "the",
+  "start": 9.91,
+  "end": 9.99
+ },
+ {
+  "word": "same",
+  "start": 9.99,
+  "end": 10.25
+ },
+ {
+  "word": "shop",
+  "start": 10.25,
+  "end": 10.58
+ },
+ {
+  "word": "twice",
+  "start": 10.58,
+  "end": 11.08
+ },
+ {
+  "word": "Agents",
+  "start": 11.34,
+  "end": 11.7
+ },
+ {
+  "word": "handed",
+  "start": 11.7,
+  "end": 12.09
+ },
+ {
+  "word": "out",
+  "start": 12.09,
+  "end": 12.34
+ },
+ {
+  "word": "two",
+  "start": 12.34,
+  "end": 12.61
+ },
+ {
+  "word": "hundred",
+  "start": 12.61,
+  "end": 13.01
+ },
+ {
+  "word": "thousand",
+  "start": 13.01,
+  "end": 13.44
+ },
+ {
+  "word": "warning",
+  "start": 13.44,
+  "end": 13.76
+ },
+ {
+  "word": "posters",
+  "start": 13.76,
+  "end": 14.4
+ },
+ {
+  "word": "Still",
+  "start": 14.64,
+  "end": 14.97
+ },
+ {
+  "word": "nothing",
+  "start": 14.97,
+  "end": 15.28
+ },
+ {
+  "word": "worked",
+  "start": 15.28,
+  "end": 15.7
+ },
+ {
+  "word": "Until",
+  "start": 15.7,
+  "end": 15.98
+ },
+ {
+  "word": "a",
+  "start": 15.98,
+  "end": 16.01
+ },
+ {
+  "word": "fire",
+  "start": 16.01,
+  "end": 16.57
+ },
+ {
+  "word": "Firefighters",
+  "start": 16.77,
+  "end": 17.47
+ },
+ {
+  "word": "tossed",
+  "start": 17.47,
+  "end": 17.84
+ },
+ {
+  "word": "his",
+  "start": 17.84,
+  "end": 17.99
+ },
+ {
+  "word": "junk",
+  "start": 17.99,
+  "end": 18.34
+ },
+ {
+  "word": "out",
+  "start": 18.34,
+  "end": 18.5
+ },
+ {
+  "word": "the",
+  "start": 18.5,
+  "end": 18.57
+ },
+ {
+  "word": "window",
+  "start": 18.57,
+  "end": 19.07
+ },
+ {
+  "word": "into",
+  "start": 19.07,
+  "end": 19.36
+ },
+ {
+  "word": "an",
+  "start": 19.36,
+  "end": 19.43
+ },
+ {
+  "word": "empty",
+  "start": 19.43,
+  "end": 19.8
+ },
+ {
+  "word": "lot",
+  "start": 19.8,
+  "end": 20.22
+ },
+ {
+  "word": "Weeks",
+  "start": 20.45,
+  "end": 20.71
+ },
+ {
+  "word": "later",
+  "start": 20.71,
+  "end": 21.09
+ },
+ {
+  "word": "boys",
+  "start": 21.09,
+  "end": 21.49
+ },
+ {
+  "word": "playing",
+  "start": 21.49,
+  "end": 21.84
+ },
+ {
+  "word": "in",
+  "start": 21.84,
+  "end": 21.91
+ },
+ {
+  "word": "the",
+  "start": 21.91,
+  "end": 21.98
+ },
+ {
+  "word": "snow",
+  "start": 21.98,
+  "end": 22.39
+ },
+ {
+  "word": "found",
+  "start": 22.39,
+  "end": 22.74
+ },
+ {
+  "word": "his",
+  "start": 22.74,
+  "end": 22.88
+ },
+ {
+  "word": "printing",
+  "start": 22.88,
+  "end": 23.27
+ },
+ {
+  "word": "plates",
+  "start": 23.27,
+  "end": 23.74
+ },
+ {
+  "word": "The",
+  "start": 23.99,
+  "end": 24.06
+ },
+ {
+  "word": "mystery",
+  "start": 24.06,
+  "end": 24.46
+ },
+ {
+  "word": "man",
+  "start": 24.46,
+  "end": 24.89
+ },
+ {
+  "word": "A",
+  "start": 25.02,
+  "end": 25.09
+ },
+ {
+  "word": "junk",
+  "start": 25.09,
+  "end": 25.42
+ },
+ {
+  "word": "collector",
+  "start": 25.42,
+  "end": 25.93
+ },
+ {
+  "word": "in",
+  "start": 25.93,
+  "end": 26.01
+ },
+ {
+  "word": "his",
+  "start": 26.01,
+  "end": 26.11
+ },
+ {
+  "word": "seventies",
+  "start": 26.11,
+  "end": 26.86
+ },
+ {
+  "word": "His",
+  "start": 27.09,
+  "end": 27.29
+ },
+ {
+  "word": "excuse",
+  "start": 27.29,
+  "end": 27.99
+ },
+ {
+  "word": "Nobody",
+  "start": 27.99,
+  "end": 28.42
+ },
+ {
+  "word": "ever",
+  "start": 28.42,
+  "end": 28.64
+ },
+ {
+  "word": "lost",
+  "start": 28.64,
+  "end": 29.01
+ },
+ {
+  "word": "more",
+  "start": 29.01,
+  "end": 29.23
+ },
+ {
+  "word": "than",
+  "start": 29.23,
+  "end": 29.34
+ },
+ {
+  "word": "a",
+  "start": 29.34,
+  "end": 29.38
+ },
+ {
+  "word": "dollar",
+  "start": 29.38,
+  "end": 29.94
+ },
+ {
+  "word": "He",
+  "start": 30.15,
+  "end": 30.27
+ },
+ {
+  "word": "served",
+  "start": 30.27,
+  "end": 30.61
+ },
+ {
+  "word": "just",
+  "start": 30.61,
+  "end": 30.84
+ },
+ {
+  "word": "four",
+  "start": 30.84,
+  "end": 31.06
+ },
+ {
+  "word": "months",
+  "start": 31.06,
+  "end": 31.47
+ },
+ {
+  "word": "and",
+  "start": 31.47,
+  "end": 31.69
+ },
+ {
+  "word": "paid",
+  "start": 31.69,
+  "end": 31.91
+ },
+ {
+  "word": "a",
+  "start": 31.91,
+  "end": 31.94
+ },
+ {
+  "word": "one",
+  "start": 31.94,
+  "end": 32.28
+ },
+ {
+  "word": "dollar",
+  "start": 32.28,
+  "end": 32.6
+ },
+ {
+  "word": "fine",
+  "start": 32.6,
+  "end": 33.09
+ },
+ {
+  "word": "But",
+  "start": 33.35,
+  "end": 33.47
+ },
+ {
+  "word": "the",
+  "start": 33.47,
+  "end": 33.54
+ },
+ {
+  "word": "best",
+  "start": 33.54,
+  "end": 33.82
+ },
+ {
+  "word": "part",
+  "start": 33.82,
+  "end": 34.08
+ },
+ {
+  "word": "came",
+  "start": 34.08,
+  "end": 34.31
+ },
+ {
+  "word": "after",
+  "start": 34.31,
+  "end": 34.77
+ },
+ {
+  "word": "Hollywood",
+  "start": 35.06,
+  "end": 35.49
+ },
+ {
+  "word": "paid",
+  "start": 35.49,
+  "end": 35.74
+ },
+ {
+  "word": "him",
+  "start": 35.74,
+  "end": 35.86
+ },
+ {
+  "word": "more",
+  "start": 35.86,
+  "end": 36.12
+ },
+ {
+  "word": "for",
+  "start": 36.12,
+  "end": 36.28
+ },
+ {
+  "word": "his",
+  "start": 36.28,
+  "end": 36.37
+ },
+ {
+  "word": "story",
+  "start": 36.37,
+  "end": 36.92
+ },
+ {
+  "word": "than",
+  "start": 36.92,
+  "end": 37.04
+ },
+ {
+  "word": "he",
+  "start": 37.04,
+  "end": 37.23
+ },
+ {
+  "word": "ever",
+  "start": 37.23,
+  "end": 37.5
+ },
+ {
+  "word": "made",
+  "start": 37.5,
+  "end": 37.74
+ },
+ {
+  "word": "faking",
+  "start": 37.74,
+  "end": 38.17
+ },
+ {
+  "word": "money",
+  "start": 38.17,
+  "end": 38.64
+ },
+ {
+  "word": "So",
+  "start": 38.85,
+  "end": 39.06
+ },
+ {
+  "word": "whose",
+  "start": 39.06,
+  "end": 39.33
+ },
+ {
+  "word": "face",
+  "start": 39.33,
+  "end": 39.61
+ },
+ {
+  "word": "would",
+  "start": 39.61,
+  "end": 39.72
+ },
+ {
+  "word": "you",
+  "start": 39.72,
+  "end": 39.81
+ },
+ {
+  "word": "put",
+  "start": 39.81,
+  "end": 40.04
+ },
+ {
+  "word": "on",
+  "start": 40.04,
+  "end": 40.14
+ },
+ {
+  "word": "a",
+  "start": 40.14,
+  "end": 40.18
+ },
+ {
+  "word": "dollar",
+  "start": 40.18,
+  "end": 40.52
+ },
+ {
+  "word": "bill",
+  "start": 40.52,
+  "end": 40.93
+ }
+]
