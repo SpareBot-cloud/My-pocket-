@@ -3,7 +3,7 @@
 // Words on screen: the five titles of the visual plan (ROCKS, NOT CONCRETE? / 65 MPH / 85 MPH / 100 MPH / WHAT WOULD YOU BUILD IT ON?) and the captions. Rain, drops on the glass
 // and the lens look are laid over here.
 import React from "react";
-import { AbsoluteFill, Audio, Img, staticFile, Easing, interpolate, random } from "remotion";
+import { AbsoluteFill, useCurrentFrame, Audio, Img, staticFile, Easing, interpolate, random } from "remotion";
 import words from "../../public/gravel/words.json";
 import SCRIPT from "../../public/gravel/script.json";
 import { StickLook, InkScale, V2_INK } from "../style/flat2d";
@@ -101,7 +101,7 @@ const Zoomed: React.FC<{ s: SH; t: number; children: React.ReactNode }> = ({ s, 
   return <AbsoluteFill style={{ transform: `scale(${z * (1 + punch)})`, transformOrigin: `${s.f?.[0] ?? 360}px ${s.f?.[1] ?? 640}px` }}>{children}</AbsoluteFill>;
 };
 export const Gravel: React.FC<{ noCaps?: boolean; at?: number; frame?: number }> = ({ noCaps, at: at0, frame }) => {
-  const t = at0 ?? (frame ?? 0) / 30, i = Math.max(0, SHOTS.findIndex((s) => t >= s.a && t < s.b)), s = SHOTS[i] ?? SHOTS[SHOTS.length - 1], tt = Math.min(t, GRV_END - 0.04);
+  const fr = useCurrentFrame(), t = at0 ?? (frame ?? fr) / 30, i = Math.max(0, SHOTS.findIndex((s) => t >= s.a && t < s.b)), s = SHOTS[i] ?? SHOTS[SHOTS.length - 1], tt = Math.min(t, GRV_END - 0.04);
   return <StickLook.Provider value="v1.1"><InkScale.Provider value={V2_INK}>
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       {at0 === undefined ? <Audio src={staticFile("gravel/voice.wav")} /> : null}
