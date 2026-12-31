@@ -129,11 +129,14 @@ def water(img, z, cam, t, k):
     A = np.linspace(0, min(Tmax, brk * 1.8), 70); q = pos(A[:, None]); x, y, d = cam.px(q); wob = 1 + 0.16 * np.sin(A * (60 + 90 * k) - t * 26) + 0.10 * np.sin(A * 143 - t * 41)
     for i in range(len(A) - 1): f = float(np.clip(1.25 - A[i] / (brk * 1.8), 0, 1)); w = max(1, int(round(2 * r0 * wob[i] * (1 + 0.6 * A[i]) / d[i] * cam.f))); p, s = (int(x[i] * 8), int(y[i] * 8)), (int(x[i + 1] * 8), int(y[i + 1] * 8)); cv2.line(core, p, s, 0.80 * f, w, cv2.LINE_AA, 3); cv2.line(hi, (p[0], p[1] - int(w * 1.9)), (s[0], s[1] - int(w * 1.9)), 0.9 * f, max(1, w // 5), cv2.LINE_AA, 3); cv2.line(hi, (p[0], p[1] + int(w * 2.4)), (s[0], s[1] + int(w * 2.4)), 0.35 * f, max(1, w // 7), cv2.LINE_AA, 3)
     drop = np.zeros((H, W), np.float32); rate = 1500 + 9500 * k; spread = 0.08 + 0.34 * k
-    for i in range(int((t - Tmax) * rate), int(t * rate)):
+    for i in range(int((t - Tmax - 0.5) * rate), int(t * rate)):
         a = t - i / rate; r = [rnd(i, j) for j in range(6)]
         if a < 0 or a < brk * (0.25 + 0.8 * r[4]): continue
         rr = math.sqrt(r[0]); th = r[1] * 6.283; j = (rr * math.cos(th) * spread, rr * math.sin(th) * spread * 0.8); s = 0.86 + 0.20 * r[2]; p = pos(a, j, s); q = pos(max(0, a - 0.009), j, s)
-        if p[2] < 0.03: continue
+        if p[2] < 0.03:                                                    # it has landed: a tiny splash hops off the grass
+            vz = dr[2] * v0 * s + side[2] * j[0] + up[2] * j[1]; al = (vz + math.sqrt(vz * vz + 2 * 9.81 * o[2])) / 9.81; b = a - al; hop = 0.7 + 1.5 * r[5]
+            if b > 2 * hop / 9.81 or r[4] > 0.6: continue
+            f = pos(al, j, s); h = lambda c: np.array([f[0] + (r[0] - 0.5) * 1.6 * c, f[1] + (r[1] - 0.5) * 1.6 * c, 0.03 + hop * c - 4.905 * c * c]); p, q = h(b), h(max(0, b - 0.009))
         (x0, y0, d0), (x1, y1, _) = cam.px(p), cam.px(q)
         if d0 > 0.2: cv2.line(drop, (int(x0 * 8), int(y0 * 8)), (int(x1 * 8), int(y1 * 8)), float(0.16 + 0.50 * r[3] ** 1.5), max(1, int(round((0.0009 + 0.0034 * r[5] ** 4) / d0 * cam.f))), cv2.LINE_AA, 3)
     core = cv2.GaussianBlur(core, (0, 0), 0.9)[..., None]; img[:] = img * (1 - core) + (np.minimum(bg * 1.15 + 0.10, 1.1)) * core; img[:] = img + cv2.GaussianBlur(hi, (0, 0), 0.8)[..., None] * np.array([0.95, 1.0, 1.05], np.float32) * 0.8; dd = np.clip(cv2.GaussianBlur(drop, (0, 0), 0.7) + 0.55 * cv2.GaussianBlur(drop, (0, 0), 7), 0, 1)[..., None]; img[:] = img * (1 - 0.72 * dd) + np.array([0.92, 0.97, 1.02], np.float32) * 0.72 * dd; add_glow(img, np.repeat(dd, 3, 2) * 0.8, 12, 0.30)
