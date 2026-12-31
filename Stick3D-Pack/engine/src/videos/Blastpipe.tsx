@@ -77,7 +77,7 @@ const Label: React.FC<{ t: number }> = ({ t }) => {
     {u > 0.95 ? <path d={`M${nx},${ny} l34,-24 l3,34 z`} fill={YEL} stroke="#000" strokeWidth={5} strokeLinejoin="round" /> : null}</svg>;
 };
 const Titles: React.FC<{ t: number }> = ({ t }) => <>
-  <Title t={t} a={0.12} b={2.85} top={180} lines={HOOK} /><Label t={t} />
+  <Title t={t} a={-1} b={2.85} top={190} lines={HOOK} /><Label t={t} />
   <Title t={t} a={17.35} b={19.75} top={210} lines={[{ s: "MILE 10", size: 124, col: YEL }]} />
   <Title t={t} a={20.0} b={22.1} top={210} lines={[{ s: "MILE 25", size: 124, col: "#ff9a2e" }]} />
   <Title t={t} a={26.4} b={30.6} top={210} lines={[{ s: "MILE 40", size: 124, col: "#ff4a3a" }]} />

@@ -201,8 +201,8 @@ def carry(z, a, b):
     if a.get("trains"):
         BW.SIDING = (770.0, 62.0, 4.7) if any(q["siding"] for q in a["trains"]) else None; p = X[near]; s, d = BW.sd(p[:, 0], p[:, 1]); h = p[:, 2] - BW.at(s)[2]
         def pos(s_, o): x, y, zt, hd, _ = BW.at(s_); return np.stack([x - o * np.sin(hd), y + o * np.cos(hd), zt], 1)
-        for u, v in zip(a["trains"], b["trains"]):
-            of = BW.off_siding if u["siding"] else BW.off_main(u["d"]); m = (np.abs(d - of(s)) < 1.95) & (h > 0.02) & (h < 4.9) & (s < u["s"] + 0.6) & (s > u["s"] - u["length"]); s0 = s[m]; s1 = s0 + v["s"] - u["s"]; r = d[m] - of(s0); p[m] += pos(s1, of(s1) + r) - pos(s0, of(s0) + r)
+        for u, v in zip(a["trains"], b["trains"]):                                  # its rails too: they look the same all along, but the shine and shadow on them ride with the train. Camera riding along (ride): the ground below is only streaks, so its shadows stay with the train as well
+            of = BW.off_siding if u["siding"] else BW.off_main(u["d"]); e = np.abs(d - of(s)); go = v["s"] - u["s"]; ride = abs(go) > 0.05 and abs(np.linalg.norm(cb.c - ca.c) - abs(go)) < 0.2 * abs(go); m = ((e < 1.95) & ((h > 0.02) | (np.abs(e - 0.755) < 0.085) & (h > -0.16)) & (s < u["s"] + 0.6) | ride & (e < 2.7) & (h > -0.7) & (s < u["s"] + 4.0)) & (h < 4.9) & (s > u["s"] - u["length"]); s0 = s[m]; s1 = s0 + v["s"] - u["s"]; r = d[m] - of(s0); p[m] += pos(s1, of(s1) + r) - pos(s0, of(s0) + r)
         X[near] = p
     x, y, dd = cb.px(X); return x.astype(np.float32), y.astype(np.float32), np.where(dd > 0.05, np.linalg.norm(X - cb.c, axis=-1), np.inf).astype(np.float32)
 def splat(im, z, fa, fm):
@@ -214,7 +214,7 @@ def splat(im, z, fa, fm):
     for k in range(4):
         q = (y0 + 1 + k // 2) * (W + 2) + x0 + 1 + k % 2; t = np.full((H + 2) * (W + 2), -1, np.int64); t[q] = o; dk = np.where(t >= 0, dr[np.maximum(t, 0)], np.inf); w = dk < dist; best = np.where(w, t, best); dist = np.where(w, dk, dist)
     best = best.reshape(H + 2, W + 2)[1:-1, 1:-1]; hole = best < 0; b = np.maximum(best, 0); gy, gx = np.mgrid[0:H, 0:W].astype(np.float32); sx = (b % W) + gx + 0.5 - x.ravel()[b]; sy = (b // W) + gy + 0.5 - y.ravel()[b]
-    return cv2.remap(im, sx.astype(np.float32), sy.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), np.where(hole, 2500.0, dr[b]).astype(np.float32), hole, np.where(hole, 2500.0, z0.ravel()[b] * dr[b] / np.maximum(z.ravel()[b], 0.01)).astype(np.float32)
+    return cv2.remap(im, sx.astype(np.float32), sy.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), np.where(hole, 2500.0, dr[b]).astype(np.float32), hole, np.where(hole | (z0.ravel()[b] > 2350), 2500.0, z0.ravel()[b] * dr[b] / np.maximum(z.ravel()[b], 0.01)).astype(np.float32)
 def tween(A, B, fa, fb, fm, u):
     """picture at the moment fm between A and B (u = 0..1): both are carried there along their true motion and mixed; where they disagree the nearer thing wins, where one saw nothing the other fills in"""
     (ia, da, ha, ta), (ib, db, hb, tb) = splat(*A, fa, fm), splat(*B, fb, fm); r = np.log(da / db); wa = np.where(np.abs(r) < 0.06, 1 - u, (r < 0).astype(np.float32)); wa = np.where(ha, 0.0, np.where(hb, 1.0, wa)).astype(np.float32); w = cv2.GaussianBlur(wa, (0, 0), 0.7); w = np.where(ha, 0.0, np.where(hb, 1.0, w))[..., None]; im = ia * w + ib * (1 - w); z = np.where(w[..., 0] > 0.5, ta, tb); no = (ha & hb).astype(np.uint8)
