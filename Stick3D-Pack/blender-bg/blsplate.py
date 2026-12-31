@@ -62,7 +62,7 @@ def main():
         K.pose(t); bpy.context.view_layer.update(); a, z = P.copy(), Z.copy()
         if mode == "held":
             movers = [q["o"] for q in C.people] + [o for o in getattr(C, "extra", []) if not o.hide_render]; key = tuple(q["im"].image.filepath for q in C.people) + tuple(o.name for o in movers)
-            if key not in cache: b = box_of(movers, 0.03); cache[key] = region(b, tmp, msmp) if b else None; print("POSE", len(cache), round(time.time() - T, 1), flush=True)
+            if key not in cache: b = box_of(movers, 0.03) if movers else None; cache[key] = region(b, tmp, msmp) if b else None; print("POSE", len(cache), round(time.time() - T, 1), flush=True)
             if cache[key]: lay(a, z, cache[key])
         else:
             for b in [box_of([q["o"] for q in C.people], 0.02)] + list(getattr(C, "windows", None) or []): lay(a, z, region(b, tmp, msmp))
