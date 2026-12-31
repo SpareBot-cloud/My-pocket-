@@ -46,6 +46,13 @@ const TITLES: { a: number; b: number; top: number; lines: LN[] }[] = [
   { a: 31.94, b: 33.3, top: 60, lines: [{ s: "$1 FINE", size: 128, col: YEL }] },
   { a: 38.95, b: DOL_END + 0.2, top: 130, lines: [{ s: "WHOSE FACE", size: 88 }, { s: "WOULD YOU", size: 88 }, { s: "PUT ON IT?", size: 98, col: YEL }] },
 ];
+/* ---------- shot 5: little drawn notes rise from his moustache while he whistles (his head sits near x 453, y 673 at 13.2 s and slides slowly left) ---------- */
+const NOTES = [11.5, 12.0, 12.55, 13.1, 13.6, 14.1];
+const Whistle: React.FC<{ t: number }> = ({ t }) => t < 11.3 || t >= 14.6 ? null : <svg width={720} height={1280} style={{ position: "absolute", left: 0, top: 0 }}>
+  {NOTES.map((n, i) => { const k = (t - n) / 1.3; if (k < 0 || k > 1) return null; const mx = 453 + (13.2 - t) * 16;
+    return <g key={i} transform={`translate(${mx + 78 + 70 * k + 12 * Math.sin(k * 7 + i)} ${655 - 190 * k}) rotate(${10 * Math.sin(k * 6 + i)}) scale(${0.55 + 0.6 * Math.min(1, k * 4)})`} opacity={Math.min(1, k * 8) * Math.min(1, (1 - k) * 4)} stroke="#17130f" strokeWidth={5} strokeLinejoin="round" strokeLinecap="round" fill="#fff6dc">
+      {i % 2 ? <><path d="M -12 14 L -12 -34 L 24 -42 L 24 6 L 17 6 L 17 -26 L -5 -21 L -5 14 Z" /><ellipse cx={-16} cy={15} rx={12} ry={9} transform="rotate(-18 -16 15)" /><ellipse cx={13} cy={7} rx={12} ry={9} transform="rotate(-18 13 7)" /></>
+        : <><path d="M 5 14 L 5 -38 L 11 -38 C 14 -24 30 -22 25 -2 C 22 -13 16 -15 11 -16 L 11 14 Z" /><ellipse cx={0} cy={15} rx={12} ry={9} transform="rotate(-18 0 15)" /></>}</g>; })}</svg>;
 /* ---------- the finished video ---------- */
 export const Dollar: React.FC<{ noCaps?: boolean; noTitles?: boolean; at?: number; still?: string }> = ({ noCaps, noTitles, at, still }) => {
   const fr = useCurrentFrame(), t = at ?? fr / 30, s = SHOTS.find(([a, b]) => t >= a && t < b) ?? SHOTS[SHOTS.length - 1], f = String(Math.max(0, Math.round((Math.min(t, DOL_END - 0.04) - s[0]) * 30))).padStart(4, "0");
@@ -53,6 +60,7 @@ export const Dollar: React.FC<{ noCaps?: boolean; noTitles?: boolean; at?: numbe
     {at === undefined ? <Audio src={staticFile("dollar/voice.wav")} /> : null}
     <Img src={staticFile(still ?? `${FX}/seq/${s[2]}/f${f}.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280 }} />
     <FilmLook t={t} motes={MOTES[s[2]] ?? 0} streak={0} />
+    <Whistle t={t} />
     {noTitles ? null : TITLES.map((q, i) => <Title key={i} t={t} {...q} />)}
     {noCaps ? null : <Captions t={t} />}
   </AbsoluteFill>;

@@ -169,7 +169,7 @@ def street(posters=0):
     dv = []
     A = [(3.4, 3.7, "#7d2f2a", "ROSE'S GROCERY", "lob", "#7d2f2a", "#f7e3b0", -1, ("#b23a2c", "#f3e8cf"), "red_brick_03", "fruit", None, None, "#2f6b55"),
          (-0.6, 4.0, "#2e5a4a", "TIP TOP BAKERY", "abril", "#2e5a4a", "#f6e7bd", 1, ("#2f7a5a", "#f4ecd6"), "brown_brick_02", "bread", "FRESH BREAD EVERY DAY", None, "#efe4c6"),
-         (-4.3, 3.7, "#26466b", "STAR BARBER SHOP", "rye", "#f1e4c2", "#26466b", 1, None, "brick_wall_02", "antiques", None, ("SHAVE 15¢", "alfa", "#b3231b", "#fff3d6"), None),
+         (-4.3, 3.7, "#26466b", "STAR CLOCK SHOP", "rye", "#f1e4c2", "#26466b", 1, None, "brick_wall_02", "antiques", None, ("REPAIRS 50¢", "alfa", "#b3231b", "#fff3d6"), None),
          (-8.6, 4.3, "#8a5a24", "DELANEY & SON", "rozha", "#1f2a2a", "#e8c15a", 1, ("#c98a2b", "#f6ecd2"), "red_brick", "antiques", "HATS  SHOES  REPAIRS", ("HATS", "lob", "#1f2a2a", "#e8c15a"), None),
          (-12.6, 4.0, "#4b2f3f", "CORNER DRUGS", "lime", "#f3ead0", "#8f1f2a", 1, None, "worn_brick_wall", "cans", None, ("DRUGS", "alfa", "#2c6fa3", "#ffffff"), None),
          (-17.0, 4.4, "#2e5a4a", "LUCKY FIVE & DIME", "alfa", "#b3231b", "#ffe9b0", 1, ("#b23a2c", "#f3e8cf"), "brown_brick_02", "cans", None, None, None)]
@@ -191,14 +191,14 @@ def s4b():
     crate_of("food_apple_01", (5.2, -0.42, 0.42), 0, seed=3); crate_of("lemon", (5.8, -0.42, 0.42), 0, seed=4); box("std", (5.5, -0.42, 0.21), (1.3, 0.42, 0.42), pbr("brown_planks_05", 1.0), bevel=0.005)
     ct, wh = D.pushcart(); old = Person("old", 0, -2.0, 1.55, glow=0.12); lady = Person("lady", -7.2, -1.2, 1.62, glow=0.12); m2 = Person("man2", -9.0, -2.0, 1.75, glow=0.12)
     def pose(t):
-        s = (t - 9.0) * 0.78; x = 4.15 - s; ct.location = (x - 1.29, -1.95, 0); [setattr(w, "rotation_euler", (0, -s / 0.335, 0)) for w in wh]; old.at(x, -2.02)
+        s = (t - 9.0) * 0.78; x = 4.15 - s; ct.location = (x - 1.23, -1.95, 0); [setattr(w, "rotation_euler", (0, -s / 0.335, 0)) for w in wh]; old.at(x, -2.02)
         cx = 6.35 - 0.60 * s; K.camera((cx, -4.2, 1.40), (cx - 2.72, -1.35, 1.17), 44, 4.5, 3.4); X(ease(10.52, 10.95, t)); bpy.context.view_layer.update()
-        h = sorted(old.hand(ct.matrix_world @ V((0.93, yy, 0.67))) for yy in (-0.2, 0.2)); old.pose(mood="smile", look=[-0.7, 0.1], walk=s, dir=-1, l=h[0], r=h[1], lh="fist", rh="fist", el="down", er="down", blink=blink(t, 0.6)); lady.at(-7.2 + 0.5 * s, -1.2).pose(mood="smile", walk=s * 0.9, dir=1, look=[0.6, 0]); m2.at(-9.0 - 0.6 * s, -2.0).pose(mood="smile", walk=s, dir=-1, look=[-0.6, 0])
+        h = sorted(old.hand(ct.matrix_world @ V((0.93, yy, 0.67))) for yy in (-0.27, -0.12)); old.pose(mood="smile", look=[-0.7, 0.1], walk=s, dir=-1, l=h[0], r=h[1], lh="fist", rh="fist", el="down", er="down", blink=blink(t, 0.6)); lady.at(-7.2 + 0.5 * s, -1.2).pose(mood="smile", walk=s * 0.9, dir=1, look=[0.6, 0]); m2.at(-9.0 - 0.6 * s, -2.0).pose(mood="smile", walk=s, dir=-1, look=[-0.6, 0])
     return pose
 def s5():
     dv = street(1); K.sun(-118, 47, 8.0, 0.6, "#ffeed0"); K.sc.view_settings.exposure = 0.55; ct, wh = D.pushcart(); old = Person("old", 0, -2.0, 1.55, glow=0.12); lady = Person("lady", 3.2, -1.0, 1.62, glow=0.12)
     def pose(t):
-        s = (t - 11.3) * 0.72; x = 0.45 - s; ct.location = (x - 1.29, -1.95, 0); [setattr(w, "rotation_euler", (0, -s / 0.335, 0)) for w in wh]; old.at(x, -2.02); cx = -2.35 - 0.62 * s
-        K.camera((cx, -4.25, 1.40), (cx + 2.35, -1.30, 1.24), 46, 4.5, 3.5); bpy.context.view_layer.update(); h = sorted(old.hand(ct.matrix_world @ V((0.93, yy, 0.67))) for yy in (-0.2, 0.2))
+        s = (t - 11.3) * 0.72; x = 0.45 - s; ct.location = (x - 1.23, -1.95, 0); [setattr(w, "rotation_euler", (0, -s / 0.335, 0)) for w in wh]; old.at(x, -2.02); cx = -2.35 - 0.62 * s
+        K.camera((cx, -4.25, 1.40), (cx + 2.35, -1.30, 1.24), 46, 4.5, 3.5); bpy.context.view_layer.update(); h = sorted(old.hand(ct.matrix_world @ V((0.93, yy, 0.67))) for yy in (-0.27, -0.12))
         old.pose(mood="smile", look=[-0.5, -0.6], walk=s, dir=-1, l=h[0], r=h[1], lh="fist", rh="fist", el="down", er="down", talk=False, blink=blink(t, 0.6)); lady.at(3.2 + 0.0 * s, -1.0).pose(mood="worry", look=[0.5, -0.3], l=[-13, 40], r=[13, 40])
     return pose

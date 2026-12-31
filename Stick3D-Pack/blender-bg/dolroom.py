@@ -46,12 +46,12 @@ def door(w=0.86, h=2.05, color="#7b8a6a", num=None):
     m = paint(color, 0.45, 0.55, coat=0.15); box("slab", (w / 2, 0.02, h / 2), (w, 0.03, h), m)
     for x0, x1 in ((0.10, w / 2 - 0.05), (w / 2 + 0.05, w - 0.10)):
         for z0, z1 in ((0.18, 0.90), (1.06, h - 0.13)):
-            for s in (-1, 1): box("pan", ((x0 + x1) / 2, 0.02 + s * 0.016, (z0 + z1) / 2), (x1 - x0, 0.012, z1 - z0), m, bevel=0.012); box("pan2", ((x0 + x1) / 2, 0.02 + s * 0.020, (z0 + z1) / 2), (x1 - x0 - 0.10, 0.016, z1 - z0 - 0.10), m, bevel=0.010)
+            for s in (-1, 1): box("pan", ((x0 + x1) / 2, 0.02 + s * 0.016, (z0 + z1) / 2), (x1 - x0, 0.012, z1 - z0), m, bevel=0.004); box("pan2", ((x0 + x1) / 2, 0.02 + s * 0.020, (z0 + z1) / 2), (x1 - x0 - 0.10, 0.016, z1 - z0 - 0.10), m, bevel=0.006)
     for s in (-1, 1): revolve("kn", [(s * 0.02, 0.0), (s * 0.02, 0.022), (s * 0.05, 0.012), (s * 0.06, 0.026), (s * 0.085, 0.024), (s * 0.092, 0.0)], K.BRASS(), n=24, axis="y").location = (w - 0.07, 0.02, 1.0)
     if num:
         p = K.save(num_png(num), f"num{num}.png"); K.quad("num", (w / 2, -0.002, 1.62), 0.16, 0.10, K.pic(p, 0.3))
 def num_png(s): im = Image.new("RGB", (320, 200), "#e8e2cc"); d = ImageDraw.Draw(im); d.rectangle([8, 8, 311, 191], outline="#2a3a55", width=8); d.text((160, 100), s, font=K.font("AlfaSlabOne-Regular", 130), fill="#2a3a55", anchor="mm"); return im
-def kitchen(after=False, opened=0.0):
+def kitchen(after=False, opened=0.0, shafts=None):
     """x -1.35..1.75, y 0..3.4 (back wall), sun through the left window; door in the back wall at x 0.55..1.43"""
     wp = tiled(wallpaper_png(), 1, 1.0, 0.75); wains = paint("#6f8468", 0.5, 0.6); trim = paint("#efe6cf", 0.45, 0.55); fl = pbr("wood_floor_worn", 1.6, rough=0.9, grime=0.5); ceil = pbr("beige_wall_001", 2.0, grime=0.5)
     K.ground("floor", -1.35, 1.75, -2.2, 6.0, fl); K.ground("ceil", -1.35, 1.75, -2.2, 3.4, ceil, z=2.7); WX, WY0, WY1, WZ0, WZ1 = -1.35, 1.15, 2.35, 0.95, 2.25
@@ -72,7 +72,9 @@ def kitchen(after=False, opened=0.0):
     # light: sunny afternoon from the left window
     K.world("kloofendal_48d_partly_cloudy_puresky", 1.0, rot=20); K.sun(166, 31, 12.5, 0.6, "#ffe9c2"); K.area((WX - 0.35, 1.75, 1.65), (0.4, 1.7, 1.0), 1.2, 110, "#e8f1ff", 1.3); K.area((0.5, -1.9, 2.2), (-0.1, 2.2, 1.0), 1.8, 90, "#fff0dc"); K.sc.view_settings.exposure = 1.65
     d = V((0.832, -0.207, -0.515))
-    for y0, y1 in ((WY0 + 0.08, 1.71), (1.79, WY1 - 0.08)):
+    for y0, y1 in ((2.13, WY1 - 0.03),) if shafts else ():                                               # shafts that pass BEHIND the man (in front of him they make him look see-through)
+        for z0, z1 in ((1.12, 1.34), (1.52, 1.76), (1.95, 2.17)): K.beam([(WX + 0.02, y0, z0), (WX + 0.02, y1, z0), (WX + 0.02, y1, z1), (WX + 0.02, y0, z1)], (0.832, 0.03, -0.515), 2.7, gain=shafts, fall=1.2)
+    for y0, y1 in () if shafts else ((WY0 + 0.08, 1.71), (1.79, WY1 - 0.08)):
         for z0, z1 in ((WZ0 + 0.10, 1.56), (1.66, WZ1 - 0.08)): K.beam([(WX + 0.02, y0, z0), (WX + 0.02, y1, z0), (WX + 0.02, y1, z1), (WX + 0.02, y0, z1)], d, 2.6, gain=0.018 if after else 0.035, fall=2.0)
     # neighbours seen through the window: brick wall across the airshaft, only a strip so that sky still shows
     K.wall("across", (-7.5, -2.0), (-7.5, 7.0), -4, 1.35, pbr("red_brick_03", 1.5)); return dr
@@ -86,8 +88,8 @@ def fixtures(after=False):
 def bills_on_line(t, y=2.75, z=1.98):
     pass
 def s3():
-    kitchen(); fixtures(); K.fog("air", (0.2, 1.2, 1.35), (3.08, 4.3, 2.68), 0.012)
-    ph("painted_wooden_cabinet", (-0.72, 3.12, 0), 0.0, size=0.98); ph("wooden_broom", (0.32, 3.3, 0.0), (math.radians(-6), 0, 0), 1.0)
+    kitchen(shafts=0.10); fixtures(); K.fog("air", (0.2, 1.2, 1.35), (3.08, 4.3, 2.68), 0.012)
+    ph("painted_wooden_cabinet", (-0.72, 3.12, 0), 0.0, size=0.98)
     tw = pbr("wood_table_worn", 0.9, rough=0.8); T = 0.74                                                                                     # the work table
     box("ttop", (0.05, 1.45, T - 0.02), (1.55, 0.72, 0.04), tw, bevel=0.006); [box("tleg", (0.05 + sx * 0.69, 1.45 + sy * 0.28, (T - 0.04) / 2), (0.065, 0.065, T - 0.04), tw, bevel=0.006) for sx in (-1, 1) for sy in (-1, 1)]; box("apron", (0.05, 1.13, T - 0.09), (1.4, 0.025, 0.10), tw)
     pr, g = D.press(); pr.location = (0.22, 1.50, T); pr.scale = (1.25,) * 3; bpy.context.view_layer.update()
@@ -105,7 +107,7 @@ def s3():
         for h, i in hung: h.rotation_euler = (0.05 * math.sin(t * 2.1 + i * 1.1), 0, 0.10 * math.sin(i * 2.3) + 0.03 * math.sin(t * 1.7 + i))
         k = min(1.0, max(0.0, (t - 5.35) / 1.9)); s = math.radians(16); y = -0.03 - 0.16 * k; out.location = pr.matrix_world @ V((0, y, 0.216 + (y + 0.155) * math.tan(s) + 0.011)); out.rotation_euler = (s, 0, 0)
         K.camera((0.44 - 0.14 * z, -0.34 + 0.10 * z, 1.72), (-0.06, 1.75, 1.10), 43, 5.6, 2.25)
-        r = old.hand(g["tip"](a)); l = old.hand(V((-0.02, 1.52, T + 0.52))) ; old.pose(mood="grin", look=[0.55, 0.5], bob=br(t), lean=1.5 * math.sin(a), l=[-13, 47], lh="relaxed", r=r, rh="fist", er="down", blink=blink(t, 0.4))
+        r = old.hand(g["tip"](a) + V((0.02, 0, -0.035))); l = old.hand(V((-0.02, 1.52, T + 0.52))) ; old.pose(mood="grin", look=[0.55, 0.5], bob=br(t), lean=1.5 * math.sin(a), l=[-13, 47], lh="relaxed", r=r, rh="fist", er="down", blink=blink(t, 0.4))
     return pose
 
 # ---------------------------------------------------------------- office
@@ -119,8 +121,7 @@ def map_png():
         im.paste(g, (0, 0), mk); d.line(p + [p[0]], fill="#5d7f8a", width=7)
     land(L, "#d8c99c", 0.05, 74, 62); land(Rr, "#d6c08f", -0.20, 70, 66); land(M, "#e6d7a6", 0.12, 58, 40); d.polygon([(610, 330), (735, 345), (720, 640), (600, 622)], fill="#8fae6c", outline="#5f7f4a", width=5); d.ellipse([640, 430, 690, 490], fill="#a9c4c9")
     for a, b in (((850, 700), (1010, 760)), ((880, 1010), (1090, 1030)), ((780, 1390), (1110, 1370)), ((470, 520), (262, 540))): d.line([a, b], fill="#7a5a3a", width=15); d.line([a, b], fill="#e9dcb4", width=6)
-    f = K.font("LimeLight".replace("LimeLight", "Limelight-Regular"), 92); d.rectangle([60, 1500, 760, 1650], fill="#efe5c4", outline="#5b4630", width=8); d.text((410, 1575), "NEW YORK CITY", font=K.fit(d, "NEW YORK CITY", "Limelight-Regular", 640, 100), fill="#3b2c1c", anchor="mm")
-    for tx, x, y, r in (("HARBOR RIVER", 370, 1010, 84), ("EAST CHANNEL", 965, 600, -86)): q = Image.new("RGBA", (560, 70), (0, 0, 0, 0)); ImageDraw.Draw(q).text((280, 35), tx, font=K.font("SpecialElite-Regular", 52), fill="#38626f", anchor="mm"); q = q.rotate(r, expand=True, resample=Image.BICUBIC); im.paste(q, (x - q.width // 2, y - q.height // 2), q)
+    f = K.font("LimeLight".replace("LimeLight", "Limelight-Regular"), 92); d.rectangle([60, 60, 760, 210], fill="#efe5c4", outline="#5b4630", width=8); d.text((410, 135), "NEW YORK CITY", font=K.fit(d, "NEW YORK CITY", "Limelight-Regular", 640, 100), fill="#3b2c1c", anchor="mm")
     a = np.asarray(im, np.float32); n = np.asarray(Image.fromarray((np.random.RandomState(1).rand(24, 22) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), np.float32)[..., None] / 255; a = a * (0.86 + 0.18 * n) * np.array([1.0, 0.97, 0.88]); g = np.asarray(im.convert("L"), np.float32)
     for x in (w // 3, 2 * w // 3): a[:, x - 2:x + 2] *= 0.86
     for y in (h // 4, h // 2, 3 * h // 4): a[y - 2:y + 2] *= 0.86
@@ -142,16 +143,18 @@ def s2():
     pin = mat("pin", "#d3150f", 0.15, coat=1.0, emit="#d3150f", estr=0.12); rs = random.Random(11); me = None; pins = []
     while len(pins) < 170:
         u, v = rs.random(), rs.random(); u = 0.3 + 0.35 * rs.random() if rs.random() < 0.72 else u
-        if v < 0.13 and u < 0.55: continue
+        if v > 0.86 and u < 0.54: continue
         if not land[min(1679, int((1 - v) * 1680)), min(1499, int(u * 1500))] or any((u - a) ** 2 + (v - b) ** 2 < 0.0006 for a, b in pins): continue
         pins.append((u, v)); c = V((MX + (u - 0.5) * MW, Y1 - 0.075 + rs.uniform(-0.008, 0.006), MZ + (v - 0.5) * MH)); o = None
         if me is None: bpy.ops.mesh.primitive_uv_sphere_add(radius=0.021, segments=20, ring_count=12); o = bpy.context.object; me = o.data; me.materials.append(pin); me.shade_smooth(); o.location = c
         else: o = bpy.data.objects.new("pin", me); K.sc.collection.objects.link(o); o.location = c
         tube("ndl", c, c + V((0.004, 0.04, -0.006)), 0.0028, K.STEEL(), n=6)
     # furniture: desk in the foreground, cabinet, coat stand, clock
-    dw = pbr("dark_wood", 1.3, rough=0.7, coat=0.35, bright=1.3); box("desk", (0.1, 1.40, 0.75), (2.5, 0.85, 0.05), dw, bevel=0.008); [box("ped", (x, 1.40, 0.365), (0.52, 0.76, 0.72), dw, bevel=0.01) for x in (-0.85, 1.05)]; box("mod", (0.1, 1.73, 0.45), (1.6, 0.03, 0.55), dw)
+    dw = pbr("dark_wood", 1.3, rough=0.8, coat=0.3, bright=1.25, tint="#c9b79a"); box("desk", (0.1, 1.40, 0.75), (2.5, 0.85, 0.05), dw, bevel=0.008); [box("ped", (x, 1.40, 0.365), (0.52, 0.76, 0.72), dw, bevel=0.01) for x in (-0.85, 1.05)]; box("mod", (0.1, 1.73, 0.45), (1.6, 0.03, 0.55), dw)
     ph("vintage_telephone_wall_clock", (2.27, 3.2, 1.35), -math.pi / 2, 1.0); ph("drawer_cabinet", (2.2, 3.9, 0), -math.pi / 2, 1.0) if False else None; ph("GothicCabinet_01", (2.0, 2.6, 0), -math.pi / 2, 0.95); ph("mantel_clock_01", (2.0, 2.6, 1.70), -math.pi / 2, 1.3)
-    ph("vintage_stapler", (0.9, 0.8, 0.775), 0.6, 1.0) if False else None; ph("binder_notebook", (-0.45, 1.37, 0.775), 0.35, 1.0); ph("book_encyclopedia_set_01", (0.92, 1.60, 0.775), 0.15, 0.8); ph("magnifying_glass_01", (0.30, 1.20, 0.785), 0.8, 1.0); ph("office_notepads", (-0.02, 1.45, 0.775), -0.2, 1.0); ph("stationery_supplies", (0.55, 1.42, 0.775), 0, 1.0)
+    ph("vintage_stapler", (0.9, 0.8, 0.775), 0.6, 1.0) if False else None; ph("binder_notebook", (-0.45, 1.37, 0.775), 0.35, 1.0); ph("book_encyclopedia_set_01", (0.92, 1.60, 0.775), 0.15, 0.8); g = ph("magnifying_glass_01", (0.28, 1.16, 0.804), 0, 1.0); g.rotation_euler = (math.pi / 2, 0, -0.9)
+    ph("office_notepads", (0.02, 1.52, 0.775), -0.25, 1.0, only="yellow_pad"); ph("office_notepads", (-0.78, 1.55, 0.775), 0.2, 1.0, only="a4_stack"); ph("office_notepads", (0.72, 1.18, 0.775), 0.35, 1.0, only="sticky_stack"); ph("stationery_supplies", (0.62, 1.52, 0.775), 0, 1.0, only="pencilcup")
+    [ph("stationery_supplies", (x, y, 0.775 + dz), r, 1.0, only=o) for o, x, y, dz, r in (("pencil_new_a", 0.04, 1.50, 0.010, 0.7), ("pen_fancy", 0.48, 1.36, 0.0, -0.35), ("pencil_used", 0.60, 1.32, 0.0, 0.25))]
     for i in range(5): n = D.note(s=i); n.scale = (1.1,) * 3; n.location = (0.22 + 0.07 * i, 1.20 + 0.05 * (i % 2), 0.785 + 0.002 * i); n.rotation_euler = (0, 0, -0.5 + 0.4 * i)
     K.world("kloofendal_48d_partly_cloudy_puresky", 1.0, rot=20); K.sun(164, 33, 10.0, 0.6, "#ffeccb"); K.area((X0 - 0.4, 2.2, 2.0), (0.4, 3.0, 1.2), 2.2, 260, "#eaf2ff", 4.2); K.area((0.6, -2.6, 2.9), (0, 4, 1.6), 2.4, 260, "#fff1de"); K.sc.view_settings.exposure = 1.7; K.fog("air", (0, 0.8, HH / 2), (X1 - X0 - 0.03, 7.4, HH - 0.02), 0.028)
     # wall calendar + flying year sheets

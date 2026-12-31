@@ -10,7 +10,7 @@ export const RootDol: React.FC = () => <>
   <Composition id="Dollar" component={Dollar} width={720} height={1280} fps={30} durationInFrames={DOL_FRAMES} />
   <Composition id="DolPick" component={Pick} width={720} height={1280} fps={30} durationInFrames={60} defaultProps={{ times: [0] }} />
   <Composition id="DolThumb" component={DolThumb} width={720} height={1280} fps={30} durationInFrames={1} />
-  <Composition id="DolCards" component={DolCards} width={720} height={1280} fps={30} durationInFrames={Math.max(1, N_CARDS)} />
+  <Composition id="DolCards" component={DolCards} width={920} height={1280} fps={30} durationInFrames={Math.max(1, N_CARDS)} />
   <Composition id="DolSheet" component={DolSheet} width={1800} height={1000} fps={30} durationInFrames={1} />
   <Composition id="Bill" component={Bill} width={2000} height={850} fps={30} durationInFrames={1} defaultProps={{ kind: "wrong" as const }} />
 </>;

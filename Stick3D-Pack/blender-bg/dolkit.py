@@ -7,7 +7,7 @@ from mathutils import Vector, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import jet as J
 from jet import mat, lin, box, tube, revolve, loft, finish, V
-PH = os.path.expanduser(os.environ.get("TUN_PH", "~/.cache/tun_ph")); GEN = os.path.expanduser("~/.cache/dol"); FONTS = GEN + "/fonts"; CARDDIR = os.environ.get("DCARDS", GEN + "/cards"); PUB = os.path.join(HERE, "../engine")
+PH = os.path.expanduser(os.environ.get("TUN_PH", "~/.cache/tun_ph")); GEN = os.path.expanduser("~/.cache/dol"); FONTS = GEN + "/fonts"; CARDDIR = os.environ.get("DCARDS", GEN + "/cards920"); PUB = os.path.join(HERE, "../engine")
 W, H = 1080, 1920
 sc = cam = None; _M = {}; PEOPLE = []; R = random.Random(7)
 
@@ -206,7 +206,7 @@ H_PX, FOOT, HEAD = 1280.0, 1235.0, 1000.0
 class Person:
     def __init__(self, who, x, y, h=1.7, z=0.0, glow=0.22, yaw=None):
         """yaw None = always turned to the camera"""
-        self.who, self.h, self.yaw, self.spec = who, h, yaw, None; k = h / HEAD; w, z0, z1 = 360 * k, (FOOT - H_PX) * k, FOOT * k; me = bpy.data.meshes.new("card"); me.from_pydata([(-w, 0, z0), (w, 0, z0), (w, 0, z1), (-w, 0, z1)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name="UVMap"); uv.data.foreach_set("uv", [0, 0, 1, 0, 1, 1, 0, 1])
+        self.who, self.h, self.yaw, self.spec = who, h, yaw, None; k = h / HEAD; w, z0, z1 = 460 * k, (FOOT - H_PX) * k, FOOT * k; me = bpy.data.meshes.new("card"); me.from_pydata([(-w, 0, z0), (w, 0, z0), (w, 0, z1), (-w, 0, z1)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name="UVMap"); uv.data.foreach_set("uv", [0, 0, 1, 0, 1, 1, 0, 1])
         m = bpy.data.materials.new("card"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; self.im = nt.nodes.new("ShaderNodeTexImage"); self.im.extension = "CLIP"; self.im.interpolation = "Cubic"; nt.links.new(self.im.outputs[0], b.inputs["Base Color"]); nt.links.new(self.im.outputs[1], b.inputs["Alpha"]); nt.links.new(self.im.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = glow; b.inputs["Roughness"].default_value = 0.95; b.inputs["Specular IOR Level"].default_value = 0.0
         me.materials.append(m); self.o = bpy.data.objects.new("person_" + who, me); sc.collection.objects.link(self.o); self.at(x, y, z); PEOPLE.append(self)
     def at(self, x, y, z=None): self.x, self.y = x, y; self.z = z if z is not None else self.z; return self
