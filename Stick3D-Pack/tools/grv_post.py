@@ -29,7 +29,7 @@ if __name__ == "__main__":
             with Pool(4) as p: p.map(fx, [(d, g, names[k::4], look) for k in range(4) if names[k::4]])
             cache = {}
             def pic(j):
-                if j not in cache: cache = None if False else cache; cache[j] = np.asarray(Image.open(f"{g}/p{j:04d}.jpg").convert("RGB"), np.float32)
+                if j not in cache: cache[j] = np.asarray(Image.open(f"{g}/p{j:04d}.jpg").convert("RGB"), np.float32)
                 return cache[j]
             for j in range(nf):
                 t = t0 + j / 30 + 1e-4; i = max(k for k, x in enumerate(ts) if x <= t) if ts[0] <= t else 0

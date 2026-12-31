@@ -19,7 +19,12 @@ type G = { text: string; a: number };
 const GROUPS: G[] = (() => {
   const g: G[] = []; let cur: number[] = [];
   const flush = () => { if (cur.length) { g.push({ text: cur.map((i) => String(SCRIPT[i]).replace(/["“”]/g, "").replace(/^\.+|[.,!?;:—]+$/g, "")).join(" "), a: W[cur[0]].start }); cur = []; } };
-  W.forEach((_, i) => { cur.push(i); if (cur.length === 2 || String(SCRIPT[i]).length > 12 || /[.,!?;:—]["”']?$/.test(String(SCRIPT[i])) || String(SCRIPT[i + 1] ?? "").length > 12) flush(); });
+  const LEAD = new Set(["one", "a", "an", "the", "of", "to", "in", "on", "at", "and", "or", "but", "so", "my", "his", "her", "your", "you", "did", "do", "is", "it", "its", "than", "that", "with", "for", "from", "into", "as", "by", "no"]);
+  W.forEach((_, i) => {
+    cur.push(i); const w = String(SCRIPT[i]), punct = /[.,!?;:—]["”']?$/.test(w), long = w.length > 12, nextLong = String(SCRIPT[i + 1] ?? "").length > 12;
+    if (cur.length === 2 && !punct && !long && !nextLong && LEAD.has(w.toLowerCase().replace(/[^a-z']/g, ""))) { const keep = cur.pop() as number; flush(); cur.push(keep); return; }   // a little word starts the next group, it never ends one
+    if (cur.length === 2 || long || punct || nextLong) flush();
+  });
   flush(); return g;
 })();
 const Captions: React.FC<{ t: number }> = ({ t }) => {
@@ -83,11 +88,11 @@ const Title: React.FC<{ t: number; a: number; b: number; lines: { s: string; siz
     {lines.map((l, i) => <div key={i} style={{ fontSize: l.size, color: l.col ?? "#fff", whiteSpace: "nowrap" }}>{l.s}</div>)}</div>;
 };
 const Titles: React.FC<{ t: number }> = ({ t }) => <>
-  <Title t={t} a={0.15} b={1.95} top={190} lines={[{ s: "ROCKS, NOT", size: 118 }, { s: "CONCRETE?", size: 118, col: "#ffd23a" }]} />
-  <Title t={t} a={17.76} b={20.6} top={230} lines={[{ s: "65 MPH", size: 150, col: "#ffd23a" }]} />
-  <Title t={t} a={21.35} b={24.0} top={230} lines={[{ s: "85 MPH", size: 150, col: "#ff9a2e" }]} />
-  <Title t={t} a={29.3} b={31.9} top={230} lines={[{ s: "100 MPH", size: 150, col: "#ff4a3a" }]} />
-  <Title t={t} a={55.07} b={GRV_END} top={230} lines={[{ s: "WHAT WOULD", size: 100 }, { s: "YOU BUILD", size: 100 }, { s: "IT ON?", size: 120, col: "#ffd23a" }]} />
+  <Title t={t} a={0.15} b={1.95} top={190} lines={[{ s: "ROCKS, NOT", size: 92 }, { s: "CONCRETE?", size: 92, col: "#ffd23a" }]} />
+  <Title t={t} a={17.76} b={20.6} top={230} lines={[{ s: "65 MPH", size: 120, col: "#ffd23a" }]} />
+  <Title t={t} a={21.35} b={24.0} top={230} lines={[{ s: "85 MPH", size: 120, col: "#ff9a2e" }]} />
+  <Title t={t} a={29.3} b={31.9} top={230} lines={[{ s: "100 MPH", size: 120, col: "#ff4a3a" }]} />
+  <Title t={t} a={55.07} b={GRV_END} top={230} lines={[{ s: "WHAT WOULD", size: 80 }, { s: "YOU BUILD", size: 80 }, { s: "IT ON?", size: 100, col: "#ffd23a" }]} />
 </>;
 
 /* ---------- the finished video ---------- */
@@ -115,6 +120,6 @@ export const GravThumb: React.FC = () => (
     <Img src={staticFile(`${FX}/thumb.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280 }} />
     <AbsoluteFill style={{ background: "linear-gradient(rgba(2,6,14,.5), rgba(2,6,14,0) 38%, rgba(0,0,0,0) 64%, rgba(0,0,0,.3))" }} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 190, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.4)", lineHeight: 1.0 }}>
-      <div style={{ fontSize: 118, color: "#fff", whiteSpace: "nowrap" }}>ROCKS, NOT</div><div style={{ fontSize: 118, color: "#ffd23a", whiteSpace: "nowrap" }}>CONCRETE?</div></div>
+      <div style={{ fontSize: 92, color: "#fff", whiteSpace: "nowrap" }}>ROCKS, NOT</div><div style={{ fontSize: 92, color: "#ffd23a", whiteSpace: "nowrap" }}>CONCRETE?</div></div>
   </AbsoluteFill>
 );
