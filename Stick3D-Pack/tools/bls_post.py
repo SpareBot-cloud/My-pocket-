@@ -202,7 +202,7 @@ def carry(z, a, b):
         BW.SIDING = (770.0, 62.0, 4.7) if any(q["siding"] for q in a["trains"]) else None; p = X[near]; s, d = BW.sd(p[:, 0], p[:, 1]); h = p[:, 2] - BW.at(s)[2]
         def pos(s_, o): x, y, zt, hd, _ = BW.at(s_); return np.stack([x - o * np.sin(hd), y + o * np.cos(hd), zt], 1)
         for u, v in zip(a["trains"], b["trains"]):
-            of = BW.off_siding if u["siding"] else BW.off_main(u["d"]); m = (np.abs(d - of(s)) < 1.95) & (h > 0.10) & (h < 4.9) & (s < u["s"] + 0.6) & (s > u["s"] - u["length"]); s0 = s[m]; s1 = s0 + v["s"] - u["s"]; r = d[m] - of(s0); p[m] += pos(s1, of(s1) + r) - pos(s0, of(s0) + r)
+            of = BW.off_siding if u["siding"] else BW.off_main(u["d"]); m = (np.abs(d - of(s)) < 1.95) & (h > 0.02) & (h < 4.9) & (s < u["s"] + 0.6) & (s > u["s"] - u["length"]); s0 = s[m]; s1 = s0 + v["s"] - u["s"]; r = d[m] - of(s0); p[m] += pos(s1, of(s1) + r) - pos(s0, of(s0) + r)
         X[near] = p
     x, y, dd = cb.px(X); return x.astype(np.float32), y.astype(np.float32), np.where(dd > 0.05, np.linalg.norm(X - cb.c, axis=-1), np.inf).astype(np.float32)
 def splat(im, z, fa, fm):
