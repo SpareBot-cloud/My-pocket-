@@ -50,8 +50,8 @@ def plate(kind="wrong"):
     """engraved metal printing plate, mirror-reversed picture; stands facing -y, origin at its centre"""
     def mk():
         m = bpy.data.materials.new("plate"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(P + f"bill_{kind}.png"); bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(t.outputs[0], bw.inputs[0]); r = nt.nodes.new("ShaderNodeMapRange"); r.inputs[1].default_value = 0.1; r.inputs[2].default_value = 0.6; nt.links.new(bw.outputs[0], r.inputs[0])
-        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs[6].default_value = (0.05, 0.045, 0.04, 1); mx.inputs[7].default_value = (0.62, 0.52, 0.40, 1); nt.links.new(r.outputs[0], mx.inputs[0]); nt.links.new(mx.outputs[2], b.inputs["Base Color"]); b.inputs["Metallic"].default_value = 0.85; b.inputs["Roughness"].default_value = 0.34; bp = nt.nodes.new("ShaderNodeBump"); bp.inputs[0].default_value = 0.6; bp.inputs[1].default_value = 0.002; nt.links.new(r.outputs[0], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])
-        box("pl", (0, 0.006, 0), (BW * 1.75, 0.011, BH * 1.95), mat("plateedge", "#8d7a62", 0.35, metal=0.9, grime=0.6), bevel=0.002); K.quad("face", (0, -0.0004, 0), BW * 1.7, BH * 1.85, m, uv=((1, 0), (0, 0), (0, 1), (1, 1)))
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs[6].default_value = (0.07, 0.03, 0.018, 1); mx.inputs[7].default_value = (0.86, 0.40, 0.20, 1); nt.links.new(r.outputs[0], mx.inputs[0]); nt.links.new(mx.outputs[2], b.inputs["Base Color"]); b.inputs["Metallic"].default_value = 0.85; b.inputs["Roughness"].default_value = 0.34; bp = nt.nodes.new("ShaderNodeBump"); bp.inputs[0].default_value = 0.6; bp.inputs[1].default_value = 0.002; nt.links.new(r.outputs[0], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])
+        box("pl", (0, 0.006, 0), (BW * 1.75, 0.011, BH * 1.95), mat("plateedge", "#b0653c", 0.35, metal=0.9, grime=0.6), bevel=0.002); K.quad("face", (0, -0.0004, 0), BW * 1.7, BH * 1.85, m, uv=((1, 0), (0, 0), (0, 1), (1, 1)))
     return K.group(mk, name="plate")
 def spoked_wheel(r=0.33, n=12, w=0.045):
     """wooden cart wheel with an iron tyre, axis along y"""
@@ -72,6 +72,6 @@ def pushcart(load=True, small=False):
         tube("bar", (0.93, -0.25, 0.655), (0.93, 0.25, 0.655), 0.016, dk); tube("axle", (-0.05, -0.40, 0.34), (-0.05, 0.40, 0.34), 0.016, K.IRON()); box("bolster", (-0.05, 0, 0.40), (0.07, 0.58, 0.07), dk, bevel=0.004); [tube("leg", (0.42, y, 0.45), (0.46, y, 0.02), 0.014, dk) for y in (-0.24, 0.24)]
         for y in (-0.375, 0.375): w = spoked_wheel(0.335); w.location = (-0.05, y, 0.34); wh.append(w)
         if load:
-            K.ph("wooden_crate_02", (-0.24, 0.05, 0.475), 0.15, 0.62); K.ph("brass_pot_01", (0.12, -0.12, 0.475), 0.3, size=0.21); K.ph("vintage_suitcase", (0.22, 0.13, 0.475), 0.1, 0.42); K.ph("mantel_clock_01", (-0.24, -0.02, 0.76), -0.1, size=0.15); K.ph("brass_pan_01", (0.38, -0.16, 0.50), (0, math.radians(-64), 0.2), 0.8); K.ph("wooden_broom", (0.02, 0.24, 0.52), (0, math.radians(62), 0.0), 0.85)
+            K.ph("wooden_crate_02", (-0.24, 0.05, 0.475), 0.15, 0.62); K.ph("brass_pot_01", (0.12, -0.12, 0.475), 0.3, size=0.21); K.ph("vintage_suitcase", (0.22, 0.13, 0.475), 0.1, 0.55, only="suitcase_01"); K.ph("mantel_clock_01", (-0.24, -0.02, 0.76), -0.1, size=0.15); K.ph("brass_pan_01", (0.38, -0.16, 0.50), (0, math.radians(-64), 0.2), 0.8); K.ph("wooden_broom", (0.02, 0.24, 0.52), (0, math.radians(62), 0.0), 0.85)
             K.ph("old_tyre", (0.18, 0.22, 0.60), (math.radians(78), 0, 0), size=0.13)
     return K.group(mk, name="cart"), wh

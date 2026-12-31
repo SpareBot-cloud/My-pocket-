@@ -1,5 +1,6 @@
 # Shots 1 and 14: the cartoon note on a sunlit wooden table, magnifying glass (real lens), window light.
 import math, bpy
+from PIL import Image, ImageDraw
 from mathutils import Vector as V, Matrix
 import dolkit as K
 from dolkit import box, tube, revolve, mat, lin, ease
@@ -12,7 +13,15 @@ def note(kind="wrong", curl=1.0, seed=0, thick=True):
         x, y = (u - 0.5) * BW, (v - 0.5) * BH; z = 0.0012 + curl * (0.0030 * max(0, (abs(u - 0.5) - 0.32) / 0.18) ** 2 * (1.4 if u < 0.5 else 1) + 0.0007 * (1 + math.sin(u * 9 + s) * math.cos(v * 4 + s * 2)) + 0.0009 * math.exp(-((u - 0.76 + 0.05 * (v - 0.5)) / 0.012) ** 2)); return (x, y, z)
     o = K.sheet("note", BW, BH, K.pic(P + f"bill_{kind}.png", rough=0.72, sss=0.25), f, 90, 24); return o, f
 def coin(x, y, r=0.012, m=None, rot=0.0):
-    h = 0.0018; prof = [(0, 0.0), (0, r * 0.97), (h * 0.2, r), (h * 0.8, r), (h, r * 0.96), (h * 0.86, r * 0.86), (h * 0.8, r * 0.3), (h * 0.95, 0.0)]; o = revolve("coin", prof, m or K.BRASS(), n=48, axis="z"); o.location = (x, y, 0); return o
+    h = 0.0018; prof = [(0, 0.0), (0, r * 0.97), (h * 0.2, r), (h * 0.8, r), (h, r * 0.96), (h * 0.86, r * 0.86), (h * 0.8, r * 0.3), (h * 0.95, 0.0)]; o = revolve("coin", prof, m or K.BRASS(), n=48, axis="z"); o.location = (x, y, 0)
+    q = K.quad("cface", (0, 0, 0), 1, 1, K.pic(coin_png(), 0.35, alpha=True), rot=(-math.pi / 2, 0, 0)); q.scale = (r * 1.72,) * 3; q.location = (0, 0, h * 0.99); q.parent = o; o.rotation_euler = (0, 0, rot); return o
+def coin_png():
+    """engraved lines of an invented coin: smiling sun, dots, ONE FUNNY CENT"""
+    s = 512; im = Image.new("RGBA", (s, s), (60, 38, 14, 0)); d = ImageDraw.Draw(im); k = (52, 32, 12, 215); d.ellipse([10, 10, s - 10, s - 10], outline=k, width=7)
+    for i in range(44): a = i * 2 * math.pi / 44; x, y = s / 2 + 226 * math.cos(a), s / 2 + 226 * math.sin(a); d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=k)
+    d.ellipse([176, 96, 336, 256], outline=k, width=9); d.ellipse([218, 150, 238, 172], fill=k); d.ellipse([274, 150, 294, 172], fill=k); d.arc([212, 140, 300, 226], 25, 155, fill=k, width=9)
+    for i in range(16): a = i * math.pi / 8; d.line([256 + 90 * math.cos(a), 176 + 90 * math.sin(a), 256 + 112 * math.cos(a), 176 + 112 * math.sin(a)], fill=k, width=8)
+    d.text((256, 345), "ONE", font=K.font("AlfaSlabOne-Regular", 74), fill=k, anchor="mm"); d.text((256, 412), "FUNNY CENT", font=K.font("AlfaSlabOne-Regular", 38), fill=k, anchor="mm"); return K.save(im, "coin.png")
 def loupe(r=0.037):
     """magnifying glass: real convex lens in a brass ring, turned wooden handle; origin = lens centre, handle toward -y/+x"""
     def mk():
@@ -32,9 +41,9 @@ def light(gobo=True):
         for x in (-0.16, 0.17): o = box("bar", (0, 0, 0), (0.022, 0.9, 0.02), m); o.matrix_world = Matrix.Translation(c) @ q @ Matrix.Translation((x, 0, 0)); o.visible_camera = False
         for y in (0.17,): o = box("bar", (0, 0, 0), (0.9, 0.022, 0.02), m); o.matrix_world = Matrix.Translation(c) @ q @ Matrix.Translation((0, y, 0)); o.visible_camera = False
 def dress(kind):
-    for i, (x, y, r) in enumerate(((-0.085, 0.105, 0.35), (0.055, 0.125, -0.22), (0.0, 0.165, 0.08), (0.15, 0.06, 0.9))): o, _ = note(kind, 1.2, i + 2); o.location = (x, y, 0.0006 * i); o.rotation_euler = (0, 0, r)
-    for x, y in ((0.062, -0.062), (0.078, -0.052), (-0.07, -0.07)): coin(x, y, 0.0115 if x > 0 else 0.0095, K.BRASS() if x > 0 else K.STEEL())
-    o = coin(0.071, -0.059); o.location.z = 0.0018
+    for i, (x, y, r) in enumerate(((-0.085, 0.105, 0.35), (0.055, 0.125, -0.22), (0.0, 0.165, 0.08), (0.15, 0.06, 0.9))): o, _ = note(kind, 1.2, i + 2); o.location = (x, y, 0.0038 * i); o.rotation_euler = (0, 0, r)
+    for x, y, a in ((0.058, -0.060, 0.5), (0.080, -0.046, -0.4), (-0.066, -0.066, 0.2)): coin(x, y, 0.0115 if x > 0 else 0.0095, K.BRASS() if x > 0 else K.STEEL(), a)
+    o = coin(0.068, -0.056, rot=-0.15); o.location.z = 0.0019
 def s1():
     table(); light(); dress("wrong"); n, f = note("wrong"); g = bpy.data.materials.new("glow"); g.use_nodes = True; nt = g.node_tree; b = nt.nodes["Principled BSDF"]; t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(P + "bill_glow.png"); nt.links.new(t.outputs[1], b.inputs["Alpha"]); b.inputs["Base Color"].default_value = (0.5, 0.0, 0.0, 1); b.inputs["Specular IOR Level"].default_value = 0; b.inputs["Emission Color"].default_value = (1, 0.0, 0.0, 1)
     gl = K.sheet("glow", BW, BH, g, lambda u, v: (lambda p: (p[0], p[1], p[2] + 0.0002))(f(u, v)), 90, 24); L = loupe(); red = K.lamp((-0.012, -0.030, 0.006), 0.0, "#ff2010", 0.004); red.visible_transmission = red.visible_glossy = False
@@ -44,6 +53,6 @@ def s1():
         e = ease(1.55, 1.75, t); b.inputs["Emission Strength"].default_value = 1.5 * e * (0.85 + 0.15 * math.sin(t * 16)); gl.hide_render = e < 0.01; red.data.energy = 0.0018 * e; z = ease(0, 2.3, t); K.camera((0.0, -0.100 + 0.010 * z, 0.116 - 0.014 * z), (0.0, -0.016 - 0.005 * z, 0.0), 42, 6.5, None)
     return pose
 def s14():
-    table(); light(); dress("blank"); note("blank"); L = loupe(); L.location = (0.085, 0.085, 0.006); L.rotation_euler = (0, math.radians(2), math.radians(75)); tube("pen", (0.02, -0.10, 0.0036), (0.095, -0.066, 0.0036), 0.0036, mat("pencil", "#c8932c", 0.4, coat=0.5), n=6); tube("lead", (0.02, -0.10, 0.0036), (0.0135, -0.1029, 0.0036), 0.0036, mat("pwood", "#d9b78a", 0.7), n=12, r2=0.0004)
+    table(); light(); dress("blank"); note("blank"); L = loupe(); L.location = (0.085, 0.085, 0.0125); L.rotation_euler = (0, math.radians(2), math.radians(75)); tube("pen", (0.02, -0.10, 0.0036), (0.095, -0.066, 0.0036), 0.0036, mat("pencil", "#c8932c", 0.4, coat=0.5), n=6); tube("lead", (0.02, -0.10, 0.0036), (0.0135, -0.1029, 0.0036), 0.0036, mat("pwood", "#d9b78a", 0.7), n=12, r2=0.0004); tube("lead", (0.0160, -0.1018, 0.0036), (0.0124, -0.1034, 0.0036), 0.0018, mat("graphite", "#26262a", 0.35), n=12, r2=0.0002)
     def pose(t): z = ease(38.8, 42.5, t); K.camera((0.0, -0.118 + 0.016 * z, 0.190 - 0.028 * z), (0.0, 0.002, 0.0), 38, 9.0)
     return pose

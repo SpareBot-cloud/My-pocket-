@@ -79,12 +79,12 @@ def kitchen(after=False, opened=0.0, shafts=None):
     # neighbours seen through the window: brick wall across the airshaft, only a strip so that sky still shows
     K.wall("across", (-7.5, -2.0), (-7.5, 7.0), -4, 1.35, pbr("red_brick_03", 1.5)); return dr
 def fixtures(after=False):
-    st = K.group(stove, (1.42, 2.10, 0), -math.pi / 2, name="stove"); ph("pot_enamel_01", (1.30, 1.90, 0.885), 0.6, size=0.20); ph("jug_01", (1.62, 2.3, 1.20), 0.4, size=0.17)
+    st = K.group(stove, (1.42, 2.10, 0), -math.pi / 2, name="stove"); ph("jug_01", (1.62, 2.3, 1.20), 0.4, size=0.17)
     box("shelf", (-0.62, 3.27, 1.62), (1.15, 0.22, 0.03), paint("#efe6cf", 0.45, 0.5), bevel=0.004); [box("brk", (x, 3.30, 1.55), (0.03, 0.16, 0.12), K.IRON()) for x in (-1.05, -0.2)]
     cols = ("#b3392c", "#d79a2b", "#3f6e8a", "#6b7f45", "#e6dcc2")
     for i, x in enumerate((-1.10, -0.98, -0.87)): revolve("tin", [(0, 0), (0, 0.045), (0.13, 0.045), (0.135, 0.04), (0.135, 0)], paint(cols[i], 0.35, 0.4, coat=0.4), n=28, axis="z").location = (x, 3.26, 1.635)
     ph("brass_pot_01", (-0.62, 3.26, 1.635), 0.4, size=0.16); ph("tea_set_01", (-0.24, 3.26, 1.635), 0.0, 0.42)
-    ph("vintage_oil_lamp", (-0.42, 3.24, 1.635), 0.0, size=0.24); ph("wall_clock", (-0.62, 3.36, 2.22), 0, size=0.26); ph("hanging_industrial_lamp", (0.15, 2.2, 2.05), 0, size=0.64)
+    ph("wall_clock", (-0.62, 3.36, 2.22), 0, size=0.26); ph("hanging_industrial_lamp", (0.15, 2.2, 2.05), 0, size=0.64)
 def bills_on_line(t, y=2.75, z=1.98):
     pass
 def s3():
@@ -139,7 +139,7 @@ def s2():
         K.sash((X0 - 0.02, (a + b) / 2, 1.95), b - a, 2.2, trim, rot=math.pi / 2, muntins=(1, 2)); [box("case", (X0 + 0.02, y, 1.95), (0.05, 0.10, 2.4), trim, bevel=0.008) for y in (a - 0.05, b + 0.05)]; box("sill", (X0 + 0.06, (a + b) / 2, 0.83), (0.18, b - a + 0.24, 0.05), trim, bevel=0.01); box("head", (X0 + 0.02, (a + b) / 2, 3.10), (0.06, b - a + 0.22, 0.12), trim, bevel=0.01)
         n = 15; [box("slat", (X0 + 0.10, (a + b) / 2, 3.0 - i * 0.045), (0.045, b - a - 0.06, 0.004), mat("slat", "#e9dfc3", 0.6), rot=(0, math.radians(38), 0)) for i in range(n)]
     box("wains", (0, Y1 - 0.015, 0.5), (X1 - X0, 0.03, 1.0), wn); box("wrail", (0, Y1 - 0.03, 1.02), (X1 - X0, 0.06, 0.06), trim, bevel=0.01); [box("wst", (X0 + 0.1 + i * 0.62, Y1 - 0.035, 0.5), (0.07, 0.03, 0.96), trim, bevel=0.006) for i in range(9)]; box("wr", (X1 - 0.015, 0.8, 0.5), (0.03, 7.6, 1.0), wn); box("crown", (0, Y1 - 0.05, HH - 0.08), (X1 - X0, 0.10, 0.16), trim, bevel=0.02)
-    mp, land = map_png(); MW, MH, MZ, MX = 2.5, 2.8, 2.38, -0.22; K.quad("map", (MX, Y1 - 0.035, MZ), MW, MH, K.pic(mp, 0.75)); fr = pbr("dark_wood", 0.6, coat=0.4); [box("mf", (MX, Y1 - 0.03, MZ + s * (MH / 2 + 0.03)), (MW + 0.14, 0.05, 0.07), fr, bevel=0.01) for s in (-1, 1)]; [box("mf", (MX + s * (MW / 2 + 0.03), Y1 - 0.03, MZ), (0.07, 0.05, MH + 0.1), fr, bevel=0.01) for s in (-1, 1)]
+    mp, land = map_png(); MW, MH, MZ, MX = 2.5, 2.8, 2.38, -0.22; K.quad("map", (MX, Y1 - 0.035, MZ), MW, MH, K.pic(mp, 0.75)); fr = pbr("dark_wood", 0.6, coat=0.4); [box("mf", (MX, Y1 - 0.03, MZ + s * (MH / 2 + 0.03)), (MW + 0.14, 0.05, 0.07), fr, bevel=0.01) for s in (-1, 1)]; [box("mf", (MX + s * (MW / 2 + 0.03), Y1 - 0.036, MZ), (0.07, 0.05, MH + 0.1), fr, bevel=0.01) for s in (-1, 1)]
     pin = mat("pin", "#d3150f", 0.15, coat=1.0, emit="#d3150f", estr=0.12); rs = random.Random(11); me = None; pins = []
     while len(pins) < 170:
         u, v = rs.random(), rs.random(); u = 0.3 + 0.35 * rs.random() if rs.random() < 0.72 else u
@@ -177,9 +177,9 @@ def teacup():
     ch = mat("china", "#f3efe4", 0.15, coat=0.8); bl = mat("chinab", "#2f5f8f", 0.2, coat=0.8); revolve("sauc", [(0, 0), (0, 0.035), (0.006, 0.06), (0.012, 0.072), (0.010, 0.072), (0.005, 0.04), (0.004, 0)], ch, n=40, axis="z"); revolve("cup", [(0.008, 0), (0.008, 0.022), (0.014, 0.028), (0.035, 0.040), (0.066, 0.046), (0.066, 0.0435), (0.036, 0.037), (0.016, 0.02), (0.014, 0)], ch, n=40, axis="z"); revolve("rim", [(0.060, 0.0455), (0.062, 0.0465), (0.066, 0.0468), (0.066, 0.0455)], bl, n=40, axis="z"); revolve("tea", [(0.056, 0), (0.056, 0.0425)], mat("tea", "#6b2f10", 0.05, coat=1.0), n=32, axis="z")
     pts = [V((0.043 + 0.026 * math.sin(a), 0, 0.040 + 0.018 * math.cos(a))) for a in [math.pi * i / 8 for i in range(9)]]; [tube("hd", pts[i], pts[i + 1], 0.0035, ch, n=8) for i in range(8)]
 def after_room():
-    dr = kitchen(after=True); fixtures(after=True); so = K.pic(soot_png(), 0.95, alpha=True); q = K.quad("soot", (-1.342, 1.75, 2.35), 1.9, 1.0, so, rot=(0, 0, math.pi / 2)); K.quad("soot", (-1.30, 2.55, 1.55), 1.0, 1.9, so, rot=(0, 0, math.pi / 2)); K.quad("sootb", (-0.95, 3.385, 1.75), 1.1, 2.0, so); K.quad("sootc", (-0.75, 1.9, 2.69), 1.7, 1.9, so, rot=(math.pi / 2, 0, 0.4)); K.quad("sootf", (-0.55, 1.6, 0.004), 1.5, 1.3, so, rot=(-math.pi / 2, 0, 0.3))
+    dr = kitchen(shafts=0.06, after=True); fixtures(after=True); so = K.pic(soot_png(), 0.95, alpha=True); q = K.quad("soot", (-1.342, 1.75, 2.35), 1.9, 1.0, so, rot=(0, 0, math.pi / 2)); K.quad("soot", (-1.30, 2.55, 1.55), 1.0, 1.9, so, rot=(0, 0, math.pi / 2)); K.quad("sootb", (-0.95, 3.385, 1.75), 1.1, 2.0, so); K.quad("sootc", (-0.75, 1.9, 2.69), 1.7, 1.9, so, rot=(math.pi / 2, 0, 0.4)); K.quad("sootf", (-0.55, 1.6, 0.004), 1.5, 1.3, so, rot=(-math.pi / 2, 0, 0.3))
     ct, wh = D.pushcart(); ct.scale = (0.80,) * 3; ct.location = (-0.80, 1.78, 0); ct.rotation_euler = (0, 0, math.radians(-80)); ph("wooden_bucket_01", (1.32, 1.35, 0), 0.4, size=0.3)
-    K.fog("air", (0.2, 1.2, 1.35), (3.08, 4.3, 2.68), 0.008); cp = K.group(teacup, name="cup"); cp.scale = (1.35,) * 3
+    None; cp = K.group(teacup, name="cup"); cp.scale = (1.35,) * 3
     return dr, cp, Person("old", -0.10, 1.80, 1.55, glow=0.16), Person("tall", 0.80, 3.06, 1.88, glow=0.16), Person("short", 1.17, 2.74, 1.60, glow=0.16)
 def _old_tea(old, cp, t, **s):
     h = V((-0.42, 1.70, 0.98 + 0.01 * math.sin(t * 2.2))); cp.location = h + V((0.0, -0.03, 0.02)); cp.rotation_euler = (0, 0, 2.6); old.pose(bob=br(t), l=old.hand(h + V((0.05, 0, 0.0))), lh="open", blink=blink(t, 0.5), **s)

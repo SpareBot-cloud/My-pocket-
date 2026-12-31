@@ -88,28 +88,29 @@ flutter = fade(lay(3.4, [(0.0, W["flag"], 0.6), (0.7, at_peak("page1"), 0.6), (1
 fire = fade(seg(W["fire"], 0, 5.6) * 0.6 + seg(W["camp"], 0, 5.6) * 0.8, 0.04, 1.2)
 # own whistled tune, F major, bouncy: C D F A  G F D F | C ... walking pace
 tune = whistle([(0.0, 0.16, 84), (0.19, 0.16, 86), (0.38, 0.30, 89), (0.76, 0.16, 93), (0.95, 0.30, 91), (1.33, 0.16, 89), (1.52, 0.16, 86), (1.71, 0.30, 89), (2.09, 0.60, 84)])
-S = {"whoosh": fade(seg(W["whoosh"], 0.9, 2.3), 0.15, 0.3), "buzz": lay(0.75, [(0, at_peak("deny"), 1.0), (0.24, pitch(at_peak("deny"), 0.8), 1.0)]), "clock": clockb, "pages": pages, "press": press(), "till": W["till"], "steps": steps(2.3), "steps5": steps(3.0, 0.62), "cart": fade(rattle(5.6), 0.2, 0.6),
+TILL = np.abs(W["till"]).argmax() / SR                                                                # the ding of the till
+S = {"whoosh": fade(seg(W["whoosh"], 0.9, 2.3), 0.15, 0.3), "buzz": lay(0.75, [(0, at_peak("deny"), 1.0), (0.24, pitch(at_peak("deny"), 0.8), 1.0)]), "clock": clockb, "pages": pages, "press": press(), "till": fade(W["till"][int((TILL - 0.55) * SR):], 0.08, 0.3), "steps": steps(2.3), "steps5": steps(3.0, 0.62), "cart": fade(rattle(5.6), 0.2, 0.6),
      "tune": tune, "fwhoosh": W["fwhoosh"], "fire": fire, "bell": firebell(1.9), "box": crash_box, "presscrash": crash_press, "plate": plate, "snow": lay(1.6, [(0, at_peak("sn1"), 1.0), (0.55, at_peak("sn2"), 0.8), (1.0, at_peak("sn1"), 0.6)]), "kids": kids, "burst": burst, "sting": sting, "gavel": gav, "laugh": laugh,
      "clicks": clicks, "wind": fade(seg(W["wind"], 0, 4.4), 0.4, 0.9), "flutter": flutter, "street": fade(seg(W["street"], 2, 9.2), 0.3, 0.6), "page": at_peak("page1"), "wind8": fade(seg(W["wind"], 6, 10), 0.3, 0.5)}
 for n, x in S.items(): save(f"{sfxd}/{n}.wav", x)
 
 # ---------- cue list: story time (s), sound, extra dB (mix_sfx puts everything 14 dB under full scale, then ducks it under the voice) ----------
 g_land = lambda t0, vz, z0, fl: t0 + (vz + math.sqrt(vz * vz + 18 * (z0 - fl))) / 9                           # same fall as fall() in dolfire.py
-EV = [(0.12, "whoosh", -5), (1.68, "buzz", -5)]                                                              # S1 magnifier glides, stops; red letters on "wrong"
-EV += [(2.32, "clock", -3), (2.36, "pages", -5)]                                                             # S2 clock + calendar pages
-EV += [(5.27, "press", -5)]                                                                                  # S3 crank, one squeak per turn
-EV += [(8.00, "till", -4)]                                                                                   # S4a the till (bell on the bill drop at 8.7)
-EV += [(9.0, "street", -14), (9.1, "steps", -4), (9.0, "cart", -13)]                                         # S4b
-EV += [(11.42, "tune", -5), (11.35, "steps5", -8)]                                                           # S5 whistling, walks past the posters
-EV += [(15.40, "fwhoosh", -1), (15.46, "fire", -3), (16.55, "bell", -9)]                                     # S6 flames burst at 15.44; the engine arrives in the cut to S7
+EV = [(0.12, "whoosh", 5), (1.68, "buzz", 3)]                                                              # S1 magnifier glides, stops; red letters on "wrong"
+EV += [(2.32, "clock", 3), (2.36, "pages", 1)]                                                             # S2 clock + calendar pages
+EV += [(5.27, "press", 7)]                                                                                  # S3 crank, one squeak per turn
+EV += [(8.12, "till", 17)]                                                                                   # S4a the till (bell on the bill drop at 8.7)
+EV += [(9.0, "street", -10), (9.1, "steps", 1), (9.0, "cart", -9)]                                         # S4b
+EV += [(11.42, "tune", -1), (11.35, "steps5", -3)]                                                           # S5 whistling, walks past the posters
+EV += [(15.40, "fwhoosh", 5), (15.46, "fire", 2), (16.55, "bell", 0)]                                     # S6 flames burst at 15.44; the engine arrives in the cut to S7
 L = {"A": g_land(17.42, 1.3, 10.36, .20), "B": g_land(17.72, 1.2, 10.36, .19), "C": g_land(18.12, .8, 10.30, .05), "P1": g_land(18.08, 1.6, 10.36, .09), "P2": g_land(18.18, 1.3, 10.34, .09), "S": g_land(18.60, .6, 10.36, .12)}
-EV += [(L["A"] - .05, "box", -3), (L["B"] - .05, "box", -6), (L["C"] - .05, "presscrash", -2), (L["P1"] - .05, "plate", -4), (L["S"] - .05, "box", -8)]    # S7 landings
-EV += [(20.45, "wind8", -14), (21.0, "snow", -4), (22.62, "kids", -5)]                                       # S8 plates come out of the snow, eyes go wide at 22.6 / 22.9
-EV += [(24.12, "burst", -2)]                                                                                 # S9 the door flies open (24.15 to 24.55)
-EV += [(29.42, "sting", -5)]                                                                                 # S10 after "dollar", agents look at each other
-EV += [(32.02, "laugh", -5), (31.36, "gavel", -4)]                                                           # S11
-EV += [(33.42, "clicks", -4)]                                                                                # S12 cameras and lamps swing round
-EV += [(35.0, "wind", -10), (35.2, "flutter", -8), (35.95, "page", -7)]                                      # S13 envelope at 35.9
+EV += [(L["A"] - .05, "box", 4), (L["B"] - .05, "box", 1), (L["C"] - .05, "presscrash", 4), (L["P1"] - .05, "plate", 2), (L["S"] - .05, "box", -2)]    # S7 landings
+EV += [(20.45, "wind8", -8), (21.0, "snow", 6), (22.62, "kids", 7)]                                       # S8 plates come out of the snow, eyes go wide at 22.6 / 22.9
+EV += [(24.12, "burst", 17)]                                                                                 # S9 the door flies open (24.15 to 24.55)
+EV += [(29.42, "sting", 0)]                                                                                 # S10 after "dollar", agents look at each other
+EV += [(32.02, "laugh", 6), (31.36, "gavel", 10)]                                                           # S11
+EV += [(33.42, "clicks", 5)]                                                                                # S12 cameras and lamps swing round
+EV += [(35.0, "wind", 0), (35.2, "flutter", 3), (35.95, "page", 3)]                                      # S13 envelope at 35.9
 if __name__ == "__main__":
     print({k: round(v, 2) for k, v in L.items()}); ev = f"{out}/events.json"; json.dump([{"t": round(t, 3), "sfx": s, "db": d} for t, s, d in EV], open(ev, "w"))
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", VOICE, "-af", f"apad=whole_dur={END}", "-ar", str(SR), "-ac", "1", f"{out}/voice_long.wav"], check=True)

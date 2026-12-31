@@ -1,5 +1,5 @@
 # Fire and smoke out of the tenement window (S6): own small 3D gas solver in numpy (advection, pressure by FFT, vorticity, buoyancy) + ray-marched picture of it seen from the scene camera.
-# usage: python dolflame.py <ABS cache dir> [cell=0.05]     makes one npz per 1/30 s; frame i = time T0 + i / 30. Window opening x -0.95..0.95, z 9.95..11.70 in the wall y = 0; the lot is at y < 0.
+# usage: python dolflame.py ~/.cache/dol/flame2 0.045  (~15 min)     makes one npz per 1/30 s; frame i = time T0 + i / 30. Window opening x -0.95..0.95, z 9.95..11.70 in the wall y = 0; the lot is at y < 0.
 import sys, os, math
 import numpy as np
 from scipy import fft
@@ -15,7 +15,7 @@ def sim(out, h=0.05):
     nz = np.stack([gaussian_filter(rs.rand(64, len(X), len(Z)).astype(np.float32), (2.2, s, s), mode="wrap") for s in (2.2, 5.0)]); nz = (nz - nz.mean((1, 2, 3), keepdims=True)) / nz.std((1, 2, 3), keepdims=True)
     for i in range(int(round((T1 - T0) / DT))):
         t = T0 + i * DT; q = i % 64; a = 0.55 * nz[0, q] + 0.75 * nz[1, q]; b = max(0.0, min(1.0, (t - BURST) / 0.07)); surge = 1 + 1.3 * math.exp(-max(0, t - BURST) / 0.22) if b else 0
-        vy = -(1.3 * hi * (1 - b) + b * 2.6 * surge * (1 + 0.35 * a)) * win; heat = b * np.clip(0.95 + 0.55 * a, 0, 1.6) * win; smk = np.clip(0.55 + 0.5 * a, 0, 1.5) * win * (hi * (1 - b) * 1.7 + 0.6 * b + 0.9 * b * hi)
+        vy = -(1.9 * hi * (1 - b) + b * 2.6 * surge * (1 + 0.35 * a)) * win; heat = b * np.clip(0.95 + 0.55 * a, 0, 1.6) * win; smk = np.clip(0.55 + 0.5 * a, 0, 1.5) * win * (hi * (1 - b) * 4.0 + 1.0 * b + 1.8 * b * hi)
         for j in range(1, 4): vel[1, :, -j] = np.where(win > 0.05, vy, vel[1, :, -j]); vel[2, :, -j] += win * b * 0.6; T[:, -j] = np.maximum(T[:, -j], heat); D[:, -j] = np.maximum(D[:, -j], smk)
         vel[1, :, -1] = np.where(win > 0.05, vel[1, :, -1], 0); vel[2] += DT * (11.0 * T + 3.6 * np.minimum(D, 1.3)); vel[0] += DT * 0.16 * np.clip((zs - 11.5) / 4, 0, 1)[None, None, :]
         w = np.stack([grad(vel[2], 1) - grad(vel[1], 2), grad(vel[0], 2) - grad(vel[2], 0), grad(vel[1], 0) - grad(vel[0], 1)]); m = np.sqrt((w ** 2).sum(0)) + 1e-5; g = np.stack([grad(m, k) for k in range(3)]); g /= np.sqrt((g ** 2).sum(0)) + 1e-5; vel += 0.28 * np.stack([g[1] * w[2] - g[2] * w[1], g[2] * w[0] - g[0] * w[2], g[0] * w[1] - g[1] * w[0]])   # vorticity confinement: keeps the curls
