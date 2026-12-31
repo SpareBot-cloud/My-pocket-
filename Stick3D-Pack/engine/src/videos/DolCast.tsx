@@ -15,8 +15,8 @@ export const CAST: Record<string, Outfit> = {
   short: { ...BOOT, shirt: "#f4f1e8", coat: "#3a3632", suit: true, tie: "#1f3f66", pants: "#2e2b28", shoes: "#1c1a19", hat: "fedora", hatColor: "#7a7d84", mustache: "#3a2e26" },
   boy1: { ...BOOT, shirt: "#e8e2d4", coat: "#36577d", scarf: "#c8281f", pants: "#4a3f36", hat: "beanie", hatColor: "#b3322a" },
   boy2: { ...BOOT, shirt: "#e8e2d4", coat: "#7b4a2a", scarf: "#2a62b8", pants: "#3b3f49", hat: "beanie", hatColor: "#2f7a55" },
-  judge: { ...BOOT, shirt: "#f7f4ec", coat: "#1b1a1e", robe: true, pants: "#1b1a1e", top: "#f4f2ec", brows: "#d9d5ca" },
-  shop: { ...BOOT, shirt: "#dfe6ea", vest: "#7d2f2a", apron: "#f6f2e6", pants: "#3a3a3d", hair: "slick", hairColor: "#4a3524", mustache: "#4a3524", bow: "#7d2f2a" },
+  judge: { ...BOOT, shirt: "#f7f4ec", coat: "#1b1a1e", robe: true, pants: "#1b1a1e", top: "#d6d4ce", brows: "#d9d5ca" },
+  shop: { ...BOOT, shirt: "#dfe6ea", vest: "#7d2f2a", apron: "#f6f2e6", pants: "#3a3a3d", top: "#4a3524", mustache: "#4a3524", bow: "#7d2f2a" },
   fire1: { ...BOOT, shirt: "#30302f", coat: "#26272b", turnout: "#e8d25a", pants: "#26272b", hat: "fire", hatColor: "#23242a", mustache: "#4a3524" },
   fire2: { ...BOOT, shirt: "#30302f", coat: "#2d2a26", turnout: "#e8d25a", pants: "#26272b", hat: "fire", hatColor: "#23242a" },
   boss: { ...BOOT, shirt: "#f6efe0", coat: "#d9c39a", suit: true, tie: "#c2571f", pants: "#e6d9bd", shoes: "#6a4226", top: "#3a2a20", shades: true, mustache: "#3a2a20" },
@@ -26,7 +26,7 @@ export const CAST: Record<string, Outfit> = {
   man1: { ...BOOT, shirt: "#efe9da", coat: "#6b5a43", suit: true, tie: "#3f5c44", pants: "#4d4234", top: "#33261d" },
   man2: { ...BOOT, shirt: "#efe9da", coat: "#4d5a6e", suit: true, tie: "#a8752a", pants: "#3a4352", hat: "fedora", hatColor: "#6d5a44" },
   man3: { ...BOOT, shirt: "#e9e4d6", vest: "#4a5a3c", pants: "#54483a", mustache: "#6b4a2e", top: "#6b4a2e" },
-  clerk: { ...BOOT, shirt: "#f4f1e8", coat: "#54606a", suit: true, tie: "#2b2b30", pants: "#3b444c", hair: "slick", hairColor: "#8b8378", glasses: true },
+  clerk: { ...BOOT, shirt: "#f4f1e8", coat: "#54606a", suit: true, tie: "#2b2b30", pants: "#3b444c", top: "#8b8378", glasses: true },
 };
 type Spec = { o: string; s?: Parameters<typeof mk>[1] & { sweat?: boolean }; /** walking: distance in body-height % and direction */ walk?: number; dir?: 1 | -1 };
 export const N_CARDS = (cards as unknown as Spec[]).length;

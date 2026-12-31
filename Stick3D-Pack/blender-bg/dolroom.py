@@ -73,7 +73,7 @@ def kitchen(after=False, opened=0.0):
     K.world("kloofendal_48d_partly_cloudy_puresky", 1.0, rot=20); K.sun(166, 31, 16.0, 0.6, "#ffe9c2"); K.area((WX - 0.35, 1.75, 1.65), (0.4, 1.7, 1.0), 1.2, 110, "#e8f1ff", 1.3); K.area((0.5, -1.9, 2.2), (-0.1, 2.2, 1.0), 1.8, 90, "#fff0dc"); K.sc.view_settings.exposure = 1.65
     d = V((0.832, -0.207, -0.515))
     for y0, y1 in ((WY0 + 0.08, 1.71), (1.79, WY1 - 0.08)):
-        for z0, z1 in ((WZ0 + 0.10, 1.56), (1.66, WZ1 - 0.08)): K.beam([(WX + 0.02, y0, z0), (WX + 0.02, y1, z0), (WX + 0.02, y1, z1), (WX + 0.02, y0, z1)], d, 2.6, gain=0.09, fall=1.3)
+        for z0, z1 in ((WZ0 + 0.10, 1.56), (1.66, WZ1 - 0.08)): K.beam([(WX + 0.02, y0, z0), (WX + 0.02, y1, z0), (WX + 0.02, y1, z1), (WX + 0.02, y0, z1)], d, 2.6, gain=0.022 if after else 0.05, fall=1.3)
     # neighbours seen through the window: brick wall across the airshaft, only a strip so that sky still shows
     K.wall("across", (-7.5, -2.0), (-7.5, 7.0), -4, 1.35, pbr("red_brick_03", 1.5)); return dr
 def fixtures(after=False):
@@ -166,4 +166,31 @@ def s2():
             e = k * k * 0.4 + k * 0.6; o.location = V((cal.x + (x - cal.x) * e, cal.y - 0.012 * (len(ys) - i) * 0.12 + (y - cal.y) * e, cal.z + (zz - cal.z) * e + 0.55 * math.sin(min(1, k) * math.pi) + 0.06 * math.sin(k * 9 + i))); o.rotation_euler = (a * k * 0.55, b * k * 0.5, c * k * 0.45); o.hide_render = k > 1.25
         K.camera((0.45, -0.95 + 0.25 * z, 1.75), (0.08, 4.0, 1.42), 60, 5.6, 4.35 - 0.25 * z)
         tall.pose(mood="worry", look=[0.7, -0.5], bob=br(t), l=[-15, 41], r=[27 + 1.2 * math.sin(t * 5), 78 + 1.5 * math.sin(t * 4)], er="up", rh="point", blink=blink(t)); short.pose(mood="scared", look=[-0.5, -0.6], bob=br(t, 0.4, 0.6), l=[-19, 74], r=[19, 74], el="up", er="up", lh="open", rh="open", sweat=True, blink=False)
+    return pose
+
+# ---------------------------------------------------------------- kitchen after the fire: agents burst in (S9), "nobody ever lost more than a dollar" (S10)
+def teacup():
+    """cup of tea on a saucer; origin under the saucer"""
+    ch = mat("china", "#f3efe4", 0.15, coat=0.8); bl = mat("chinab", "#2f5f8f", 0.2, coat=0.8); revolve("sauc", [(0, 0), (0, 0.035), (0.006, 0.06), (0.012, 0.072), (0.010, 0.072), (0.005, 0.04), (0.004, 0)], ch, n=40, axis="z"); revolve("cup", [(0.008, 0), (0.008, 0.022), (0.014, 0.028), (0.035, 0.040), (0.066, 0.046), (0.066, 0.0435), (0.036, 0.037), (0.016, 0.02), (0.014, 0)], ch, n=40, axis="z"); revolve("rim", [(0.060, 0.0455), (0.062, 0.0465), (0.066, 0.0468), (0.066, 0.0455)], bl, n=40, axis="z"); revolve("tea", [(0.056, 0), (0.056, 0.0425)], mat("tea", "#6b2f10", 0.05, coat=1.0), n=32, axis="z")
+    pts = [V((0.043 + 0.026 * math.sin(a), 0, 0.040 + 0.018 * math.cos(a))) for a in [math.pi * i / 8 for i in range(9)]]; [tube("hd", pts[i], pts[i + 1], 0.0035, ch, n=8) for i in range(8)]
+def after_room():
+    dr = kitchen(after=True); fixtures(after=True); so = K.pic(soot_png(), 0.95, alpha=True); q = K.quad("soot", (-1.342, 1.75, 2.35), 1.9, 1.0, so, rot=(0, 0, math.pi / 2)); K.quad("soot", (-1.30, 2.55, 1.55), 1.0, 1.9, so, rot=(0, 0, math.pi / 2)); K.quad("sootb", (-0.95, 3.385, 1.75), 1.1, 2.0, so); K.quad("sootc", (-0.75, 1.9, 2.69), 1.7, 1.9, so, rot=(math.pi / 2, 0, 0.4)); K.quad("sootf", (-0.55, 1.6, 0.004), 1.5, 1.3, so, rot=(-math.pi / 2, 0, 0.3))
+    ct, wh = D.pushcart(); ct.scale = (0.80,) * 3; ct.location = (-0.80, 1.78, 0); ct.rotation_euler = (0, 0, math.radians(-80)); ph("wooden_bucket_01", (1.32, 1.35, 0), 0.4, size=0.3)
+    K.fog("air", (0.2, 1.2, 1.35), (3.08, 4.3, 2.68), 0.008); cp = K.group(teacup, name="cup"); cp.scale = (1.35,) * 3
+    return dr, cp, Person("old", -0.10, 1.80, 1.55, glow=0.16), Person("tall", 0.80, 3.06, 1.88, glow=0.16), Person("short", 1.17, 2.74, 1.60, glow=0.16)
+def _old_tea(old, cp, t, **s):
+    h = V((-0.42, 1.70, 0.98 + 0.01 * math.sin(t * 2.2))); cp.location = h + V((0.0, -0.03, 0.02)); cp.rotation_euler = (0, 0, 2.6); old.pose(bob=br(t), l=old.hand(h + V((0.05, 0, 0.0))), lh="open", blink=blink(t, 0.5), **s)
+def s9():
+    dr, cp, old, tall, short = after_room()
+    def pose(t):
+        z = ease(23.95, 27.05, t); K.camera((0.40 - 0.10 * z, -0.72 + 0.30 * z, 1.55), (0.10, 2.2, 1.10), 37, 5.6, 2.7 - 0.3 * z); k = t - 24.12; a = 0 if k < 0 else 1.86 * (1 - math.exp(-k * 11)) + 0.12 * math.sin(k * 16) * math.exp(-k * 5); dr.rotation_euler = (0, 0, -min(1.95, a)); bpy.context.view_layer.update(); q = 1 - ease(24.15, 24.55, t); see = t > 25.0
+        tall.at(0.80, 3.06 + 1.1 * q).pose(mood="angry" if not see else "o", look=[-0.6, 0.45], bob=br(t * 3, 0.6), l=[-15, 58 if see else 72], r=[15, 58 if see else 72], el="down" if see else "up", er="down" if see else "up", lh="open", rh="open", blink=blink(t))
+        short.at(1.17, 2.74 + 1.2 * q).pose(mood="angry" if not see else "worry", look=[-0.8, 0.2], bob=br(t * 3, 0.6, 0.6), l=[-16, 62], r=[16, 62], lh="fist", rh="fist", blink=blink(t, 0.9)); _old_tea(old, cp, t, mood="smile" if t < 24.6 else "grin", look=[0.55 if t < 25.4 else 0.1, -0.1], r=[17, 70 + 2.0 * math.sin(t * 9)] if see else [14, 42], er="down", rh="open" if see else "relaxed")
+    return pose
+def s10():
+    dr, cp, old, tall, short = after_room(); dr.rotation_euler = (0, 0, -1.88)
+    def pose(t):
+        z = ease(27.05, 30.1, t); K.camera((0.30 - 0.08 * z, -0.12 + 0.10 * z, 1.42), (0.26, 2.2, 1.10), 41, 5.6, 2.0); bpy.context.view_layer.update(); k = ease(27.5, 27.8, t) * (1 - ease(28.7, 28.95, t)); f = ease(28.95, 29.25, t)
+        _old_tea(old, cp, t, mood="smile" if f < 0.5 else "grin", look=[0.1, 0], talk=False, lean=-2 * k, r=[15 + 7 * k + 4 * f, 42 + 20 * k + 38 * f], er="down" if f < 0.3 else "up", rh="open" if f < 0.4 else "point")
+        g = t > 28.3; tall.pose(mood="worry" if g else "flat", look=[0.9, 0.65] if g else [-0.5, 0.5], bob=br(t, 0.4), l=[-13, 41], r=[13, 41], blink=blink(t)); short.pose(mood="worry" if g else "flat", look=[-0.9, -0.75] if g else [-0.8, 0.2], bob=br(t, 0.4, 0.6), l=[-13, 41], r=[13, 41], blink=blink(t, 0.9))
     return pose

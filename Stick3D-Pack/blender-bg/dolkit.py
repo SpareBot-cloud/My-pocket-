@@ -90,7 +90,7 @@ def pic(path, rough=0.7, alpha=False, emit=0.0, both=True, coat=0.0, sss=0.0):
     key = ("pic", path, rough, alpha, emit, coat, sss)
     if key in _M: return _M[key]
     m = bpy.data.materials.new("pic"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(path, check_existing=False); t.extension = "EXTEND"; nt.links.new(t.outputs[0], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = rough; b.inputs["Coat Weight"].default_value = coat; b.inputs["Specular IOR Level"].default_value = 0.3
-    if alpha: nt.links.new(t.outputs[1], b.inputs["Alpha"])
+    if alpha: am = nt.nodes.new("ShaderNodeMath"); am.name = "amul"; am.operation = "MULTIPLY"; am.inputs[1].default_value = 1.0; nt.links.new(t.outputs[1], am.inputs[0]); nt.links.new(am.outputs[0], b.inputs["Alpha"])
     if emit: nt.links.new(t.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = emit
     if sss:
         tr = nt.nodes.new("ShaderNodeBsdfTranslucent"); nt.links.new(t.outputs[0], tr.inputs[0]); mx = nt.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = sss; nt.links.new(b.outputs[0], mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs[0])
