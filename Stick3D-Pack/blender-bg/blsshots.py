@@ -10,9 +10,9 @@ import blscore as K
 HL = 6.75 + 0.55                                 # green: buffers ahead of its origin
 HS = 7.15 + 0.55                                 # silver
 hw = lambda s, d, h: (lambda p: V((p.x, p.y, max(p.z, BW.gz(p.x, p.y) + 0.25))))(BW.P(s, d, h))
-def glow_cab(e, k=1.0, col="#ff7a20"):
+def glow_cab(e, k=1.0, col="#ff6a12"):
     """firelight on the inside of the cab front and roof, seen through its windows"""
-    S = e.S; cx0, cx1 = S["cab"]; m = bpy.data.materials.new("cabglow"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = lin("#1a0a04"); b.inputs["Emission Color"].default_value = lin(col); b.inputs["Emission Strength"].default_value = 2.6 * k
+    S = e.S; cx0, cx1 = S["cab"]; m = bpy.data.materials.new("cabglow"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = lin("#1a0a04"); b.inputs["Emission Color"].default_value = lin(col); b.inputs["Emission Strength"].default_value = min(1.3, 2.6 * k)
     for sy in (-1, 1): BL.add(e, box("cabglow", (cx0 - 0.06, sy * 1.12, S["cabz"] + 1.38), (0.01, 0.26, 0.82), m))
     l = bpy.data.lights.new("cabin", "POINT"); l.energy = 90 * k; l.color = (1.0, 0.45, 0.14); l.shadow_soft_size = 0.3; o = bpy.data.objects.new("cabin", l); bpy.context.scene.collection.objects.link(o); o.parent = e.root; o.location = ((cx0 + cx1) / 2 - 0.3, 0, S["cabz"] + 1.2); return l
 def blsin():
@@ -67,12 +67,12 @@ SID = (770.0, 62.0, 4.7)
 @shot("S8", 26.25, 30.75)
 def s8():
     start("rain"); BW.SIDING = SID; q = lambda t: 26.0 * (t - 26.25) / 4.5 * 0.42; s = lambda t: 838 + q(t); A = run("silver", lambda t: s(t) + HS, 6, off=BW.off_siding, dull=True, fire=1.0, power=0.30); e = A[0][0]; blsin().backhead(e, lambda t: 58 + 2 * math.sin(3 * t), dull=True); x = lambda t, l, g: engine_cam(s(t), BW.off_siding, l, g)
-    person(5, (e.S["cab"][0] - 0.95, -0.55, e.S["cabz"] - 0.02), 1.72, parent=e.root, glow=0.42); l0, l1 = V((-7.75, 2.62, 3.0)), V((-24.0, 13.0, 9.5)); g0, g1 = V((-4.9, -0.12, 2.50)), V((-3.0, -1.0, 2.0))
+    person(5, (e.S["cab"][0] - 0.95, -0.55, e.S["cabz"] - 0.02), 1.72, parent=e.root, glow=0.42); l0, l1 = V((-7.75, 2.62, 3.0)), V((-24.0, 13.0, 9.5)); g0, g1 = V((-4.9, -0.12, 2.50)), V((-3.0, 1.5, 2.0))
     camfn(lambda t: (lambda u: (*x(t, l0.lerp(l1, u), g0.lerp(g1, u)), lerp(44, 30, u)))(ease(t, 28.45, 30.2)), fst=6.0); C.focus = lambda t: lerp(4.4, 26, ease(t, 28.45, 30.2)); world((26.3, 29.2, 30.7), 600, 1150, clear=13, posts=((846, 5.9, 40),))
 @shot("S12", 41.75, 46.40, "held")
 def s12():
     start("rain"); BW.SIDING = SID; sv = 862.0; A = run("silver", lambda t: sv + HS, 4, off=BW.off_siding, dull=True, fire=0.4, power=0.12); e = A[0][0]; loc, tgt = engine_cam(sv, BW.off_siding, (-8.35, 2.62, 3.10), (0.0, 2.22, 3.55)); camkeys([(41.75, loc, tgt, 37)], fst=9.0); C.focus = lambda t: 3.2
-    cabin_people(e, [(6, 0.42, 0.13, True, -20)]); emitter("pass", lambda t: BW.P(1180 + 9 * (t - 41.75), GD, 15.0), kind="jet", power=6.0, r=0.8, dr=1.0, dist=lambda t: 9 * t, speed=lambda t: 9.0, col=(0.98, 0.99, 1.0)); world((41.75,), 640, 1420, clear=13)
+    cabin_people(e, [(6, 0.54, 0.13, True, -20)]); emitter("pass", lambda t: BW.P(1180 + 9 * (t - 41.75), GD, 15.0), kind="jet", power=6.0, r=0.8, dr=1.0, dist=lambda t: 9 * t, speed=lambda t: 9.0, col=(0.98, 0.99, 1.0)); world((41.75,), 640, 1420, clear=13)
 # ---------------------------------------------------------------- S10: over the top
 @shot("S10", 36.05, 38.15)
 def s10():

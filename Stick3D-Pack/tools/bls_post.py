@@ -91,9 +91,9 @@ def sparks(img, z, cam, em, t, n=60, k=1.0):
     for i in range(int((t - 1.1) * rate), int(t * rate) + 1):
         a = t - i / rate
         if a < 0 or rnd(i, 9) < 0.25: continue
-        q = lambda b: at(i / rate) + np.array([(rnd(i, 1) - .5) * 2.2, (rnd(i, 2) - .5) * 2.2, 9 + 8 * rnd(i, 3)]) * (1 - math.exp(-1.6 * b)) / 1.6 + np.array([math.sin(13 * b + i), math.cos(11 * b + i * 2), 0]) * 0.16 * b + (at(i / rate + .05) - at(i / rate - .05)) / .1 * (1 - math.exp(-1.1 * b)) / 1.1; x0, y0, d0 = cam.px(q(a)); x1, y1, _ = cam.px(q(max(0, a - 0.007)))
-        if d0 > 0.3: cv2.line(lay, (int(x0 * 8), int(y0 * 8)), (int(x1 * 8), int(y1 * 8)), tuple(np.array([1.0, 0.46, 0.10]) * 1.7 * math.exp(-a * 2.4) * (0.5 + rnd(i, 5))), max(1, int((0.004 + 0.007 * rnd(i, 6) ** 2) / d0 * cam.f)), cv2.LINE_AA, 3)
-    img += lay * k; add_glow(img, lay, 9, 1.1 * k)
+        q = lambda b: at(i / rate) + np.array([(rnd(i, 1) - .5) * 2.2, (rnd(i, 2) - .5) * 2.2, 9 + 8 * rnd(i, 3)]) * (1 - math.exp(-1.6 * b)) / 1.6 + np.array([math.sin(13 * b + i), math.cos(11 * b + i * 2), 0]) * 0.16 * b + (at(i / rate + .05) - at(i / rate - .05)) / .1 * (1 - math.exp(-1.1 * b)) / 1.1; x0, y0, d0 = cam.px(q(a)); x1, y1, _ = cam.px(q(max(0, a - 0.0038)))
+        if d0 > 0.3: cv2.line(lay, (int(x0 * 8), int(y0 * 8)), (int(x1 * 8), int(y1 * 8)), tuple(np.array([1.0, 0.46, 0.10]) * 1.7 * math.exp(-a * 2.4) * (0.5 + rnd(i, 5))), max(2, int((0.0020 + 0.0040 * rnd(i, 6) ** 2) / d0 * cam.f)), cv2.LINE_AA, 3)
+    g = cv2.GaussianBlur(lay, (0, 0), 1.3)[..., :1]; a = np.clip(g * 1.1 * k, 0, 0.95); hot = np.clip(g * 1.2 - 0.45, 0, 1); img[:] = img * (1 - a) + (np.array([1.0, 0.30, 0.04], np.float32) * (1 - hot) + np.array([1.0, 0.72, 0.28], np.float32) * hot) * a; add_glow(img, lay, 10, 0.5 * k)          # drawn over the white steam, so they stay orange
 def arrow(lay, msk, cam, path, u0, ln, w, col, head=2.3, alpha=1.0):
     """a ribbon arrow lying along a path (engine metres) from arc length u0 - ln to u0"""
     P = np.array(path, float); s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); hl = head * w * 1.25; us = np.linspace(max(0.0, u0 - ln), min(s[-1], u0), 26)
@@ -112,21 +112,28 @@ def flames(img, z, cam, t, fire, tint, lean):
         y = yb * f; hh = V_ * (z1 - z0); uu = U * sx - lean * hh * (0.4 + 0.6 * V_); wob = (_fbm(uu * 2.3 + 11 * k, hh * 1.6 - t * (2.1 + 2.2 * fire), 5 + k, 3) - 0.5) * 0.35; n = _fbm((uu + wob) * 5.2 + 17 * k, hh * 1.9 - t * (3.0 + 4.0 * fire), 9 + k, 4); top = (0.16 + 0.98 * fire) * (0.55 + 0.9 * _fbm(uu * 2.6 + t * 0.7 + 5 * k, 0 * uu + t * 1.1, 21 + k, 3)); v = np.clip(1.10 - hh / np.maximum(top, 0.03) + (n - 0.5) * 2.1, 0, 1.4) * np.clip(np.minimum(U, 1 - U) * 14, 0, 1) * np.clip((1 - V_) * 8, 0, 1) * np.clip((hh - 0.10 * _fbm(uu * 9 + 3 * k, 0 * uu + t * 3, 31 + k, 2)) / 0.09, 0, 1)
         c = np.stack([np.interp(v, FLK, [q[j] for q in FLC[tint]]) for j in range(3)], -1).astype(np.float32); cor = cam.eng([(x0, y, z1), (x1, y, z1), (x1, y, z0), (x0, y, z0)]); a, b, d = cam.px(cor); M = cv2.getPerspectiveTransform(np.float32([[0, 0], [gw, 0], [gw, gh], [0, gh]]), np.float32(np.stack([a, b], 1))); w = cv2.warpPerspective(c, M, (W, H), flags=cv2.INTER_LINEAR); vis = np.clip((z - d.mean() + 0.10) / 0.12, 0, 1)[..., None]; acc = acc + w * vis * (1 - np.clip(acc.max(-1, keepdims=True), 0, 1) * 0.6)
     a = np.clip(acc.max(-1, keepdims=True) * 1.1, 0, 0.92); img[:] = img * (1 - a * 0.75) + acc * (0.88 if tint == "hot" else 0.85); add_glow(img, acc, 60, 0.20 if tint == "hot" else 0.18)
+def firehole(img, z, cam, t, hot):
+    """the open fire door seen from the footplate: flames that lick upwards (hot), or the last red cracks breathing (dying)"""
+    bx, _, fz, hw, hh = cam.pts["door"]; gw, gh = 440, 300; U, V_ = np.meshgrid(np.linspace(0, 1.47, gw), np.linspace(1, 0, gh)); cor = cam.eng([(bx, hw, fz + hh), (bx, -hw, fz + hh), (bx, -hw, fz - hh), (bx, hw, fz - hh)]); a, b, d = cam.px(cor); M = cv2.getPerspectiveTransform(np.float32([[0, 0], [gw, 0], [gw, gh], [0, gh]]), np.float32(np.stack([a, b], 1)))
+    vis = cv2.GaussianBlur((z > d.min() - 0.10).astype(np.float32), (0, 0), 0.8)[..., None]
+    if not hot: k = cv2.warpPerspective((0.30 + 1.5 * _fbm(U * 3.0 + 4, V_ * 3.0 + t * 0.35, 6, 3)).astype(np.float32), M, (W, H))[..., None]; m = (k > 0) * vis; img[:] = img * (1 - m) + img * k * m; add_glow(img, img * m, 40, 0.25); return
+    wob = (_fbm(U * 2.6, V_ * 2.0 - t * 2.4, 5, 3) - 0.5) * 0.45; n = _fbm((U + wob) * 5.5, V_ * 2.0 - t * 3.4, 9, 4); bed = np.clip(1 - V_ / 0.22, 0, 1) * _fbm(U * 9, V_ * 9, 13, 3); e = np.clip(np.minimum(U, 1.47 - U) / 0.10, 0, 1) * np.clip(np.minimum(V_, 1 - V_) / 0.10, 0, 1)
+    v = np.clip((0.62 - 0.40 * V_ + (n - 0.5) * 2.4 + 0.7 * bed) * (0.35 + 0.65 * e), 0.05, 1.05); c = np.stack([np.interp(v, FLK, [q[j] for q in FLC["hot"]]) for j in range(3)], -1).astype(np.float32); w = cv2.warpPerspective(c, M, (W, H)); m = cv2.warpPerspective(np.ones((gh, gw), np.float32), M, (W, H))[..., None] * vis; img[:] = img * (1 - m) + w * m; add_glow(img, w * m, 46, 0.30)
 def water(img, z, cam, t, k):
     """the hose stream: a lazy rope that falls at once, or a hard thin jet that flies across the yard and breaks into drops"""
     o, dr = np.array(cam.pts["hose"]), np.array(cam.pts["hdir"]); v0 = 1.75 + 10.5 * k ** 1.2; side = np.cross(dr, [0, 0, 1.0]); up = np.cross(side, dr); g = np.array([0, 0, -9.81]); pos = lambda a, j=(0, 0), s=1.0: o + dr * v0 * s * a + side * j[0] * a + up * j[1] * a + g * a * a / 2
-    Tmax = min(1.6, 0.10 + (v0 * dr[2] + math.sqrt((v0 * dr[2]) ** 2 + 2 * 9.81 * o[2])) / 9.81); bg = cv2.GaussianBlur(img, (0, 0), 9); core = np.zeros((H, W), np.float32); hi = np.zeros((H, W), np.float32); r0 = 0.0165 * (1 - 0.52 * k); brk = 0.26 if k < 0.5 else 0.22
+    Tmax = min(1.6, 0.10 + (v0 * dr[2] + math.sqrt((v0 * dr[2]) ** 2 + 2 * 9.81 * o[2])) / 9.81); bg = cv2.GaussianBlur(img, (0, 0), 9); core = np.zeros((H, W), np.float32); hi = np.zeros((H, W), np.float32); r0 = 0.0165 * (1 - 0.52 * k); brk = 0.26 + 0.12 * k
     A = np.linspace(0, min(Tmax, brk * 1.8), 70); q = pos(A[:, None]); x, y, d = cam.px(q); wob = 1 + 0.16 * np.sin(A * (60 + 90 * k) - t * 26) + 0.10 * np.sin(A * 143 - t * 41)
     for i in range(len(A) - 1): f = float(np.clip(1.25 - A[i] / (brk * 1.8), 0, 1)); w = max(1, int(round(2 * r0 * wob[i] * (1 + 0.6 * A[i]) / d[i] * cam.f))); p, s = (int(x[i] * 8), int(y[i] * 8)), (int(x[i + 1] * 8), int(y[i + 1] * 8)); cv2.line(core, p, s, 0.80 * f, w, cv2.LINE_AA, 3); cv2.line(hi, (p[0], p[1] - int(w * 1.9)), (s[0], s[1] - int(w * 1.9)), 0.9 * f, max(1, w // 5), cv2.LINE_AA, 3); cv2.line(hi, (p[0], p[1] + int(w * 2.4)), (s[0], s[1] + int(w * 2.4)), 0.35 * f, max(1, w // 7), cv2.LINE_AA, 3)
-    drop = np.zeros((H, W), np.float32); rate = 900 + 2600 * k; spread = 0.10 + 0.50 * k
+    drop = np.zeros((H, W), np.float32); rate = 1500 + 9500 * k; spread = 0.08 + 0.34 * k
     for i in range(int((t - Tmax) * rate), int(t * rate)):
         a = t - i / rate; r = [rnd(i, j) for j in range(6)]
         if a < 0 or a < brk * (0.25 + 0.8 * r[4]): continue
-        rr = math.sqrt(r[0]); th = r[1] * 6.283; j = (rr * math.cos(th) * spread, rr * math.sin(th) * spread * 0.8); s = 0.90 + 0.16 * r[2]; p = pos(a, j, s); q = pos(max(0, a - 0.007 - 0.004 * k), j, s)
+        rr = math.sqrt(r[0]); th = r[1] * 6.283; j = (rr * math.cos(th) * spread, rr * math.sin(th) * spread * 0.8); s = 0.86 + 0.20 * r[2]; p = pos(a, j, s); q = pos(max(0, a - 0.009), j, s)
         if p[2] < 0.03: continue
         (x0, y0, d0), (x1, y1, _) = cam.px(p), cam.px(q)
-        if d0 > 0.2: cv2.line(drop, (int(x0 * 8), int(y0 * 8)), (int(x1 * 8), int(y1 * 8)), float(0.30 + 0.60 * r[3]), max(1, int(round((0.0022 + 0.0042 * r[5] ** 2) / d0 * cam.f))), cv2.LINE_AA, 3)
-    core = cv2.GaussianBlur(core, (0, 0), 0.9)[..., None]; img[:] = img * (1 - core) + (np.minimum(bg * 1.15 + 0.10, 1.1)) * core; img[:] = img + cv2.GaussianBlur(hi, (0, 0), 0.8)[..., None] * np.array([0.95, 1.0, 1.05], np.float32) * 0.8; dd = np.clip(cv2.GaussianBlur(drop, (0, 0), 1.0), 0, 1)[..., None]; img[:] = img * (1 - 0.72 * dd) + np.array([0.92, 0.97, 1.02], np.float32) * 0.72 * dd; add_glow(img, np.repeat(dd, 3, 2) * 0.8, 12, 0.30)
+        if d0 > 0.2: cv2.line(drop, (int(x0 * 8), int(y0 * 8)), (int(x1 * 8), int(y1 * 8)), float(0.16 + 0.50 * r[3] ** 1.5), max(1, int(round((0.0009 + 0.0034 * r[5] ** 4) / d0 * cam.f))), cv2.LINE_AA, 3)
+    core = cv2.GaussianBlur(core, (0, 0), 0.9)[..., None]; img[:] = img * (1 - core) + (np.minimum(bg * 1.15 + 0.10, 1.1)) * core; img[:] = img + cv2.GaussianBlur(hi, (0, 0), 0.8)[..., None] * np.array([0.95, 1.0, 1.05], np.float32) * 0.8; dd = np.clip(cv2.GaussianBlur(drop, (0, 0), 0.7) + 0.55 * cv2.GaussianBlur(drop, (0, 0), 7), 0, 1)[..., None]; img[:] = img * (1 - 0.72 * dd) + np.array([0.92, 0.97, 1.02], np.float32) * 0.72 * dd; add_glow(img, np.repeat(dd, 3, 2) * 0.8, 12, 0.30)
     return Tmax
 # ---------------------------------------------------------------- what each shot gets
 PL = PA = None
@@ -141,11 +148,12 @@ def shot_fx(name, img, z, cam, meta, t):
     if name in ("S9a", "S9b"): nozzle_jet(img, z, cam, em, t)
     if em and name not in ("S7", "S6b", "S13"): steam(img, z, cam, em, t, look, 1.0)
     if name == "S1": sparks(img, z, cam, em, t, 130, 0.9)
-    if name == "S10": sparks(img, z, cam, em, t, 40, 0.6)
+    if name == "S10": sparks(img, z, cam, em, t, 110, 1.0)
     if name == "S7": flames(img, z, cam, t, 0.05, "dull", 0.1); smoke_in_box(img, z, cam, t); air(img, cam, t, 3, 0.34, 0.60)
     if name in ("S9a", "S9b"): flames(img, z, cam, t, float(0.45 + 0.55 * sm((t - 34.6) / 0.5)), "hot", -0.55); air(img, cam, t, 8, 2.0, 1.0); gas(img, cam, t)
+    if name in ("S6b", "S13") and "door" in cam.pts: firehole(img, z, cam, t, name == "S13")
     if name == "S11": water(img, z, cam, t, float(sm((t - 38.45) / 0.55)))
-    return img
+    return img if look != "sun" else (lambda q: np.where(q < 0.6, q, 0.6 + 0.4 * (1 - np.exp(-(q - 0.6) / 0.4))))(img * 1.2)      # full sun: a brighter picture, clouds and steam still drawn
 def nozzle_jet(img, z, cam, em, t):
     """X-ray only: the used steam leaves the cylinder, shoots out of the narrow nozzle and up through the chimney"""
     e = em[0]; x, y, zn = cam.pts["nozzle"]; todo = []
@@ -167,7 +175,7 @@ def air(img, cam, t, n, speed, strength):
     """blue arrows: fresh air comes in under the grate and is drawn up through the fire"""
     x0, x1, zg = cam.pts["grate"]; zb = cam.pts["ash"][2]; lay = np.zeros_like(img); msk = np.zeros((H, W), np.float32)
     for j in range(n):
-        u = (j + 0.5) / n; xg = x0 + 0.18 + (x1 - x0 - 0.36) * u; rise = 0.34 if strength < 0.9 else 0.62; p0 = (xg + 0.55 * (1.0 if strength > 0.9 else 0.35), 0.06, zb + 0.10 - 0.42); path = [p0, (xg + 0.22 * strength, 0.06, zb + 0.02), (xg, 0.06, zg - 0.10), (xg - 0.02, 0.06, zg + 0.10), (xg - 0.05, 0.06, zg + rise)]; ln = 0.40 + 0.35 * strength; tot = 1.0 + rise + 0.45; q = ((t * speed / tot + (j * 0.382) % 1.0) % 1.0) * tot; arrow(lay, msk, cam, path, q, ln, 0.075 if strength < 0.9 else 0.105, (0.05, 0.42, 1.0), alpha=float(np.clip(min(q * 3, (tot - q) * 4), 0, 1)) * (0.80 if strength < 0.9 else 1.0))
+        u = (j + 0.5) / n; xg = x0 + 0.18 + (x1 - x0 - 0.36) * u; rise = 0.34 if strength < 0.9 else 0.62; p0 = (xg + 0.55 * (1.0 if strength > 0.9 else 0.35), 0.06, zb + 0.10 - 0.42); path = [p0, (xg + 0.22 * strength, 0.06, zb + 0.02), (xg, 0.06, zg - 0.10), (xg - 0.02, 0.06, zg + 0.10), (xg - 0.05, 0.06, zg + rise)]; ln = 0.40 + 0.35 * strength; tot = 1.0 + rise + 0.45; q = ((t * speed / tot + (j * 0.382) % 1.0) % 1.0) * tot; arrow(lay, msk, cam, path, q, ln, 0.075 if strength < 0.9 else 0.105, (0.05, 0.42, 1.0), alpha=float(np.clip(min((q - 0.42) * 4, (tot - q) * 4), 0, 1)) * (0.80 if strength < 0.9 else 1.0))
     lay_arrows(img, lay, msk, 0.45)
 def gas(img, cam, t):
     """hot gas racing forward through the split tubes to the smokebox"""

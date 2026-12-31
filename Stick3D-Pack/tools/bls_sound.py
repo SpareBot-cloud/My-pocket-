@@ -28,7 +28,7 @@ T = K(END); N = len(T)
 # ---------- earshot sounds (made once into <out>/es) ----------
 POOL = {"chuff": ("a steam locomotive chuffing", "steam_engine/chuff"), "chuff2": ("a steam locomotive chuffing", "steam_engine/chuff", 2), "ratchet": ("a socket wrench ratcheting a bolt tight", "ratchet/wrench"), "air": ("a rush of steam", "swell/air"),
         "rain": ("rain falling", "rain/street"), "roof": ("rain on a tin roof", "rain/tin_roof"), "wind": ("high wind on a mountain", "wind/mountain"), "small": ("a crackling campfire", "fire/camp"), "large": ("a large roaring fire", "fire/large"),
-        "whoosh": ("a burst of flame whooshing up", "fire/whoosh"), "hose": ("a garden hose spraying", "hose/spray"), "trick": ("water trickling", "stream/trickle"), "clank": ("a steel bar falling", "metal/drop"), "birds": ("birds singing", "forest/morning")}
+        "whoosh": ("a burst of flame whooshing up", "fire/whoosh"), "hose": ("a garden hose spraying", "hose/spray"), "trick": ("water trickling", "stream/trickle"), "clank": ("a steel bar falling", "metal/drop")}
 E_ = {}
 for n, (words, sid, *sd) in POOL.items():
     p = f"{esd}/{n}.wav"
@@ -75,7 +75,7 @@ gs = {"S1": lambda t: 560 + 3.2 * t, "S5": lambda t: 60 + 15.0 * (t - 17.15) - 2
 load_ = {"bed": bed, "ch1": chuffs(0.0, 2.85, gs["S1"], bright=1.2), "whistle": whistle(), "whistle_far": far(whistle(1.6)), "ratchet": E_["ratchet"], "clank": fade(E_["clank"][:int(0.9 * SR)], 0.002, 0.3), "idle_ch": chuffs(7.6, 11.85, lambda t: 1.7 * t, soft=0.6),
          "ch4": lowpass(fade(seg(E_["chuff"], 0, 5.3), 0.3, 0.5), 6000), "ch5": chuffs(17.15, 19.9, gs["S5"], soft=0.2), "ch6": chuffs(19.9, 22.2, gs["S6"], bright=0.9), "ch8": lowpass(fade(seg(E_["chuff2"], 0, 4.5), 0.2, 0.8), 6000), "ch9": chuffs(30.75, 36.05, gs["S9"], bright=1.1), "ch10": chuffs(36.05, 38.15, gs["S10"], bright=1.2),
          "ch13": lowpass(chuffs(46.4, 51.85, gs["S13"], soft=0.4), 900), "ch14": chuffs(51.85, 55.6, gs["S14"], soft=0.3), "rum": fade(rumble(10.4), 0.8, 0.8), "rum2": fade(rumble(5.4), 0.3, 0.4), "sigh": E_["air"], "small": fade(seg(E_["small"], 0, 6.8), 0.2, 0.6), "large": fade(seg(E_["large"], 0, 4.2), 0.5, 0.5), "large_in": lowpass(fade(seg(E_["large"], 3, 8.6), 0.3, 0.5), 1800), "whoosh": E_["whoosh"],
-         "trick": fade(loop(E_["trick"], int(1.0 * SR)), 0.05, 0.3), "hose": fade(seg(E_["hose"], 0.3, 3.4), 0.12, 0.25), "birds": fade(seg(E_["birds"], 6, 9.7), 0.2, 0.4), "sq": squelch(), "sq_s": squelch(0.24), "radio": radio_bed(3.6), "radio_l": radio_bed(4.2)}
+         "trick": fade(loop(E_["trick"], int(1.0 * SR)), 0.05, 0.3), "hose": fade(seg(E_["hose"], 0.3, 3.4), 0.12, 0.25), "sq": squelch(), "sq_s": squelch(0.24), "radio": radio_bed(3.6), "radio_l": radio_bed(4.2)}
 for nm, x in load_.items(): save(f"{sfxd}/{nm}.wav", x)
 # ---------- cue list: story time (s), extra dB (mix_sfx puts everything 14 dB under the voice, then ducks it) ----------
 EV = [(0.0, "bed", -3), (0.0, "ch1", 0), (0.25, "whistle", -4)]                                                     # S1 rain, tight chuffs, whistle
@@ -87,10 +87,10 @@ EV += [(22.45, "sigh", -5), (22.3, "small", -9)]                                
 EV += [(24.0, "small", -3), (26.25, "ch8", -9), (28.2, "sigh", -9)]                                                 # S7, S8 a weak sputtering fire, he crawls aside
 EV += [(30.75, "ch9", -1), (33.95, "whoosh", -3), (33.6, "large", -2)]                                              # S9 the blast, the fire roars
 EV += [(36.05, "ch10", 0), (36.3, "whistle", -7), (35.6, "rum2", -9)]                                               # S10 over the top
-EV += [(38.15, "birds", -10), (38.15, "trick", -5), (38.6, "hose", -2)]                                             # S11 a trickle, then a hard jet
+EV += [(38.15, "trick", -5), (38.6, "hose", -2)]                                             # S11 a trickle, then a hard jet
 EV += [(41.85, "sq", -3), (41.95, "radio", -9), (45.75, "sq_s", -6)]                                                # S12 the rival barks into the radio
 EV += [(46.4, "ch13", -8), (46.5, "large_in", -9), (46.75, "sq", -5), (46.9, "radio_l", -13), (51.3, "sq_s", -8)]   # S13 inside the green cab
-EV += [(51.85, "ch14", -7), (52.0, "birds", -12), (54.15, "whistle_far", -6)]                                       # S14 sun, whistle down the valley
+EV += [(51.85, "ch14", -7), (54.15, "whistle_far", -6)]                                       # S14 sun, whistle down the valley
 if __name__ == "__main__":
     ev = f"{out}/events.json"; json.dump([{"t": t, "sfx": s, "db": d} for t, s, d in EV], open(ev, "w"))
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", VOICE, "-af", f"apad=whole_dur={END}", "-ar", str(SR), "-ac", "1", f"{out}/voice_long.wav"], check=True)

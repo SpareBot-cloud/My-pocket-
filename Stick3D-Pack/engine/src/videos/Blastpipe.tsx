@@ -81,7 +81,7 @@ const Titles: React.FC<{ t: number }> = ({ t }) => <>
   <Title t={t} a={17.35} b={19.75} top={210} lines={[{ s: "MILE 10", size: 124, col: YEL }]} />
   <Title t={t} a={20.0} b={22.1} top={210} lines={[{ s: "MILE 25", size: 124, col: "#ff9a2e" }]} />
   <Title t={t} a={26.4} b={30.6} top={210} lines={[{ s: "MILE 40", size: 124, col: "#ff4a3a" }]} />
-  <Title t={t} a={52.24} b={BLS_END} top={190} lines={[{ s: "WHAT WOULD YOU", size: 74 }, { s: "STICK UP YOUR", size: 74 }, { s: "CHIMNEY?", size: 116, col: YEL }]} />
+  <Title t={t} a={52.24} b={BLS_END} top={190} lines={[{ s: "WHAT WOULD YOU", size: 62 }, { s: "STICK UP YOUR", size: 62 }, { s: "CHIMNEY?", size: 104, col: YEL }]} />
 </>;
 
 /* ---------- the finished video. pic = a single still for every shot (scene pictures before the long render) ---------- */
@@ -93,7 +93,7 @@ export const Blastpipe: React.FC<{ noCaps?: boolean; at?: number; pic?: string }
     <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: `${s.f?.[0] ?? 360}px ${s.f?.[1] ?? 640}px` }}><Img src={staticFile(`${FX}/${file}.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280 }} /></AbsoluteFill>
     {s.rain ? <Rain t={t} amt={s.rain} /> : null}
     {s.sun ? <Beams t={t} x={-30} y={-70} ang={34} a={0.12} /> : null}{s.motes ? <Pollen t={t} n={s.motes} seed={3} col={s.sun ? "#fff3c9" : "#ffe9c8"} /> : null}
-    <AbsoluteFill style={{ background: "radial-gradient(ellipse 82% 72% at 50% 46%, rgba(0,0,0,0) 64%, rgba(6,8,18,.32) 100%)" }} />
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 82% 72% at 50% 46%, rgba(6,8,18,0) 30%, rgba(6,8,18,.015) 45%, rgba(6,8,18,.05) 60%, rgba(6,8,18,.105) 75%, rgba(6,8,18,.185) 90%, rgba(6,8,18,.29) 108%)" }} />
     {noCaps ? null : <Titles t={t} />}{noCaps ? null : <Captions t={t} />}
   </AbsoluteFill>;
 };

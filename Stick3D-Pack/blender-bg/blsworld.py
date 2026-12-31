@@ -89,6 +89,14 @@ def _mesh(name, X, Y, Z, zone, m, keep=None):
     if keep is not None: k = keep.ravel(); f = f[k[f].any(1)]
     me = bpy.data.meshes.new(name); me.vertices.add(len(verts)); me.vertices.foreach_set("co", verts.ravel()); me.loops.add(f.size); me.loops.foreach_set("vertex_index", f.ravel().astype(np.int32)); me.polygons.add(len(f)); me.polygons.foreach_set("loop_start", (np.arange(len(f)) * 4).astype(np.int32)); me.polygons.foreach_set("use_smooth", np.ones(len(f), bool)); me.update(); me.validate()
     at_ = me.attributes.new("zone", "FLOAT", "POINT"); at_.data.foreach_set("value", zone.ravel().astype(np.float32)); me.attributes.new("hue", "FLOAT", "POINT").data.foreach_set("value", hue(X.ravel(), Y.ravel()).astype(np.float32)); me.materials.append(m); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
+CUTS = {}
+def settled(X, Y, Z, D, fine=60.0):
+    """height of the hill as it is drawn (coarse cells, needle points taken off), so no tree or bush floats over it; the strip beside the line keeps its exact height"""
+    from scipy.ndimage import map_coordinates
+    out = np.array(Z, float)
+    for nm in ("far", "mid"):
+        if nm in CUTS: gx, gy, st, g = CUTS[nm]; i, j = (Y - gy) / st, (X - gx) / st; ins = (i >= 0) & (j >= 0) & (i <= g.shape[0] - 1) & (j <= g.shape[1] - 1); out = np.where(ins, map_coordinates(g, [i, j], order=1, mode="nearest"), out)
+    return np.where(np.abs(D) < fine, Z, out)
 def terrain(s0, s1, cx, cy, fine=60.0):
     """near strip (s, d) mesh round the line + a mid grid round (cx, cy) + a coarse far grid of mountains"""
     m = _hill_mat(); d = [0.0]; st = 0.35
@@ -99,7 +107,7 @@ def terrain(s0, s1, cx, cy, fine=60.0):
         if nm == "far": q = np.maximum(np.abs(X - cx), np.abs(Y - cy)); Z = Z - 6.0 * (q < 620); k = ~((q < 590))
         else: k = ~inn
         for _ in range(3): q = np.pad(Z, 1, mode="edge"); Z = np.minimum(Z, (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:]) / 4 + 0.3 * step)          # no single needle points on the crags
-        Z = Z - np.where(inn, 4.0, 0.0) - drop * (nm == "far"); hr = np.where(D_ < 0, bed_half_right(S_), 5.5); _mesh(nm, X, Y, Z, 1 - sm((np.abs(D_) - hr - 0.7) / 1.3), m, k)
+        Z = Z - np.where(inn, 4.0, 0.0) - drop * (nm == "far"); CUTS[nm] = (gx[0], gy[0], step, Z); hr = np.where(D_ < 0, bed_half_right(S_), 5.5); _mesh(nm, X, Y, Z, 1 - sm((np.abs(D_) - hr - 0.7) / 1.3), m, k)
 def stream(s0, s1):
     """the burn at the foot of the right-hand slope: a rough dark ribbon with bright riffles"""
     m = bpy.data.materials.new("burn"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = lin("#26312f"); b.inputs["Roughness"].default_value = 0.12; tc = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.1; nz.inputs["Detail"].default_value = 8; nt.links.new(tc.outputs["Object"], nz.inputs["Vector"]); bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.5; nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])

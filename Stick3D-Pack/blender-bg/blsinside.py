@@ -75,14 +75,14 @@ def cab_light(e, warm=1.0, day=1.0, wcol=(1.0, 0.45, 0.14)):
 def in_cab(kind, s, card, at, cam, tgt, lens, *, val=None, dull=False, fire=1.0, flip=False, big=(-0.22, 0.60, 0.20), warm=1.0, day=1.0, wcol=(1.0, 0.45, 0.14)):
     """camera on the footplate of a running engine; the world goes by outside"""
     off = BW.off_main(GD if kind == "green" else -GD); e = BL.loco(kind, kind); BL.fire(e, fire, dull); backhead(e, val, big, dull); cab_light(e, warm, day, wcol); on(lambda t: BW.place(e.root, s(t), off)); on(lambda t: BL.drive(e, s(t)))
-    cz = e.S["cabz"]; cx0 = e.S["cab"][0]; person(card, (cx0 + at[0], at[1], cz), 1.72, parent=e.root, flip=flip, glow=0.16); camfn(lambda t: (*X.engine_cam(s(t), off, (cx0 + cam[0], cam[1], cz + cam[2]), (cx0 + tgt[0], tgt[1], cz + tgt[2])), lens), fst=10.0); C.focus = lambda t: abs(cam[0] - at[0]) + 0.15; return e
+    cz = e.S["cabz"]; cx0 = e.S["cab"][0]; person(card, (cx0 + at[0], at[1], cz), 1.72, parent=e.root, flip=flip, glow=0.16); camfn(lambda t: (*X.engine_cam(s(t), off, (cx0 + cam[0], cam[1], cz + cam[2]), (cx0 + tgt[0], tgt[1], cz + tgt[2])), lens), fst=10.0); C.focus = lambda t: abs(cam[0] - at[0]) + 0.15; C.engine = e; C.pts["door"] = [e.bx - 0.032, 0.0, e.fz, 0.22, 0.15]; return e
 @shot("S6b", 22.20, 24.00, "cab")
 def s6b():
     start("rain"); s = lambda t: 300 + 5.0 * (t - 22.2); val = lambda t: lerp(172, 158, ease(t, 22.2, 23.3)) + lerp(0, -92, ease(t, 23.3, 23.95))
-    e = in_cab("silver", s, 4, (-1.15, 0.50), (-2.95, -0.16, 1.70), (-0.30, 0.26, 1.16), 49, val=val, dull=True, fire=1.0, big=(-0.24, 0.50, 0.25), warm=0.5, day=1.5, wcol=(1.0, 0.25, 0.08)); world((22.2, 23.9), 180, 620, stones=False, dens=1, gfar=160, poles=True, far=900)
+    e = in_cab("silver", s, 4, (-1.15, 0.50), (-2.95, -0.16, 1.70), (-0.30, 0.26, 1.16), 49, val=val, dull=True, fire=1.0, big=(-0.24, 0.50, 0.25), warm=0.5, day=1.5, wcol=(1.0, 0.25, 0.08)); C.windows = [(0.06, 0.20, 0.45, 0.56), (0.60, 0.93, 0.53, 0.72)]; world((22.2, 23.9), 180, 620, stones=False, dens=1, gfar=160, poles=True, far=900)
 @shot("S13", 46.40, 51.85, "cab")
 def s13():
-    start("rain"); s = lambda t: 1130 + 8.0 * (t - 46.4); e = in_cab("green", s, 7, (-1.15, 0.36), (-2.90, -0.36, 1.68), (-0.30, 0.24, 1.14), 44, val=lambda t: 205 + 3 * math.sin(t * 5), fire=1.0, warm=1.0, day=1.25); world((46.4, 51.8), 960, 1420, stones=False, dens=1, gfar=160, poles=True, far=900)
+    start("rain"); s = lambda t: 1130 + 8.0 * (t - 46.4); e = in_cab("green", s, 7, (-1.15, 0.36), (-2.90, -0.36, 1.68), (-0.30, 0.24, 1.14), 44, val=lambda t: 181 + 3 * math.sin(t * 5), fire=1.0, warm=1.0, day=1.25); C.windows = [(0.0, 0.26, 0.43, 0.67), (0.59, 0.84, 0.60, 0.74)]; world((46.4, 51.8), 960, 1420, stones=False, dens=1, gfar=160, poles=True, far=900)
 
 # ---------------------------------------------------------------- engines cut open (museum style: cut edges in red)
 def sweep(name, prof, axis, c, a0, a1, m, cut=None, n=40):
@@ -133,7 +133,7 @@ def s2():
     obs += [tube("hdr", V((sx0 + 0.22, -0.52, zb + 0.56)), V((sx0 + 0.22, 0.52, zb + 0.56)), 0.12, ir, n=24)] + [pipe("stp", [V((sx0 + 0.24, sy * 0.46, zb + 0.54)), V((sx0 + 0.32, sy * 0.62, zb + 0.30)), V((sx0 + 0.36, sy * 0.69, zb - 0.02)), V((sx0 + 0.38, sy * 0.66, zb - 0.32)), V((sx0 + 0.38, sy * 0.58, zb - 0.62))], 0.085, ir, n=16) for sy in (-1, 1)]; obs.append(box("sbfloor", ((sx0 + x) / 2, 0, zb - R + 0.09), (x - sx0, 0.86, 0.04), soot))
     [BL.add(e, o) for o in obs]; C.pts["nozzle"] = (x + 0.05, 0.10, zn - 0.10)
     # engineer on the front platform; workshop behind
-    person(0, (x + 0.42, -0.86, 1.60), 1.72, glow=0.22); fill((x + 3.5, 2.6, 5.0), (x, 0, zb), 190, 2.2, (1.0, 0.95, 0.88)); fill((x + 1.2, -1.8, 3.6), (x, 0.1, zb + 0.1), 40, 0.8, (1.0, 0.90, 0.75)); ff = bpy.data.lights.new("inl", "POINT"); ff.energy = 26; ff.color = (1.0, 0.86, 0.66); ff.shadow_soft_size = 0.15; fo = bpy.data.objects.new("inl", ff); bpy.context.scene.collection.objects.link(fo); fo.location = (x - 0.25, 0.42, zb + 0.30); shedroom(e)
+    person(0, (x + 0.70, -0.872, 1.595), 1.783, glow=0.22); fill((x + 3.5, 2.6, 5.0), (x, 0, zb), 190, 2.2, (1.0, 0.95, 0.88)); fill((x + 1.2, -1.8, 3.6), (x, 0.1, zb + 0.1), 40, 0.8, (1.0, 0.90, 0.75)); ff = bpy.data.lights.new("inl", "POINT"); ff.energy = 26; ff.color = (1.0, 0.86, 0.66); ff.shadow_soft_size = 0.15; fo = bpy.data.objects.new("inl", ff); bpy.context.scene.collection.objects.link(fo); fo.location = (x - 0.25, 0.42, zb + 0.30); shedroom(e)
     camkeys([(2.85, (x + 6.6, 0.42, 3.10), (x, -0.10, 3.05), 82)], fst=4.0); C.focus = lambda t: 6.45
 def shedroom(e):
     """engine shed interior: brick walls with tall windows, timber floor boards round the pit, benches, a lamp or two"""

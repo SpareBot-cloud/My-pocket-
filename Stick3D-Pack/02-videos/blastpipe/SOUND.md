@@ -9,7 +9,7 @@ Voice: Kokoro "Onyx" (voiceover-maker skill). Everything else sits 14 dB or more
 | S5, S6a | heavy chuffing on the climb | chuffs in time with the wheels |
 | S6b, S7, S8 | weak sputtering fire | falling sigh of the steam pressure, small crackling fire, slow soft chuffs |
 | S9, S10 | roaring fire and fast chuffs | hard chuffs, flame burst, big roaring fire, whistle over the top |
-| S11 | water spray | trickle, then the garden hose; quiet birds in the yard |
+| S11 | water spray | trickle, then the garden hose |
 | S12, S13 | radio crackle | squelch on and off, quiet static under the talk |
-| S14 | - | easy chuffs, birds, one far whistle in the valley |
+| S14 | - | easy chuffs, one far whistle in the valley |
 | all | soft music underneath | own piece: slow D minor pad and pluck, warm F major in the sun |
