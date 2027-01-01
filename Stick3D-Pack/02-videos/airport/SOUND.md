@@ -3,7 +3,7 @@ Picked from the SOUND line of Arghya's visual plan, nothing extra. Checked with 
 
 | shot | sound | story time | listening check |
 |---|---|---|---|
-| 1 | magical shimmer, pop, soft wind | 0.10, 2.00, 1.95 | strong 4.6 / strong 3.1 / gust of wind 3.4 |
+| 1 | city traffic with far car horns (very quiet, the airport stands in a city since 2027-01-01), magical shimmer, pop | 0.0, 0.10, 2.00 | plausible 2.8 (car horn 3.2) / strong 4.6 / strong 3.1 |
 | 2 | conveyor belt rumble, money bag thuds, calendar pages | 2.72, 3.05 to 4.55 | strong 4.6 / plausible 2.7 / strong 3.9 |
 | 3 | badge click | 5.55 | strong 3.2 |
 | 4 | paper unroll, box slides, box pop | 9.33, 10.80, 12.15 | plausible 2.9 / strong 4.0 / strong 3.3 |

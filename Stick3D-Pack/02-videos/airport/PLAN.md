@@ -4,7 +4,7 @@ Skin tones come from the plan's CHARACTERS list (not the default tone): conman w
 
 | shot | time (s) | voice | picture | built in |
 |---|---|---|---|---|
-| S1 | 0.00-2.75 | He sold a bank an airport that didn't exist. | golden glowing airport model on a misty meadow, spinning tower, plane taking off; flickers off twice (1.48, 1.76), pops away at 2.05 ("exist") and leaves waving grass. Title AIRPORT FOR SALE? | airfield.py |
+| S1 | 0.00-2.75 | He sold a bank an airport that didn't exist. | a normal airport on its grass plot in the middle of a busy city (Arghya's corrections: not golden, no tray, not alone on a meadow), radar turning, plane taking off; flickers off twice (1.48, 1.76), pops away at 2.05 ("exist") and leaves waving grass. Title AIRPORT FOR SALE? | airfield.py |
 | S2 | 2.75-5.00 | And the bank kept paying for years. | sunny loading bay, $ sacks ride out of the open door, calendar flips 1995 to 1998 | airbank.py |
 | S3 | 5.00-9.23 | His trick? ... boss of Nigeria's central bank. | real mirror: he pins on the badge GOVERNOR, CENTRAL BANK (5.6), straightens the tie, sly smile | airoffice.py |
 | S4 | 9.23-15.00 | Then he promised a Brazilian bank director ... | Sao Paulo office: blueprints unroll, gift box slides over, lid pops (12.2 "ten million") $10,000,000, director's glasses fog up | airoffice.py |
@@ -14,7 +14,7 @@ Skin tones come from the plan's CHARACTERS list (not the default tone): conman w
 | S8a | 24.10-25.30 | "Why is half your bank's capital | map on the boardroom screen zooms from Brazil to the Caribbean | airoffice.py |
 | S8b | 25.30-27.65 | sitting in the Cayman Islands?" | down to a small island, huge pile of money alone on the sand. Title CAYMAN ISLANDS? | airisland.py |
 | S9 | 27.65-31.55 | Five countries investigated, and the conman went to prison. | courtyard: five detectives run in from five sides, cage drops with a clang (30.70), badge falls and bounces (31.14) | airjail.py |
-| S10 | 31.55-34.10 | But who paid for the invisible airport? | slow drone flight, empty field, one windsock | airfield.py |
+| S10 | 31.55-34.10 | But who paid for the invisible airport? | slow drone flight, empty field with the same city behind it, one windsock | airfield.py |
 | S11 | 34.10-39.05 | The bank's own owners! ... | vault: owners tip their own safes, cash pours on the glossy table, buyers nod, owners wipe their foreheads (37.1) | airoffice.py |
 | S12 | 39.05-43.65 | So, what would you name an airport ... | blank airport sign, clear sky. Title WHAT WOULD YOU NAME IT? | airfield.py |
 

@@ -36,6 +36,7 @@ def main():
         for tt in ((t, t - 1 / 30, t + 1 / 30) if blur else (t,)): pose(tt); specs += [p.spec for p in K.PEOPLE if p.spec]
     K.DRY = False; K.draw_cards(specs); print("BUILD", round(time.time() - T0, 1), flush=True)
     for t, f in todo:
+        if os.path.exists(f + ".png"): continue   # a second program working from the other end got there first
         if blur: keyed(pose, t, 1 / 30, blur)
         else: pose(t); K.show_cards(); bpy.context.view_layer.update()
         grab(f); print("DONE", os.path.basename(f), round(time.time() - T0, 1), "s", flush=True)

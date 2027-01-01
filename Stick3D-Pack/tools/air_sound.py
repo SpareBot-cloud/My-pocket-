@@ -25,7 +25,7 @@ def lay(dur, items):                                                            
     for t, x, g in items: j = int(t * SR); m = min(len(x), len(y) - j); y[j:j + m] += x[:m] * g
     return y
 
-POOL = {"spark": ("sparkle/magic", 0), "burst": ("sparkle/burst", 0), "cast": ("magic/cast", 0), "pop": ("pop/mouth", 0), "cork": ("cork/pop", 0), "soft": ("pop/soft", 0), "ball": ("balloon/burst", 0), "odraw": ("open/drawer", 0), "fb": ("step/floorboard", 0), "sw": ("step/wood", 0), "close": ("book/close", 0), "place": ("book/place", 0), "windo": ("wind/open", 0), "windt": ("wind/trees", 0), "bag": ("bag/drop", 0), "bag2": ("bag/drop", 2), "page1": ("page/turn", 0), "page2": ("page/turn", 3), "chair": ("office_chair/roll", 0),
+POOL = {"spark": ("sparkle/magic", 0), "burst": ("sparkle/burst", 0), "cast": ("magic/cast", 0), "pop": ("pop/mouth", 0), "cork": ("cork/pop", 0), "soft": ("pop/soft", 0), "ball": ("balloon/burst", 0), "odraw": ("open/drawer", 0), "fb": ("step/floorboard", 0), "sw": ("step/wood", 0), "close": ("book/close", 0), "place": ("book/place", 0), "pcar": ("pass/car", 0), "pcar2": ("pass/car", 2), "honk": ("car_horn/honk", 0), "windo": ("wind/open", 0), "windt": ("wind/trees", 0), "bag": ("bag/drop", 0), "bag2": ("bag/drop", 2), "page1": ("page/turn", 0), "page2": ("page/turn", 3), "chair": ("office_chair/roll", 0),
         "latch": ("lock/latch", 0), "badge": ("tick/metal", 0), "pball": ("paper/ball", 0), "drawer": ("drawer/slide", 0), "toast": ("toaster/pop", 0), "shuf": ("cards/shuffle", 0), "ding": ("elevator/ding", 0), "st1": ("step/concrete", 0), "st2": ("step/concrete", 2), "drum": ("timpani/hit", 0), "bdrum": ("bass_drum/orchestral", 0),
         "creak": ("floor/creak", 0), "bed": ("door/creak", 0), "whoosh": ("whoosh/long", 0), "waves": ("waves/sand", 0), "run1": ("step/stone", 0), "run2": ("step/stone", 3), "gate": ("gate/metal", 0), "mdrop": ("metal/drop", 0), "coin": ("coin/drop", 0), "flag": ("cloth/flag", 0), "flag2": ("cloth/flag", 2), "book": ("book/place", 0), "book2": ("book/place", 2), "book3": ("book/shut", 0)}
 W = {}
@@ -60,7 +60,8 @@ run = lambda d, r: lay(d, sorted((0.03 + o + i / r + rng.uniform(-.01, .01), pit
 clang = lay(2.4, [(0, at_peak("gate"), 1.0), (0.0, at_peak("mdrop"), 0.8), (0.16, pitch(at_peak("mdrop"), 0.85), 0.3)]); badge = lay(1.3, [(0, pitch(at_peak("coin"), 1.1)[:int(0.16 * SR)], 1.0), (0.14, pitch(at_peak("coin"), 1.18)[:int(0.10 * SR)], 0.5), (0.21, pitch(at_peak("coin"), 1.22)[:int(0.3 * SR)], 0.3)])
 sock = fade(lay(2.5, [(0.0, W["flag"], 0.6), (0.62, W["flag2"], 0.8), (1.35, W["flag"], 0.7), (1.8, W["flag2"], 0.5)]), 0.1, 0.4)
 thuds = lowpass(lay(2.9, [(t, pitch(at_peak(("close", "place")[i % 2])[:int(0.3 * SR)], rng.uniform(0.8, 1.05)), rng.uniform(0.45, 0.9)) for i, t in enumerate(np.sort(rng.uniform(0.25, 2.5, 10)))]), 6000)
-S = {"shimmer": shim, "pop": pop, "wind": V4(seg(W["windo"], 1, 6), 4.6), "belt": belt(2.45), "thud": lay(0.5, [(0, at_peak("bag"), 1.0)]), "thud2": lay(0.5, [(0, pitch(at_peak("bag2"), 0.92), 1.0)]), "page1": at_peak("page1")[:int(0.6 * SR)], "page2": at_peak("page2")[:int(0.6 * SR)],
+honk = at_peak("honk"); street = fade(lowpass(lay(2.85, [(0, W["pcar"][int(0.5 * SR):], 0.6), (0, W["pcar2"][int(2.2 * SR):], 0.5), (0.5, honk, 0.35), (1.0, pitch(honk, 0.82), 0.25), (1.3, pitch(honk, 0.82), 0.25), (2.2, pitch(honk, 0.9), 0.25)]), 9000), 0.08, 0.3)   # city traffic around the airport
+S = {"street": street, "shimmer": shim, "pop": pop, "wind": V4(seg(W["windo"], 1, 6), 4.6), "belt": belt(2.45), "thud": lay(0.5, [(0, at_peak("bag"), 1.0)]), "thud2": lay(0.5, [(0, pitch(at_peak("bag2"), 0.92), 1.0)]), "page1": at_peak("page1")[:int(0.6 * SR)], "page2": at_peak("page2")[:int(0.6 * SR)],
      "click": lay(0.5, [(0, at_peak("latch"), 1.0), (0.01, at_peak("badge"), 0.5)]), "unroll": unroll, "slide": slide, "boxpop": boxpop, "counter": counter(), "ding": fade(at_peak("ding")[:int(1.5 * SR)], 0.002, 0.5), "step1": at_peak("st1")[:int(0.28 * SR)], "step2": at_peak("st2")[:int(0.28 * SR)], "drum": lay(2.4, [(0, at_peak("drum"), 1.0), (0, at_peak("bdrum")[:int(2.2 * SR)], 0.7)]),
      "creak": fade(seg(W["bed"], 0.1, 1.1), 0.03, 0.25), "zoom": fade(W["whoosh"], 0.1, 0.3), "waves": V4(seg(W["waves"], 2, 6), 2.7), "run": run(2.3, 3.2), "clang": clang, "badge": badge, "windsock": sock, "cash": thuds, "sad": trombone()}
 for n, x in S.items(): save(f"{sfxd}/{n}.wav", x)
@@ -68,7 +69,7 @@ for n, x in S.items(): save(f"{sfxd}/{n}.wav", x)
 # buyers' feet: same walk as in airbank.py s6 (a foot lands every 0.307 body heights)
 SP = 0.50; STEPS = [18.45 + (q + 0.5) * 0.307 * 1.80 / SP for q in range(12) if 18.5 < 18.45 + (q + 0.5) * 0.307 * 1.80 / SP < 22.0]
 # ---------- cue list: story time (s), sound, extra dB (mix_sfx puts everything 14 dB under full scale, then ducks it under the voice) ----------
-EV = [(0.10, "shimmer", -4), (2.00, "pop", 9), (1.95, "wind", -8)]                                      # S1
+EV = [(0.0, "street", -5), (0.10, "shimmer", -4), (2.00, "pop", 9)]                                      # S1
 EV += [(2.72, "belt", -3), (3.05, "thud", 3), (3.80, "thud2", 2), (4.55, "thud", 1), (3.25, "page1", 2), (3.81, "page2", 3), (4.37, "page1", 2)]    # S2
 EV += [(5.55, "click", 8)]                                                                                # S3 badge snaps on
 EV += [(9.33, "unroll", 2), (10.80, "slide", -4), (12.15, "boxpop", 9)]                                   # S4
