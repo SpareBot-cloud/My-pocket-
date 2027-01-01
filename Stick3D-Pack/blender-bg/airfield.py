@@ -66,17 +66,18 @@ def star():
 def sky(hdr="kloofendal_48d_partly_cloudy_puresky", strength=0.95, rot=0.0, az=-140, el=36, sun=7.5, exp=0.35, col="#ffedd0", cam=1.9):
     K.world(hdr, strength, rot=rot, cam_strength=cam, tint="#b8dfff"); K.sun(az, el, sun, 0.6, col); K.sc.view_settings.exposure = exp
 def s1():
-    """a normal airport stands in the middle of the field (F metres per unit), flickers twice and is gone; the wild meadow is there without it"""
-    import airnormal as N
-    F, TURN = 6.5, math.radians(-20); sky(rot=200, az=-125, el=40, col="#ffeccb"); A.FLAT[:] = [(0, 0, 3.0 * F, 6.0 * F)]; el, pitch, ds = math.radians(24.0), math.radians(13.5), 4.95 * F
+    """a normal airport on its plot in the middle of a busy city (F metres per unit), flickers twice and is gone; an empty grass plot is left between the streets"""
+    import airnormal as N, aircity as C
+    F, TURN = 6.5, math.radians(-20); sky(rot=200, az=-125, el=40, col="#ffeccb"); A.FLAT[:] = [(0, 0, 1e6, 2e6)]; el, pitch, ds = math.radians(24.0), math.radians(13.5), 5.08 * F
     def CAM(t): u = ease(0, 2.9, t); a = math.radians(-2.5 + 3.5 * u); d = ds * (1.0 - 0.04 * u); c = V((-0.11 * F + math.sin(a) * d * math.cos(el), -math.cos(a) * d * math.cos(el), d * math.sin(el))); return tuple(c), tuple(c + V((-math.sin(a) * math.cos(pitch), math.cos(a) * math.cos(pitch), -math.sin(pitch))) * d), 28
     vw = [CAM(0), CAM(1.4), CAM(2.75)]; ct, st_ = math.cos(TURN), math.sin(TURN)
     def loc(x, y): return (x * ct + y * st_) / F, (y * ct - x * st_) / F
     def world(u, v): return (u * ct - v * st_) * F, (u * st_ + v * ct) * F
-    def lawn(x, y): u, v = loc(x, y); return (np.abs(u) < 2.25) & (np.abs(v) < 1.90)
+    def lawn(x, y): u, v = loc(x, y); return (u > C.LOT[0] + 0.01) & (u < C.LOT[1] - 0.01) & (v > C.LOT[2] + 0.01) & (v < C.LOT[3] - 0.01)
     def paved(x, y): u, v = loc(x, y); return np.any([(np.abs(u - a) < w / 2 + 0.03) & (np.abs(v - b) < d / 2 + 0.03) for a, b, w, d in N.PADS], 0)
-    RG = ((0.12, 18.0), (0.16, 30.0), (0.25, 50.0), (0.45, 85.0), (0.80, 130.0), (1.4, 230.0), (2.8, 520.0)); gr = A.field_ground(y0=-110); gr.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.0; A.grass(vw, rings=RG, size=1.35, clear=lawn); always = list(A.WIND); A.grass(vw, rings=((0.11, 60.0),), size=0.20, clear=lambda x, y: ~lawn(x, y) | paved(x, y), seed=8); mown = list(A.WIND); A.grass(vw, rings=RG, size=1.35, clear=lambda x, y: ~lawn(x, y)); wild = list(A.WIND); A.WIND[:] = always + mown + wild
-    A.tree_line(vw, A.far_trees(210, 880, 900), 0.95); b = set(bpy.data.objects); A.tree_line(vw, N.trees(world, F), 1.0, 8, 0.1); rows = [o for o in bpy.data.objects if o not in b and not o.hide_render]; root, rad, pl = N.airport(F); rs = random.Random(9); st = A.copies(star(), [((0, 0, 0), 0, 1.0)] * 150); D = []
+    cw = loc(CAM(1.4)[0][0], CAM(1.4)[0][1]); town, street, move = C.city(F, TURN, (cw[0], cw[1], CAM(1.4)[0][2] / F)); gr = C.flat("plot", [(0, (C.LOT[2] + C.LOT[3]) / 2, C.LOT[1] - C.LOT[0], C.LOT[3] - C.LOT[2])], 0.0, pbr("leafy_grass", 1.6, tint="#6fae3c", sat=1.25, bright=1.2, grime=0.12)); gr.scale = (F,) * 3; gr.rotation_euler = (0, 0, TURN)
+    A.grass(vw, rings=((0.11, 60.0),), size=0.20, clear=lambda x, y: ~lawn(x, y) | paved(x, y), seed=8); mown = list(A.WIND); A.grass(vw, rings=((0.095, 60.0),), size=0.95, clear=lambda x, y: ~lawn(x, y)); wild = list(A.WIND); A.WIND[:] = mown + wild
+    A.tree_line(vw, [(*world(x, y), h * F) for x, y, h in street], 1.0, 5, 0.1); b = set(bpy.data.objects); A.tree_line(vw, N.trees(world, F), 1.0, 8, 0.1); rows = [o for o in bpy.data.objects if o not in b and not o.hide_render]; root, rad, pl = N.airport(F); rs = random.Random(9); st = A.copies(star(), [((0, 0, 0), 0, 1.0)] * 150); D = []
     for _ in st: a, e = rs.uniform(0, 6.283), rs.uniform(-0.35, 1.15); D.append((V((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e) * 0.8, math.sin(e))) * F, rs.uniform(1.4, 4.4), V((rs.uniform(-1.9, 1.9), rs.uniform(-1.3, 1.3), rs.uniform(0, 0.5))), rs.uniform(0.016, 0.045) * F, rs.uniform(0.35, 0.68), rs.uniform(0, 3)))
     meshes = [o for o in [root] + list(root.children_recursive) if not o.hide_render] + rows + [w[0] for w in mown]
     root.location = (0.0, 0.0, 0.03); root.rotation_euler = (0, 0, TURN)
@@ -85,7 +86,7 @@ def s1():
         on = t < POP and not any(a <= t < b for a, b in OFF)
         for o in meshes: o.hide_render = not on
         for w in wild: w[0].hide_render = on
-        rad.rotation_euler = (0, 0, t * 5.2)
+        rad.rotation_euler = (0, 0, t * 5.2); move(t)
         u = t / 2.05; s_ = -1.55 + 1.0 * u + 2.2 * u * u; z = 0.007 + 0.80 * max(0.0, u - 0.10) ** 1.25; pl.location = (s_, N.RWY[1], z); pl.rotation_euler = (0, -math.radians(14) * ease(0.1, 0.55, t), 0)
         for o, (d, v, p, s, life, sp) in zip(st, D):
             a = t - POP; o.hide_render = not (0 <= a < life)
@@ -107,10 +108,16 @@ def windsock(h=6.3):
         ob.data.vertices.foreach_set("co", vs.ravel()); ob.data.update()
         for q in (ob, ring): q.parent = o; q.location = (0.20 * math.cos(yaw), 0.20 * math.sin(yaw), h - 0.36); q.rotation_euler = (0, 0, yaw)
     return o, flap
+def town(vw, y0=128, seed=7, half=0.66, n=150, hmin=20, hmax=52, glass=None, clear=None):
+    """the city of S1 seen from inside the empty plot: a belt of street trees, then blocks of buildings. glass(x, y) = blue glass towers there (so that the windsock stands out), clear(x, y) = none there"""
+    from airoffice import skyline
+    rs = random.Random(seed); sp = [(*q[:5], 4 if glass and glass(q[0], q[1]) else rs.randrange(6), q[6]) for q in skyline(seed, n, y0, 620, half, hmin, hmax, clear, tall=1.1)]
+    A.city(sp, ground=-0.5, haze=(90, 760, 0.66, "#dbe7f2"), seed=4)
+    A.tree_line(vw, [(rs.uniform(-half, half) * (y + 20), y, rs.uniform(6.5, 11.0)) for y in [rs.uniform(y0 - 26, y0 - 9) for _ in range(95)]], 0.95)
 def s10():
     sky(rot=170, az=-130, el=42); E = lambda t: (t - 31.55) / 2.55
     def CAM(t): u = E(t); return (-2.6 + 2.0 * u, -19.0 + 5.2 * u, 7.4 - 1.2 * u), (1.15 + 0.1 * u, 3.0 + 2.0 * u, 3.9 + 0.35 * u), 34
-    vw = [CAM(31.55), CAM(32.8), CAM(34.1)]; A.field_ground(); A.grass(vw, rings=((0.27, 26.0), (0.42, 48.0), (0.80, 95.0), (1.5, 200.0), (3.0, 460.0))); A.tree_line(vw, A.far_trees(y0=130, y1=420, n=520, half=0.8), 0.95); ws, flap = windsock(); ws.scale = (1.55,) * 3; ws.location = (1.0, 2.5, float(A.ground_h(1.0, 2.5)))
+    vw = [CAM(31.55), CAM(32.8), CAM(34.1)]; A.field_ground(); A.grass(vw, rings=((0.18, 26.0), (0.32, 48.0), (0.70, 95.0), (1.5, 200.0), (3.0, 460.0))); town(vw, glass=lambda x, y: -0.02 * y < x < 0.42 * y); ws, flap = windsock(); ws.scale = (1.55,) * 3; ws.location = (1.0, 2.5, float(A.ground_h(1.0, 2.5)))
     def pose(t): c = CAM(t); K.camera(*c); A.wind(t, 1.0); flap(t, 0.18 + 0.10 * math.sin(t * 1.1)); K.sc["glow"] = [0, 0, 0, 1, 0]
     return pose
 # ---------------------------------------------------------------- blank sign
@@ -121,7 +128,7 @@ def sign_png():
     for s in (-1, 1): q.polygon([(c + s * 40, 430), (c + s * 520, 740), (c + s * 520, 830), (c + s * 40, 690)], fill=255); q.polygon([(c + s * 20, 910), (c + s * 210, 1040), (c + s * 210, 1100), (c + s * 10, 1030)], fill=255); q.rounded_rectangle([c + s * 250 - 26, 500, c + s * 250 + 26, 640], 24, fill=255)
     ic = ic.rotate(-45, resample=Image.BICUBIC).resize((430, 430), Image.LANCZOS); im.paste((255, 255, 255), (w // 2 - 215, 62), ic); d.rounded_rectangle([130, 520, w - 130, 880], 34, fill="#f7f8f6"); a = np.asarray(im, np.float32) * (0.985 + 0.03 * A.smoothnoise((h, w), (14, 22), 4))[..., None]; f = A.P + "airsign.png"; Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(f); return f
 def s12():
-    sky("kloofendal_43d_clear_puresky", 0.95, 150, -118, 46, col="#fff3dc"); CAM = lambda t: ((-0.50 + 0.25 * (t - 39.05) / 4.6, -5.6 + 0.75 * ease(39.05, 43.65, t), 1.45), (0.0, 0.0, 2.50), 33); vw = [CAM(39.05), CAM(43.65)]; A.field_ground(); A.grass(vw); A.tree_line(vw, A.far_trees(n=260, y0=230, y1=430), 0.95); W, H, Z = 3.5, 2.06, 2.42; g0 = float(A.ground_h(0, 0)); st = mat("galv", "#b9bec3", 0.35, metal=0.9, grime=0.3)
+    sky("kloofendal_43d_clear_puresky", 0.95, 150, -118, 46, col="#fff3dc"); CAM = lambda t: ((-0.50 + 0.25 * (t - 39.05) / 4.6, -5.6 + 0.75 * ease(39.05, 43.65, t), 1.45), (0.0, 0.0, 2.50), 33); vw = [CAM(39.05), CAM(43.65)]; A.field_ground(); A.grass(vw); town(vw, clear=lambda x, y: abs(x) < 0.25 * y); W, H, Z = 3.5, 2.06, 2.42; g0 = float(A.ground_h(0, 0)); st = mat("galv", "#b9bec3", 0.35, metal=0.9, grime=0.3)
     def mk():
         box("bd", (0, 0.02, Z), (W, 0.05, H), st, bevel=0.012); quad("face", (0, -0.0065, Z), W - 0.03, H - 0.03, K.pic(sign_png(), 0.35, coat=0.35)); [tube("post", (sx * 1.15, 0.11, -0.3), (sx * 1.15, 0.11, Z + H / 2 + 0.10), 0.055, st, n=20) for sx in (-1, 1)]; [revolve("cp", [(Z + H / 2 + 0.10, 0.058), (Z + H / 2 + 0.13, 0.0)], st, n=20, axis="z", c=(sx * 1.15, 0.11, 0)) for sx in (-1, 1)]; [box("cl", (0, 0.065, Z + q), (W * 0.94, 0.05, 0.07), st, bevel=0.006) for q in (-0.68, 0.68)]; [revolve("bt", [(-0.008, 0.0), (-0.008, 0.020), (0.0, 0.022)], st, n=12, axis="y", c=(sx * 1.15, -0.006, Z + q)) for sx in (-1, 1) for q in (-0.90, 0.90)]
     K.group(mk, (0, 0, g0), math.radians(-4), name="airsign")

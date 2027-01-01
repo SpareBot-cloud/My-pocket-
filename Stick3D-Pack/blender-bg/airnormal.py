@@ -19,7 +19,7 @@ def jn(o, name): bpy.context.view_layer.update(); return K.join(o, name)
 def airport(U):
     """root scale U = metres per unit"""
     asph = pbr("asphalt_02", 5.0, tint="#6a6c70", bright=0.95, grime=0.25); taxi = pbr("asphalt_02", 5.0, tint="#7c7e81", bright=1.1, grime=0.2); conc = pbr("concrete_floor_worn_001", 7.0, tint="#e6e2d8", bright=2.3, grime=0.2); shd = pbr("asphalt_02", 5.0, tint="#a19c90", bright=1.35)
-    wht = mat("mkw", "#f4f4f0", 0.6); yel = mat("mky", "#f0b81e", 0.6); wall = mat("apwall", "#eceeee", 0.45, grime=0.15); roof = mat("aproof", "#dfe4e8", 0.30, metal=0.35, grime=0.2); rib = mat("aprib", "#b9c2ca", 0.35, metal=0.3); gls = mat("apgls", "#2f6484", 0.05, metal=0.35, coat=1.0); dk = mat("apdk", "#3a4046", 0.5); cc = mat("apcc", "#d9d6cc", 0.7, grime=0.25); tg = mat("aptg", "#1f5560", 0.05, metal=0.3, coat=1.0); red = mat("apred", "#c8322b", 0.45); lamp = mat("aplamp", "#ffffff", 0.3, emit="#fff6dc", estr=2.0); out = {}
+    wht = mat("mkw", "#f4f4f0", 0.6); yel = mat("mky", "#f0b81e", 0.6); wall = mat("apwall", "#eceeee", 0.45, grime=0.15); roof = mat("aproof", "#dfe4e8", 0.30, metal=0.35, grime=0.2); rib = mat("aprib", "#b9c2ca", 0.35, metal=0.3); gls = mat("apgls", "#2f6484", 0.05, metal=0.35, coat=1.0); dk = mat("apdk", "#3a4046", 0.5); cc = mat("apcc", "#f3f1ea", 0.6, grime=0.12); tg = mat("aptg", "#1f5560", 0.05, metal=0.3, coat=1.0); red = mat("apred", "#c8322b", 0.45); lamp = mat("aplamp", "#ffffff", 0.3, emit="#fff6dc", estr=2.0); out = {}
     def flat(n, x, y, w, d, z, m): box(n, (x, y, z - 0.01), (w, d, 0.02), m)
     def mk():
         # ---- paved ground

@@ -13,7 +13,7 @@ W, H = 1080, 1920; FAR = 2900.0
 PLAN = {m[1]: (float(m[2]), float(m[3])) for m in re.finditer(r'"(S\w+)": \(([\d.]+), ([\d.]+), "', open(os.path.join(here, "../blender-bg/airshots.py")).read())}
 BLOOM = {"S1": 0.22, "S2": 0.20, "S5": 0.35, "S11": 0.20}; FX = lambda n: {"mood": "day", "bloom": BLOOM.get(n, 0.12), "radial": 0.004}
 # mist: base = thin haze everywhere, low = density of the layer on the ground, top = its height (m), size = size of the drifting patches (m), sky = how much of it lies over the sky at the horizon
-MIST = {"S1": dict(base=1 / 1500, low=1 / 34, top=1.6, size=42, col=(0.93, 0.94, 0.93)), "S10": dict(base=1 / 1500, low=1 / 38, top=2.2, size=24, col=(0.92, 0.94, 0.95)), "S12": dict(base=1 / 2600, low=1 / 420, top=2.0, size=30, col=(0.90, 0.93, 0.95)),
+MIST = {"S1": dict(base=1 / 1500, low=1 / 110, top=1.6, size=42, col=(0.93, 0.94, 0.93)), "S10": dict(base=1 / 1500, low=1 / 38, top=2.2, size=24, col=(0.92, 0.94, 0.95)), "S12": dict(base=1 / 2600, low=1 / 420, top=2.0, size=30, col=(0.90, 0.93, 0.95)),
         "S6": dict(base=1 / 1600, low=0, top=3, size=30, col=(0.86, 0.91, 0.97)), "S8b": dict(base=1 / 2400, low=0, top=8, size=60, col=(0.84, 0.91, 0.98)), "S9": dict(base=1 / 900, low=0, top=3, size=30, col=(0.95, 0.92, 0.86))}
 _R = np.random.default_rng(7).random((256, 256)).astype(np.float32); sm = lambda v: (lambda t: t * t * (3 - 2 * t))(np.clip(v, 0.0, 1.0))
 def vn(x, y, s=0): return cv2.remap(_R, np.mod(x + s * 37.3, 256).astype(np.float32), np.mod(y + s * 61.7, 256).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
