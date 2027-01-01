@@ -24,3 +24,7 @@ Stick3D-Pack/engine/public/pilfx/
 Stick3D-Pack/engine/public/pilatus/*.wav
 Stick3D-Pack/engine/public/dollar/*.wav
 Stick3D-Pack/engine/public/dolfx/
+Stick3D-Pack/engine/public/blsfx/*
+!Stick3D-Pack/engine/public/blsfx/thumb.jpg
+Stick3D-Pack/engine/public/airport/*.wav
+Stick3D-Pack/engine/public/airfx/

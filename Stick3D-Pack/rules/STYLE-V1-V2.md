@@ -11,6 +11,7 @@ When the owner asks to change anything in a style, ask them to confirm it as the
 - Faces (owner, 2027-01-01, all future videos): warm skin tone, not white. Leave `skin` unset in the Outfit (sheet2d default `#f8d9b9`); in daylight the face should read about `#ECDCCC` on screen. Gloves stay dark.
 - Character: big round cream head, dot eyes, thin black stick arms with dark gloves, filled trousers, laced boots, story-fit outfit. Code: `engine/src/style/sheet2d.tsx` (`Sheet2D`, same placement as `Stick2D`; arms via `sheetReach`). Example: `engine/src/videos/OreKit.tsx`.
 - 3D scenes in Blender that look filmed: real sky photo (HDRI) as the light, photo textures, scanned trees (CC0 Poly Haven, `tools/ore_fetch.py`), moving vehicles as true 3D (never flat sprites sliding on 2D lines). Example: `blender-bg/orereal.py`, `ore3d.py`; it adds hours of rendering.
+- Scene look (owner, 2027-01-01): like the blastpipe Short, see "Standard V1.2 look" in `rules/FILM-EFFECTS.md`.
 - Real shapes, never boxes (owner, 2026-12-25): before modelling a plane, helicopter, bus, train or other thing, search the web for photos and ready 3D models of it. Use a free-licensed model (CC0, or CC BY with credit) when one fits, otherwise build it from the photos until it reads as the real thing.
 - Save every new model for reuse (`blender-bg/oretrain.py` is the first) and check saved ones before modelling.
 
