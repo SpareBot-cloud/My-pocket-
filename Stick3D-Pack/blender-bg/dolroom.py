@@ -160,13 +160,13 @@ def s2():
     # wall calendar + flying year sheets
     cal = V((1.42, Y1 - 0.05, 2.35)); box("calb", cal + V((0, 0.02, 0)), (0.52, 0.02, 0.62), fr, bevel=0.004); ys = list(range(1938, 1949)); sheets = []
     for i, y in enumerate(ys): o = K.sheet("yr", 0.46, 0.56, K.pic(year_png(y), 0.8, sss=0.25), lambda u, v, i=i: ((u - 0.5) * 0.46, 0.035 * math.sin(u * 3.4 + i) * (1 - v) * 1.6 + 0.03 * (1 - v) ** 2, (v - 0.5) * 0.56), 12, 12); o.visible_shadow = False; sheets.append(o)
-    tall, short = Person("tall", -0.70, 3.45, 1.88, glow=0.16), Person("short", 0.55, 3.25, 1.60, glow=0.16); T0, T1 = 2.35, 4.95; rr = random.Random(5); dest = [(rr.uniform(-0.8, 0.9), rr.uniform(0.6, 2.0), rr.uniform(2.1, 3.0), rr.uniform(-2, 2), rr.uniform(-1.4, 1.4), rr.uniform(-1.6, 1.6)) for _ in ys]
+    tall, short = Person("tall", -0.70, 3.45, 1.88, glow=0.16), Person("short", 0.55, 3.25, 1.60, glow=0.16); T0, T1 = 2.35, 4.95; rr = random.Random(5); dest = [(rr.uniform(-1.3, -1.1), rr.uniform(2.5, 3.1), rr.uniform(2.08, 2.26), rr.uniform(-1.6, 1.6), rr.uniform(-1.2, 1.2), rr.uniform(-1.8, 1.8)) for _ in ys]     # across the map, under the title and over the hats
     def pose(t):
         z = ease(2.3, 5.25, t)
         for i, o in enumerate(sheets):
             st = T0 + (T1 - T0) * i / (len(ys) - 1); k = max(0.0, (t - st) / 1.35); x, y, zz, a, b, c = dest[i]
             if i == len(ys) - 1: k = 0.0
-            e = k * k * 0.4 + k * 0.6; o.location = V((cal.x + (x - cal.x) * e, cal.y - 0.012 * (len(ys) - i) * 0.12 + (y - cal.y) * e, cal.z + (zz - cal.z) * e + 0.55 * math.sin(min(1, k) * math.pi) + 0.06 * math.sin(k * 9 + i))); o.rotation_euler = (a * k * 0.55, b * k * 0.5, c * k * 0.45); o.hide_render = k > 1.25
+            e = k * k * 0.4 + k * 0.6; o.location = V((cal.x + (x - cal.x) * e, cal.y - 0.012 * (len(ys) - i) * 0.12 + (y - cal.y) * e, cal.z + (zz - cal.z) * e + 0.04 * math.sin(min(1, k) * math.pi) + 0.10 * min(1, k * 2) * math.sin(k * 7 + i * 2.3))); o.rotation_euler = (a * k * 0.55, b * k * 0.5, c * k * 0.45); o.hide_render = k > 1.25
         K.camera((0.45, -0.95 + 0.25 * z, 1.75), (0.08, 4.0, 1.42), 60, 5.6, 4.35 - 0.25 * z)
         tall.pose(mood="worry", look=[0.7, -0.5], bob=br(t), l=[-15, 41], r=[27 + 1.2 * math.sin(t * 5), 78 + 1.5 * math.sin(t * 4)], er="up", rh="point", blink=blink(t)); short.pose(mood="scared", look=[-0.5, -0.6], bob=br(t, 0.4, 0.6), l=[-19, 74], r=[19, 74], el="up", er="up", lh="open", rh="open", sweat=True, blink=False)
     return pose

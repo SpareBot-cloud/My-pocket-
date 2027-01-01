@@ -39,10 +39,10 @@ const Title: React.FC<{ t: number; a: number; b: number; lines: LN[]; top: numbe
 };
 const YEL = "#ffd23a", RED = "#ff4a3a";
 const TITLES: { a: number; b: number; top: number; lines: LN[] }[] = [
-  { a: 0.1, b: 2.3, top: 150, lines: [{ s: "WAHSINGTON?", size: 92, col: RED }] },
+  { a: 0.1, b: 2.3, top: 150, lines: [{ s: "WAHSINGTON?", size: 82, col: RED }] },
   { a: 4.27, b: 5.25, top: 150, lines: [{ s: "10 YEARS", size: 122, col: YEL }] },
   { a: 12.34, b: 14.6, top: 130, lines: [{ s: "200,000", size: 124, col: YEL }, { s: "WARNINGS", size: 96 }] },
-  { a: 24.35, b: 27.05, top: 130, lines: [{ s: "THE", size: 84 }, { s: "MASTERMIND?", size: 92, col: YEL }] },
+  { a: 24.35, b: 27.05, top: 130, lines: [{ s: "THE", size: 80 }, { s: "MASTERMIND?", size: 82, col: YEL }] },
   { a: 31.94, b: 33.3, top: 60, lines: [{ s: "$1 FINE", size: 128, col: YEL }] },
   { a: 38.95, b: DOL_END + 0.2, top: 130, lines: [{ s: "WHOSE FACE", size: 88 }, { s: "WOULD YOU", size: 88 }, { s: "PUT ON IT?", size: 98, col: YEL }] },
 ];
@@ -69,5 +69,5 @@ export const Dollar: React.FC<{ noCaps?: boolean; noTitles?: boolean; at?: numbe
 export const DolThumb: React.FC = () => <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
   <Img src={staticFile(`${FX}/thumb.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: 720, height: 1280 }} />
   <div style={{ position: "absolute", left: 0, right: 0, top: 180, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.4)", lineHeight: 1.0, whiteSpace: "nowrap" }}>
-    <div style={{ fontSize: 92, color: RED }}>WAHSINGTON?</div></div>
+    <div style={{ fontSize: 82, color: RED }}>WAHSINGTON?</div></div>
 </AbsoluteFill>;

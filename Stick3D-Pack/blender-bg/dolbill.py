@@ -22,10 +22,10 @@ def coin_png():
     d.ellipse([176, 96, 336, 256], outline=k, width=9); d.ellipse([218, 150, 238, 172], fill=k); d.ellipse([274, 150, 294, 172], fill=k); d.arc([212, 140, 300, 226], 25, 155, fill=k, width=9)
     for i in range(16): a = i * math.pi / 8; d.line([256 + 90 * math.cos(a), 176 + 90 * math.sin(a), 256 + 112 * math.cos(a), 176 + 112 * math.sin(a)], fill=k, width=8)
     d.text((256, 345), "ONE", font=K.font("AlfaSlabOne-Regular", 74), fill=k, anchor="mm"); d.text((256, 412), "FUNNY CENT", font=K.font("AlfaSlabOne-Regular", 38), fill=k, anchor="mm"); return K.save(im, "coin.png")
-def loupe(r=0.037):
+def loupe(r=0.037, ior=1.5):
     """magnifying glass: real convex lens in a brass ring, turned wooden handle; origin = lens centre, handle toward -y/+x"""
     def mk():
-        gl = bpy.data.materials.new("lens"); gl.use_nodes = True; nt = gl.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Transmission Weight"].default_value = 1.0; b.inputs["Roughness"].default_value = 0.0; b.inputs["IOR"].default_value = 1.5; b.inputs["Base Color"].default_value = (0.97, 1, 0.99, 1)
+        gl = bpy.data.materials.new("lens"); gl.use_nodes = True; nt = gl.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Transmission Weight"].default_value = 1.0; b.inputs["Roughness"].default_value = 0.0; b.inputs["IOR"].default_value = ior; b.inputs["Base Color"].default_value = (0.97, 1, 0.99, 1)
         lp = nt.nodes.new("ShaderNodeLightPath"); tr = nt.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs[0].default_value = (0.93, 0.96, 0.95, 1); mx = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(lp.outputs["Is Shadow Ray"], mx.inputs[0]); nt.links.new(b.outputs[0], mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs[0])
         t = 0.0040; prof = [(-t * (1 - (i / 24) ** 2), r * i / 24) for i in range(25)] + [(t * (1 - (i / 24) ** 2), r * i / 24) for i in range(23, -1, -1)]; revolve("lens", prof, gl, n=96, axis="z", crease=80)
         ring = K.BRASS(); prof = [(-0.0042, r * 0.985), (-0.005, r * 1.03), (-0.0036, r * 1.085), (0, r * 1.10), (0.0036, r * 1.085), (0.005, r * 1.03), (0.0042, r * 0.985), (-0.0042, r * 0.985)]; revolve("ring", prof, ring, n=96, axis="z")
@@ -53,6 +53,6 @@ def s1():
         e = ease(1.55, 1.75, t); b.inputs["Emission Strength"].default_value = 1.5 * e * (0.85 + 0.15 * math.sin(t * 16)); gl.hide_render = e < 0.01; red.data.energy = 0.0018 * e; z = ease(0, 2.3, t); K.camera((0.0, -0.100 + 0.010 * z, 0.116 - 0.014 * z), (0.0, -0.016 - 0.005 * z, 0.0), 42, 6.5, None)
     return pose
 def s14():
-    table(); light(); dress("blank"); note("blank"); L = loupe(); L.location = (0.085, 0.085, 0.0125); L.rotation_euler = (0, math.radians(2), math.radians(75)); tube("pen", (0.02, -0.10, 0.0036), (0.095, -0.066, 0.0036), 0.0036, mat("pencil", "#c8932c", 0.4, coat=0.5), n=6); tube("lead", (0.02, -0.10, 0.0036), (0.0135, -0.1029, 0.0036), 0.0036, mat("pwood", "#d9b78a", 0.7), n=12, r2=0.0004); tube("lead", (0.0160, -0.1018, 0.0036), (0.0124, -0.1034, 0.0036), 0.0018, mat("graphite", "#26262a", 0.35), n=12, r2=0.0002)
+    table(); light(); dress("blank"); note("blank"); L = loupe(ior=1.16); L.location = (0.085, 0.085, 0.0125); L.rotation_euler = (0, math.radians(2), math.radians(75)); tube("pen", (0.02, -0.10, 0.0036), (0.095, -0.066, 0.0036), 0.0036, mat("pencil", "#c8932c", 0.4, coat=0.5), n=6); tube("lead", (0.02, -0.10, 0.0036), (0.0135, -0.1029, 0.0036), 0.0036, mat("pwood", "#d9b78a", 0.7), n=12, r2=0.0004); tube("lead", (0.0160, -0.1018, 0.0036), (0.0124, -0.1034, 0.0036), 0.0018, mat("graphite", "#26262a", 0.35), n=12, r2=0.0002)
     def pose(t): z = ease(38.8, 42.5, t); K.camera((0.0, -0.118 + 0.016 * z, 0.190 - 0.028 * z), (0.0, 0.002, 0.0), 38, 9.0)
     return pose
