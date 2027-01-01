@@ -18,16 +18,20 @@ def jet(m, L=0.42):
     for s in (-1, 1): o += [wing([(0.13, 0.0, -0.02), (-0.13, s * 0.49, 0.03), (-0.19, s * 0.49, 0.03), (-0.07, 0.0, -0.02)], 0.007), wing([(-0.38, 0, 0.02), (-0.46, s * 0.17, 0.035), (-0.50, s * 0.17, 0.035), (-0.47, 0, 0.02)], 0.005), revolve("e", [(-0.06 * L, 0.011 * L), (0.0, 0.021 * L), (0.045 * L, 0.023 * L), (0.05 * L, 0.0)], m, n=12, c=(0.045 * L, s * 0.17 * L, -0.045 * L))]
     vs = [(-0.34, 0.05), (-0.47, 0.215), (-0.515, 0.215), (-0.48, 0.04)]; o.append(wing([(x, 0, z) for x, z in vs], 0.0)); K.bpy.data.objects.remove(o.pop()); me = bpy.data.meshes.new("t"); me.from_pydata([(x * L, s * 0.005 * L, z * L) for x, z in vs for s in (-1, 1)], [], [(0, 2, 4, 6), (7, 5, 3, 1), (0, 1, 3, 2), (2, 3, 5, 4), (4, 5, 7, 6), (6, 7, 1, 0)]); me.materials.append(m); t = bpy.data.objects.new("t", me); K.sc.collection.objects.link(t); o.append(t)
     return K.join(o, "ajet")
-def airport():
-    """architect's model of a big airport, all in glowing gold; x to the right, y away from the camera, z = 0 on top of the board. returns (root, tower cab, plane)"""
+PADS = [(0, -1.42, 4.12, 0.50), (0, 0.28, 3.95, 1.42), (0, -0.81, 3.9, 0.16), (-1.45, -0.80, 0.17, 0.80), (0.0, -0.80, 0.17, 0.80), (1.45, -0.80, 0.17, 0.80), (0, 1.34, 3.9, 0.12), (0, 1.14, 1.30, 0.34), (1.42, 1.06, 0.42, 0.42), (-1.44, 1.05, 0.72, 0.42)]   # x, y, width, depth of everything paved when the airport stands in the field
+def airport(tray=False):
+    """architect's model of a big airport, all in glowing gold; x to the right, y away from the camera, z = 0 on the ground (tray = on top of a gold board). returns (root, tower cab, plane)"""
     g = glow_mat("ag", "#ffd35a", 0.24, e=0.34, ecol="#ffb62e"); g2 = glow_mat("ag2", "#ffe59a", 0.32, e=0.70, ecol="#ffd060"); dk = glow_mat("agd", "#8a5c14", 0.34, e=0.05, ecol="#ffb62e"); run = glow_mat("agr", "#4a3410", 0.5, e=0.03, ecol="#ffb62e"); ln = glow_mat("agl", "#fff3cf", 0.4, metal=0.2, e=1.5, ecol="#ffe9b0"); gl = glow_mat("agg", "#ffcf66", 0.08, e=0.9, ecol="#ffb83a"); out = {}
     def mk():
-        box("board", (0, 0, -0.05), (4.3, 3.3, 0.10), g, bevel=0.035); box("apr", (0, 0.32, 0.004), (4.0, 2.25, 0.012), dk, bevel=0.004)
+        ry, ty_, cy_, cl_ = (-1.16, -0.55, -0.74, 0.42) if tray else (-1.42, -0.81, -0.80, 0.80)
+        if tray: box("board", (0, 0, -0.05), (4.3, 3.3, 0.10), g, bevel=0.035); box("apr", (0, 0.32, 0.004), (4.0, 2.25, 0.012), dk, bevel=0.004)
+        else:
+            for i, (x, y, w, d) in enumerate(PADS): box("kerb", (x, y, -0.010), (w + 0.05, d + 0.05, 0.030), g); box("pad", (x, y, -0.008), (w, d, 0.032 + 0.0004 * i), dk if i in (1, 7, 8, 9) else run)
         # runway along the front + taxiways
-        box("rwy", (0, -1.16, 0.010), (4.12, 0.50, 0.014), run); [box("ed", (0, -1.16 + s * 0.235, 0.019), (4.05, 0.014, 0.004), ln) for s in (-1, 1)]; [box("cl", (-1.55 + i * 0.31, -1.16, 0.019), (0.17, 0.020, 0.004), ln) for i in range(11)]; [box("th", (s * 1.93, -1.16 + (j - 2.5) * 0.070, 0.019), (0.20, 0.032, 0.004), ln) for s in (-1, 1) for j in range(6)]
-        [revolve("lt", [(0.0, 0.016), (0.022, 0.016), (0.034, 0.0)], ln, n=8, axis="z", c=(-2.0 + i * 0.25, -1.16 + s * 0.30, 0.01)) for i in range(17) for s in (-1, 1)]
-        for x in (-1.45, 0.0, 1.45): box("tx", (x, -0.74, 0.011), (0.17, 0.42, 0.012), run); box("txl", (x, -0.74, 0.019), (0.012, 0.40, 0.004), ln)
-        box("txw", (0, -0.55, 0.0115), (3.9, 0.16, 0.012), run); box("txl", (0, -0.55, 0.019), (3.8, 0.012, 0.004), ln)
+        box("rwy", (0, ry, 0.010), (4.12, 0.50, 0.014), run); [box("ed", (0, ry + s * 0.235, 0.019), (4.05, 0.014, 0.004), ln) for s in (-1, 1)]; [box("cl", (-1.55 + i * 0.31, ry, 0.019), (0.17, 0.020, 0.004), ln) for i in range(11)]; [box("th", (s * 1.93, ry + (j - 2.5) * 0.070, 0.019), (0.20, 0.032, 0.004), ln) for s in (-1, 1) for j in range(6)]
+        [revolve("lt", [(0.0, 0.016), (0.022, 0.016), (0.034, 0.0)] if tray else [(0.0, 0.010), (0.010, 0.009), (0.015, 0.0)], ln, n=8, axis="z", c=(-2.0 + i * 0.25, ry + s * 0.30, 0.01)) for i in range(17) for s in (-1, 1)]
+        for x in (-1.45, 0.0, 1.45): box("tx", (x, cy_, 0.011), (0.17, cl_, 0.012), run); box("txl", (x, cy_, 0.019), (0.012, cl_ - 0.02, 0.004), ln)
+        box("txw", (0, ty_, 0.0115), (3.9, 0.16, 0.012), run); box("txl", (0, ty_, 0.019), (3.8, 0.012, 0.004), ln)
         # terminal: curved roof hall with a glass front
         n = 20; W, D, H = 1.30, 0.62, 0.30
         for k, (w, dy, zz, m) in enumerate(((W, D, H, g), (W - 0.06, D - 0.10, H - 0.03, gl))):
@@ -62,21 +66,31 @@ def star():
 def sky(hdr="kloofendal_48d_partly_cloudy_puresky", strength=0.95, rot=0.0, az=-140, el=36, sun=7.5, exp=0.35, col="#ffedd0", cam=1.9):
     K.world(hdr, strength, rot=rot, cam_strength=cam, tint="#b8dfff"); K.sun(az, el, sun, 0.6, col); K.sc.view_settings.exposure = exp
 def s1():
-    GLOW.clear(); sky(rot=200, az=-125, el=40, col="#ffeccb"); CAM = lambda t: ((0.0, -6.1 + 0.34 * t / 2.75, 2.35), (0.0, 0.0, 1.62), 33); vw = [CAM(0), CAM(2.75)]
-    A.field_ground(); A.grass(vw); A.tree_line(vw, A.far_trees(), 0.95); root, cb, pl = airport(); root.scale = (1.0, 1.0, 1.5); gl = K.lamp((0, -0.9, 0.75), 120, "#ffc45a", 1.0); rs = random.Random(9); st = A.copies(star(), [((0, 0, 0), 0, 1.0)] * 150); D = []
-    for _ in st: a, e = rs.uniform(0, 6.283), rs.uniform(-0.35, 1.15); D.append((V((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e) * 0.8, math.sin(e))), rs.uniform(1.4, 4.4), V((rs.uniform(-1.9, 1.9), rs.uniform(-1.3, 1.3), rs.uniform(0, 0.5))), rs.uniform(0.020, 0.055), rs.uniform(0.35, 0.68), rs.uniform(0, 3)))
-    meshes = [root] + list(root.children_recursive)
+    """a normal airport stands in the middle of the field (F metres per unit), flickers twice and is gone; the wild meadow is there without it"""
+    import airnormal as N
+    F, TURN = 6.5, math.radians(-20); sky(rot=200, az=-125, el=40, col="#ffeccb"); A.FLAT[:] = [(0, 0, 3.0 * F, 6.0 * F)]; el, pitch, ds = math.radians(24.0), math.radians(13.5), 4.95 * F
+    def CAM(t): u = ease(0, 2.9, t); a = math.radians(-2.5 + 3.5 * u); d = ds * (1.0 - 0.04 * u); c = V((-0.11 * F + math.sin(a) * d * math.cos(el), -math.cos(a) * d * math.cos(el), d * math.sin(el))); return tuple(c), tuple(c + V((-math.sin(a) * math.cos(pitch), math.cos(a) * math.cos(pitch), -math.sin(pitch))) * d), 28
+    vw = [CAM(0), CAM(1.4), CAM(2.75)]; ct, st_ = math.cos(TURN), math.sin(TURN)
+    def loc(x, y): return (x * ct + y * st_) / F, (y * ct - x * st_) / F
+    def world(u, v): return (u * ct - v * st_) * F, (u * st_ + v * ct) * F
+    def lawn(x, y): u, v = loc(x, y); return (np.abs(u) < 2.25) & (np.abs(v) < 1.90)
+    def paved(x, y): u, v = loc(x, y); return np.any([(np.abs(u - a) < w / 2 + 0.03) & (np.abs(v - b) < d / 2 + 0.03) for a, b, w, d in N.PADS], 0)
+    RG = ((0.12, 18.0), (0.16, 30.0), (0.25, 50.0), (0.45, 85.0), (0.80, 130.0), (1.4, 230.0), (2.8, 520.0)); gr = A.field_ground(y0=-110); gr.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.0; A.grass(vw, rings=RG, size=1.35, clear=lawn); always = list(A.WIND); A.grass(vw, rings=((0.11, 60.0),), size=0.20, clear=lambda x, y: ~lawn(x, y) | paved(x, y), seed=8); mown = list(A.WIND); A.grass(vw, rings=RG, size=1.35, clear=lambda x, y: ~lawn(x, y)); wild = list(A.WIND); A.WIND[:] = always + mown + wild
+    A.tree_line(vw, A.far_trees(210, 880, 900), 0.95); b = set(bpy.data.objects); A.tree_line(vw, N.trees(world, F), 1.0, 8, 0.1); rows = [o for o in bpy.data.objects if o not in b and not o.hide_render]; root, rad, pl = N.airport(F); rs = random.Random(9); st = A.copies(star(), [((0, 0, 0), 0, 1.0)] * 150); D = []
+    for _ in st: a, e = rs.uniform(0, 6.283), rs.uniform(-0.35, 1.15); D.append((V((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e) * 0.8, math.sin(e))) * F, rs.uniform(1.4, 4.4), V((rs.uniform(-1.9, 1.9), rs.uniform(-1.3, 1.3), rs.uniform(0, 0.5))), rs.uniform(0.016, 0.045) * F, rs.uniform(0.35, 0.68), rs.uniform(0, 3)))
+    meshes = [o for o in [root] + list(root.children_recursive) if not o.hide_render] + rows + [w[0] for w in mown]
+    root.location = (0.0, 0.0, 0.03); root.rotation_euler = (0, 0, TURN)
     def pose(t):
-        K.camera(*CAM(t)[:2], CAM(t)[2], 6.3, 6.0); A.wind(t, 1.0, (lambda x, y, q: 0.5 * np.exp(-(np.hypot(x, y) - 7.5 * (q - POP)) ** 2 / 0.5) * np.exp(-(q - POP) * 3.0) * np.sign(x)) if t > POP else None)
-        on = t < POP and not any(a <= t < b for a, b in OFF); surge = max([0.0] + [math.exp(-abs(t - q) * 22) for a, b in OFF for q in (a - 0.02, b + 0.02)]) + (math.exp((t - POP) * 16) if t < POP else 0); k = 1.0 + 2.6 * surge; grow = 1.0 + 0.16 * ease(POP - 0.08, POP, t)
+        K.camera(*CAM(t)[:2], CAM(t)[2], 8.0, ds); A.wind(t, 1.0, (lambda x, y, q: 0.5 * np.exp(-(np.hypot(x, y) - 7.5 * F / 2 * (q - POP)) ** 2 / (0.5 * F)) * np.exp(-(q - POP) * 3.0) * np.sign(x)) if t > POP else None)
+        on = t < POP and not any(a <= t < b for a, b in OFF)
         for o in meshes: o.hide_render = not on
-        for m in GLOW: m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = m["e"] * k
-        root.location = (0.0, 0.0, 1.02 + 0.018 * math.sin(t * 2.6)); root.rotation_euler = (math.radians(20), 0, math.radians(-13 + 2.5 * t)); root.scale = (1.0 * grow, 1.0 * grow, 1.5 * grow); cb.rotation_euler = (0, 0, t * 5.2); gl.data.energy = 120 * k if on else 0.0
-        u = t / 2.05; s_ = -1.55 + 1.0 * u + 2.2 * u * u; z = 0.13 + 0.95 * max(0.0, u - 0.10) ** 1.25; pl.location = (s_, -1.16, z); pl.rotation_euler = (0, -math.radians(17) * ease(0.1, 0.55, t), 0)
+        for w in wild: w[0].hide_render = on
+        rad.rotation_euler = (0, 0, t * 5.2)
+        u = t / 2.05; s_ = -1.55 + 1.0 * u + 2.2 * u * u; z = 0.007 + 0.80 * max(0.0, u - 0.10) ** 1.25; pl.location = (s_, N.RWY[1], z); pl.rotation_euler = (0, -math.radians(14) * ease(0.1, 0.55, t), 0)
         for o, (d, v, p, s, life, sp) in zip(st, D):
             a = t - POP; o.hide_render = not (0 <= a < life)
-            if 0 <= a < life: w = root.matrix_basis @ p; o.location = w + d * v * (1 - math.exp(-4.2 * a)) / 4.2 * 2.1 + V((0, 0, -1.3 * a * a)); c = s * (1 - (a / life) ** 2) * (1.25 - 0.35 * math.sin(sp + a * 30)); o.scale = (c,) * 3; o.rotation_euler = (0, sp + a * 3, 0)
-        f = math.exp(-abs(t - POP) * 9) if t > POP - 0.12 else 0.0; A.K.sc["glow"] = [0.0, 0.0, 1.25, 2.3, (0.55 * k if on else 0.0) + 1.9 * f]
+            if 0 <= a < life: w = root.matrix_basis @ p; o.location = w + d * v * (1 - math.exp(-4.2 * a)) / 4.2 * 1.3 + V((0, 0, -1.3 * F * a * a)); c = s * (1 - (a / life) ** 2) * (1.25 - 0.35 * math.sin(sp + a * 30)); o.scale = (c,) * 3; o.rotation_euler = (0, sp + a * 3, 0)
+        f = math.exp(-abs(t - POP) * 9) if t > POP - 0.06 else 0.0; A.K.sc["glow"] = [0.0, 0.0, 0.5 * F, 2.3 * F, 1.7 * f]
     return pose
 # ---------------------------------------------------------------- windsock
 def windsock(h=6.3):

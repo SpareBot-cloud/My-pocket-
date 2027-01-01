@@ -11,9 +11,9 @@ here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
 import still_fx
 W, H = 1080, 1920; FAR = 2900.0
 PLAN = {m[1]: (float(m[2]), float(m[3])) for m in re.finditer(r'"(S\w+)": \(([\d.]+), ([\d.]+), "', open(os.path.join(here, "../blender-bg/airshots.py")).read())}
-BLOOM = {"S1": 0.55, "S2": 0.20, "S5": 0.35, "S11": 0.20}; FX = lambda n: {"mood": "day", "bloom": BLOOM.get(n, 0.12), "radial": 0.004}
+BLOOM = {"S1": 0.22, "S2": 0.20, "S5": 0.35, "S11": 0.20}; FX = lambda n: {"mood": "day", "bloom": BLOOM.get(n, 0.12), "radial": 0.004}
 # mist: base = thin haze everywhere, low = density of the layer on the ground, top = its height (m), size = size of the drifting patches (m), sky = how much of it lies over the sky at the horizon
-MIST = {"S1": dict(base=1 / 1500, low=1 / 24, top=1.5, size=17, col=(0.93, 0.94, 0.93)), "S10": dict(base=1 / 1500, low=1 / 38, top=2.2, size=24, col=(0.92, 0.94, 0.95)), "S12": dict(base=1 / 2600, low=1 / 420, top=2.0, size=30, col=(0.90, 0.93, 0.95)),
+MIST = {"S1": dict(base=1 / 1500, low=1 / 34, top=1.6, size=42, col=(0.93, 0.94, 0.93)), "S10": dict(base=1 / 1500, low=1 / 38, top=2.2, size=24, col=(0.92, 0.94, 0.95)), "S12": dict(base=1 / 2600, low=1 / 420, top=2.0, size=30, col=(0.90, 0.93, 0.95)),
         "S6": dict(base=1 / 1600, low=0, top=3, size=30, col=(0.86, 0.91, 0.97)), "S8b": dict(base=1 / 2400, low=0, top=8, size=60, col=(0.84, 0.91, 0.98)), "S9": dict(base=1 / 900, low=0, top=3, size=30, col=(0.95, 0.92, 0.86))}
 _R = np.random.default_rng(7).random((256, 256)).astype(np.float32); sm = lambda v: (lambda t: t * t * (3 - 2 * t))(np.clip(v, 0.0, 1.0))
 def vn(x, y, s=0): return cv2.remap(_R, np.mod(x + s * 37.3, 256).astype(np.float32), np.mod(y + s * 61.7, 256).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
@@ -31,7 +31,7 @@ def mist(a, z, M, lens, P, t):
 def glow(a, z, M, lens, g):
     x, y, zz, r, k = g
     if k <= 0.01: return a
-    q = (np.array([x, y, zz]) - M[:3, 3]) @ M[:3, :3]; f = lens / 36.0 * W; u, v, R = W / 2 + q[0] / -q[2] * f, H / 2 - q[1] / -q[2] * f, r / -q[2] * f; Y, X = np.mgrid[0:H, 0:W]; d2 = ((X - u) ** 2 + ((Y - v) * 1.15) ** 2) / (R * R); L = (np.exp(-d2 * 1.6) * 0.55 + np.exp(-d2 * 0.35) * 0.20) * min(k, 2.6); return 1 - (1 - np.clip(a, 0, 1)) * np.exp(-L[..., None] * np.array([1.0, 0.72, 0.30], np.float32))
+    q = (np.array([x, y, zz]) - M[:3, 3]) @ M[:3, :3]; f = lens / 36.0 * W; u, v, R = W / 2 + q[0] / -q[2] * f, H / 2 - q[1] / -q[2] * f, r / -q[2] * f; Y, X = np.mgrid[0:H, 0:W]; d2 = ((X - u) ** 2 + ((Y - v) * 1.15) ** 2) / (R * R); L = (np.exp(-d2 * 1.6) * 0.55 + np.exp(-d2 * 0.35) * 0.20) * min(k, 2.6); return 1 - (1 - np.clip(a, 0, 1)) * np.exp(-L[..., None] * np.array([1.0, 0.96, 0.86], np.float32))
 def soft(src, name, dst):
     """Blender picture + its distance -> 1080x1920 with mist and glow"""
     n = name.split("_")[0]; t = float(re.findall(r"_(\d+\.\d+)", name)[0]); a = np.asarray(Image.open(f"{src}/{name}").convert("RGB"), np.float32) / 255

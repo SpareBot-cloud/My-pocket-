@@ -1,17 +1,17 @@
 # Graph Report - My-pocket-  (2027-01-01)
 
 ## Corpus Check
-- 726 files · ~781,740 words
+- 727 files · ~788,928 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 6, .geojson 2)
 
 ## Summary
-- 7213 nodes · 22878 edges · 300 communities (222 shown, 78 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 930 edges (avg confidence: 0.86)
+- 7229 nodes · 22913 edges · 292 communities (217 shown, 75 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 933 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8264ddb6`
+- Built from commit: `09e04348`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -49,12 +49,12 @@
 - genesis-crash/_ledger.md
 - jcom/_ledger.md
 - Sarajevo.tsx
-- NvidiaV4.tsx
-- Box
+- Genesis.tsx
+- Vasa.tsx
 - bls_post.py
 - stockholm-syndrome/_ledger.md
 - mit-blackjack/_ledger.md
-- Cam
+- Scotchgard.tsx
 - solid_check.sh
 - jetset.py
 - zeigarnik/_ledger.md
@@ -66,9 +66,9 @@
 - ore.py
 - SkyBg.tsx
 - Alkemade.tsx
-- grvshots2.py
+- cam_pose
 - sun
-- kfworld.py
+- tube
 - Stockholm.tsx
 - vasa/_ledger.md
 - remotion
@@ -87,7 +87,7 @@
 - stratton/_ledger.md
 - sucralose/_ledger.md
 - Tungsten.tsx
-- ice_state.py
+- oa.py
 - math
 - Pilatus.tsx
 - scotchgard/_ledger.md
@@ -95,7 +95,7 @@
 - nick-alkemade/_ledger.md
 - k
 - Fuselage
-- Licences: what may go into a film, how to verify it, how to credit it
+- audit.py
 - kfshots.py
 - Suspension-bridge cable Short: director's plan (written BEFORE code, owner rule 2026-12-24)
 - Blastpipe.tsx
@@ -112,7 +112,7 @@
 - Boat.tsx
 - airkit.py
 - Ore.tsx
-- icecut.py
+- numpy
 - kfstream.py
 - bridge.py
 - ore-train/_plan.md
@@ -126,10 +126,10 @@
 - pic
 - Frozen-lake truck Short (style V1.2), plan written before any code (2026-12-26)
 - EagleKiller.tsx
-- CafeOpts
-- crow
+- Cyl
+- Box
 - Zeigarnik.tsx
-- kfcut.py
+- kftrain.py
 - ice_seq.sh
 - jet_seq.sh
 - mix.py
@@ -147,9 +147,9 @@
 - master.py
 - boatshots.py
 - LacquerCams.ts
-- numpy
+- pilatusworld.py
 - crack_top
-- Color correction
+- boatrun.py
 - oretrain.py
 - Using calculateMetadata
 - boatunder.py
@@ -169,9 +169,9 @@
 - grv_sound.py
 - FX-AUDIT.md
 - king_seq.sh
-- blsloco.py
+- Stratton
 - earshot: making and hearing sound
-- grvprops.py
+- mat
 - air_fetch.py
 - Sideways-gripping mountain train Short: director's plan (31.5 s voice, 1080x1920)
 - world
@@ -183,20 +183,20 @@
 - remotion-best-practices/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx
 - remotion-markup/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx
 - remotion-render/REFERENCE.md
-- remotion-create/REFERENCE.md
+- Study
 - tun_sound.py
 - dolkit.py
 - build
-- dolroom.py
-- The process
 - ease
+- The process
+- camera
 - boatlaunch.py
 - Sound design rules: launch videos and code-made films
 - Character styles: two families, V1.x and V2.x
 - main
-- The process: how a real-recordings soundtrack gets built by agents who cannot hear
+- subprocess
 - Tunnel.tsx
-- oa.py
+- world
 - 3D Flyover — architecture reference
 - remotion-best-practices/remotion-maps/techniques/mapbox/TECHNIQUE.md
 - remotion-best-practices/remotion-maps/techniques/maplibre/TECHNIQUE.md
@@ -220,7 +220,7 @@
 - interface
 - remotion-best-practices/remotion-maps/REFERENCE.md
 - interface
-- mat
+- SkyCams.ts
 - interface
 - remotion-markup/remotion-maps/REFERENCE.md
 - interface
@@ -228,8 +228,8 @@
 - interface
 - interface
 - interface
-- random
-- box
+- icehook.py
+- quad
 - group
 - Critic lens: director (does the soundtrack tell the film's story?)
 - Critic lens: edges (clicks, cuts, truncations, splices)
@@ -264,20 +264,20 @@
 - 3D Flyover — troubleshooting
 - remotion-markup/remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts
 - Gravel railroad Short: sound notes
-- kflab.py
-- Using fonts in Remotion
+- scatter
+- pose_frame
 - Voiceover maker
 - grv_preview.sh
 - grv_seq.sh
-- set_panel
+- ice_wheel_blur.py
 - gravel/FX-AUDIT.md
 - tunnel/FX-AUDIT.md
-- cam_pose
+- grvshots2.py
 - Blastpipe Short ("Why would a train driver choke his own chimney?"): director's plan
 - tun_seq.sh
-- camkeys
-- Video matting
-- Measuring DOM nodes in Remotion
+- airport
+- pilatus_fetch.py
+- card_library
 - bls_seq.sh
 - blastpipe/FX-AUDIT.md
 - blastpipe/SOUND.md
@@ -287,21 +287,13 @@
 - king_sound.py
 - air_sound.py
 - dol_sound.py
-- Design format: the JSON that mix.py renders
-- tuntrain.py
-- train
-- build_layers
-- ground
+- .pose
 - wave
 - build_S1
 - ice_sound.py
-- pilatuswork.py
 - Render effects
 - Puffs
-- build_S9
-- .__init__
-- Rig
-- StoneBed
+- grvworld.py
 - "He sold a bank an airport that didn't exist" Short (invisible airport)
 - One dollar counterfeiter Short ("WAHSINGTON", Mister 880). Style V1.2, voice Fenrir 40.93 s (+1.6 s hold) = 42.5 s
 - Sparks
@@ -328,25 +320,25 @@
 10. `CanvasPlane()` - 147 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Usage` --references--> `sphere()`  [INFERRED]
-  .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/blender-bg/oa.py
 - `Compose the result` --references--> `glow()`  [INFERRED]
   .claude/skills/remotion-best-practices/remotion-markup/video-matting.md → Stick3D-Pack/blender-bg/ore.py
 - `Available effects` --references--> `noise()`  [INFERRED]
   .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/tools/boat_sound.py
 - `Available effects` --references--> `noise()`  [INFERRED]
   .claude/skills/remotion-best-practices/remotion-markup/REFERENCE.md → Stick3D-Pack/tools/boat_sound.py
-- `Available effects` --references--> `scale()`  [INFERRED]
-  .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/blender-bg/tungsten.py
+- `Usage` --references--> `sphere()`  [INFERRED]
+  .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/blender-bg/oa.py
+- `Available effects` --references--> `glow()`  [INFERRED]
+  .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/blender-bg/ore.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (300 total, 78 thin omitted)
+## Communities (292 total, 75 thin omitted)
 
 ### Community 0 - "IceRoad.tsx"
-Cohesion: 0.08
-Nodes (45): add(), Cab(), leg(), P(), cam(), DialGlass(), DRIVER, Face1() (+37 more)
+Cohesion: 0.07
+Nodes (46): proj(), pt(), add(), Cab(), leg(), P(), cam(), DialGlass() (+38 more)
 
 ### Community 1 - "orereal.py"
 Cohesion: 0.15
@@ -357,12 +349,12 @@ Cohesion: 0.12
 Nodes (52): aim(), ArmOver(), BG(), blink(), Bubble(), C, Chalk(), CHEM (+44 more)
 
 ### Community 3 - "TungstenPH.tsx"
-Cohesion: 0.15
-Nodes (45): SetCB(), CamRig(), Desk(), LacquerBg(), Macro(), Room(), Tag(), Tray() (+37 more)
+Cohesion: 0.16
+Nodes (43): SetCB(), CamRig(), Desk(), LacquerBg(), Macro(), Room(), Tag(), Tray() (+35 more)
 
 ### Community 4 - "json"
-Cohesion: 0.03
-Nodes (57): agent_fields(), audit(), audit_entry(), backup(), decodes_clean(), fetch_match(), ffprobe(), main() (+49 more)
+Cohesion: 0.04
+Nodes (41): words(), main(), dress(), main(), clean(), dress(), main(), fbm() (+33 more)
 
 ### Community 5 - "YellowYellow.tsx"
 Cohesion: 0.14
@@ -374,7 +366,7 @@ Nodes (12): compilerOptions, allowJs, esModuleInterop, jsx, module, moduleResolu
 
 ### Community 7 - "King.tsx"
 Cohesion: 0.04
-Nodes (68): Pick(), RootKing(), cab(), CabOverlay(), CamJ, camsOf(), DAWN, DEP (+60 more)
+Nodes (64): Pick(), RootKing(), cab(), CamJ, camsOf(), DAWN, DEP, DEPOT (+56 more)
 
 ### Community 8 - "Skyscraper.tsx"
 Cohesion: 0.07
@@ -386,103 +378,103 @@ Nodes (4): Before you write, Levels, Ponytail, The smallest complete change
 
 ### Community 27 - "BridgeBg.tsx"
 Cohesion: 0.09
-Nodes (51): Barge(), BigLinks(), Bollard(), BridgeBg(), CamRig(), Chain(), chalkTex(), DockProps() (+43 more)
+Nodes (52): Barge(), BigLinks(), Bollard(), BridgeBg(), CamRig(), Chain(), chalkTex(), DockProps() (+44 more)
 
 ### Community 30 - "JCom.tsx"
-Cohesion: 0.06
-Nodes (61): CertStack(), Crate(), drawForm(), box(), Envelope(), Form, GhostCert(), NAVY (+53 more)
+Cohesion: 0.05
+Nodes (64): CertStack(), drawForm(), box(), Envelope(), Form, GhostCert(), NAVY, Rack() (+56 more)
 
 ### Community 33 - "Sarajevo.tsx"
 Cohesion: 0.07
-Nodes (62): Domino(), Bomb(), carPt(), Memo(), OpenCar(), Pistol(), PlumeHat(), Puff() (+54 more)
+Nodes (62): Bomb(), carPt(), Deli(), Memo(), OpenCar(), Pistol(), PlumeHat(), Puff() (+54 more)
 
-### Community 34 - "NvidiaV4.tsx"
-Cohesion: 0.03
-Nodes (109): Captions(), Ctx, FPS, G, groups, hero, Inner(), LEAD (+101 more)
+### Community 34 - "Genesis.tsx"
+Cohesion: 0.09
+Nodes (39): Capsule(), Dial(), GhostFoil(), Heli(), Mesa(), R(), Rock(), Sage() (+31 more)
 
-### Community 35 - "Box"
-Cohesion: 0.03
-Nodes (198): OddsScale(), Slot(), Microscope(), SprayBoat(), Arrow3D(), camAt(), v(), cr() (+190 more)
+### Community 35 - "Vasa.tsx"
+Cohesion: 0.06
+Nodes (74): Barrel(), Candle(), Crate(), DeckGun(), Fish(), Flag(), GOLD, HULL (+66 more)
 
 ### Community 36 - "bls_post.py"
 Cohesion: 0.07
 Nodes (33): Standard V1.2 look (owner, 2027-01-01, after the blastpipe Short: "I am loving it"), add_glow(), air(), arrow(), Cam, carry(), pos(), _fbm() (+25 more)
 
-### Community 39 - "Cam"
-Cohesion: 0.03
-Nodes (181): Dropper(), Flask(), FaceGroup(), hand(), SpotCone(), lerp(), solidBox(), SideWall() (+173 more)
+### Community 39 - "Scotchgard.tsx"
+Cohesion: 0.04
+Nodes (94): Dropper(), Flask(), Microscope(), Bead(), beadPos(), Burst(), CanShelf(), Duck() (+86 more)
 
 ### Community 41 - "jetset.py"
 Cohesion: 0.09
-Nodes (25): area(), capsule(), cock_lights(), cockpit(), curve_tube(), _hangar_c(), hangar_floor(), hero() (+17 more)
+Nodes (24): area(), capsule(), cock_lights(), cockpit(), curve_tube(), _hangar_c(), hangar_floor(), hero() (+16 more)
 
 ### Community 44 - "pilatusshots.py"
 Cohesion: 0.09
-Nodes (52): at_window(), build_A(), build_B(), build_B2(), build_C(), build_G(), build_H(), build_I() (+44 more)
+Nodes (53): at_window(), build_A(), build_B(), build_B2(), build_C(), build_G(), build_H(), build_I() (+45 more)
 
 ### Community 45 - "Stratton.tsx"
-Cohesion: 0.06
-Nodes (75): Bookcase(), BRASS, drawHands(), drawHouse(), drawTouch(), Goggle(), GREEN, Inkwell() (+67 more)
+Cohesion: 0.05
+Nodes (37): base, BEDTOP, Ctx, CUP, CUPL, CUTS, DESK, DOOR (+29 more)
 
 ### Community 46 - "CanvasPlane"
-Cohesion: 0.04
-Nodes (99): Bed(), BolognaWindow(), BrainModel(), EegCart(), FamilyTree(), Ledger(), page(), LyingMan() (+91 more)
+Cohesion: 0.05
+Nodes (75): Briefcase(), CctvWall(), CountBubble(), OddsScale(), Slot(), StandCard(), Crate(), solidBox() (+67 more)
 
 ### Community 48 - "ore.py"
 Cohesion: 0.11
 Nodes (52): sun(), cam(), catenary(), collect(), dark(), dawn(), fbm(), glow() (+44 more)
 
 ### Community 49 - "SkyBg.tsx"
-Cohesion: 0.10
-Nodes (45): BpSet(), CamRig(), Cell, CH, City(), Conc(), CW, DeckProps() (+37 more)
+Cohesion: 0.17
+Nodes (31): BpSet(), CamRig(), Cell, CH, City(), Conc(), CW, DeckProps() (+23 more)
 
 ### Community 50 - "Alkemade.tsx"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (63): ChutePack(), Flame(), Glass(), Harness(), IronDesk(), Lancaster(), Moon(), NightSky() (+55 more)
 
-### Community 51 - "grvshots2.py"
-Cohesion: 0.13
-Nodes (40): card(), _link(), load_stones(), build_S10(), build_S11a(), build_S11b(), build_S12(), cam12() (+32 more)
+### Community 51 - "cam_pose"
+Cohesion: 0.15
+Nodes (40): frame(), build_S10(), pose(), build_S11a(), pose(), build_S11b(), pose(), build_S12() (+32 more)
 
 ### Community 52 - "sun"
-Cohesion: 0.06
-Nodes (44): count_at(), led_png(), s2(), bend(), pose(), s5(), pose(), wheel() (+36 more)
+Cohesion: 0.07
+Nodes (43): s2(), bend(), pose(), s5(), wheel(), s6(), s9(), city() (+35 more)
 
-### Community 53 - "kfworld.py"
-Cohesion: 0.05
-Nodes (49): forest(), carriers(), catenary(), clips(), _coll(), field(), ground(), hero_surface() (+41 more)
+### Community 53 - "tube"
+Cohesion: 0.06
+Nodes (50): mast(), catenary(), tube(), poles(), catenary(), concrete(), fbm(), gravel() (+42 more)
 
 ### Community 54 - "Stockholm.tsx"
-Cohesion: 0.02
-Nodes (118): analyst, Captions(), ceo, ceoPos(), crowdLooks, Ctx, CUTS, G (+110 more)
+Cohesion: 0.03
+Nodes (114): three, analyst, Captions(), ceo, ceoPos(), crowdLooks, Ctx, CUTS (+106 more)
 
 ### Community 56 - "remotion"
-Cohesion: 0.04
-Nodes (70): remotion, Root(), Pick(), RootAir(), Pick(), RootDol(), Pick(), RootGrv() (+62 more)
+Cohesion: 0.03
+Nodes (74): react, remotion, Pick(), RootAir(), Pick(), RootBoat(), Pick(), RootDol() (+66 more)
 
 ### Community 57 - "drawBear"
 Cohesion: 0.36
 Nodes (5): drawBear(), ear(), leg(), tag(), stroke()
 
 ### Community 58 - "tunshots.py"
-Cohesion: 0.09
-Nodes (19): frame(), blockboard_tex(), blockroom(), ex(), C, cam_at(), f(), default_pose() (+11 more)
+Cohesion: 0.06
+Nodes (66): carriers(), grass_coll(), card(), frame(), _link(), beam(), blockboard_tex(), blockroom() (+58 more)
 
 ### Community 60 - "Lacquer.tsx"
-Cohesion: 0.10
-Nodes (57): armGeom(), ArmOver(), dirv(), Hand(), Limb(), lvOf(), mix(), reachArm() (+49 more)
+Cohesion: 0.09
+Nodes (61): armGeom(), ArmOver(), dirv(), Hand(), handAt(), Limb(), lvOf(), mix() (+53 more)
 
 ### Community 61 - "ACTION LIBRARY (what exists; extend and log new entries)"
-Cohesion: 0.14
-Nodes (13): ACTION LIBRARY (what exists; extend and log new entries), Added in genesis-crash (engine/src/style/genesis.tsx), Added in stainless-steel (engine/src/style/steel.tsx), Eagle killer additions (style/eagle.tsx, videos/EagleKiller.tsx), Face on Mars additions (style/mars.tsx, videos/FaceOnMars.tsx), Implemented in engine/src/style/puppet.ts, Implemented patterns in examples/NvidiaDemo.tsx (copy, then adapt), J-Com fat finger additions (style/jcom.tsx) (+5 more)
+Cohesion: 0.13
+Nodes (14): ACTION LIBRARY (what exists; extend and log new entries), Added in genesis-crash (engine/src/style/genesis.tsx), Added in romanian-box (engine/src/style/money.tsx), Added in stainless-steel (engine/src/style/steel.tsx), Eagle killer additions (style/eagle.tsx, videos/EagleKiller.tsx), Face on Mars additions (style/mars.tsx, videos/FaceOnMars.tsx), Implemented in engine/src/style/puppet.ts, Implemented patterns in examples/NvidiaDemo.tsx (copy, then adapt) (+6 more)
 
 ### Community 63 - "package.json"
 Cohesion: 0.08
-Nodes (35): @fontsource/inter, lucide-react, react-dom, @react-three/fiber, @remotion/cli, @remotion/layout-utils, @remotion/media-utils, @remotion/paths (+27 more)
+Nodes (34): @fontsource/inter, lucide-react, react-dom, @react-three/fiber, @remotion/cli, @remotion/layout-utils, @remotion/media-utils, @remotion/paths (+26 more)
 
 ### Community 64 - "mat"
-Cohesion: 0.02
-Nodes (164): backhead(), BL_rails(), hose_tip(), s11(), shedroom(), valve(), Bay, engine_bay() (+156 more)
+Cohesion: 0.03
+Nodes (97): _ball(), Bay, engine_bay(), slab(), flange(), merged(), pipe(), rivets() (+89 more)
 
 ### Community 65 - "ore3d.py"
 Cohesion: 0.08
@@ -493,32 +485,32 @@ Cohesion: 0.09
 Nodes (35): alum(), amber(), badge_png(), blackp(), build(), add(), axle(), rr_ring() (+27 more)
 
 ### Community 71 - "Tungsten.tsx"
-Cohesion: 0.13
-Nodes (44): poly(), stand(), walkPose(), BAR0, BG(), C, Chips(), CUTS (+36 more)
+Cohesion: 0.12
+Nodes (45): poly(), stand(), walk(), walkPose(), BAR0, BG(), C, Chips() (+37 more)
 
-### Community 72 - "ice_state.py"
-Cohesion: 0.13
-Nodes (15): Available effects, Visual and pixel effects, arrows(), burst(), crack(), heat(), lerp_keys(), mph() (+7 more)
+### Community 72 - "oa.py"
+Cohesion: 0.06
+Nodes (80): Color correction, Inline LUT content, Levels and Curves, LUTs and combining effects, Primary adjustments, See also, Studio workflow, Supported format and limitations (+72 more)
 
 ### Community 73 - "math"
-Cohesion: 0.03
-Nodes (80): star(), grab(), chim(), person(), shot(), dress(), main(), anchors() (+72 more)
+Cohesion: 0.02
+Nodes (101): trees(), build(), Ctx, main(), wake_map(), blueprint_png(), brick_wall(), build() (+93 more)
 
 ### Community 74 - "Pilatus.tsx"
-Cohesion: 0.03
-Nodes (108): Cam, FG, FS, Grip, HAND_K, InkScale, LEG22, Look (+100 more)
+Cohesion: 0.02
+Nodes (112): Cam, FG, FS, Grip, HAND_K, InkScale, LEG22, Look (+104 more)
 
 ### Community 76 - "Cam"
-Cohesion: 0.06
-Nodes (207): NvidiaDemo(), S1(), S2(), S3(), S4(), S5(), Demo(), BJTable() (+199 more)
+Cohesion: 0.07
+Nodes (184): NvidiaDemo(), S1(), S2(), S3(), S4(), S5(), Demo(), BJTable() (+176 more)
 
 ### Community 78 - "k"
 Cohesion: 0.06
-Nodes (110): INK, proj(), Bridge(), CUTS, SC, DECK_Z, TOWER_H, CREW (+102 more)
+Nodes (107): INK, CUTS, SC, DECK_Z, TOWER_H, CREW, DOCK, HERO (+99 more)
 
-### Community 80 - "Licences: what may go into a film, how to verify it, how to credit it"
-Cohesion: 0.29
-Nodes (6): Allowed / forbidden, Attribution (CC BY), Content ID and CC BY music, Licences: what may go into a film, how to verify it, how to credit it, The audit (scripts/audit.py, prompts/licence_audit.md), Verify on the item's own page (never from a search result, an aggregator or memory)
+### Community 80 - "audit.py"
+Cohesion: 0.05
+Nodes (34): Allowed / forbidden, Attribution (CC BY), Content ID and CC BY music, Licences: what may go into a film, how to verify it, how to credit it, The audit (scripts/audit.py, prompts/licence_audit.md), Verify on the item's own page (never from a search result, an aggregator or memory), decode(), default_arc() (+26 more)
 
 ### Community 81 - "kfshots.py"
 Cohesion: 0.12
@@ -529,24 +521,24 @@ Cohesion: 0.40
 Nodes (4): Beat plan (times from forced alignment), Look (own look, not the skyscraper's bright glass-and-blue), Scale and character height (the new rule), Suspension-bridge cable Short: director's plan (written BEFORE code, owner rule 2026-12-24)
 
 ### Community 83 - "Blastpipe.tsx"
-Cohesion: 0.06
-Nodes (41): react, Pick(), RootBls(), Beams(), Caustics(), Flare(), Layer(), Pollen() (+33 more)
+Cohesion: 0.07
+Nodes (34): Pick(), RootBls(), Beams(), Caustics(), Flare(), Layer(), Pollen(), Blastpipe() (+26 more)
 
 ### Community 85 - "blsinside.py"
-Cohesion: 0.08
-Nodes (29): on(), blastpipe(), cab_light(), chimney_cut(), coal_mat(), cut_run(), cutengine(), dial_png() (+21 more)
+Cohesion: 0.05
+Nodes (59): person(), go(), backhead(), BL_rails(), blastpipe(), chimney_cut(), coal_mat(), cutengine() (+51 more)
 
 ### Community 86 - "remotion-markup/REFERENCE.md"
-Cohesion: 0.04
-Nodes (45): FFmpeg in Remotion, Trimming videos, Dynamic image paths, Getting image dimensions, Sizing and positioning, Color picker, 3D content, Advanced Images (+37 more)
+Cohesion: 0.03
+Nodes (52): FFmpeg in Remotion, Trimming videos, Google Fonts with @remotion/google-fonts, Prerequisites, Using fonts in Remotion, Using in components, Dynamic image paths, Getting image dimensions (+44 more)
 
 ### Community 87 - "boat_keys.sh"
 Cohesion: 0.40
 Nodes (4): MB, PCT, boat_keys.sh script, SMP
 
 ### Community 90 - "qa.py"
-Cohesion: 0.08
-Nodes (30): bands(), centroid(), check_audibility(), check_clicks(), check_coverage(), check_density(), check_edges(), check_harshness() (+22 more)
+Cohesion: 0.06
+Nodes (35): bands(), build_layers(), centroid(), check_audibility(), check_clicks(), check_coverage(), check_density(), check_edges() (+27 more)
 
 ### Community 92 - "MASTER PROMPT — "Stick-in-3D" video factory (9:16, locked)"
 Cohesion: 0.22
@@ -554,23 +546,23 @@ Nodes (8): 0. FIRST MESSAGE BEHAVIOUR (do this immediately, no questions first),
 
 ### Community 93 - "JetWindmill.tsx"
 Cohesion: 0.06
-Nodes (51): Pick(), RootJet(), BlueprintArt(), BlueprintSheet(), HOLE, Mill(), PIECE, Air() (+43 more)
+Nodes (51): Pick(), RootJet(), BoatThumb(), BlueprintArt(), BlueprintSheet(), HOLE, Mill(), PIECE (+43 more)
 
 ### Community 94 - "Boat.tsx"
-Cohesion: 0.06
-Nodes (41): Pick(), RootBoat(), A, B, Boat(), BOAT_CUTS, BOAT_FRAMES, BoatCaptions() (+33 more)
+Cohesion: 0.07
+Nodes (34): A, B, BOAT_CUTS, C, CamJ, camsOf(), D1(), D2() (+26 more)
 
 ### Community 95 - "airkit.py"
 Cohesion: 0.05
-Nodes (39): airport(), cab(), mk(), glow_mat(), jet(), s1(), s10(), CAM() (+31 more)
+Nodes (42): airport(), cab(), mk(), glow_mat(), jet(), s1(), s10(), CAM() (+34 more)
 
 ### Community 96 - "Ore.tsx"
-Cohesion: 0.08
-Nodes (96): PARSONS, Parsons(), TIMER, piece(), AirLanded(), Bike(), cam(), Click() (+88 more)
+Cohesion: 0.07
+Nodes (109): PARSONS, Parsons(), Question(), TIMER, Scan(), AirLanded(), Bike(), cam() (+101 more)
 
-### Community 97 - "icecut.py"
-Cohesion: 0.08
-Nodes (32): arrow(), build_all(), build_slab(), cam(), caustics(), Ctx, deflect(), fx() (+24 more)
+### Community 97 - "numpy"
+Cohesion: 0.03
+Nodes (64): dress(), put_image(), _load(), sim(), view(), grass(), seen(), arrow() (+56 more)
 
 ### Community 98 - "kfstream.py"
 Cohesion: 0.17
@@ -589,12 +581,12 @@ Cohesion: 0.23
 Nodes (15): band(), boom(), bubbles(), chord(), chug(), click(), env(), fast_boat() (+7 more)
 
 ### Community 107 - "blsworld.py"
-Cohesion: 0.06
-Nodes (45): boulders(), _card(), _cells(), cutout(), grass(), _instance(), library(), seen() (+37 more)
+Cohesion: 0.05
+Nodes (46): chim(), boulders(), _card(), _cells(), cutout(), grass(), _instance(), library() (+38 more)
 
 ### Community 108 - "pic"
-Cohesion: 0.06
-Nodes (38): badge3d(), mk(), badge_png(), briefcase(), mk(), mk(), inscription(), movie_poster() (+30 more)
+Cohesion: 0.07
+Nodes (26): mk(), flag(), stage(), pic(), sheet(), mk(), pushcart(), tiled() (+18 more)
 
 ### Community 109 - "Frozen-lake truck Short (style V1.2), plan written before any code (2026-12-26)"
 Cohesion: 0.33
@@ -602,15 +594,23 @@ Nodes (5): Film effects per shot, Frozen-lake truck Short (style V1.2), plan wri
 
 ### Community 110 - "EagleKiller.tsx"
 Cohesion: 0.07
-Nodes (58): Cliff(), Coot(), CootO, drawCoot(), drawEagle(), wing(), Eagle(), EagleO (+50 more)
+Nodes (59): Cliff(), Coot(), CootO, drawCoot(), drawEagle(), wing(), Eagle(), EagleO (+51 more)
+
+### Community 111 - "Cyl"
+Cohesion: 0.03
+Nodes (146): Banner(), Spear(), Bench(), Brazier(), CampWall(), Chest(), CoinBag(), Column() (+138 more)
+
+### Community 112 - "Box"
+Cohesion: 0.03
+Nodes (137): Arrow3D(), Barrier(), Bench(), Bin(), Building(), camAt(), v(), cr() (+129 more)
 
 ### Community 113 - "Zeigarnik.tsx"
 Cohesion: 0.05
-Nodes (84): Bill(), Beads(), BLOCKC, Blocks(), BRASS, BURG, CafeChair(), CafeTable() (+76 more)
+Nodes (91): Chalkboard(), Ping(), lerp(), Bill(), Beads(), BLOCKC, Blocks(), BRASS (+83 more)
 
-### Community 114 - "kfcut.py"
-Cohesion: 0.09
-Nodes (26): build(), camera(), Ctx, L(), nose_x(), pose_C1(), pose_C2(), make() (+18 more)
+### Community 114 - "kftrain.py"
+Cohesion: 0.17
+Nodes (10): paint_mats(), profile(), shinkansen(), car_pos(), in_win(), mat_fn(), nose_rules(), prof() (+2 more)
 
 ### Community 115 - "ice_seq.sh"
 Cohesion: 0.50
@@ -621,8 +621,8 @@ Cohesion: 0.50
 Nodes (3): PCT, jet_seq.sh script, SMP
 
 ### Community 117 - "mix.py"
-Cohesion: 0.16
-Nodes (16): 11. What mix.py writes, apply_fades(), check_files(), decode(), dump(), env_index(), h01(), load_design() (+8 more)
+Cohesion: 0.07
+Nodes (38): 10. buses and master, 11. What mix.py writes, 12. qa_ok: acknowledging a deliberate exception, 13. Worked examples from a shipped film, 1. Top level and includes, 2. The cue file, 3. samples, 4. slices (+30 more)
 
 ### Community 118 - "icecab.py"
 Cohesion: 0.21
@@ -645,8 +645,8 @@ Cohesion: 0.50
 Nodes (4): PCT, run(), jet_stills.sh script, SMP
 
 ### Community 126 - "RichardIII.tsx"
-Cohesion: 0.05
-Nodes (55): Barrier(), CarPark(), Coin(), Digger(), drawR(), drawSkeleton(), drawTree(), FLAT (+47 more)
+Cohesion: 0.03
+Nodes (94): Captions(), Ctx, FPS, G, groups, hero, Inner(), LEAD (+86 more)
 
 ### Community 127 - "remotion-best-practices/remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs"
 Cohesion: 0.06
@@ -661,7 +661,7 @@ Cohesion: 0.07
 Nodes (21): abr, args, argv, audio, fail(), out, pa, po (+13 more)
 
 ### Community 130 - "master.py"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (20): blocks(), bus_comp(), edge_fades(), finish(), gate(), glue(), integrated(), _kw() (+12 more)
 
 ### Community 131 - "boatshots.py"
@@ -672,13 +672,13 @@ Nodes (23): cam_A(), cam_B(), cam_D(), cam_G(), cam_J(), camera(), common(), Ctx
 Cohesion: 0.29
 Nodes (9): CAM, camOf(), cross(), dot(), norm(), Shot, SHOTS, sub() (+1 more)
 
-### Community 133 - "numpy"
-Cohesion: 0.04
-Nodes (56): analyze(), clean(), db(), decode(), frame_rms(), key_estimate(), main(), png() (+48 more)
+### Community 133 - "pilatusworld.py"
+Cohesion: 0.12
+Nodes (21): below(), cliff(), dress(), fb(), firs(), _grey(), grid(), _img() (+13 more)
 
-### Community 135 - "Color correction"
-Cohesion: 0.10
-Nodes (15): Color correction, Inline LUT content, Levels and Curves, LUTs and combining effects, Primary adjustments, See also, Studio workflow, Supported format and limitations (+7 more)
+### Community 135 - "boatrun.py"
+Cohesion: 0.19
+Nodes (6): Custom effects, apply(), _net(), set_time(), fg_pass(), run()
 
 ### Community 136 - "oretrain.py"
 Cohesion: 0.16
@@ -694,15 +694,15 @@ Nodes (27): birth_time(), boat_x(), Bubbles, build(), build_bubbles(), build_nin
 
 ### Community 139 - "pbr"
 Cohesion: 0.09
-Nodes (27): flag(), flag_png(), gavel(), panel(), s11(), block(), bump(), cap() (+19 more)
+Nodes (25): block(), bump(), cap(), fall(), fence(), gasplate(), show(), mound() (+17 more)
 
 ### Community 141 - "remotion-interactivity/REFERENCE.md"
 Cohesion: 0.07
 Nodes (23): Effects should be inline too, Animate using `interpolate()`, Choose schema fields, Effects should be inline too, Fix computed default props, Give interactive elements a descriptive name, Keep all CSS styles inline, Keep composition metadata inline (+15 more)
 
 ### Community 142 - "jetsky.py"
-Cohesion: 0.10
-Nodes (17): cloud_deck(), haze_below_horizon(), jet_at(), prop_disc(), shot_air_belly(), pose(), shot_air_glide(), pose() (+9 more)
+Cohesion: 0.12
+Nodes (16): haze_below_horizon(), jet_at(), prop_disc(), shot_air_belly(), pose(), shot_air_glide(), pose(), shot_belly() (+8 more)
 
 ### Community 144 - "bls_sound.py"
 Cohesion: 0.13
@@ -717,8 +717,8 @@ Cohesion: 0.33
 Nodes (5): Film effects audit (owner 2026-12-27: every effect with a subject in the shot; skip only the ones with no subject), Look, scale, proportions (director thinking), Models (owner's list), Shots (post-trim seconds / frames at 30 fps), Turbinia Short: director plan (2026-12-27)
 
 ### Community 148 - "LacquerLeaves.tsx"
-Cohesion: 0.50
-Nodes (3): CHESTNUT, chestnutPath, LACQUER
+Cohesion: 0.40
+Nodes (4): CHESTNUT, chestnutPath, LACQUER, paintLeaf()
 
 ### Community 149 - "boat_seq.sh"
 Cohesion: 0.50
@@ -740,37 +740,37 @@ Nodes (18): band(), clacks(), clunk(), crack(), engine_hum(), env(), highpass(),
 Cohesion: 0.50
 Nodes (3): PCT, king_seq.sh script, SMP
 
-### Community 155 - "blsloco.py"
-Cohesion: 0.13
-Nodes (21): go(), add(), _ball(), band(), belpaire_ring(), boiler_ring(), chimney(), coal_heap() (+13 more)
+### Community 155 - "Stratton"
+Cohesion: 0.19
+Nodes (22): Goggle(), Bubble(), colleague(), S1(), S10(), S11(), S13(), S13pos() (+14 more)
 
 ### Community 156 - "earshot: making and hearing sound"
 Cohesion: 0.08
 Nodes (23): earshot: making and hearing sound, How to ask, Length, level and where the hit is, Limits (say these plainly when they matter), Listen, Listening to what you made (the listen extra), Loop 1: choose an asset, Loop 2: review a mix or a film (+15 more)
 
-### Community 157 - "grvprops.py"
-Cohesion: 0.29
-Nodes (10): B(), cab_room(), glow_lines(), kid(), mixer_truck(), _ob(), river(), root() (+2 more)
+### Community 157 - "mat"
+Cohesion: 0.04
+Nodes (41): aged_bronze(), brass(), bronze(), dial_image(), iron(), prop_set(), propeller(), steel() (+33 more)
 
 ### Community 158 - "air_fetch.py"
-Cohesion: 0.10
-Nodes (30): files(), get(), hdr(), model(), tex(), files(), get(), hdr() (+22 more)
+Cohesion: 0.11
+Nodes (27): files(), get(), hdr(), model(), tex(), files(), get(), hdr() (+19 more)
 
 ### Community 159 - "Sideways-gripping mountain train Short: director's plan (31.5 s voice, 1080x1920)"
 Cohesion: 0.33
 Nodes (5): Logic check (before rendering), Look, Models, Shots, Sideways-gripping mountain train Short: director's plan (31.5 s voice, 1080x1920)
 
 ### Community 160 - "world"
-Cohesion: 0.20
-Nodes (20): emitter(), run(), start(), world(), s7(), blsin(), cabin_people(), engine_cam() (+12 more)
+Cohesion: 0.12
+Nodes (30): emitter(), run(), start(), world(), cab_light(), cut_run(), in_cab(), inside_fill() (+22 more)
 
 ### Community 161 - "remotion-captions/REFERENCE.md"
 Cohesion: 0.10
 Nodes (18): Adding the Basic Captions element, Displaying captions in Remotion, One component per captioned source, Prerequisites, White-space preservation, Importing .srt subtitles into Remotion, Prerequisites, Reading an .srt file (+10 more)
 
 ### Community 162 - "timeline-structure.md"
-Cohesion: 0.10
-Nodes (17): Choose how items share time, Complete example, Editable timeline structure, Give substantial groups their own timelines, Connected compositions, Create the connection, Extract an existing group, Make the component independent of its parent (+9 more)
+Cohesion: 0.05
+Nodes (33): Designing a video, Empty folder, Follow-up, Interactivity Best Practices, Is this a multi-scene video?, Is this a timeline of clips?, Non-empty folder, Open the preview before building the video (+25 more)
 
 ### Community 163 - "pil_seq.sh"
 Cohesion: 0.40
@@ -778,7 +778,7 @@ Nodes (4): MSMP, PCT, pil_seq.sh script, SMP
 
 ### Community 164 - "Pilatus.tsx"
 Cohesion: 0.07
-Nodes (34): Pick(), RootPil(), at(), CamJ, Captions(), G, Gale(), GROUPS (+26 more)
+Nodes (30): Pick(), RootPil(), at(), CamJ, Captions(), G, Gale(), GROUPS (+22 more)
 
 ### Community 165 - "transitions.md"
 Cohesion: 0.10
@@ -796,37 +796,37 @@ Nodes (14): bearing(), CesiumFlythrough(), setCamera(), settle(), tilesAreLoaded
 Cohesion: 0.10
 Nodes (18): Do not, Export to OpenTimelineIO, Native clips and rendered fallbacks, Step 1: Read the timeline out of the code, Step 2: Convert frames to OTIO time, Step 3: Preserve rendered output and audio fidelity, Step 4: Localize media beside the `.otio` file, Step 5: Write the `.otio` file (+10 more)
 
-### Community 169 - "remotion-create/REFERENCE.md"
-Cohesion: 0.10
-Nodes (16): Designing a video, Empty folder, Follow-up, Interactivity Best Practices, Is this a multi-scene video?, Is this a timeline of clips?, Non-empty folder, Open the preview before building the video (+8 more)
+### Community 169 - "Study"
+Cohesion: 0.22
+Nodes (17): Bookcase(), BRASS, drawHands(), drawHouse(), drawTouch(), GREEN, Inkwell(), OilLamp() (+9 more)
 
 ### Community 170 - "tun_sound.py"
 Cohesion: 0.27
 Nodes (18): band(), clunk(), echo(), env(), highpass(), horn(), K(), lowpass() (+10 more)
 
 ### Community 171 - "dolkit.py"
-Cohesion: 0.08
-Nodes (24): keyed(), main(), snap(), legs(), movie_camera(), palm(), studio_lamp(), st() (+16 more)
+Cohesion: 0.09
+Nodes (28): year_png(), blueprint_png(), grab(), keyed(), main(), snap(), flag_png(), movie_poster() (+20 more)
 
 ### Community 172 - "build"
 Cohesion: 0.07
-Nodes (25): camjson(), trainjson(), prop_blade(), sec(), build(), bl(), engine(), bsec() (+17 more)
+Nodes (25): airliner(), prop_blade(), sec(), build(), bl(), door(), engine(), bsec() (+17 more)
 
-### Community 173 - "dolroom.py"
-Cohesion: 0.10
-Nodes (19): s13(), fog(), Person, q(), note(), pushcart(), after_room(), fixtures() (+11 more)
+### Community 173 - "ease"
+Cohesion: 0.07
+Nodes (39): gavel(), panel(), s11(), pose(), column(), envelope(), inscription(), legs() (+31 more)
 
 ### Community 174 - "The process"
 Cohesion: 0.12
 Nodes (15): 0. Cue list from the picture, 10. Master, credits, mux, 1. Brief, 2. Sourcing, per category (`templates/prompts/sourcing.md`), 3. Licence audit (`templates/prompts/licence_audit.md`), 4. Music (`templates/prompts/music_supervisor.md`), 5. Design fragments, per category (`templates/prompts/designer.md`), 6-7. Integrate, QA, listen (+7 more)
 
-### Community 175 - "ease"
-Cohesion: 0.10
-Nodes (29): pose(), play(), pose(), pose(), pose(), pose(), pose(), pose() (+21 more)
+### Community 175 - "camera"
+Cohesion: 0.11
+Nodes (15): count_at(), led_png(), pose(), pose(), pose(), play(), pose(), pose() (+7 more)
 
 ### Community 176 - "boatlaunch.py"
-Cohesion: 0.09
-Nodes (22): build(), cam_C(), Ctx, main(), omega(), pose_frame(), leak(), make() (+14 more)
+Cohesion: 0.11
+Nodes (18): anchors(), build(), cam_H(), Ctx, main(), pose_frame(), build(), cam_I() (+10 more)
 
 ### Community 177 - "Sound design rules: launch videos and code-made films"
 Cohesion: 0.17
@@ -834,23 +834,23 @@ Nodes (11): 10. The cheap tells (what makes a soundtrack sound like random stock
 
 ### Community 178 - "Character styles: two families, V1.x and V2.x"
 Cohesion: 0.12
-Nodes (15): handAt(), HandshakeSheet(), Panel(), pp(), Before every new video (owner, 2026-12-25), Changing a style, Character styles: two families, V1.x and V2.x, Every version (+7 more)
+Nodes (13): HandshakeSheet(), Panel(), pp(), Before every new video (owner, 2026-12-25), Changing a style, Character styles: two families, V1.x and V2.x, Every version, Stickman Animation Style V1.1 (Arghya, 2026-12-24): V1 updated with the V2 to V2.2 additions. (+5 more)
 
 ### Community 179 - "main"
-Cohesion: 0.15
-Nodes (11): _cards(), pose(), box_of(), keyed(), main(), read(), region(), snap() (+3 more)
+Cohesion: 0.14
+Nodes (17): camjson(), _cards(), meta(), on(), pose(), shot(), trainjson(), box_of() (+9 more)
 
-### Community 180 - "The process: how a real-recordings soundtrack gets built by agents who cannot hear"
-Cohesion: 0.18
-Nodes (9): 1. Roles and files, 2. The steps, 3. What each critic measures, 4. Thresholds and where they come from, 5. Variants: how critics test a fix without touching the design, 6. Rounds, stopping, reporting, Contents, The process: how a real-recordings soundtrack gets built by agents who cannot hear (+1 more)
+### Community 180 - "subprocess"
+Cohesion: 0.06
+Nodes (23): 1. Roles and files, 2. The steps, 3. What each critic measures, 4. Thresholds and where they come from, 5. Variants: how critics test a fix without touching the design, 6. Rounds, stopping, reporting, Contents, The process: how a real-recordings soundtrack gets built by agents who cannot hear (+15 more)
 
 ### Community 181 - "Tunnel.tsx"
-Cohesion: 0.10
-Nodes (24): Pick(), RootTun(), inOut, CARDS, TunCards(), along(), bez(), Captions() (+16 more)
+Cohesion: 0.11
+Nodes (23): Pick(), RootTun(), inOut, CARDS, TunCards(), along(), bez(), Captions() (+15 more)
 
-### Community 182 - "oa.py"
-Cohesion: 0.20
-Nodes (15): capsule(), chair(), column(), crown(), empty(), hill(), ink_mat(), make_shells() (+7 more)
+### Community 182 - "world"
+Cohesion: 0.18
+Nodes (12): main(), start(), dress(), main(), camera(), setup(), sun_dir(), sun_light() (+4 more)
 
 ### Community 183 - "3D Flyover — architecture reference"
 Cohesion: 0.20
@@ -944,9 +944,9 @@ Nodes (6): [CesiumJS](techniques/cesium/TECHNIQUE.md), [Mapbox](techniques/mapbo
 Cohesion: 0.25
 Nodes (7): interface, brand_color, default_prompt, display_name, icon_large, icon_small, short_description
 
-### Community 206 - "mat"
-Cohesion: 0.38
-Nodes (14): cyl(), mat(), beaker(), bottle(), bunsen(), dish(), emit(), flask() (+6 more)
+### Community 206 - "SkyCams.ts"
+Cohesion: 0.17
+Nodes (14): B_DECK, B_OPEN, B_TOP, camOf(), cross(), dot(), norm(), R_TOP (+6 more)
 
 ### Community 207 - "interface"
 Cohesion: 0.25
@@ -976,17 +976,17 @@ Nodes (7): interface, brand_color, default_prompt, display_name, icon_large, ico
 Cohesion: 0.25
 Nodes (7): interface, brand_color, default_prompt, display_name, icon_large, icon_small, short_description
 
-### Community 214 - "random"
-Cohesion: 0.03
-Nodes (59): blueprint_png(), brick_wall(), build(), Ctx, main(), pose_frame(), grass(), seen() (+51 more)
+### Community 214 - "icehook.py"
+Cohesion: 0.14
+Nodes (17): alt_node(), build(), build_lake(), cam_pose(), Ctx, flakes(), flurries(), lake_mat() (+9 more)
 
-### Community 215 - "box"
-Cohesion: 0.33
-Nodes (13): box(), certificate(), counter(), frustum(), goldbar(), lamp(), scale(), set_balance() (+5 more)
+### Community 215 - "quad"
+Cohesion: 0.24
+Nodes (7): badge3d(), mk(), badge_png(), briefcase(), mk(), quad(), mk()
 
 ### Community 216 - "group"
 Cohesion: 0.08
-Nodes (14): conveyor(), grid(), island_h(), _n(), s8b(), pose(), sea_mat(), money_bag() (+6 more)
+Nodes (15): conveyor(), grid(), island_h(), _n(), s8b(), pose(), sea_mat(), money_bag() (+7 more)
 
 ### Community 217 - "Critic lens: director (does the soundtrack tell the film's story?)"
 Cohesion: 0.29
@@ -1112,13 +1112,13 @@ Nodes (4): 3D Flyover — troubleshooting, Gotchas checklist, Symptom → fix, T
 Cohesion: 0.40
 Nodes (4): Final mix, Gravel railroad Short: sound notes, Music, Sounds (earshot `make`, own numpy layers where earshot has no design)
 
-### Community 250 - "kflab.py"
-Cohesion: 0.24
-Nodes (4): bullet_pos(), Ctx, pose(), ribbon_angle()
+### Community 250 - "scatter"
+Cohesion: 0.22
+Nodes (3): blocked(), scatter(), slopes()
 
-### Community 251 - "Using fonts in Remotion"
-Cohesion: 0.50
-Nodes (4): Google Fonts with @remotion/google-fonts, Prerequisites, Using fonts in Remotion, Using in components
+### Community 251 - "pose_frame"
+Cohesion: 0.36
+Nodes (7): cam_C(), omega(), pose_frame(), leak(), make(), ss(), theta()
 
 ### Community 252 - "Voiceover maker"
 Cohesion: 0.50
@@ -1132,93 +1132,65 @@ Nodes (3): GCARDS, grv_preview.sh script, TUN_PH
 Cohesion: 0.50
 Nodes (3): GCARDS, grv_seq.sh script, TUN_PH
 
-### Community 255 - "set_panel"
-Cohesion: 0.38
-Nodes (10): area(), flat_world(), floor(), lin(), point(), tex_mat(), window(), set_panel() (+2 more)
+### Community 255 - "ice_wheel_blur.py"
+Cohesion: 0.43
+Nodes (4): blur(), main(), project(), wheels()
 
-### Community 258 - "cam_pose"
-Cohesion: 0.14
-Nodes (25): frame(), pose(), pose(), pose(), pose(), pose(), pose(), pose() (+17 more)
+### Community 258 - "grvshots2.py"
+Cohesion: 0.11
+Nodes (22): card(), _link(), load_stones(), cam12(), build_S13(), build_S3(), pose(), cab_card() (+14 more)
 
 ### Community 259 - "Blastpipe Short ("Why would a train driver choke his own chimney?"): director's plan"
 Cohesion: 0.33
 Nodes (5): Blastpipe Short ("Why would a train driver choke his own chimney?"): director's plan, Logic check, Look, Method, Shots (voice time, s)
 
-### Community 261 - "camkeys"
-Cohesion: 0.26
-Nodes (21): board(), build_S1(), build_S10(), build_S11(), build_S12(), build_S13(), build_S14(), build_S2() (+13 more)
+### Community 261 - "airport"
+Cohesion: 0.40
+Nodes (5): airport(), flat(), mk(), jn(), join()
 
-### Community 262 - "Video matting"
-Cohesion: 0.50
-Nodes (3): Compose the result, Generate the layers, Video matting
+### Community 262 - "pilatus_fetch.py"
+Cohesion: 0.73
+Nodes (5): files(), get(), hdr(), model(), tex()
 
 ### Community 268 - "sheet"
-Cohesion: 0.15
-Nodes (15): coin(), coin_png(), dress(), light(), loupe(), mk(), note(), f() (+7 more)
+Cohesion: 0.21
+Nodes (13): coin(), coin_png(), dress(), loupe(), mk(), note(), f(), s1() (+5 more)
 
 ### Community 269 - "variant.py"
-Cohesion: 0.14
-Nodes (11): apply_ops(), change(), dump1(), edits_for(), find(), ident(), insert(), patch_text() (+3 more)
+Cohesion: 0.15
+Nodes (12): apply_ops(), change(), dump1(), edits_for(), find(), ident(), insert(), main() (+4 more)
 
 ### Community 270 - "king_sound.py"
 Cohesion: 0.18
 Nodes (18): band(), boom(), chee(), chord(), env(), flap(), highpass(), lowpass() (+10 more)
 
 ### Community 271 - "air_sound.py"
-Cohesion: 0.22
-Nodes (15): at_peak(), band(), belt(), counter(), fade(), K_(), lay(), lowpass() (+7 more)
+Cohesion: 0.20
+Nodes (16): at_peak(), band(), belt(), counter(), fade(), K_(), lay(), load() (+8 more)
 
 ### Community 272 - "dol_sound.py"
-Cohesion: 0.30
-Nodes (17): at_peak(), band(), block(), fade(), firebell(), K(), lay(), lowpass() (+9 more)
-
-### Community 273 - "Design format: the JSON that mix.py renders"
-Cohesion: 0.12
-Nodes (16): 10. buses and master, 12. qa_ok: acknowledging a deliberate exception, 13. Worked examples from a shipped film, 1. Top level and includes, 2. The cue file, 3. samples, 4. slices, 5. pools (+8 more)
-
-### Community 274 - "tuntrain.py"
-Cohesion: 0.32
-Nodes (13): tamper(), add(), B(), bogie(), buffers(), coach(), glass(), hull() (+5 more)
-
-### Community 275 - "train"
-Cohesion: 0.13
-Nodes (14): beam(), ex(), ex(), ex(), build_S8a(), ex(), s_cab(), show() (+6 more)
-
-### Community 276 - "build_layers"
-Cohesion: 0.21
-Nodes (7): auto_curve(), db2a(), Lib, resample_pitch(), varispeed(), build_layers(), bus_curve()
-
-### Community 277 - "ground"
-Cohesion: 0.22
-Nodes (10): carriers(), grass_coll(), cam_pose(), forest(), grass(), make(), P3(), pebbles() (+2 more)
+Cohesion: 0.27
+Nodes (18): at_peak(), band(), block(), fade(), firebell(), K(), lay(), load() (+10 more)
 
 ### Community 278 - "wave"
-Cohesion: 0.18
-Nodes (9): save(), save(), save(), save(), save(), save(), note(), save() (+1 more)
+Cohesion: 0.20
+Nodes (8): save(), save(), save(), save(), save(), note(), save(), t()
 
 ### Community 279 - "build_S1"
-Cohesion: 0.20
-Nodes (6): build_S1(), build_S2(), camkeys(), cars_lit(), hop_stones(), shot()
+Cohesion: 0.15
+Nodes (9): build_S1(), build_S2(), cam_samples(), camkeys(), cars_lit(), hop_pose(), hop_stones(), shot() (+1 more)
 
 ### Community 280 - "ice_sound.py"
-Cohesion: 0.25
-Nodes (6): boom(), chord(), crack(), engine(), lowpass(), n()
-
-### Community 281 - "pilatuswork.py"
-Cohesion: 0.31
-Nodes (6): bench_props(), drawing_png(), gltf(), lights(), near(), room()
+Cohesion: 0.23
+Nodes (7): boom(), chord(), crack(), engine(), lowpass(), n(), save()
 
 ### Community 282 - "Render effects"
 Cohesion: 0.22
 Nodes (8): Before every render (standard rule), Color grading, Erosion noise (mountains), HDRI sky, Motion blur, PBR materials, Render effects, Wave shader (water)
 
-### Community 284 - "build_S9"
-Cohesion: 0.29
-Nodes (6): card(), _link(), build_S9(), ex(), s_h(), cab_card()
-
-### Community 285 - ".__init__"
-Cohesion: 0.33
-Nodes (4): Ctx, need(), InputError, lufs()
+### Community 287 - "grvworld.py"
+Cohesion: 0.07
+Nodes (24): StoneBed, xray_stage(), stones(), ballast_bed(), ballast_stones(), carriers(), clips(), _coll() (+16 more)
 
 ### Community 288 - ""He sold a bank an airport that didn't exist" Short (invisible airport)"
 Cohesion: 0.50
@@ -1234,23 +1206,23 @@ Nodes (3): F, Q, air_seq.sh script
 
 ## Knowledge Gaps
 - **24 isolated node(s):** `PCT`, `SMP`, `PCT`, `SMP`, `PCT` (+19 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2934 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **78 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2939 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **75 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `The rule (owner, 2026-12-27, replaces "pick what fits")` connect `Blastpipe.tsx` to `json`, `BridgeBg.tsx`, `icecab.py`?**
-  _High betweenness centrality (0.419) - this node is a cross-community bridge._
+  _High betweenness centrality (0.421) - this node is a cross-community bridge._
 - **What connects `PCT`, `SMP`, `PCT` to the rest of the system?**
   _24 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `IceRoad.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.07529411764705882 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07337526205450734 - nodes in this community are weakly interconnected._
 - **Why does `radial()` connect `json` to `bls_post.py`, `Blastpipe.tsx`, `numpy`?**
-  _High betweenness centrality (0.249) - this node is a cross-community bridge._
+  _High betweenness centrality (0.264) - this node is a cross-community bridge._
 - **Should `orereal.py` be split into smaller, more focused modules?**
   _Cohesion score 0.14587737843551796 - nodes in this community are weakly interconnected._
-- **Why does `cab_glass()` connect `icecab.py` to `Blastpipe.tsx`, `random`?**
-  _High betweenness centrality (0.169) - this node is a cross-community bridge._
+- **Why does `cab_glass()` connect `icecab.py` to `Blastpipe.tsx`, `numpy`?**
+  _High betweenness centrality (0.156) - this node is a cross-community bridge._
 - **Should `Sucralose.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.11809923130677848 - nodes in this community are weakly interconnected._

@@ -153,7 +153,11 @@ def city(spots, ground=-45.0, haze=(120, 1100, 0.72, "#cfe0ee"), seed=1, roofs=T
         if not m.get("hz"): hazemat(m, *haze); m["hz"] = 1
         me.materials.append(m); o = bpy.data.objects.new(f"city{k}", me); K.sc.collection.objects.link(o)
 # ---------------------------------------------------------------- the empty field: real grass tufts that lean in the wind, tree cards far away
-def ground_h(x, y): return 0.16 * np.sin(x * 0.11 + 1.0) * np.cos(y * 0.09) + 0.9 * np.sin(x * 0.013 + 2.0) * np.sin(y * 0.011 + 0.6) * np.clip((np.hypot(x, y) - 14) / 60, 0, 1) + 7.0 * np.clip((y - 230) / 420, 0, 1) ** 2 * (0.55 + 0.45 * np.sin(x * 0.006 + 1.2))
+FLAT = []                                                                                          # [(x, y, r0, r1)]: level building ground inside r0, back to the meadow at r1
+def ground_h(x, y):
+    h = 0.16 * np.sin(x * 0.11 + 1.0) * np.cos(y * 0.09) + 0.9 * np.sin(x * 0.013 + 2.0) * np.sin(y * 0.011 + 0.6) * np.clip((np.hypot(x, y) - 14) / 60, 0, 1) + 7.0 * np.clip((y - 230) / 420, 0, 1) ** 2 * (0.55 + 0.45 * np.sin(x * 0.006 + 1.2))
+    for a, b, r0, r1 in FLAT: h = h * np.clip((np.hypot(x - a, y - b) - r0) / (r1 - r0), 0, 1)
+    return h
 def vnoise(x, y, s=0): import blsworld as BW; return BW.vn(x, y, s)
 WIND = []                                                                                          # [(object, x, y, yaw)] of every tuft cloud
 def _greens(nt, src, near="#8fba48", dry="#d6cf7c"):
@@ -201,9 +205,9 @@ def field_ground(x0=-420, x1=420, y0=-30, y1=900):
     """one undulating meadow floor under the tufts: fine near the camera, coarse far away"""
     gx = np.concatenate([np.linspace(x0, -40, 40), np.linspace(-38, 38, 120), np.linspace(40, x1, 40)]); gy = np.concatenate([np.linspace(y0, 60, 130), np.linspace(62, y1, 120)]); X, Y = np.meshgrid(gx, gy); Z = ground_h(X, Y); nx, ny = len(gx), len(gy); i = (np.arange(ny - 1)[:, None] * nx + np.arange(nx - 1)).ravel()
     me = bpy.data.meshes.new("meadow"); me.from_pydata(np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1).tolist(), [], np.stack([i, i + 1, i + nx + 1, i + nx], 1).tolist()); me.shade_smooth(); me.materials.append(pbr("leafy_grass", 1.6, tint="#6fae3c", sat=1.25, bright=1.2, grime=0.12)); o = bpy.data.objects.new("meadow", me); K.sc.collection.objects.link(o); return o
-def tree_line(views, spots, lit=1.0, seed=3):
+def tree_line(views, spots, lit=1.0, seed=3, tall=2.6):
     """spots = [(x, y, height)]; alpha-cut cards of scanned broadleaf trees, darker than the slope behind them"""
-    import blsveg as VG, blsworld as BW; BW.CARDS = TREES; VG.SAT, VG.HUE = 1.0, 0.5; lib = [c for c in VG.library()]; A = np.array(spots, float); rg = np.random.default_rng(seed); loc = np.mean([v[0] for v in views], 0); big = [i for i, c in enumerate(lib) if not c["kind"].startswith("shrub")]; sh = [i for i, c in enumerate(lib) if c["kind"].startswith("shrub")]; pick = np.where(A[:, 2] > 2.6, np.array(big)[rg.integers(0, len(big), len(A))], np.array(sh)[rg.integers(0, len(sh), len(A))]); return VG._stand(lib, pick, A[:, 0], A[:, 1], ground_h(A[:, 0], A[:, 1]), A[:, 2], loc, rg, lit, "tr")
+    import blsveg as VG, blsworld as BW; BW.CARDS = TREES; VG.SAT, VG.HUE = 1.0, 0.5; lib = [c for c in VG.library()]; A = np.array(spots, float); rg = np.random.default_rng(seed); loc = np.mean([v[0] for v in views], 0); big = [i for i, c in enumerate(lib) if not c["kind"].startswith("shrub")]; sh = [i for i, c in enumerate(lib) if c["kind"].startswith("shrub")]; pick = np.where(A[:, 2] > tall, np.array(big)[rg.integers(0, len(big), len(A))], np.array(sh)[rg.integers(0, len(sh), len(A))]); return VG._stand(lib, pick, A[:, 0], A[:, 1], ground_h(A[:, 0], A[:, 1]), A[:, 2], loc, rg, lit, "tr")
 def far_trees(y0=150, y1=420, n=420, half=0.62, seed=4, gap=None):
     """a loose belt of trees at the end of the field, thicker on both sides"""
     rs = np.random.RandomState(seed); out = []
