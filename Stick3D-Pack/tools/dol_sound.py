@@ -91,7 +91,7 @@ tune = whistle([(0.0, 0.16, 84), (0.19, 0.16, 86), (0.38, 0.30, 89), (0.76, 0.16
 TILL = np.abs(W["till"]).argmax() / SR                                                                # the ding of the till
 S = {"whoosh": fade(seg(W["whoosh"], 0.9, 2.3), 0.15, 0.3), "buzz": lay(0.75, [(0, at_peak("deny"), 1.0), (0.24, pitch(at_peak("deny"), 0.8), 1.0)]), "clock": clockb, "pages": pages, "press": press(), "till": fade(W["till"][int((TILL - 0.55) * SR):], 0.08, 0.3), "steps": steps(2.3), "steps5": steps(3.0, 0.62), "cart": fade(rattle(5.6), 0.2, 0.6),
      "tune": tune, "fwhoosh": W["fwhoosh"], "fire": fire, "bell": firebell(1.9), "box": crash_box, "presscrash": crash_press, "plate": plate, "snow": lay(1.6, [(0, at_peak("sn1"), 1.0), (0.55, at_peak("sn2"), 0.8), (1.0, at_peak("sn1"), 0.6)]), "kids": kids, "burst": burst, "sting": sting, "gavel": gav, "laugh": laugh,
-     "clicks": clicks, "wind": fade(seg(W["wind"], 0, 4.4), 0.4, 0.9), "flutter": flutter, "street": fade(seg(W["street"], 2, 9.2), 0.3, 0.6), "page": at_peak("page1"), "wind8": fade(seg(W["wind"], 6, 10), 0.3, 0.5), "poof": fade(nrm(band(at_peak("sn1")[:int(0.28 * SR)], 90, 2600)), 0.004, 0.14)}
+     "clicks": clicks, "wind": fade(seg(W["wind"], 0, 4.4), 0.4, 0.9), "flutter": flutter, "street": fade(seg(W["street"], 2, 9.2), 0.3, 0.6), "page": at_peak("page1"), "wind8": fade(seg(W["wind"], 6, 10), 0.3, 0.5), "poof": fade(at_peak("sn1")[:int(0.34 * SR)], 0.012, 0.16)}
 for n, x in S.items(): save(f"{sfxd}/{n}.wav", x)
 
 # ---------- cue list: story time (s), sound, extra dB (mix_sfx puts everything 14 dB under full scale, then ducks it under the voice) ----------
@@ -105,7 +105,7 @@ EV += [(11.42, "tune", -1), (11.35, "steps5", -3)]                              
 EV += [(15.40, "fwhoosh", 5), (15.46, "fire", 2), (16.55, "bell", 0)]                                     # S6 flames burst at 15.44; the engine arrives in the cut to S7
 L = {"A": g_land(17.42, 1.3, 10.36, .20), "B": g_land(17.72, 1.2, 10.36, .19), "C": g_land(18.12, .8, 10.30, .05), "P1": g_land(18.08, 1.6, 10.36, .09), "P2": g_land(18.18, 1.3, 10.34, .09), "S": g_land(18.60, .6, 10.36, .12)}
 EV += [(L["A"] - .05, "box", 4), (L["B"] - .05, "box", 1), (L["C"] - .05, "presscrash", 4), (L["P1"] - .05, "plate", 2), (L["S"] - .05, "box", -2)]    # S7 landings
-EV += [(20.45, "wind8", -8), (21.0, "snow", 6), (22.62, "kids", 7), (21.03, "poof", 8), (21.45, "poof", 7)]                                       # S8 plates come out of the snow, eyes go wide at 22.6 / 22.9
+EV += [(20.45, "wind8", -8), (21.0, "snow", 6), (22.62, "kids", 7), (21.03, "poof", 5), (21.45, "poof", 4)]                                       # S8 plates come out of the snow, eyes go wide at 22.6 / 22.9
 EV += [(24.12, "burst", 17)]                                                                                 # S9 the door flies open (24.15 to 24.55)
 EV += [(29.42, "sting", 0)]                                                                                 # S10 after "dollar", agents look at each other
 EV += [(32.02, "laugh", 6), (31.36, "gavel", 10)]                                                           # S11
