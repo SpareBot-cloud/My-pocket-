@@ -27,7 +27,6 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
   const u = h / 100, bob = pose.bob ?? 0, ink = Math.max(1.6, 0.95 * u), id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const Y = (v: number) => y - v * u + bob * u; // height above the feet, in u
   const X = (v: number) => x + v * u;
-  const SK = o.skin ?? SKIN; // optional head colour (the blastpipe Short asks for round white heads)
   const R = 13.8 * u, hy = Y(86), lean = pose.lean ?? 0;
   const S = { stroke: INK, strokeWidth: ink, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
   const skin = o.skin ?? SKIN;
@@ -39,9 +38,14 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
   const lk = pt(lh[0], lh[1], -ll[0], LG), lf = pt(lk[0], lk[1], -ll[1], LG - bob * u * 0.5);
   const rk = pt(rh[0], rh[1], rl[0], LG), rf = pt(rk[0], rk[1], rl[1], LG - bob * u * 0.5);
   const leg = (a: P, b: P, c: P) => { const d = `M${a[0]},${a[1]} L${b[0]},${b[1]} L${c[0]},${c[1] - 5 * u}`;
+    if (o.dress) return <path d={d} stroke={ARM} strokeWidth={3 * u} fill="none" strokeLinejoin="round" />;
     return <><path d={d} stroke={INK} strokeWidth={6.6 * u + ink * 1.6} fill="none" strokeLinejoin="round" /><path d={d} stroke={o.pants} strokeWidth={6.6 * u} fill="none" strokeLinejoin="round" />
       <path d={d} stroke="rgba(0,0,0,.16)" strokeWidth={1.8 * u} fill="none" transform={`translate(${2 * u} 0)`} /></>; };
-  const boot = (f: P, dir: number) => <g transform={`translate(${f[0]} ${f[1] - 2.4 * u}) scale(${(dir < 0 ? -1 : 1) * u} ${u})`} strokeLinejoin="round" strokeLinecap="round">
+  const low = (f: P, dir: number) => <g transform={`translate(${f[0]} ${f[1] - 2.4 * u}) scale(${(dir < 0 ? -1 : 1) * u} ${u})`} strokeLinejoin="round" strokeLinecap="round">
+    {o.dress ? null : <><path d="M-3.4,-11 L-3.4,-2.6 L3.5,-2.6 L3.4,-11 Z" fill={o.pants} /><path d="M-3.5,-10.4 L-3.5,-2.6 L3.7,-2.6 L3.5,-10.4" fill="none" stroke={INK} strokeWidth={ink / u * 0.8} /></>}
+    <path d="M-4,2 L-4.1,-2.4 Q-3.9,-4 -2.4,-3.9 L1.6,-3.9 Q4.4,-3.4 6.6,-1.9 Q9,-0.6 9,2 Z" fill={o.shoes} stroke={INK} strokeWidth={ink / u} /><path d="M-4.3,1.6 L9.2,1.6 L9.2,3.4 L-2.2,3.4 L-2.2,2.9 L-4.3,3.4 Z" fill={mixHex(o.shoes, -0.5)} stroke={INK} strokeWidth={ink / u * 0.8} />
+    <path d="M4.6,-2.6 Q3.8,-0.6 5,1.2 M0.4,-3 l1.8,1 M1.8,-3.2 l1.8,1" stroke={mixHex(o.shoes, 0.35)} strokeWidth={0.55} fill="none" /></g>;
+  const boot = (f: P, dir: number) => o.low ? low(f, dir) : <g transform={`translate(${f[0]} ${f[1] - 2.4 * u}) scale(${(dir < 0 ? -1 : 1) * u} ${u})`} strokeLinejoin="round" strokeLinecap="round">
     <path d="M-4,2 L-3.8,-8.8 Q-3.8,-10 -2.6,-10 L2.6,-10 Q3.8,-10 3.8,-8.8 L3.9,-4.4 Q8,-3.6 8.4,-0.2 L8.4,2 Z" fill={o.shoes} stroke={INK} strokeWidth={ink / u} />
     <path d="M-4.3,1.4 L8.6,1.4 Q9.2,1.6 9.1,2.6 Q9,3.6 8,3.6 L-3.6,3.6 Q-4.6,3.6 -4.3,1.4 Z" fill={mixHex(o.shoes, -0.45)} stroke={INK} strokeWidth={ink / u} />
     <path d="M-3.6,-8 L3.6,-8" stroke={mixHex(o.shoes, -0.4)} strokeWidth={0.8} fill="none" />
@@ -50,10 +54,19 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
     <path d="M5,-3 Q3.8,-0.8 5.6,1.2" stroke={mixHex(o.shoes, -0.4)} strokeWidth={0.6} fill="none" /></g>;
 
   /* ---------- torso ---------- */
-  const coat = o.coat ?? o.jacket, hiVis = !!o.stripe && !!o.vest, overall = !!o.vest && !o.stripe && !coat;
-  const botU = o.coat ? 29 : 40, wb = o.coat ? 12.5 : 10.6;
+  const coat = o.dress ? undefined : o.coat ?? o.jacket, front = !o.back, hiVis = !!o.stripe && !!o.vest, overall = !!o.vest && !o.stripe && !coat;
+  const botU = o.dress ? 21 : o.trench ? 24 : o.coat ? 29 : 40, wb = o.dress ? 15 : o.trench ? 13.6 : o.coat ? 12.5 : 10.6;
   const torso = `M${X(-4.8)},${Y(71.5)} Q${X(-8.8)},${Y(70.6)} ${X(-9.1)},${Y(65.5)} L${X(-wb)},${Y(botU)} Q${x},${Y(botU - 1.6)} ${X(wb)},${Y(botU)} L${X(9.1)},${Y(65.5)} Q${X(8.8)},${Y(70.6)} ${X(4.8)},${Y(71.5)} Z`;
-  const base = coat ?? o.shirt;
+  const base = o.dress ?? coat ?? o.shirt;
+  const PIN = (cx: number, cy: number, w: number) => { const hh = w * 0.66, a = X(cx), b = Y(cy), q = w * u, r = hh * u, id2 = `f${id}`; const R4 = (c: string, x0: number, y0: number, w0: number, h0: number) => <rect x={a + x0 * q} y={b + y0 * r} width={w0 * q} height={h0 * r} fill={c} />;
+    const star = (sx: number, sy: number, rr: number) => <circle key={`${sx}${sy}`} cx={a + sx * q} cy={b + sy * r} r={rr * q} fill="#fff" />;
+    return <g><clipPath id={id2}><rect x={a} y={b} width={q} height={r} rx={0.4 * u} /></clipPath><rect x={a - 0.5 * u} y={b - 0.5 * u} width={q + u} height={r + u} rx={0.7 * u} fill="#e3b64a" stroke={INK} strokeWidth={ink * 0.55} /><g clipPath={`url(#${id2})`}>
+      {o.flag === "NG" ? <>{R4("#fff", 0, 0, 1, 1)}{R4("#0a8a4a", 0, 0, 1 / 3, 1)}{R4("#0a8a4a", 2 / 3, 0, 1 / 3, 1)}</> : null}
+      {o.flag === "CH" ? <>{R4("#d8232a", 0, 0, 1, 1)}{R4("#fff", 0.42, 0.18, 0.16, 0.64)}{R4("#fff", 0.29, 0.39, 0.42, 0.22)}</> : null}
+      {o.flag === "BR" ? <>{R4("#119b46", 0, 0, 1, 1)}<path d={`M${a + 0.5 * q},${b + 0.1 * r} L${a + 0.92 * q},${b + 0.5 * r} L${a + 0.5 * q},${b + 0.9 * r} L${a + 0.08 * q},${b + 0.5 * r} Z`} fill="#fedf00" /><circle cx={a + 0.5 * q} cy={b + 0.5 * r} r={0.17 * q} fill="#17307f" /><path d={`M${a + 0.34 * q},${b + 0.47 * r} Q${a + 0.52 * q},${b + 0.42 * r} ${a + 0.66 * q},${b + 0.58 * r}`} stroke="#fff" strokeWidth={0.035 * q} fill="none" /></> : null}
+      {o.flag === "US" ? <>{R4("#fff", 0, 0, 1, 1)}{[0, 2, 4, 6].map((i) => <rect key={i} x={a} y={b + (i / 7) * r} width={q} height={r / 7} fill="#c0202f" />)}{R4("#26386e", 0, 0, 0.44, 4 / 7)}{[0.07, 0.17, 0.27, 0.37].flatMap((sx) => [0.1, 0.28, 0.46].map((sy) => star(sx, sy, 0.02)))}</> : null}
+      {o.flag === "GB" ? <>{R4("#1d2f6f", 0, 0, 1, 1)}<path d={`M${a},${b} l${q},${r} M${a + q},${b} l${-q},${r}`} stroke="#fff" strokeWidth={0.15 * q} /><path d={`M${a},${b} l${q},${r} M${a + q},${b} l${-q},${r}`} stroke="#c8202f" strokeWidth={0.055 * q} />{R4("#fff", 0.38, 0, 0.24, 1)}{R4("#fff", 0, 0.32, 1, 0.36)}{R4("#c8202f", 0.43, 0, 0.14, 1)}{R4("#c8202f", 0, 0.4, 1, 0.2)}</> : null}
+    </g></g>; };
   const clothes = <g>
     <path d={torso} fill={base} stroke="none" />
     <g clipPath={`url(#t${id})`}>
@@ -70,17 +83,38 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
         {[-1, 1].map((s) => <g key={s}><path d={`M${X(s * 5.6)},${Y(60)} L${X(s * 6.6)},${Y(72)}`} stroke={o.vest} strokeWidth={2.4 * u} /><circle cx={X(s * 5.4)} cy={Y(58)} r={1 * u} fill="#d8b860" stroke={INK} strokeWidth={ink * 0.4} /></g>)}
         <path d={`M${x},${Y(71)} L${x},${Y(61)}`} stroke="rgba(0,0,0,.3)" strokeWidth={ink * 0.7} />
       </> : null}
-      {coat ? <>
+      {o.stripes ? [-12.5, -9.9, -7.3, -4.7, -2.1, 2.1, 4.7, 7.3, 9.9, 12.5].map((v) => <path key={v} d={`M${X(v * 0.78)},${Y(72)} L${X(v)},${Y(botU - 2)}`} stroke={o.stripes} strokeWidth={0.42 * u} />) : null}
+      {coat && o.back ? <>
+        <path d={`M${x},${Y(69)} L${x},${Y(botU - 2)}`} stroke="rgba(0,0,0,.4)" strokeWidth={ink * 0.7} />
+        <path d={`M${X(-5.4)},${Y(73)} Q${x},${Y(64.6)} ${X(5.4)},${Y(73)} L${X(5.4)},${Y(76)} L${X(-5.4)},${Y(76)} Z`} fill={mixHex(coat, 0.1)} {...S} strokeWidth={ink * 0.6} />
+        {[-1, 1].map((s) => <path key={s} d={`M${X(s * 8.6)},${Y(63)} Q${X(s * 6.6)},${Y(54)} ${X(s * 7.4)},${Y(44)}`} stroke="rgba(0,0,0,.25)" strokeWidth={ink * 0.6} fill="none" />)}
+      </> : null}
+      {coat && front ? <>
         <path d={`M${X(-4)},${Y(72)} L${x},${Y(65)} L${X(4)},${Y(72)} Z`} fill={o.shirt} {...S} strokeWidth={ink * 0.7} />
         <path d={`M${x},${Y(65)} L${x},${Y(botU - 2)}`} stroke="rgba(0,0,0,.45)" strokeWidth={ink * 0.7} />
-        {(o.robe || o.apron ? [] : o.suit ? [47, 41] : [59, 51, 43]).map((v) => <circle key={v} cx={X(1.8)} cy={Y(v)} r={1 * u} fill="#e8e2d4" stroke={INK} strokeWidth={ink * 0.4} />)}
+        {(o.robe || o.apron || o.trench ? [] : o.suit ? [47, 41] : [59, 51, 43]).map((v) => <circle key={v} cx={X(1.8)} cy={Y(v)} r={1 * u} fill="#e8e2d4" stroke={INK} strokeWidth={ink * 0.4} />)}
       </> : null}
-      {o.suit && coat ? <>
+      {o.suit && coat && front ? <>
         <path d={`M${X(-3.4)},${Y(72.5)} L${x},${Y(52)} L${X(3.4)},${Y(72.5)} Z`} fill={o.shirt} {...S} strokeWidth={ink * 0.6} />
         {o.tie ? <path d={`M${X(-1.4)},${Y(70.4)} L${X(1.4)},${Y(70.4)} L${X(0.9)},${Y(68)} L${X(1.7)},${Y(56)} L${x},${Y(52.8)} L${X(-1.7)},${Y(56)} L${X(-0.9)},${Y(68)} Z`} fill={o.tie} {...S} strokeWidth={ink * 0.55} /> : null}
         {[-1, 1].map((s) => <path key={s} d={`M${X(s * 3.2)},${Y(72.6)} L${X(s * 7.4)},${Y(67.4)} L${X(s * 5.2)},${Y(65.6)} L${X(s * 6.2)},${Y(63.8)} L${x},${Y(51)} L${X(s * 0.3)},${Y(53.5)} Z`} fill={mixHex(coat, 0.1)} {...S} strokeWidth={ink * 0.6} />)}
-        <path d={`M${X(4.6)},${Y(60)} l${3.4 * u},${-0.5 * u}`} stroke="#f3efe6" strokeWidth={1.1 * u} />
+        {o.badge ? null : <path d={`M${X(4.6)},${Y(60)} l${3.4 * u},${-0.5 * u}`} stroke="#f3efe6" strokeWidth={1.1 * u} />}
         {[-1, 1].map((s) => <path key={s} d={`M${X(s * 4.2)},${Y(46.4)} l${s * 4.6 * u},${-0.5 * u}`} stroke="rgba(0,0,0,.5)" strokeWidth={ink * 0.7} />)}
+      </> : null}
+      {o.trench && coat ? <>
+        {[-1, 1].map((s) => <path key={`w${s}`} d={`M${X(s * 5.2)},${Y(70.4)} L${X(s * 10.5)},${Y(66)} L${X(s * 10)},${Y(58.5)} Q${X(s * 7)},${Y(57.6)} ${X(s * 4.4)},${Y(60)} Z`} fill={mixHex(coat, 0.06)} {...S} strokeWidth={ink * 0.45} />)}
+        <path d={`M${X(-3.6)},${Y(72.5)} L${x},${Y(59)} L${X(3.6)},${Y(72.5)} Z`} fill={o.shirt} {...S} strokeWidth={ink * 0.6} />
+        {o.tie ? <path d={`M${X(-1.3)},${Y(70.4)} L${X(1.3)},${Y(70.4)} L${X(0.8)},${Y(68.2)} L${X(1.3)},${Y(62)} L${x},${Y(59.4)} L${X(-1.3)},${Y(62)} L${X(-0.8)},${Y(68.2)} Z`} fill={o.tie} {...S} strokeWidth={ink * 0.5} /> : null}
+        {[-1, 1].map((s) => <path key={s} d={`M${X(s * 3.2)},${Y(73)} L${X(s * 8.4)},${Y(67.6)} L${X(s * 5.9)},${Y(64.6)} L${X(s * 6.6)},${Y(62.6)} L${X(s * 0.4)},${Y(55)} L${X(s * -0.6)},${Y(58.4)} Z`} fill={mixHex(coat, 0.14)} {...S} strokeWidth={ink * 0.6} />)}
+        <path d={`M${X(-3)},${Y(54)} L${X(-3.6)},${Y(botU - 2)}`} stroke="rgba(0,0,0,.45)" strokeWidth={ink * 0.7} />
+        {[52.4, 37.6, 31.4].flatMap((v) => [-5.6, 2.6].map((h2) => <circle key={`${v}${h2}`} cx={X(h2)} cy={Y(v)} r={0.95 * u} fill="#6b4a2a" stroke={INK} strokeWidth={ink * 0.4} />))}
+        <rect x={X(-15)} y={Y(47.4)} width={30 * u} height={4 * u} fill={mixHex(coat, -0.18)} {...S} strokeWidth={ink * 0.6} /><rect x={X(-2.6)} y={Y(48)} width={4.6 * u} height={5.2 * u} rx={0.6 * u} fill="none" stroke={INK} strokeWidth={2 * u} /><rect x={X(-2.6)} y={Y(48)} width={4.6 * u} height={5.2 * u} rx={0.6 * u} fill="none" stroke="#c89a4a" strokeWidth={1.1 * u} />
+        {[-1, 1].map((s) => <path key={s} d={`M${X(s * 7)},${Y(40.5)} l${s * 3.6 * u},${3.6 * u}`} stroke="rgba(0,0,0,.5)" strokeWidth={ink * 0.9} />)}
+      </> : null}
+      {o.dress ? <>
+        <path d={`M${X(-3.6)},${Y(73)} Q${x},${Y(63.5)} ${X(3.6)},${Y(73)} Z`} fill={front ? skin : o.dress} {...S} strokeWidth={ink * 0.6} />
+        <path d={`M${X(-12)},${Y(50)} Q${x},${Y(46.6)} ${X(12)},${Y(50)} L${X(12)},${Y(46.6)} Q${x},${Y(43.2)} ${X(-12)},${Y(46.6)} Z`} fill={mixHex(o.dress, -0.16)} {...S} strokeWidth={ink * 0.5} />
+        {[-8.4, -4.2, 0.4, 4.6, 8.6].map((v) => <path key={v} d={`M${X(v * 0.62)},${Y(44.6)} Q${X(v * 0.9)},${Y(34)} ${X(v * 1.25)},${Y(botU - 1)}`} stroke="rgba(90,60,20,.28)" strokeWidth={ink * 0.7} fill="none" />)}
       </> : null}
       {o.patches ? <g>{([[-7.4, 50, 6, 6.4, -8, "#8d5a34"], [3.6, 40, 5.6, 5.2, 7, "#5f6b4a"], [4.6, 58, 4.4, 4.2, -10, "#a7763f"]] as [number, number, number, number, number, string][]).map(([a, b, w, hh, r, c]) =>
         <g key={b} transform={`rotate(${r} ${X(a)} ${Y(b)})`}><rect x={X(a)} y={Y(b)} width={w * u} height={hh * u} fill={c} {...S} strokeWidth={ink * 0.5} /><rect x={X(a + 0.6)} y={Y(b - 0.6)} width={(w - 1.2) * u} height={(hh - 1.2) * u} fill="none" stroke="#f0e2c4" strokeWidth={ink * 0.5} strokeDasharray={`${1.1 * u} ${0.8 * u}`} /></g>)}</g> : null}
@@ -92,6 +126,12 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
       <path d={`M${X(5.6)},${Y(73)} L${X(14)},${Y(73)} L${X(14)},${Y(botU - 3)} L${X(7.4)},${Y(botU - 3)} Z`} fill="rgba(0,0,0,.14)" />
     </g>
     <path d={torso} fill="none" {...S} strokeWidth={ink * 1.15} />
+    {o.trench ? [-1, 1].map((s) => <path key={s} d={`M${X(s * 5)},${Y(71.6)} L${X(s * 9.4)},${Y(68.4)} L${X(s * 9)},${Y(66)} L${X(s * 4.6)},${Y(69)} Z`} fill={mixHex(base, 0.1)} {...S} strokeWidth={ink * 0.5} />) : null}
+    {o.flag && front ? PIN(3.0, 64.6, 6.2) : null}
+    {o.pearls && front ? [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((i) => { const q = i / 5; return <circle key={i} cx={X(q * 5)} cy={Y(65.2 + 6.4 * q * q)} r={1.05 * u} fill="#fffdf4" stroke={INK} strokeWidth={ink * 0.42} />; }) : null}
+    {o.badge && front && !pose.noBadge ? (() => { const [bx, by, br] = pose.badgeAt ?? [4.4, 60.6, -3]; return <g transform={`translate(${X(bx)} ${Y(by)}) rotate(${br}) scale(${u})`}>
+      <rect x={-6.1} y={-3.1} width={12.2} height={6.2} rx={0.9} fill={INK} /><rect x={-5.7} y={-2.7} width={11.4} height={5.4} rx={0.7} fill="#f2c544" /><path d="M-5.7,-2 Q-5.7,-2.7 -5,-2.7 L5,-2.7 Q5.7,-2.7 5.7,-2 L5.7,-1.5 L-5.7,-1.9 Z" fill="#fff0b0" opacity={0.8} /><rect x={-5.2} y={-2.2} width={10.4} height={4.4} rx={0.4} fill="none" stroke="#9a6a14" strokeWidth={0.22} />
+      <text x={0} y={-0.28} fontFamily="Inter, Arial" fontWeight={900} fontSize={1.62} textAnchor="middle" fill="#2a1a06" textLength={9.2} lengthAdjust="spacingAndGlyphs">{o.badge[0]}</text><text x={0} y={1.62} fontFamily="Inter, Arial" fontWeight={900} fontSize={1.62} textAnchor="middle" fill="#2a1a06" textLength={9.6} lengthAdjust="spacingAndGlyphs">{o.badge[1]}</text></g>; })() : null}
   </g>;
 
   /* ---------- arms ---------- */
@@ -108,7 +148,9 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
     const ang = (Math.atan2(w[0] - e[0], w[1] - e[1]) * 180) / Math.PI;
     const node = <g key={side}>
       <path d={`M${s[0]},${s[1]} L${m1[0]},${m1[1]} Q${e[0]},${e[1]} ${m2[0]},${m2[1]} L${w[0]},${w[1]}`} stroke={ARM} strokeWidth={2.9 * u} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      {o.pen === side ? <g transform={`translate(${w[0]} ${w[1]}) rotate(${-ang}) scale(${u * 1.2})`}><g transform="translate(1.2 5.4) rotate(-118)"><path d="M0,-7 L0,4.4 L0.5,6.6 L1,4.4 L1,-7 Z" transform="translate(-0.5 0)" fill="#16203c" stroke={INK} strokeWidth={0.5} strokeLinejoin="round" /><path d="M-0.45,4.2 L0,6.8 L0.45,4.2 Z" fill="#e6b840" stroke={INK} strokeWidth={0.25} /><path d="M-0.62,-1 h1.24 M0.62,-6.4 v3.4" stroke="#e6b840" strokeWidth={0.5} /></g></g> : null}
       <Hand x={w[0]} y={w[1]} ang={ang} side={side} u={u * 1.2} ink={ink} skin={GLOVE} grip={grip ?? "relaxed"} />
+      {o.watch && side === "l" ? <g transform={`translate(${w[0]} ${w[1]}) rotate(${-ang}) scale(${u})`}><rect x={-2.1} y={-2.6} width={4.2} height={2.4} rx={0.5} fill={o.watch} stroke={INK} strokeWidth={0.5} /><circle cx={0} cy={-1.4} r={2.1} fill={o.watch} stroke={INK} strokeWidth={0.5} /><circle cx={0} cy={-1.4} r={1.35} fill="#fffbe8" /><path d="M0,-1.4 L0,-2.3 M0,-1.4 L0.6,-1.1" stroke={INK} strokeWidth={0.28} /></g> : null}
     </g>;
     // hanging or stretched-out arms start behind the vest; arms reaching across the body or up go in front
     return { node, front: (e[0] - w[0]) * d > u || (w[0] - x) * d < 9 * u || w[1] < Y(72) };
@@ -117,13 +159,14 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
   /* ---------- face ---------- */
   const ex = R * 0.37, ey = hy + R * 0.06, my = hy + R * (o.bushy ? 0.62 : o.mustache ? 0.57 : 0.48); // mouth sits below a moustache
   const wide = mood === "shock" || mood === "scared";
+  const tf = pose.turn ? `translate(${pose.turn * R},0)` : undefined; // turned head: the whole face slides to that side (share of the head radius)
   const eyes = [-1, 1].map((s) => {
     const cx = x + s * ex;
     if (pose.blink) return <path key={s} d={`M${cx - R * 0.12},${ey} Q${cx},${ey + R * 0.08} ${cx + R * 0.12},${ey}`} {...S} fill="none" />;
     if (mood === "laugh") return <path key={s} d={`M${cx - R * 0.15},${ey + R * 0.05} Q${cx},${ey - R * 0.15} ${cx + R * 0.15},${ey + R * 0.05}`} {...S} fill="none" />;
     if (wide) return <g key={s}><circle cx={cx} cy={ey} r={R * 0.22} fill="#fff" {...S} /><circle cx={cx + lx * R * 0.08} cy={ey + ly * R * 0.08} r={R * 0.085} fill={INK} />
       <path d={`M${cx - R * 0.16},${ey + R * 0.27} Q${cx},${ey + R * 0.33} ${cx + R * 0.16},${ey + R * 0.27}`} stroke="rgba(120,60,30,.55)" strokeWidth={ink * 0.6} fill="none" /></g>;
-    return <ellipse key={s} cx={cx + lx * R * 0.09} cy={ey + ly * R * 0.08} rx={R * 0.095} ry={R * (mood === "angry" ? 0.11 : 0.14)} fill={INK} />;
+    return <React.Fragment key={s}>{o.eyeWhite ? <ellipse cx={cx} cy={ey} rx={R * 0.165} ry={R * 0.195} fill="#fffaf0" {...S} strokeWidth={ink * 0.7} /> : null}<ellipse cx={cx + lx * R * 0.09} cy={ey + ly * R * 0.08} rx={R * 0.095} ry={R * (mood === "angry" ? 0.11 : 0.14)} fill={INK} /></React.Fragment>;
   });
   // brows: [inner lift, outer lift, arch] in head radii; positive = lower
   const BR: Record<string, Seg | [number, number, number]> = { smile: [0, 0, -0.08], grin: [-0.04, -0.04, -0.1], laugh: [-0.08, -0.06, -0.12], o: [-0.12, -0.12, -0.1], shock: [-0.2, -0.19, -0.1], scared: [-0.22, -0.13, -0.06], frown: [0.08, -0.03, 0], angry: [0.15, -0.07, 0], worry: [-0.13, 0.04, 0], sad: [-0.13, 0.06, -0.02], smirk: [0, 0, -0.06], flat: [0, 0, 0] };
@@ -217,35 +260,40 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
       <path d={`M${x},${Y(40.5)} L${x},${Y(37)}`} stroke={INK} strokeWidth={ink * 0.8} />
       {boot(lf, pose.feet ?? -1)}{boot(rf, pose.feet ?? 1)}
       {/* neck */}
-<<<<<<< HEAD
       <rect x={X(-2.1)} y={hy + R * 0.82} width={4.2 * u} height={Y(69.5) - (hy + R * 0.82)} fill={mixHex(skin, -0.1)} {...S} />
-=======
-      <rect x={X(-2.1)} y={hy + R * 0.82} width={4.2 * u} height={Y(69.5) - (hy + R * 0.82)} fill={mixHex(SK, -0.1)} {...S} />
->>>>>>> origin/claude/project-thread-a8r0e2
       {clothes}
       {o.scarf ? <g><path d={`M${X(-6.2)},${Y(73)} Q${x},${Y(66.2)} ${X(6.2)},${Y(73)} L${X(5.6)},${Y(68.6)} Q${x},${Y(62.8)} ${X(-5.6)},${Y(68.6)} Z`} fill={o.scarf} {...S} strokeWidth={ink * 0.9} />
         <path d={`M${X(2.2)},${Y(65.6)} L${X(8.2)},${Y(57)} L${X(4.2)},${Y(55.6)} L${X(0.8)},${Y(63.6)} Z`} fill={mixHex(o.scarf, -0.22)} {...S} strokeWidth={ink * 0.8} /></g> : null}
       <g transform={lean ? `rotate(${-lean * 0.3} ${x} ${hy})` : undefined}>
         {o.hair === "whiteSides" || o.hair === "slick" ? [-1, 1].map((s) => <path key={s} d={`M${x + s * R * 0.88},${hy - R * 0.5} q${s * R * 0.38},${R * 0.3} ${s * R * 0.24},${R * 0.74} q${s * -R * 0.12},${R * 0.12} ${s * -R * 0.26},${R * 0.06} Z`} fill={o.hairColor ?? "#e8e8e4"} {...S} />) : null}
         {/* head with the soft shadow down one side */}
-<<<<<<< HEAD
         <circle cx={x} cy={hy} r={R} fill={mixHex(skin, -0.13)} />
         <g clipPath={`url(#h${id})`}><circle cx={x - R * 0.17} cy={hy - R * 0.09} r={R} fill={skin} /></g>
-=======
-        <circle cx={x} cy={hy} r={R} fill={mixHex(SK, -0.13)} />
-        <g clipPath={`url(#h${id})`}><circle cx={x - R * 0.17} cy={hy - R * 0.09} r={R} fill={SK} /></g>
->>>>>>> origin/claude/project-thread-a8r0e2
         <circle cx={x} cy={hy} r={R} fill="none" {...S} strokeWidth={ink * 1.2} />
-        {o.top ? <path d={`M${x - R * 1.03},${hy + R * 0.12} C${x - R * 1.42},${hy - R * 0.5} ${x - R * 0.98},${hy - R * 1.34} ${x - R * 0.3},${hy - R * 1.22} C${x + R * 0.1},${hy - R * 1.44} ${x + R * 1.12},${hy - R * 1.3} ${x + R * 1.1},${hy - R * 0.55} C${x + R * 1.24},${hy - R * 0.3} ${x + R * 1.14},${hy + R * 0.06} ${x + R * 1.03},${hy + R * 0.12} Q${x + R * 0.98},${hy - R * 0.38} ${x + R * 0.62},${hy - R * 0.56} Q${x - R * 0.1},${hy - R * 0.46} ${x - R * 0.42},${hy - R * 0.74} Q${x - R * 0.92},${hy - R * 0.42} ${x - R * 1.03},${hy + R * 0.12} Z`} fill={o.top} {...S} /> : null}
+        {o.back && (o.crop || o.top || o.hair) ? <g clipPath={`url(#h${id})`}>{o.hair === "whiteSides" ? <path d={`M${x - R * 1.1},${hy - R * 0.3} Q${x},${hy - R * 0.02} ${x + R * 1.1},${hy - R * 0.3} L${x + R * 1.1},${hy + R * 0.5} Q${x},${hy + R * 1.22} ${x - R * 1.1},${hy + R * 0.5} Z`} fill={o.hairColor ?? "#e8e8e4"} {...S} strokeWidth={ink * 0.8} />
+          : <path d={`M${x - R * 1.1},${hy - R * 1.2} L${x + R * 1.1},${hy - R * 1.2} L${x + R * 1.1},${hy + R * 0.3} Q${x + R * 0.7},${hy + R * 0.66} ${x},${hy + R * 0.66} Q${x - R * 0.7},${hy + R * 0.66} ${x - R * 1.1},${hy + R * 0.3} Z`} fill={o.crop ?? o.top} {...S} strokeWidth={ink * 0.8} />}</g> : null}
+        {o.back && o.hair === "whiteSides" ? <g stroke="rgba(0,0,0,.28)" strokeWidth={ink * 0.6} fill="none" strokeLinecap="round">{[-0.72, -0.44, -0.16, 0.12, 0.4, 0.68].map((k, i) => <path key={i} d={`M${x + R * k},${hy + R * (0.02 + 0.10 * (1 - k * k))} q${R * 0.04 * (i % 2 ? 1 : -1)},${R * 0.16} ${-R * 0.08 * k},${R * (0.40 + 0.12 * (i % 2))}`} />)}</g> : null}
+        {o.back ? <circle cx={x} cy={hy} r={R} fill="none" {...S} strokeWidth={ink * 1.2} /> : null}
+        {o.crop && front ? <><g clipPath={`url(#h${id})`}><path d={`M${x - R * 1.1},${hy + R * 0.02} L${x - R * 1.1},${hy - R * 1.2} L${x + R * 1.1},${hy - R * 1.2} L${x + R * 1.1},${hy + R * 0.02} L${x + R * 0.9},${hy - R * 0.08} Q${x + R * 0.86},${hy - R * 0.5} ${x + R * 0.52},${hy - R * 0.56} L${x - R * 0.52},${hy - R * 0.56} Q${x - R * 0.86},${hy - R * 0.5} ${x - R * 0.9},${hy - R * 0.08} Z`} fill={o.crop} /></g><circle cx={x} cy={hy} r={R} fill="none" {...S} strokeWidth={ink * 1.2} /></> : null}
+        {o.bun ? <><circle cx={x} cy={hy - R * 1.16} r={R * 0.42} fill={o.bun} {...S} /><path d={`M${x - R * 0.24},${hy - R * 1.3} q${R * 0.24},${-R * 0.16} ${R * 0.46},${R * 0.06}`} stroke="rgba(0,0,0,.25)" strokeWidth={ink * 0.7} fill="none" />
+          {front ? <path d={`M${x - R * 1.02},${hy + R * 0.34} C${x - R * 1.34},${hy - R * 0.4} ${x - R * 0.96},${hy - R * 1.16} ${x},${hy - R * 1.14} C${x + R * 0.96},${hy - R * 1.16} ${x + R * 1.34},${hy - R * 0.4} ${x + R * 1.02},${hy + R * 0.34} Q${x + R * 0.98},${hy - R * 0.2} ${x + R * 0.6},${hy - R * 0.5} Q${x + R * 0.1},${hy - R * 0.34} ${x - R * 0.34},${hy - R * 0.66} Q${x - R * 0.9},${hy - R * 0.34} ${x - R * 1.02},${hy + R * 0.34} Z`} fill={o.bun} {...S} />
+            : <path d={`M${x - R * 1.04},${hy + R * 0.3} C${x - R * 1.3},${hy - R * 0.4} ${x - R * 0.96},${hy - R * 1.16} ${x},${hy - R * 1.14} C${x + R * 0.96},${hy - R * 1.16} ${x + R * 1.3},${hy - R * 0.4} ${x + R * 1.04},${hy + R * 0.3} Q${x},${hy + R * 0.95} ${x - R * 1.04},${hy + R * 0.3} Z`} fill={o.bun} {...S} />}
+          {front ? null : <g stroke="rgba(0,0,0,.28)" strokeWidth={ink * 0.6} fill="none" strokeLinecap="round">{[-0.78, -0.5, -0.24, 0.24, 0.5, 0.78].map((k, i) => <path key={i} d={`M${x + R * k * 1.06},${hy + R * (0.42 - 0.3 * k * k)} Q${x + R * k * 1.15},${hy - R * 0.45} ${x + R * k * 0.34},${hy - R * 0.86}`} />)}</g>}</> : null}
+        {o.pearls && front ? [-1, 1].map((q) => <circle key={q} cx={x + q * R * 1.0} cy={hy + R * 0.42} r={R * 0.1} fill="#fffdf4" {...S} strokeWidth={ink * 0.6} />) : null}
+        {o.top && front ? <path d={`M${x - R * 1.03},${hy + R * 0.12} C${x - R * 1.42},${hy - R * 0.5} ${x - R * 0.98},${hy - R * 1.34} ${x - R * 0.3},${hy - R * 1.22} C${x + R * 0.1},${hy - R * 1.44} ${x + R * 1.12},${hy - R * 1.3} ${x + R * 1.1},${hy - R * 0.55} C${x + R * 1.24},${hy - R * 0.3} ${x + R * 1.14},${hy + R * 0.06} ${x + R * 1.03},${hy + R * 0.12} Q${x + R * 0.98},${hy - R * 0.38} ${x + R * 0.62},${hy - R * 0.56} Q${x - R * 0.1},${hy - R * 0.46} ${x - R * 0.42},${hy - R * 0.74} Q${x - R * 0.92},${hy - R * 0.42} ${x - R * 1.03},${hy + R * 0.12} Z`} fill={o.top} {...S} /> : null}
         {o.beard ? <path d={`M${x - R * 1.0},${hy + R * 0.1} Q${x - R * 0.98},${hy + R * 0.95} ${x},${hy + R * 1.06} Q${x + R * 0.98},${hy + R * 0.95} ${x + R * 1.0},${hy + R * 0.1} Q${x + R * 0.8},${hy + R * 0.34} ${x + R * 0.5},${hy + R * 0.58} Q${x},${hy + R * 0.76} ${x - R * 0.5},${hy + R * 0.58} Q${x - R * 0.8},${hy + R * 0.34} ${x - R * 1.0},${hy + R * 0.1} Z`} fill={o.beard} {...S} strokeWidth={ink * 0.9} /> : null}
-        {eyes}{mouth}
+        <g transform={tf}>
+        {front ? eyes : null}{front ? mouth : null}
+        {o.round && front ? <g>{[-1, 1].map((q) => <g key={q}><circle cx={x + q * ex} cy={ey} r={R * 0.3} fill={`rgba(236,244,250,${0.16 + 0.8 * (pose.fog ?? 0)})`} stroke={INK} strokeWidth={ink * 1.9} /><circle cx={x + q * ex} cy={ey} r={R * 0.3} fill="none" stroke={o.round} strokeWidth={ink * 0.9} />
+            {(pose.fog ?? 0) < 0.5 ? <path d={`M${x + q * ex - R * 0.16},${ey - R * 0.1} l${R * 0.1},${-R * 0.1}`} stroke="rgba(255,255,255,.85)" strokeWidth={ink * 0.7} /> : <path d={`M${x + q * ex + R * 0.1},${ey + R * 0.02} v${R * 0.17}`} stroke="rgba(150,185,205,.9)" strokeWidth={ink * 0.6} />}</g>)}<path d={`M${x - ex + R * 0.3},${ey} Q${x},${ey - R * 0.07} ${x + ex - R * 0.3},${ey}`} fill="none" stroke={INK} strokeWidth={ink * 1.3} /></g> : null}
         {o.glasses ? <g fill="rgba(210,235,255,.18)" stroke="#5a4630" strokeWidth={ink * 0.7}>{[-1, 1].map((q) => <circle key={q} cx={x + q * ex} cy={ey} r={R * 0.27} />)}<path d={`M${x - ex + R * 0.27},${ey} L${x + ex - R * 0.27},${ey}`} fill="none" /></g> : null}
         {o.shades ? <g fill="#17181c" {...S} strokeWidth={ink * 0.7}>{[-1, 1].map((q) => <path key={q} d={`M${x + q * ex - R * 0.3},${ey - R * 0.17} h${R * 0.6} q${R * 0.02},${R * 0.42} ${-R * 0.3},${R * 0.42} q${-R * 0.32},0 ${-R * 0.3},${-R * 0.42} Z`} />)}<path d={`M${x - R * 0.12},${ey - R * 0.1} h${R * 0.24}`} fill="none" /><path d={`M${x - ex - R * 0.14},${ey - R * 0.05} l${R * 0.16},${R * 0.16}`} stroke="rgba(255,255,255,.7)" strokeWidth={ink * 0.7} fill="none" /></g> : null}
         {o.mustache && o.bushy ? <g><path d={`M${x},${my - R * 0.36} C${x - R * 0.2},${my - R * 0.5} ${x - R * 0.62},${my - R * 0.42} ${x - R * 0.72},${my + R * 0.06} Q${x - R * 0.6},${my + R * 0.2} ${x - R * 0.44},${my + R * 0.08} Q${x - R * 0.3},${my + R * 0.16} ${x - R * 0.17},${my + R * 0.03} Q${x},${my + R * 0.12} ${x + R * 0.17},${my + R * 0.03} Q${x + R * 0.3},${my + R * 0.16} ${x + R * 0.44},${my + R * 0.08} Q${x + R * 0.6},${my + R * 0.2} ${x + R * 0.72},${my + R * 0.06} C${x + R * 0.62},${my - R * 0.42} ${x + R * 0.2},${my - R * 0.5} ${x},${my - R * 0.36} Z`} fill={o.mustache} {...S} strokeWidth={ink * 0.8} />
           {[-0.5, -0.32, -0.15, 0.15, 0.32, 0.5].map((q) => <path key={q} d={`M${x + q * R * 0.75},${my - R * 0.3} Q${x + q * R},${my - R * 0.14} ${x + q * R * 1.08},${my}`} stroke="#a9a59b" strokeWidth={ink * 0.5} fill="none" />)}</g>
         : o.mustache ? <path d={`M${x},${my - R * 0.24} c${-R * 0.14},${-R * 0.12} ${-R * 0.42},${-R * 0.09} ${-R * 0.5},${R * 0.13} c${R * 0.14},${-R * 0.06} ${R * 0.28},${R * 0.03} ${R * 0.5},${-R * 0.01} c${R * 0.22},${R * 0.04} ${R * 0.36},${-R * 0.05} ${R * 0.5},${R * 0.01} c${-R * 0.08},${-R * 0.22} ${-R * 0.36},${-R * 0.25} ${-R * 0.5},${-R * 0.13} Z`} fill={o.mustache} {...S} strokeWidth={ink * 0.75} /> : null}
+        </g>
         {o.hat === "beanie" ? beanie : o.hat === "cap" ? cap : o.hat === "fedora" ? fedora : o.hat === "hard" ? hard : o.hat === "trapper" ? trapper : o.hat === "bowler" ? bowler : o.hat === "naval" ? naval : o.hat === "flat" ? flat : o.hat === "fire" ? fire : null}
-        {brows}
+        {front ? <g transform={tf}>{brows}</g> : null}
         {pose.sweat ? <path d={`M${x + R * 0.8},${hy - R * 0.45} q${R * 0.18},${R * 0.27} 0,${R * 0.38} q${-R * 0.18},${-R * 0.11} 0,${-R * 0.38} Z`} fill="#9fd8ff" {...S} strokeWidth={ink * 0.6} /> : null}
       </g>
       {armParts.map((a) => (a.front ? a.node : null))}

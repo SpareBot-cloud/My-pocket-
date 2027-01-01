@@ -16,7 +16,7 @@ def setup(smp=48, pct=None):
     global sc
     J._MATS.clear(); _M.clear(); PEOPLE.clear(); R.seed(7); bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; r = sc.render
     r.resolution_x, r.resolution_y, r.resolution_percentage = W, H, int(pct or os.environ.get("PCT", 50)); r.engine = "CYCLES"; c = sc.cycles; c.device = "CPU"; c.samples = int(os.environ.get("SMP", smp)); c.use_adaptive_sampling = True; c.adaptive_threshold = 0.03
-    c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 7; c.diffuse_bounces = 4; c.transparent_max_bounces = 48; c.sample_clamp_indirect = 6.0; c.caustics_reflective = False; c.caustics_refractive = False; r.use_persistent_data = True
+    c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = int(os.environ.get("BNC", 7)); c.diffuse_bounces = min(4, c.max_bounces); c.transparent_max_bounces = 48; c.sample_clamp_indirect = 6.0; c.caustics_reflective = False; c.caustics_refractive = False; r.use_persistent_data = True
     sc.view_settings.view_transform = "ACES 2.0"; sc.view_settings.look = "None"; sc.view_settings.exposure = 0.0; r.fps = 30; return sc
 def world(hdr, strength=1.0, rot=0.0, tint=None, cam_strength=None):
     """photo sky as light; cam_strength = how bright the camera sees it"""
@@ -171,14 +171,14 @@ def sash(c, w, h, frame, deep=0.12, open_=0.0, pane=True, rot=0.0, inside=None, 
     def mk():
         t = 0.055
         for x in (-w / 2 + t / 2, w / 2 - t / 2): box("jamb", (x, deep / 2, 0), (t, deep, h), frame, bevel=0.006)
-        for z in (-h / 2 + t / 2, h / 2 - t / 2): box("rail", (0, deep / 2, z), (w, deep, t), frame, bevel=0.006)
+        for z in (-h / 2 + t / 2, h / 2 - t / 2): box("rail", (0, deep / 2, z), (w - 2 * t + 0.002, deep - 0.002, t), frame, bevel=0.006)
         for k, (z0, z1, y) in enumerate(((0.0, h / 2 - t, 0.045), (-h / 2 + t, 0.02, 0.085))):
             if k == 1 and open_: z0 += open_; z1 += open_
             iw = w - 2 * t
             for x in (-iw / 2 + 0.022, iw / 2 - 0.022): box("st", (x, y, (z0 + z1) / 2), (0.044, 0.035, z1 - z0), frame, bevel=0.004)
-            for z in (z0 + 0.025, z1 - 0.02): box("st", (0, y, z), (iw, 0.035, 0.05), frame, bevel=0.004)
+            for z in (z0 + 0.025, z1 - 0.02): box("st", (0, y, z), (iw - 0.086, 0.034, 0.05), frame, bevel=0.004)
             for i in range(1, muntins[0] + 1): box("mu", (-iw / 2 + iw * i / (muntins[0] + 1), y, (z0 + z1) / 2), (0.02, 0.025, z1 - z0), frame)
-            for i in range(1, muntins[1]): box("mu", (0, y, z0 + (z1 - z0) * i / muntins[1]), (iw, 0.025, 0.02), frame)
+            for i in range(1, muntins[1]): box("mu", (0, y, z0 + (z1 - z0) * i / muntins[1]), (iw, 0.022, 0.02), frame)
             if pane: quad("pane", (0, y + 0.004, (z0 + z1) / 2), iw - 0.06, z1 - z0 - 0.06, glass())
         if curtain:
             cm = cloth(curtain)
@@ -202,7 +202,7 @@ def beam(pts, d, length, color="#ffe2b0", gain=0.5, fall=1.0):
     o.visible_shadow = o.visible_diffuse = o.visible_glossy = False; return o
 
 # ---------------------------------------------------------------- people: pictures from engine comp DolCards on upright cards
-H_PX, FOOT, HEAD = 1280.0, 1235.0, 1000.0
+H_PX, FOOT, HEAD = 1280.0, 1235.0, 1000.0; COMP = ("src/indexDol.ts", "DolCards", "dollar/cards.json"); CSCALE = 1.0     # airkit.py points COMP at its own cast; CSCALE = sharper cards for close-ups
 class Person:
     def __init__(self, who, x, y, h=1.7, z=0.0, glow=0.22, yaw=None):
         """yaw None = always turned to the camera"""
@@ -217,17 +217,21 @@ class Person:
         self.place(); M = self.o.matrix_world; n = M.to_3x3() @ V((0, 1, 0)); o = M.translation; c = cam.location; d = V(p) - c; k = (o - c).dot(n) / d.dot(n); q = M.inverted() @ (c + d * k); return [round(q.x / self.h * 100, 2), round(q.z / self.h * 100, 2)]
     def pose(self, **s):
         """s: mood look l r el er lh rh ll rl lean bob talk blink sweat (engine TunCast.mk), walk= distance in metres, dir="""
-        f = lambda v: [round(q, 2) for q in v] if isinstance(v, (list, tuple)) else round(v, 2) if isinstance(v, float) else v; w, dr = s.pop("walk", None), s.pop("dir", 1); sp = {"o": self.who, "s": {k: f(v) for k, v in s.items()}}
+        f = lambda v: [round(q, 2) for q in v] if isinstance(v, (list, tuple)) else round(v, 2) if isinstance(v, float) else v; w, dr, rn = s.pop("walk", None), s.pop("dir", 1), s.pop("run", None); sp = {"o": self.who, "s": {k: f(v) for k, v in s.items()}}
         if w is not None: sp["walk"] = round(w / self.h * 100, 1); sp["dir"] = dr
+        if rn: sp["run"] = 1
         self.spec = sp; return self
-def _cpath(sp): return f"{CARDDIR}/{hashlib.md5(json.dumps(sp, sort_keys=True).encode()).hexdigest()[:16]}.png"
+def _cpath(sp): return f"{CARDDIR}/{hashlib.md5(json.dumps(sp, sort_keys=True).encode()).hexdigest()[:16]}{'' if CSCALE == 1 else '_%g' % CSCALE}.png"
 def draw_cards(specs):
-    """have Remotion draw every pose that has no picture yet"""
+    """have Remotion draw every pose that has no picture yet (one program at a time: the list file is shared)"""
+    import fcntl
+    with open("/tmp/dolkit_cards.lock", "w") as lk: fcntl.flock(lk, fcntl.LOCK_EX); _draw_cards(specs)
+def _draw_cards(specs):
     os.makedirs(CARDDIR, exist_ok=True); todo = list({_cpath(s): s for s in specs if s and not os.path.exists(_cpath(s))}.values())
     if not todo: return
-    import tempfile; json.dump(todo, open(f"{PUB}/public/dollar/cards.json", "w"))
+    import tempfile; json.dump(todo, open(f"{PUB}/public/{COMP[2]}", "w"))
     with tempfile.TemporaryDirectory() as d:
-        os.makedirs(d + "/pub"); os.makedirs(d + "/o"); r = subprocess.run(["npx", "remotion", "render", "src/indexDol.ts", "DolCards", d + "/o", "--sequence", "--image-format=png", "--gl=swangle", "--log=error", "--concurrency=4", "--public-dir=" + d + "/pub"], cwd=PUB, capture_output=True, text=True)
+        os.makedirs(d + "/pub"); os.makedirs(d + "/o"); r = subprocess.run(["npx", "remotion", "render", COMP[0], COMP[1], d + "/o", "--sequence", "--scale=%g" % CSCALE, "--image-format=png", "--gl=swangle", "--log=error", "--concurrency=4", "--public-dir=" + d + "/pub"], cwd=PUB, capture_output=True, text=True)
         fs = sorted(glob.glob(d + "/o/*.png")); assert len(fs) == len(todo), (r.stdout + r.stderr)[-1500:]
         for f, s in zip(fs, todo): subprocess.run(["cp", f, _cpath(s)], check=True)
     print("CARDS", len(todo), flush=True)
