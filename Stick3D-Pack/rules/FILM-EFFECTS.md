@@ -36,6 +36,16 @@ Use every effect in this list that would make even a small change to a shot, in 
 
 The last seven rows are the page's effects that were missing from this table.
 Order: render stills, run `still_fx.py` BEFORE rendering (outputs `br_fx/`, not committed, originals kept), add the overlays under the captions.
+## Standard V1.2 look (owner, 2027-01-01, after the blastpipe Short: "I am loving it")
+Every new V1.2 video is made this way; worked example: `02-videos/blastpipe/`.
+1. **Depth picture per frame.** Blender saves the raw picture AND the distance of every pixel (`blender-bg/blsplate.py`), so soft effects sit inside the scene: behind trees and trains, never flat on top.
+2. **Steam, smoke, mist, fire, water added afterwards from that distance** (`tools/bls_post.py`): puffs cut from a 3D cloud and lit from above, stretched by the wind, eroding as they age; flames and sparks with glow. They can be retuned without rendering again.
+3. **Low mist plus distance haze** in every wide outdoor shot, for depth.
+4. **Full ground cover** (`blender-bg/blsveg.py`): 3D grass tufts, leaf-card trees and shrubs, boulders, loose stones, thick near the camera. No bare slope.
+5. **Real 3D vehicles with motion blur**, in a camera that moves.
+6. **In-between frames that follow the vehicle** (`tween` in `bls_post.py`) from 10 to 15 true frames a second; very fast camera moves get 30 true frames.
+Cost: about 9 hours of rendering on 4 cores for 16 scenes, so send the owner one picture of each scene first.
+
 ## Lessons for 3D forests and glass (2026-12-27)
 - Thousands of Blender objects take minutes to build: one mesh per tree picture, face instancing for grass, rocks and clods.
 - A far shore that the camera drives past must scroll: make it repeat (`shore(..., period=)`) and move it with the ground.
