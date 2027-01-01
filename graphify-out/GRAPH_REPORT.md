@@ -1,17 +1,17 @@
 # Graph Report - My-pocket-  (2027-01-01)
 
 ## Corpus Check
-- 726 files · ~781,009 words
+- 726 files · ~781,740 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 6, .geojson 2)
 
 ## Summary
-- 7213 nodes · 22879 edges · 300 communities (222 shown, 78 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 931 edges (avg confidence: 0.86)
+- 7213 nodes · 22878 edges · 300 communities (222 shown, 78 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 930 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7282bfe7`
+- Built from commit: `8264ddb6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -322,8 +322,8 @@
 4. `Person()` - 232 edges
 5. `seg()` - 228 edges
 6. `lerp()` - 208 edges
-7. `Glow()` - 174 edges
-8. `Ball()` - 174 edges
+7. `Ball()` - 174 edges
+8. `Glow()` - 174 edges
 9. `mat()` - 170 edges
 10. `CanvasPlane()` - 147 edges
 
@@ -1233,7 +1233,7 @@ Cohesion: 0.50
 Nodes (3): F, Q, air_seq.sh script
 
 ## Knowledge Gaps
-- **24 isolated node(s):** `F`, `Q`, `F`, `PCT`, `SMP` (+19 more)
+- **24 isolated node(s):** `PCT`, `SMP`, `PCT`, `SMP`, `PCT` (+19 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2934 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **78 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -1241,16 +1241,16 @@ Nodes (3): F, Q, air_seq.sh script
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `The rule (owner, 2026-12-27, replaces "pick what fits")` connect `Blastpipe.tsx` to `json`, `BridgeBg.tsx`, `icecab.py`?**
-  _High betweenness centrality (0.396) - this node is a cross-community bridge._
-- **What connects `F`, `Q`, `F` to the rest of the system?**
+  _High betweenness centrality (0.419) - this node is a cross-community bridge._
+- **What connects `PCT`, `SMP`, `PCT` to the rest of the system?**
   _24 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `IceRoad.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.07529411764705882 - nodes in this community are weakly interconnected._
 - **Why does `radial()` connect `json` to `bls_post.py`, `Blastpipe.tsx`, `numpy`?**
-  _High betweenness centrality (0.256) - this node is a cross-community bridge._
+  _High betweenness centrality (0.249) - this node is a cross-community bridge._
 - **Should `orereal.py` be split into smaller, more focused modules?**
   _Cohesion score 0.14587737843551796 - nodes in this community are weakly interconnected._
 - **Why does `cab_glass()` connect `icecab.py` to `Blastpipe.tsx`, `random`?**
-  _High betweenness centrality (0.137) - this node is a cross-community bridge._
+  _High betweenness centrality (0.169) - this node is a cross-community bridge._
 - **Should `Sucralose.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.11809923130677848 - nodes in this community are weakly interconnected._

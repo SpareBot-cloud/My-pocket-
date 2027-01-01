@@ -30,11 +30,13 @@ def s2():
     rs = conveyor(L=8.6, y0=-2.3); R_ = [o.location.y for o in rs]; BZ = 0.78 + 0.037; bags = [A.money_bag(0.335, i) for i in range(4)]; bags += [K.copy(bags[i % 4], (0, 0, 0)) for i in range(6)]; G = 0.98; VEL = 0.95
     # flip calendar hanging above the belt
     CY, CZ, CW, CH = 1.75, 2.90, 1.62, 1.36; yrs = [K.pic(year_png(y), 0.7, sss=0.15) for y in (1995, 1996, 1997, 1998)]; [A.twoside(m) for m in yrs]; box("cb", (0, CY + 0.05, CZ), (CW + 0.10, 0.04, CH + 0.12), pbr("dark_wood", 1.0, bright=1.6, coat=0.4), bevel=0.012); [tube("ch", (s * 0.55, CY + 0.05, CZ + CH / 2 + 0.05), (s * 0.55, CY + 0.05, Z), 0.010, st, n=8) for s in (-1, 1)]; [revolve("rg", [(0.030 * math.cos(a), 0.0) for a in (0, 1)], st) for _ in ()]; [[tube("sp", (x + 0.0, CY + 0.045 * math.cos(a), CZ + CH / 2 + 0.01 + 0.045 * math.sin(a)), (x + 0.0, CY + 0.045 * math.cos(b), CZ + CH / 2 + 0.01 + 0.045 * math.sin(b)), 0.007, st, n=6) for a, b in zip(np.linspace(0, 6.28, 11), np.linspace(0, 6.28, 11)[1:])] for x in np.linspace(-0.62, 0.62, 14)]
-    pg = [sheet("pg", 1, 1, m, lambda u, v: ((u - 0.5) * CW, 0, (v - 1) * CH), 6, 26) for m in yrs]; [setattr(o, "location", (0, CY - 0.003 - 0.004 * (3 - i), CZ + CH / 2)) for i, o in enumerate(pg)]; FL = (3.30, 3.86, 4.42); bc = [sheet("pb", 1, 1, mat("pgback", "#f4f1e6", 0.8), lambda u, v: ((u - 0.5) * CW, 0.002, (v - 1) * CH), 6, 26) for _ in pg]; [setattr(o, "location", p.location + V((0, 0.0015, 0))) for o, p in zip(bc, pg)]
+    pg = [sheet("pg", 1, 1, m, lambda u, v: ((u - 0.5) * CW, 0, (v - 1) * CH), 6, 40) for m in yrs]; [setattr(o, "location", (0, CY - 0.003 - 0.004 * (3 - i), CZ + CH / 2)) for i, o in enumerate(pg)]; FL = (3.30, 3.86, 4.42); bc = [sheet("pb", 1, 1, mat("pgback", "#f4f1e6", 0.8), lambda u, v: ((u - 0.5) * CW, 0.002, (v - 1) * CH), 6, 40) for _ in pg]; [setattr(o, "location", p.location + V((0, 0.0015, 0))) for o, p in zip(bc, pg)]
     def bend(o, k):
-        """page turned up and over the rings: k 0 hanging .. 1 gone behind"""
-        n, vs = 26, []; x = y = z = 0.0; seg = CH / n; col = []
-        for j in range(n + 1): q = j / n; a = math.pi * 1.02 * min(1.0, max(0.0, k * 1.55 - q * 0.55)) ; col.append((y, z)); y -= math.sin(a) * seg; z -= math.cos(a) * seg
+        """page rolled up from its lower edge, then the roll tips over the rings and hangs behind the board (the ceiling is close): k 0 hanging .. 1 gone behind"""
+        n, vs = 40, []; x = y = z = 0.0; seg = CH / n; col = []; p = min(1.0, k / 0.72); p = p * p * (3 - 2 * p); a = 1.30 * math.pi * min(1.0, max(0.0, (k - 0.60) / 0.40)) ** 1.3; s0 = (1 - p) * (CH + 0.05)
+        for j in range(n + 1):
+            q = j * seg; col.append((y, z)); y -= math.sin(a) * seg; z -= math.cos(a) * seg
+            if q >= s0: a += seg / (0.19 - 0.055 * (q - s0))
         for j in range(n + 1): yy, zz = col[n - j]; vs += [((i / 6 - 0.5) * CW, yy, zz) for i in range(7)]
         o.data.vertices.foreach_set("co", np.array(vs).ravel()); o.data.update()
     K.world("kloofendal_48d_partly_cloudy_puresky", 1.3, rot=60, tint="#cbe4ff", cam_strength=3.6); K.sun(68, 40, 9.0, 0.5, "#ffe9c4"); K.sc.view_settings.exposure = 0.60; K.area((0, D + 0.1, 1.5), (0, 0, 0.9), 2.4, 200, "#fff2d8", 2.5); K.area((0.8, -3.4, 3.4), (0, 1.5, 1.6), 2.5, 520, "#fff8ee", 1.8); K.area((0, 0.7, 4.0), (0, 1.4, 0), 2.4, 150, "#fff6e6", 1.2)
@@ -44,7 +46,7 @@ def s2():
         u = (t - 2.75) / 2.25; K.camera((1.02 - 0.16 * u, -2.35 + 0.30 * u, 2.02), (-0.02, 1.7, 1.66), 31, 8.0, 3.4); d = VEL * (t - 2.75)
         for o, y in zip(rs, R_): o.rotation_euler = (-(d / 0.036) + y * 12, 0, 0)
         for i, o in enumerate(bags): y = -1.95 + (i * G + d) % (len(bags) * G); o.location = (0.02 * math.sin(i * 2.1), y, BZ + 0.004 * abs(math.sin(y * 29))); o.rotation_euler = (0.02 * math.sin(y * 29 + i), 0.015 * math.sin(y * 21), 0.16 * math.sin(i * 3.7)); o.hide_render = False; [setattr(c, "hide_render", y < -1.9) for c in o.children]
-        for i, (o, b) in enumerate(zip(pg, bc)): k = ease(FL[i] - 0.05, FL[i] + 0.40, t) if i < 3 else 0.0; bend(o, k); bend(b, k); o.hide_render = b.hide_render = k >= 0.995 or i > 0 and t < FL[i - 1] - 0.08
+        for i, (o, b) in enumerate(zip(pg, bc)): k = ease(FL[i] - 0.05, FL[i] + 0.40, t) if i < 3 else 0.0; bend(o, k); bend(b, k); o.hide_render = b.hide_render = k >= 0.97 or i > 0 and t < FL[i - 1] - 0.08
         K.sc["glow"] = [0, 0, 0, 1, 0]
     pose.blur = 0.5; return pose
 # ---------------------------------------------------------------- S5

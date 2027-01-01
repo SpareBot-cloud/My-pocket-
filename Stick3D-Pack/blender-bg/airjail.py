@@ -36,11 +36,11 @@ def s9():
         if h < 0: bd.location = (0, 0, -3)
         else:
             T1 = LAND - BADGE0; T2, T3 = 0.14, 0.07; z1 = 1.14; y = lerp(-0.10, -1.95, min(1, h / (T1 + T2 + T3)) ** 0.9); x = 0.10 + 0.10 * min(1, h / 0.55)
-            if h < T1: zz = z1 - (z1 - 0.03) * (h / T1) ** 2; rot = (-3.1 * h / T1 * 1.5, 0.6 * h, 1.4 * h)
+            if h < T1: zz = z1 - (z1 - 0.03) * (0.25 * h / T1 + 0.75 * (h / T1) ** 2); rot = (-3.1 * h / T1 * 1.5, 0.6 * h, 1.4 * h)
             elif h < T1 + T2: q = (h - T1) / T2; zz = 0.03 + 0.22 * 4 * q * (1 - q); rot = (-4.65 - 1.63 * 1.0 * q * 1.0, 0.25 * (1 - q), 0.6 + 0.2 * q)
             elif h < T1 + T2 + T3: q = (h - T1 - T2) / T3; zz = 0.012 + 0.05 * 4 * q * (1 - q); rot = (-math.pi * 2 + 0.0 + 0.0, 0.05 * (1 - q), 0.8); rot = (-1.45 - 4.83 * 0 - 0.12 * (1 - q), 0.05 * (1 - q), 0.10)
             else: zz = 0.012; rot = (-1.45, 0, 0.10)
-            if h < T1 + T2: kq = h / (T1 + T2); rot = (-1.45 - 6.283 * (1 - kq) * -1 - 6.283, 0.35 * math.sin(kq * 6.28), 0.10 + 0.9 * (1 - kq)) if True else rot
+            if h < T1 + T2: kq = h / (T1 + T2); rot = (-1.45 - 6.283 * (1 - kq) * -1 - 6.283, 0.35 * math.sin(kq * 6.28), 0.10 + 1.47 * ease(0.0, 0.11, h) * (1 - ease(0.30, 0.48, h)))   # edge-on while it slips between two bars
             bd.location = (x, y, zz); bd.rotation_euler = rot
         K.sc["glow"] = [0, 0, 0, 1, 0]
     pose.blur = 0.4; return pose
