@@ -100,7 +100,9 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
     let e = pt(s[0], s[1], d * seg[0], ARM_A * u);
     const w = pt(e[0], e[1], d * seg[1], ARM_B * u);
     // an elbow that bends in across the chest reads as a broken arm: bend it outward instead
-    if ((e[0] - s[0]) * d < -u && (e[0] - w[0]) * d < -u) e = [(s[0] + w[0]) / 2 + d * 5 * u, (s[1] + w[1]) / 2 + 3 * u];
+    const out: P = [(s[0] + w[0]) / 2 + d * 5 * u, (s[1] + w[1]) / 2 + 3 * u], inw = Math.min((s[0] - e[0]) * d, (w[0] - e[0]) * d) / u;
+    if (pose.softElbow) { const k = Math.min(1, Math.max(0, inw / 3)), q = k * k * (3 - 2 * k); e = [e[0] + (out[0] - e[0]) * q, e[1] + (out[1] - e[1]) * q]; }   // blends over, so a hand never flips within one frame
+    else if (inw > 1) e = out;
     const m1: P = [s[0] + (e[0] - s[0]) * 0.7, s[1] + (e[1] - s[1]) * 0.7], m2: P = [e[0] + (w[0] - e[0]) * 0.3, e[1] + (w[1] - e[1]) * 0.3];
     const ang = (Math.atan2(w[0] - e[0], w[1] - e[1]) * 180) / Math.PI;
     const node = <g key={side}>

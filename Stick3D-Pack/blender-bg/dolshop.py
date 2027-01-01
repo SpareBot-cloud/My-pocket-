@@ -175,7 +175,7 @@ def street(posters=0):
          (-17.0, 4.4, "#2e5a4a", "LUCKY FIVE & DIME", "alfa", "#b3231b", "#ffe9b0", 1, ("#b23a2c", "#f3e8cf"), "brown_brick_02", "cans", None, None, None)]
     for i, (x, w, col, nm, f, bg, fg, ds, aw, brk, gd, sub, hg, dc) in enumerate(A): dv.append(front(x, w, col, nm, f, bg, fg, ds, None if posters and i in (1, 3) else aw, brk, gd, posters, sub, 3, i, hg, dc))
     K.ground("walk", -30, 14, -3.4, 0.4, pbr("concrete_floor_worn_001", 2.6, grime=0.3, bright=1.1)); jt = mat("joint", "#3d3a35", 0.95); [box("jn", (-30 + 1.7 * i, -1.7, 0.0005), (0.016, 3.4, 0.004), jt) for i in range(26)]; [box("jn", (-8, y, 0.0005), (44, 0.016, 0.004), jt) for y in (-1.15, -2.3)]; box("curb", (-8, -3.48, -0.07), (44, 0.18, 0.18), pbr("concrete_wall_008", 1.2), bevel=0.02); K.ground("road", -30, 14, -14, -3.55, pbr("asphalt_02", 3.0, grime=0.3), z=-0.15)
-    fe = ph("modular_fire_escape", (-10.6, -0.55, 3.9), 0.0, 0.62); barber_pole((-4.12, -0.24, 1.25)); ph("fire_hydrant", (-3.4, -3.0, 0), 0.4, size=0.72); ph("street_lamp_01", (-6.8, -3.1, 0), math.pi / 2, 1.0); ph("metal_trash_can", (-7.6, -2.95, 0), 0.4, 0.9)
+    fe = ph("modular_fire_escape", (-10.6, -0.55, 3.9), 0.0, 0.62); barber_pole((-4.12, -0.24, 1.25)); ph("street_lamp_01", (-6.8, -3.1, 0), math.pi / 2, 1.0); ph("metal_trash_can", (-7.6, -2.95, 0), 0.4, 0.9)
     K.world("kloofendal_48d_partly_cloudy_puresky", 0.9, rot=60); return dv
 def xmark(c, s=0.62):
     """two brush strokes of a drawn red X, faces -y; returns set(k) with k 0..1"""

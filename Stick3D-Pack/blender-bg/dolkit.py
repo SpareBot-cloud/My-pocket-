@@ -7,7 +7,7 @@ from mathutils import Vector, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import jet as J
 from jet import mat, lin, box, tube, revolve, loft, finish, V
-PH = os.path.expanduser(os.environ.get("TUN_PH", "~/.cache/tun_ph")); GEN = os.path.expanduser("~/.cache/dol"); FONTS = GEN + "/fonts"; CARDDIR = os.environ.get("DCARDS", GEN + "/cards920"); PUB = os.path.join(HERE, "../engine")
+PH = os.path.expanduser(os.environ.get("TUN_PH", "~/.cache/tun_ph")); GEN = os.path.expanduser("~/.cache/dol"); FONTS = GEN + "/fonts"; CARDDIR = os.environ.get("DCARDS", GEN + "/cards921"); PUB = os.path.join(HERE, "../engine")
 W, H = 1080, 1920
 sc = cam = None; _M = {}; PEOPLE = []; R = random.Random(7)
 
@@ -211,7 +211,7 @@ class Person:
         me.materials.append(m); self.o = bpy.data.objects.new("person_" + who, me); sc.collection.objects.link(self.o); self.at(x, y, z); PEOPLE.append(self)
     def at(self, x, y, z=None): self.x, self.y = x, y; self.z = z if z is not None else self.z; return self
     def place(self):
-        d = cam.location - V((self.x, self.y, 0)); a = math.atan2(d.y, d.x) + math.pi / 2 if self.yaw is None else self.yaw; self.o.matrix_world = Matrix.Translation((self.x, self.y, self.z)) @ Matrix.Rotation(a, 4, "Z")
+        d = cam.location - V((self.x, self.y, 0)); a = math.atan2(d.y, d.x) + math.pi / 2 if self.yaw is None else self.yaw; self.o.matrix_world = Matrix.Translation((self.x, self.y, self.z + 0.018 * self.h)) @ Matrix.Rotation(a, 4, "Z")
     def hand(self, p):
         """where a hand must be drawn (in % of body height: right of the middle, up from the feet) so that the camera sees it at world point p"""
         self.place(); M = self.o.matrix_world; n = M.to_3x3() @ V((0, 1, 0)); o = M.translation; c = cam.location; d = V(p) - c; k = (o - c).dot(n) / d.dot(n); q = M.inverted() @ (c + d * k); return [round(q.x / self.h * 100, 2), round(q.z / self.h * 100, 2)]

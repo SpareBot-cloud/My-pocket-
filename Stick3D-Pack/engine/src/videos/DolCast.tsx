@@ -32,7 +32,7 @@ type Spec = { o: string; s?: Parameters<typeof mk>[1] & { sweat?: boolean }; /**
 export const N_CARDS = (cards as unknown as Spec[]).length;
 export const DolCards: React.FC = () => {
   const c = (cards as unknown as Spec[])[Math.min(useCurrentFrame(), N_CARDS - 1)], p: Who = { x: 460, y: 1235, h: 1000 }; let pose = mk(p, c.s ?? {});
-  if (c.s?.sweat) pose = { ...pose, sweat: true };
+  pose = { ...pose, softElbow: true, sweat: !!c.s?.sweat };
   if (c.walk !== undefined) { const w = walk(c.walk * 10, 10, c.dir ?? 1, {}, 41); pose = { ...pose, ll: w.ll, rl: w.rl, bob: w.bob, lean: w.lean, feet: w.feet, ...(c.s?.l ? {} : { la: w.la }), ...(c.s?.r ? {} : { ra: w.ra }) }; }
   return <StickLook.Provider value="v1.1"><InkScale.Provider value={V2_INK}><AbsoluteFill><svg width={920} height={1280}><Sheet2D x={p.x} y={p.y} h={p.h} o={CAST[c.o]} pose={pose} /></svg></AbsoluteFill></InkScale.Provider></StickLook.Provider>;
 };

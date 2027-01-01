@@ -159,7 +159,7 @@ def s2():
     K.world("kloofendal_48d_partly_cloudy_puresky", 1.0, rot=20); K.sun(164, 33, 10.0, 0.6, "#ffeccb"); K.area((X0 - 0.4, 2.2, 2.0), (0.4, 3.0, 1.2), 2.2, 260, "#eaf2ff", 4.2); K.area((0.6, -2.6, 2.9), (0, 4, 1.6), 2.4, 260, "#fff1de"); K.sc.view_settings.exposure = 1.7; K.fog("air", (0, 0.8, HH / 2), (X1 - X0 - 0.03, 7.4, HH - 0.02), 0.028)
     # wall calendar + flying year sheets
     cal = V((1.42, Y1 - 0.05, 2.35)); box("calb", cal + V((0, 0.02, 0)), (0.52, 0.02, 0.62), fr, bevel=0.004); ys = list(range(1938, 1949)); sheets = []
-    for i, y in enumerate(ys): o = K.sheet("yr", 0.46, 0.56, K.pic(year_png(y), 0.8, sss=0.25), lambda u, v, i=i: ((u - 0.5) * 0.46, 0.035 * math.sin(u * 3.4 + i) * (1 - v) * 1.6 + 0.03 * (1 - v) ** 2, (v - 0.5) * 0.56), 12, 12); o.visible_shadow = False; sheets.append(o)
+    for i, y in enumerate(ys): o = K.sheet("yr", 0.46, 0.56, K.pic(year_png(y), 0.8, sss=0.25), lambda u, v, i=i: ((u - 0.5) * 0.46, -0.018 * (1 + math.sin(u * 3.4 + 0.6)) * (1 - v) * 1.6 - 0.03 * (1 - v) ** 2, (v - 0.5) * 0.56), 12, 12); o.visible_shadow = False; sheets.append(o)
     tall, short = Person("tall", -0.70, 3.45, 1.88, glow=0.16), Person("short", 0.55, 3.25, 1.60, glow=0.16); T0, T1 = 2.35, 4.95; rr = random.Random(5); dest = [(rr.uniform(-1.3, -1.1), rr.uniform(2.5, 3.1), rr.uniform(2.08, 2.26), rr.uniform(-1.6, 1.6), rr.uniform(-1.2, 1.2), rr.uniform(-1.8, 1.8)) for _ in ys]     # across the map, under the title and over the hats
     def pose(t):
         z = ease(2.3, 5.25, t)
@@ -182,7 +182,7 @@ def after_room():
     None; cp = K.group(teacup, name="cup"); cp.scale = (1.35,) * 3
     return dr, cp, Person("old", -0.10, 1.80, 1.55, glow=0.16), Person("tall", 0.80, 3.06, 1.88, glow=0.16), Person("short", 1.17, 2.74, 1.60, glow=0.16)
 def _old_tea(old, cp, t, **s):
-    h = V((-0.42, 1.70, 0.98 + 0.01 * math.sin(t * 2.2))); cp.location = h + V((0.0, -0.03, 0.02)); cp.rotation_euler = (0, 0, 2.6); old.pose(bob=br(t), l=old.hand(h + V((0.05, 0, 0.0))), lh="open", blink=blink(t, 0.5), **s)
+    h = V((-0.42, 1.70, 1.035 + 0.01 * math.sin(t * 2.2))); cp.location = h + V((0.0, -0.03, 0.02)); cp.rotation_euler = (0, 0, 2.6); old.pose(bob=br(t), l=old.hand(h + V((0.05, 0, 0.0))), lh="open", blink=blink(t, 0.5), **s)
 def s9():
     dr, cp, old, tall, short = after_room()
     def pose(t):

@@ -64,11 +64,15 @@ def gasplate():
     m = bpy.data.materials.new("gas"); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"]); t, e, tr, ad = (nt.nodes.new(k) for k in ("ShaderNodeTexImage", "ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeAddShader")); w, h = K.sc.render.resolution_x * K.sc.render.resolution_percentage // 100, K.sc.render.resolution_y * K.sc.render.resolution_percentage // 100; im = bpy.data.images.new("gas", w, h, alpha=True, float_buffer=True); im.colorspace_settings.name = "Non-Color"; im.alpha_mode = "CHANNEL_PACKED"; t.image = im; t.extension = "CLIP"; t_ = t
     inv = nt.nodes.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0; nt.links.new(t.outputs[1], inv.inputs[1]); nt.links.new(t.outputs[0], e.inputs[0]); nt.links.new(inv.outputs[0], tr.inputs[0]); nt.links.new(e.outputs[0], ad.inputs[0]); nt.links.new(tr.outputs[0], ad.inputs[1]); nt.links.new(ad.outputs[0], nt.nodes["Material Output"].inputs[0]); o = K.quad("gas", (0, 0, 0), 1, 1, m); o.visible_shadow = o.visible_diffuse = o.visible_glossy = o.visible_transmission = False
     def show(t, dist, gain=1.0):
+        if getattr(K, "DRY", False): return None
         c = K.cam; bpy.context.view_layer.update(); M = c.matrix_world; tx = 18 / c.data.lens; px = F.view(FLU, t, M, tx, w, h, 130) * gain; im = bpy.data.images.new("gas", w, h, alpha=True, float_buffer=True); im.colorspace_settings.name = "Non-Color"; im.alpha_mode = "CHANNEL_PACKED"; im.pixels.foreach_set(px.ravel()); im.update(); old_ = t_.image; t_.image = im; bpy.data.images.remove(old_); o.matrix_world = M @ Matrix.Translation((0, 0, -dist)) @ Matrix.Rotation(-math.pi / 2, 4, "X") @ Matrix.Diagonal((2 * dist * tx, 1, 2 * dist * tx * h / w, 1)); return px
     return show
 def s6():
     site(fireglow=True); K.world("overcast_soil_puresky", 1.0, rot=140, cam_strength=1.1); K.sun(-70, 35, 1.6, 6.0, "#eef1f6"); K.sc.view_settings.exposure = 0.55; show = gasplate(); L1 = K.area((0, -1.0, 11.0), (0, 0, 10.8), 1.4, 0.1, "#ff7a2a", 1.2); L2 = K.area((0, 1.8, 10.6), (0, 0, 10.8), 1.5, 0.1, "#ff8a35", 1.4); inr = mat("innerfire", "#000000", 1.0, emit="#ff6a1c", estr=1.0); q = K.quad("inn", (0, 2.2, 10.8), 3.6, 2.6, inr); es = inr.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+    nt = inr.node_tree; N = nt.nodes.new; gm_ = N("ShaderNodeNewGeometry"); mp = N("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.5, 1.0, 0.7); ns = N("ShaderNodeTexNoise"); ns.noise_dimensions = "4D"; ns.inputs["Scale"].default_value = 1.6; ns.inputs["Detail"].default_value = 4; ns.inputs["Distortion"].default_value = 0.8; rp = N("ShaderNodeValToRGB"); rp.color_ramp.elements[0].position = 0.36; rp.color_ramp.elements[0].color = (0.004, 0.001, 0.0005, 1); rp.color_ramp.elements[1].position = 0.70; rp.color_ramp.elements[1].color = (1.0, 0.50, 0.10, 1); md = rp.color_ramp.elements.new(0.52); md.color = (0.75, 0.13, 0.015, 1)     # flickering flames deep in the room, not a flat orange panel
+    nt.links.new(gm_.outputs["Position"], mp.inputs[0]); nt.links.new(mp.outputs[0], ns.inputs["Vector"]); sx = N("ShaderNodeSeparateXYZ"); nt.links.new(gm_.outputs["Position"], sx.inputs[0]); mr = N("ShaderNodeMapRange"); mr.inputs[1].default_value = 11.45; mr.inputs[2].default_value = 12.25; mr.inputs[3].default_value = -0.10; mr.inputs[4].default_value = 0.32; sb = N("ShaderNodeMath"); sb.operation = "SUBTRACT"; nt.links.new(sx.outputs[2], mr.inputs[0]); nt.links.new(ns.outputs[0], sb.inputs[0]); nt.links.new(mr.outputs[0], sb.inputs[1]); nt.links.new(sb.outputs[0], rp.inputs[0]); nt.links.new(rp.outputs[0], nt.nodes["Principled BSDF"].inputs["Emission Color"])
     def pose(t):
+        mp.inputs["Location"].default_value = (0, 0, -1.9 * t); ns.inputs["W"].default_value = 1.3 * t
         z = ease(14.4, 16.9, t); K.camera((3.4 - 0.5 * z, -12.4 + 1.6 * z, 1.7), (0.55, 0, 11.35 + 0.2 * z), 58 + 3 * z, 8.0, 15.0); b = ease(15.44, 15.6, t); fl = 1 + 0.18 * math.sin(t * 31) + 0.14 * math.sin(t * 47 + 1) + 0.1 * math.sin(t * 73 + 2); L1.data.energy = 620 * b * fl; L2.data.energy = (60 + 260 * b) * fl; es.default_value = (1.2 + 5.0 * b) * fl; show(t, 11.0)
     return pose
 
@@ -94,7 +98,7 @@ def s7():
         K.sc.view_settings.exposure = 0.6 + 0.45 * ease(18.7, 19.6, t); z = ease(18.55, 19.70, t); q = ease(16.75, 18.6, t); K.camera(V((0.85 - 0.2 * q, -3.35 + 0.12 * q, 10.55)).lerp(V((0.80, -6.35, 1.30)), z), V((0.0, 0.0, 10.62)).lerp(V((0.10, -3.4, 0.40)), z), 44, 5.0, 3.6 - 1.1 * z); hold = [None, None]; info = []
         for o, who, t0, p, v, w, fl in TB:
             pos, a, dt = fall(t, t0, p, v, w, fl)
-            if t < t0: up = ease(t0 - 0.42, t0 - 0.10, t); pos = V(p) + V((0, 0.10 + 0.0 * up, -0.95 * (1 - up))); hold[who] = hold[who] or (pos, up, t0, (0.21, 0.07) if o is C else (0.16, 0.08) if o in (P1, P2) else (0.13, 0.04) if o is Bd else (0.17, -0.05)); o.location = pos if up > 0.02 else (0, 5, 0); a = [0, 0, 0]
+            if t < t0: up = ease(t0 - 0.46, t0 - 0.06, t); pos = V(p) + V((0, 0.06 + 0.32 * (1 - ease(0.62, 1.0, up)), -0.95 * (1 - ease(0.0, 0.68, up)))); hold[who] = hold[who] or (pos, up, t0, (0.21, 0.07) if o is C else (0.16, 0.08) if o in (P1, P2) else (0.13, 0.04) if o is Bd else (0.17, -0.05)); o.location = pos if up > 0.02 else (0, 5, 0); a = [0, 0, 0]
             else: o.location = pos + V((0, 0, 0.10 * abs(math.sin(min(1, max(0, dt) / 0.28) * math.pi)) if dt > 0 else 0)); 
             if dt > 0: a = [round(a[0] / math.pi) * math.pi * 0 + 0.08 * who, 0.06, a[2]] if o not in (P1, P2) else [math.radians(-52), 0.10, (0.25, -0.3)[o is P1]]
             o.rotation_euler = a; info.append((pos, dt))
@@ -134,6 +138,8 @@ def s8():
     rr = random.Random(3); fl = mat("flake", "#ffffff", 0.8, emit="#ffffff", estr=0.25); fk = []
     for i in range(150): o = revolve("fl", BALL, fl, n=10, axis="z"); r = rr.uniform(0.004, 0.009); o.scale = (r,) * 3; fk.append((o, rr.uniform(-1.6, 3.4), rr.uniform(-5.0, -0.8), rr.uniform(0, 3.2), rr.uniform(0.25, 0.5), rr.uniform(0, 6)))
     crumbs = [(revolve("cr", BALL, snowm(), n=10, axis="z"), rr.uniform(-0.15, 0.15), rr.uniform(0, 0.8), rr.uniform(0.006, 0.016), i % 2) for i in range(60)]
+    balls = [revolve("ball", BALL, snowm(), n=16, axis="z") for _ in range(2)]; splat = [(revolve("sp", BALL, snowm(), n=10, axis="z"), i % 2, rr.uniform(-0.9, 0.9), rr.uniform(-0.7, 0.1), rr.uniform(-0.2, 1.3), rr.uniform(0.008, 0.024)) for i in range(44)]
+    for o in balls: o.scale = (0.055,) * 3
     b1, b2 = Person("boy1", 0.10, -3.28, 1.26, z=-0.14, glow=0.16), Person("boy2", 1.02, -2.98, 1.18, z=-0.14, glow=0.16); P1, P2 = D.plate(), D.plate(); P1.scale = P2.scale = (1.5,) * 3; Bd = D.bundle(4); Bd.scale = (1.7,) * 3; loose = [D.note(s=i * 1.7, curl=1.8) for i in range(7)]
     for i, n in enumerate(loose): x, y = 0.45 + 0.42 * math.cos(i * 2.4) * (0.6 + 0.1 * i), -3.75 + 0.30 * math.sin(i * 2.4); n.scale = (1.5,) * 3; n.location = (x, y, 0.27 - 0.42 * ((x - 0.45) ** 2 + (y + 3.75) ** 2) ** 0.5 + 0.02); n.rotation_euler = (0.35 + 0.1 * i, 0.12 * math.sin(i), i * 0.9 - 1.0)
     def pose(t):
@@ -145,8 +151,16 @@ def s8():
             p = (p1, p2)[w]; k = t - (22.2 + 0.3 * w) - dt
             if 0 < k < 0.5: o.location = p + V((dx, -0.03, -0.08 - 4.5 * k * k)); o.scale = (r,) * 3; o.hide_render = False
             else: o.hide_render = True
-        wide = t > 22.6; b1.pose(mood="shock" if wide else "smile", look=[0.15, 0.55 if a < 0.9 else 0.35], bob=br(t * 2), lean=3 * (1 - a), l=b1.hand(p1 + V((-0.20, 0.02, -0.03))), r=b1.hand(p1 + V((0.20, 0.02, -0.03))), lh="fist", rh="fist", blink=False)
-        b2.pose(mood="shock" if t > 22.9 else "smile", look=[-0.5, 0.45], bob=br(t * 2, 0.5, 0.4), lean=-3 * (1 - b), l=b2.hand(p2 + V((-0.02, 0.02, -0.08))), r=b2.hand(p3 + V((0.0, 0.03, -0.05))), lh="fist", rh="fist", blink=False)
+        # 20.4 to 21.6 s: a quick snowball each way, then both look down and grab the plates
+        mix = lambda u, v, k: [u[0] + (v[0] - u[0]) * k, u[1] + (v[1] - u[1]) * k]; g1, g2 = ease(21.45, 21.85, t), ease(21.60, 21.98, t); B1, B2 = (V((0.47, -3.34, 1.08)), V((0.93, -3.06, 0.66))), (V((0.66, -3.04, 1.02)), V((0.22, -3.34, 0.62)))
+        for o, (s0, s1), th, hit in ((balls[0], B1, 20.78, 21.04), (balls[1], B2, 21.20, 21.46)):
+            k = (t - th) / (hit - th); o.hide_render = not (-3.0 < k < 1.0) or (o is balls[1] and t < 21.12); kk = min(1, max(0, k)); o.location = s0.lerp(s1, kk) + V((0, 0, 0.14 * 4 * kk * (1 - kk)))
+        for o, w, vx, vy, vz, r in splat:
+            k = t - (21.04, 21.46)[w]; o.hide_render = not 0 < k < 0.45; o.location = (B1, B2)[w][1] + V((vx * k, -0.10 + vy * k, vz * k - 4.5 * k * k)) if 0 < k < 0.45 else V((0, 0, -50)); o.scale = (r,) * 3
+        wide = t > 22.6; w1, w2 = ease(20.74, 20.84, t), ease(21.16, 21.26, t); h1, h2 = ease(21.04, 21.10, t) * (1 - ease(21.35, 21.6, t)), ease(21.46, 21.52, t) * (1 - ease(21.6, 21.8, t))
+        r1 = mix(b1.hand(B1[0]), b1.hand(V((0.52, -3.32, 0.80))), w1); l2 = mix(mix([-17, 40], b2.hand(B2[0]), ease(21.02, 21.14, t)), b2.hand(V((0.62, -3.02, 0.76))), w2)
+        b1.pose(mood="shock" if wide else "laugh" if t < 21.7 else "smile", look=[0.5 * (1 - g1) + 0.15 * g1, 0.1 * (1 - g1) + 0.55 * g1 if a < 0.9 else 0.35], bob=br(t * 2) + 1.2 * abs(math.sin(t * 9)) * (1 - g1), lean=3 * (1 - a) * g1 + 3 * w1 * (1 - g1) - 5 * h2, l=mix([-19, 42], b1.hand(p1 + V((-0.20, 0.02, -0.03))), g1), r=mix(r1, b1.hand(p1 + V((0.20, 0.02, -0.03))), g1), er="up" if g1 < 0.5 else "down", lh="fist", rh="fist" if w1 < 0.5 or g1 > 0.5 else "open", blink=False)
+        b2.pose(mood="shock" if t > 22.9 else "laugh" if t < 21.8 else "smile", look=[-0.5, 0.45 * g2], bob=br(t * 2, 0.5, 0.4) + 1.2 * abs(math.sin(t * 9 + 1)) * (1 - g2), lean=-3 * (1 - b) * g2 + 5 * h1 * (1 - g2) - 3 * w2 * (1 - g2), l=mix(l2, b2.hand(p2 + V((-0.02, 0.02, -0.08))), g2), r=mix([19, 42 + 26 * h1], b2.hand(p3 + V((0.0, 0.03, -0.05))), g2), el="up" if t > 21.02 and g2 < 0.5 else "down", lh="fist", rh="fist", blink=False)
     return pose
 def tree(loc, h=5.0, seed=4):
     """bare winter tree: branching tapered tubes with snow on the thicker limbs"""

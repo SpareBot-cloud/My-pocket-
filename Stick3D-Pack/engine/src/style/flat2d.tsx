@@ -32,7 +32,7 @@ export const InkScale = React.createContext(1);
 export const V2_INK = 1.4;
 type Seg = [number, number]; // [upper, lower] absolute angles in degrees, 0 = straight down, +90 = screen right
 export type Grip = "relaxed" | "open" | "fist" | "point" | "shake" | "flat";
-export type Pose = { la?: Seg; ra?: Seg; ll?: Seg; rl?: Seg; look?: [number, number]; mood?: Mood; blink?: boolean; bob?: number; lean?: number; feet?: 1 | -1; lh?: Grip; rh?: Grip; sweat?: boolean; talk?: boolean /* mouth open this frame; lip flaps must NEVER change the mood */ };
+export type Pose = { la?: Seg; ra?: Seg; ll?: Seg; rl?: Seg; look?: [number, number]; mood?: Mood; blink?: boolean; bob?: number; lean?: number; feet?: 1 | -1; lh?: Grip; rh?: Grip; sweat?: boolean; softElbow?: boolean; talk?: boolean /* mouth open this frame; lip flaps must NEVER change the mood */ };
 export type Mood = "smile" | "grin" | "o" | "shock" | "frown" | "smirk" | "flat" | "worry" | "angry" | "sad" | "laugh" | "scared";
 export type ShoeStyle = "leather" | "sneaker" | "boot" | "sandal" | "geta" | "barefoot";
 export type Outfit = {

@@ -9,7 +9,8 @@ def main():
     todo = [(t, f"{out}/{shot}_{t:07.3f}.png") for t in times]; todo = [q for q in todo if not os.path.exists(q[1])]
     if not todo: return
     K.setup(); K.cam = None; pose = getattr(__import__(mod), fn)(); specs = []
+    K.DRY = True                                                                                             # first pass only collects the character cards: no fire pictures
     for t, _ in todo: pose(t); specs += [p.spec for p in K.PEOPLE if p.spec]
-    K.draw_cards(specs); print("BUILD", round(time.time() - T0, 1), flush=True)
+    K.DRY = False; K.draw_cards(specs); print("BUILD", round(time.time() - T0, 1), flush=True)
     for t, f in todo: pose(t); K.show_cards(); K.frame(f); print("DONE", os.path.basename(f), round(time.time() - T0, 1), "s", flush=True)
 if __name__ == "__main__": main()
