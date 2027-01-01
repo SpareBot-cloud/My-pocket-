@@ -1,0 +1,852 @@
+[
+ {
+  "word": "Why",
+  "start": 0.0,
+  "end": 0.19
+ },
+ {
+  "word": "would",
+  "start": 0.19,
+  "end": 0.35
+ },
+ {
+  "word": "a",
+  "start": 0.35,
+  "end": 0.41
+ },
+ {
+  "word": "train",
+  "start": 0.41,
+  "end": 0.83
+ },
+ {
+  "word": "driver",
+  "start": 0.83,
+  "end": 1.29
+ },
+ {
+  "word": "choke",
+  "start": 1.29,
+  "end": 1.58
+ },
+ {
+  "word": "his",
+  "start": 1.58,
+  "end": 1.75
+ },
+ {
+  "word": "own",
+  "start": 1.75,
+  "end": 2.01
+ },
+ {
+  "word": "chimney",
+  "start": 2.01,
+  "end": 2.54
+ },
+ {
+  "word": "One",
+  "start": 2.9,
+  "end": 3.09
+ },
+ {
+  "word": "engineer",
+  "start": 3.09,
+  "end": 3.5
+ },
+ {
+  "word": "fitted",
+  "start": 3.5,
+  "end": 3.81
+ },
+ {
+  "word": "a",
+  "start": 3.81,
+  "end": 3.84
+ },
+ {
+  "word": "narrow",
+  "start": 3.84,
+  "end": 4.23
+ },
+ {
+  "word": "steel",
+  "start": 4.23,
+  "end": 4.58
+ },
+ {
+  "word": "nozzle",
+  "start": 4.58,
+  "end": 5.09
+ },
+ {
+  "word": "called",
+  "start": 5.09,
+  "end": 5.41
+ },
+ {
+  "word": "a",
+  "start": 5.41,
+  "end": 5.44
+ },
+ {
+  "word": "blastpipe",
+  "start": 5.44,
+  "end": 6.24
+ },
+ {
+  "word": "inside",
+  "start": 6.24,
+  "end": 6.7
+ },
+ {
+  "word": "his",
+  "start": 6.7,
+  "end": 6.87
+ },
+ {
+  "word": "chimney",
+  "start": 6.87,
+  "end": 7.37
+ },
+ {
+  "word": "His",
+  "start": 7.69,
+  "end": 7.85
+ },
+ {
+  "word": "rival",
+  "start": 7.85,
+  "end": 8.18
+ },
+ {
+  "word": "laughs",
+  "start": 8.18,
+  "end": 8.68
+ },
+ {
+  "word": "Are",
+  "start": 8.68,
+  "end": 8.8
+ },
+ {
+  "word": "you",
+  "start": 8.8,
+  "end": 8.95
+ },
+ {
+  "word": "pulling",
+  "start": 8.95,
+  "end": 9.27
+ },
+ {
+  "word": "a",
+  "start": 9.27,
+  "end": 9.31
+ },
+ {
+  "word": "freight",
+  "start": 9.31,
+  "end": 9.64
+ },
+ {
+  "word": "train",
+  "start": 9.64,
+  "end": 10.17
+ },
+ {
+  "word": "or",
+  "start": 10.17,
+  "end": 10.34
+ },
+ {
+  "word": "whistling",
+  "start": 10.34,
+  "end": 10.79
+ },
+ {
+  "word": "through",
+  "start": 10.79,
+  "end": 11.02
+ },
+ {
+  "word": "a",
+  "start": 11.02,
+  "end": 11.05
+ },
+ {
+  "word": "straw",
+  "start": 11.05,
+  "end": 11.67
+ },
+ {
+  "word": "Then",
+  "start": 11.98,
+  "end": 12.16
+ },
+ {
+  "word": "one",
+  "start": 12.16,
+  "end": 12.43
+ },
+ {
+  "word": "wet",
+  "start": 12.43,
+  "end": 12.62
+ },
+ {
+  "word": "autumn",
+  "start": 12.62,
+  "end": 12.96
+ },
+ {
+  "word": "afternoon",
+  "start": 12.96,
+  "end": 13.48
+ },
+ {
+  "word": "both",
+  "start": 13.48,
+  "end": 13.92
+ },
+ {
+  "word": "engines",
+  "start": 13.92,
+  "end": 14.33
+ },
+ {
+  "word": "haul",
+  "start": 14.33,
+  "end": 14.61
+ },
+ {
+  "word": "heavy",
+  "start": 14.61,
+  "end": 14.88
+ },
+ {
+  "word": "mail",
+  "start": 14.88,
+  "end": 15.24
+ },
+ {
+  "word": "trains",
+  "start": 15.24,
+  "end": 15.59
+ },
+ {
+  "word": "up",
+  "start": 15.59,
+  "end": 15.72
+ },
+ {
+  "word": "the",
+  "start": 15.72,
+  "end": 15.8
+ },
+ {
+  "word": "same",
+  "start": 15.8,
+  "end": 16.13
+ },
+ {
+  "word": "steep",
+  "start": 16.13,
+  "end": 16.46
+ },
+ {
+  "word": "pass",
+  "start": 16.46,
+  "end": 17.02
+ },
+ {
+  "word": "Ten",
+  "start": 17.32,
+  "end": 17.52
+ },
+ {
+  "word": "miles",
+  "start": 17.52,
+  "end": 18.0
+ },
+ {
+  "word": "in",
+  "start": 18.0,
+  "end": 18.27
+ },
+ {
+  "word": "the",
+  "start": 18.27,
+  "end": 18.35
+ },
+ {
+  "word": "rival",
+  "start": 18.35,
+  "end": 18.8
+ },
+ {
+  "word": "surges",
+  "start": 18.8,
+  "end": 19.29
+ },
+ {
+  "word": "ahead",
+  "start": 19.29,
+  "end": 19.77
+ },
+ {
+  "word": "Twenty-five",
+  "start": 20.05,
+  "end": 20.57
+ },
+ {
+  "word": "miles",
+  "start": 20.57,
+  "end": 20.99
+ },
+ {
+  "word": "in",
+  "start": 20.99,
+  "end": 21.18
+ },
+ {
+  "word": "the",
+  "start": 21.18,
+  "end": 21.25
+ },
+ {
+  "word": "climb",
+  "start": 21.25,
+  "end": 21.57
+ },
+ {
+  "word": "steepens",
+  "start": 21.57,
+  "end": 22.26
+ },
+ {
+  "word": "The",
+  "start": 22.26,
+  "end": 22.42
+ },
+ {
+  "word": "rival's",
+  "start": 22.42,
+  "end": 22.84
+ },
+ {
+  "word": "steam",
+  "start": 22.84,
+  "end": 23.21
+ },
+ {
+  "word": "pressure",
+  "start": 23.21,
+  "end": 23.56
+ },
+ {
+  "word": "drops",
+  "start": 23.56,
+  "end": 24.05
+ },
+ {
+  "word": "because",
+  "start": 24.05,
+  "end": 24.3
+ },
+ {
+  "word": "his",
+  "start": 24.3,
+  "end": 24.47
+ },
+ {
+  "word": "fire",
+  "start": 24.47,
+  "end": 24.83
+ },
+ {
+  "word": "can't",
+  "start": 24.83,
+  "end": 25.13
+ },
+ {
+  "word": "pull",
+  "start": 25.13,
+  "end": 25.37
+ },
+ {
+  "word": "in",
+  "start": 25.37,
+  "end": 25.45
+ },
+ {
+  "word": "enough",
+  "start": 25.45,
+  "end": 25.73
+ },
+ {
+  "word": "air",
+  "start": 25.73,
+  "end": 26.13
+ },
+ {
+  "word": "Forty",
+  "start": 26.37,
+  "end": 26.71
+ },
+ {
+  "word": "miles",
+  "start": 26.71,
+  "end": 27.13
+ },
+ {
+  "word": "in",
+  "start": 27.13,
+  "end": 27.27
+ },
+ {
+  "word": "his",
+  "start": 27.27,
+  "end": 27.47
+ },
+ {
+  "word": "fire",
+  "start": 27.47,
+  "end": 27.8
+ },
+ {
+  "word": "glows",
+  "start": 27.8,
+  "end": 28.23
+ },
+ {
+  "word": "dull",
+  "start": 28.23,
+  "end": 28.52
+ },
+ {
+  "word": "red",
+  "start": 28.52,
+  "end": 29.01
+ },
+ {
+  "word": "and",
+  "start": 29.01,
+  "end": 29.18
+ },
+ {
+  "word": "he",
+  "start": 29.18,
+  "end": 29.24
+ },
+ {
+  "word": "crawls",
+  "start": 29.24,
+  "end": 29.74
+ },
+ {
+  "word": "into",
+  "start": 29.74,
+  "end": 29.98
+ },
+ {
+  "word": "a",
+  "start": 29.98,
+  "end": 30.01
+ },
+ {
+  "word": "siding",
+  "start": 30.01,
+  "end": 30.62
+ },
+ {
+  "word": "But",
+  "start": 30.89,
+  "end": 31.02
+ },
+ {
+  "word": "the",
+  "start": 31.02,
+  "end": 31.08
+ },
+ {
+  "word": "blastpipe",
+  "start": 31.08,
+  "end": 31.65
+ },
+ {
+  "word": "fires",
+  "start": 31.65,
+  "end": 32.1
+ },
+ {
+  "word": "used",
+  "start": 32.1,
+  "end": 32.33
+ },
+ {
+  "word": "steam",
+  "start": 32.33,
+  "end": 32.67
+ },
+ {
+  "word": "up",
+  "start": 32.67,
+  "end": 32.81
+ },
+ {
+  "word": "the",
+  "start": 32.81,
+  "end": 32.9
+ },
+ {
+  "word": "chimney",
+  "start": 32.9,
+  "end": 33.51
+ },
+ {
+  "word": "sucking",
+  "start": 33.51,
+  "end": 33.89
+ },
+ {
+  "word": "fresh",
+  "start": 33.89,
+  "end": 34.24
+ },
+ {
+  "word": "air",
+  "start": 34.24,
+  "end": 34.53
+ },
+ {
+  "word": "through",
+  "start": 34.53,
+  "end": 34.75
+ },
+ {
+  "word": "the",
+  "start": 34.75,
+  "end": 34.82
+ },
+ {
+  "word": "fire",
+  "start": 34.82,
+  "end": 35.23
+ },
+ {
+  "word": "like",
+  "start": 35.23,
+  "end": 35.45
+ },
+ {
+  "word": "a",
+  "start": 35.45,
+  "end": 35.48
+ },
+ {
+  "word": "bellows",
+  "start": 35.48,
+  "end": 36.13
+ },
+ {
+  "word": "and",
+  "start": 36.13,
+  "end": 36.25
+ },
+ {
+  "word": "the",
+  "start": 36.25,
+  "end": 36.36
+ },
+ {
+  "word": "engineer",
+  "start": 36.36,
+  "end": 36.83
+ },
+ {
+  "word": "roars",
+  "start": 36.83,
+  "end": 37.3
+ },
+ {
+  "word": "over",
+  "start": 37.3,
+  "end": 37.46
+ },
+ {
+  "word": "the",
+  "start": 37.46,
+  "end": 37.55
+ },
+ {
+  "word": "top",
+  "start": 37.55,
+  "end": 38.0
+ },
+ {
+  "word": "It's",
+  "start": 38.27,
+  "end": 38.43
+ },
+ {
+  "word": "like",
+  "start": 38.43,
+  "end": 38.61
+ },
+ {
+  "word": "pinching",
+  "start": 38.61,
+  "end": 39.02
+ },
+ {
+  "word": "a",
+  "start": 39.02,
+  "end": 39.07
+ },
+ {
+  "word": "garden",
+  "start": 39.07,
+  "end": 39.5
+ },
+ {
+  "word": "hose",
+  "start": 39.5,
+  "end": 40.02
+ },
+ {
+  "word": "to",
+  "start": 40.02,
+  "end": 40.11
+ },
+ {
+  "word": "make",
+  "start": 40.11,
+  "end": 40.31
+ },
+ {
+  "word": "the",
+  "start": 40.31,
+  "end": 40.41
+ },
+ {
+  "word": "water",
+  "start": 40.41,
+  "end": 40.81
+ },
+ {
+  "word": "shoot",
+  "start": 40.81,
+  "end": 41.11
+ },
+ {
+  "word": "harder",
+  "start": 41.11,
+  "end": 41.55
+ },
+ {
+  "word": "On",
+  "start": 41.87,
+  "end": 42.01
+ },
+ {
+  "word": "the",
+  "start": 42.01,
+  "end": 42.09
+ },
+ {
+  "word": "radio",
+  "start": 42.09,
+  "end": 42.64
+ },
+ {
+  "word": "the",
+  "start": 42.64,
+  "end": 42.73
+ },
+ {
+  "word": "rival",
+  "start": 42.73,
+  "end": 43.11
+ },
+ {
+  "word": "barks",
+  "start": 43.11,
+  "end": 43.63
+ },
+ {
+  "word": "How",
+  "start": 43.63,
+  "end": 43.85
+ },
+ {
+  "word": "did",
+  "start": 43.85,
+  "end": 43.99
+ },
+ {
+  "word": "your",
+  "start": 43.99,
+  "end": 44.08
+ },
+ {
+  "word": "fire",
+  "start": 44.08,
+  "end": 44.45
+ },
+ {
+  "word": "burn",
+  "start": 44.45,
+  "end": 44.73
+ },
+ {
+  "word": "hotter",
+  "start": 44.73,
+  "end": 45.12
+ },
+ {
+  "word": "on",
+  "start": 45.12,
+  "end": 45.23
+ },
+ {
+  "word": "that",
+  "start": 45.23,
+  "end": 45.41
+ },
+ {
+  "word": "wet",
+  "start": 45.41,
+  "end": 45.64
+ },
+ {
+  "word": "climb",
+  "start": 45.64,
+  "end": 46.23
+ },
+ {
+  "word": "The",
+  "start": 46.52,
+  "end": 46.66
+ },
+ {
+  "word": "engineer",
+  "start": 46.66,
+  "end": 47.12
+ },
+ {
+  "word": "grins",
+  "start": 47.12,
+  "end": 47.85
+ },
+ {
+  "word": "At",
+  "start": 47.85,
+  "end": 47.96
+ },
+ {
+  "word": "least",
+  "start": 47.96,
+  "end": 48.23
+ },
+ {
+  "word": "my",
+  "start": 48.23,
+  "end": 48.37
+ },
+ {
+  "word": "boiler",
+  "start": 48.37,
+  "end": 48.81
+ },
+ {
+  "word": "doesn't",
+  "start": 48.81,
+  "end": 49.1
+ },
+ {
+  "word": "run",
+  "start": 49.1,
+  "end": 49.32
+ },
+ {
+  "word": "out",
+  "start": 49.32,
+  "end": 49.46
+ },
+ {
+  "word": "of",
+  "start": 49.46,
+  "end": 49.55
+ },
+ {
+  "word": "breath",
+  "start": 49.55,
+  "end": 49.94
+ },
+ {
+  "word": "every",
+  "start": 49.94,
+  "end": 50.24
+ },
+ {
+  "word": "time",
+  "start": 50.24,
+  "end": 50.59
+ },
+ {
+  "word": "the",
+  "start": 50.59,
+  "end": 50.65
+ },
+ {
+  "word": "weather",
+  "start": 50.65,
+  "end": 50.95
+ },
+ {
+  "word": "changes",
+  "start": 50.95,
+  "end": 51.63
+ },
+ {
+  "word": "So",
+  "start": 51.97,
+  "end": 52.24
+ },
+ {
+  "word": "what",
+  "start": 52.24,
+  "end": 52.41
+ },
+ {
+  "word": "would",
+  "start": 52.41,
+  "end": 52.53
+ },
+ {
+  "word": "you",
+  "start": 52.53,
+  "end": 52.66
+ },
+ {
+  "word": "stick",
+  "start": 52.66,
+  "end": 53.01
+ },
+ {
+  "word": "up",
+  "start": 53.01,
+  "end": 53.21
+ },
+ {
+  "word": "your",
+  "start": 53.21,
+  "end": 53.37
+ },
+ {
+  "word": "chimney",
+  "start": 53.37,
+  "end": 54.06
+ }
+]
