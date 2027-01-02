@@ -26,7 +26,7 @@ export const CAST: Record<string, Outfit> = {
 };
 type Spec = { o: string; s?: Parameters<typeof mk>[1] & { sweat?: boolean; fog?: number; turn?: number; badgeAt?: [number, number, number]; noBadge?: boolean }; walk?: number; dir?: 1 | -1; run?: 1 };
 /** running: long steps, high heels, bent arms, a short flight between the steps; dx in % of body height */
-const run = (dx: number, dir: 1 | -1): Pose => {
+export const run = (dx: number, dir: 1 | -1): Pose => {
   const ph = (Math.abs(dx) / 62) * Math.PI, R = Math.PI / 180, leg = (q: number): [number, number] => { const th = 8 + 36 * Math.sin(q), kn = 14 + 74 * Math.max(0, Math.cos(q - 0.35)); return [th, th - kn]; };
   const a = leg(ph), b = leg(ph + Math.PI), low = (l: [number, number]) => 20.5 * (Math.cos(l[0] * R) + Math.cos(l[1] * R)), sw = Math.sin(ph), fl = Math.max(0, Math.abs(sw) - 0.55) / 0.45, f = (v: number) => dir * v;
   const ua = -46 * sw, ub = 46 * sw;

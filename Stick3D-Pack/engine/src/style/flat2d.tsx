@@ -32,7 +32,7 @@ export const InkScale = React.createContext(1);
 export const V2_INK = 1.4;
 type Seg = [number, number]; // [upper, lower] absolute angles in degrees, 0 = straight down, +90 = screen right
 export type Grip = "relaxed" | "open" | "fist" | "point" | "shake" | "flat";
-export type Pose = { turn?: number; la?: Seg; ra?: Seg; ll?: Seg; rl?: Seg; look?: [number, number]; mood?: Mood; blink?: boolean; bob?: number; lean?: number; feet?: 1 | -1; lh?: Grip; rh?: Grip; sweat?: boolean; softElbow?: boolean; talk?: boolean /* mouth open this frame; lip flaps must NEVER change the mood */; fog?: number /* glasses steamed up 0..1 */; badgeAt?: [number, number, number] /* badge centre in body % + tilt */; noBadge?: boolean };
+export type Pose = { /** frightened or shouting mouth, corners down; number = how wide open */ fear?: number; /** legs keep their length when the hips drop (kneeling) */ rigid?: boolean; /** feet raised, left and right (walking away from or toward the camera) */ lift?: [number, number]; /** tool in a hand and its angle (0 = head up) */ tool?: { kind: "shovel" | "pulaski"; side: "l" | "r"; a: number }; turn?: number; la?: Seg; ra?: Seg; ll?: Seg; rl?: Seg; look?: [number, number]; mood?: Mood; blink?: boolean; bob?: number; lean?: number; feet?: 1 | -1; lh?: Grip; rh?: Grip; sweat?: boolean; softElbow?: boolean; talk?: boolean /* mouth open this frame; lip flaps must NEVER change the mood */; fog?: number /* glasses steamed up 0..1 */; badgeAt?: [number, number, number] /* badge centre in body % + tilt */; noBadge?: boolean };
 export type Mood = "smile" | "grin" | "o" | "shock" | "frown" | "smirk" | "flat" | "worry" | "angry" | "sad" | "laugh" | "scared";
 export type ShoeStyle = "leather" | "sneaker" | "boot" | "sandal" | "geta" | "barefoot";
 export type Outfit = {
@@ -50,6 +50,8 @@ export type Outfit = {
   blindfold?: string; buttonColor?: string;
   /** V1.2: short beard (colour) around the jaw, neck scarf (colour) with a hanging tail */
   beard?: string; scarf?: string;
+  /** escape fire Short: glove colour, canvas pack (colour), cloth on the upper arms (rolled = cuff above the elbow), work shirt (collar, placket, flap pockets, belt) */
+  gloves?: string; pack?: string; armCloth?: "rolled" | "long"; work?: boolean;
   /** V1.2 sheet body only: notched lapels + long tie on a coat, sewn-on patches, judge's robe, shop apron, fire coat bands (colour), big bushy moustache, dark glasses, hair on top (colour) */
   suit?: boolean; patches?: boolean; robe?: boolean; apron?: string; turnout?: string; bushy?: boolean; shades?: boolean; top?: string;
   /** airport Short: pinstripes (colour), gold wristwatch, gold name badge (two lines), seen from behind, dress instead of coat + trousers, pearls, hair up with a bun (colour), close-cropped hair (colour), belted trench coat, country pin, fountain pen in a hand, thick round glasses, white of the eyes (dark skin) */

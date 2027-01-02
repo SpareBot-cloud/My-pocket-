@@ -35,8 +35,9 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
   /* ---------- legs + boots ---------- */
   const ll = pose.ll ?? [2, 0], rl = pose.rl ?? [2, 0], LG = 20.5 * u;
   const lh: P = [X(-4.6), Y(41)], rh: P = [X(4.6), Y(41)];
-  const lk = pt(lh[0], lh[1], -ll[0], LG), lf = pt(lk[0], lk[1], -ll[1], LG - bob * u * 0.5);
-  const rk = pt(rh[0], rh[1], rl[0], LG), rf = pt(rk[0], rk[1], rl[1], LG - bob * u * 0.5);
+  const sq = pose.rigid ? 0 : bob * u * 0.5, [fl, fr] = pose.lift ?? [0, 0];
+  const lk = pt(lh[0], lh[1], -ll[0], LG), lf = pt(lk[0], lk[1], -ll[1], LG - sq - fl * u);
+  const rk = pt(rh[0], rh[1], rl[0], LG), rf = pt(rk[0], rk[1], rl[1], LG - sq - fr * u);
   const leg = (a: P, b: P, c: P) => { const d = `M${a[0]},${a[1]} L${b[0]},${b[1]} L${c[0]},${c[1] - 5 * u}`;
     if (o.dress) return <path d={d} stroke={ARM} strokeWidth={3 * u} fill="none" strokeLinejoin="round" />;
     return <><path d={d} stroke={INK} strokeWidth={6.6 * u + ink * 1.6} fill="none" strokeLinejoin="round" /><path d={d} stroke={o.pants} strokeWidth={6.6 * u} fill="none" strokeLinejoin="round" />
@@ -78,6 +79,10 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
         {/* open front: the dark shirt shows between the two halves */}
         <path d={`M${X(-3.8)},${Y(72)} L${X(3.8)},${Y(72)} L${X(1.7)},${Y(61)} L${X(2.1)},${Y(37)} L${X(-2.1)},${Y(37)} L${X(-1.7)},${Y(61)} Z`} fill={o.shirt} {...S} strokeWidth={ink * 0.7} />
       </> : null}
+      {o.work && !coat ? (o.back ? <><path d={`M${X(-9)},${Y(63.4)} Q${x},${Y(60.6)} ${X(9)},${Y(63.4)}`} stroke="rgba(0,0,0,.35)" strokeWidth={ink * 0.6} fill="none" /><path d={`M${X(-4.8)},${Y(73)} Q${x},${Y(67.4)} ${X(4.8)},${Y(73)} L${X(4.8)},${Y(76)} L${X(-4.8)},${Y(76)} Z`} fill={mixHex(o.shirt, 0.1)} {...S} strokeWidth={ink * 0.6} /></>
+        : <><path d={`M${x},${Y(67)} L${x},${Y(40)}`} stroke="rgba(0,0,0,.45)" strokeWidth={ink * 0.7} />{[62, 56, 50].map((v) => <circle key={v} cx={X(0)} cy={Y(v)} r={0.62 * u} fill={mixHex(o.shirt, -0.45)} />)}
+          {[-1, 1].map((k) => <g key={k}><path d={`M${X(k * 2.4)},${Y(61)} h${k * 5 * u} v${6.4 * u} l${-k * 2.5 * u},${1.0 * u} l${-k * 2.5 * u},${-1.0 * u} Z`} fill={mixHex(o.shirt, -0.07)} {...S} strokeWidth={ink * 0.45} /><path d={`M${X(k * 2.2)},${Y(61.3)} h${k * 5.4 * u} v${2.0 * u} l${-k * 2.7 * u},${0.9 * u} l${-k * 2.7 * u},${-0.9 * u} Z`} fill={mixHex(o.shirt, 0.06)} {...S} strokeWidth={ink * 0.45} /></g>)}
+          <path d={`M${X(-2.6)},${Y(73)} L${x},${Y(67)} L${X(2.6)},${Y(73)} Z`} fill={skin} {...S} strokeWidth={ink * 0.5} />{[-1, 1].map((k) => <path key={k} d={`M${X(k * 2.4)},${Y(73)} L${X(k * 6.6)},${Y(70.4)} L${X(k * 4.6)},${Y(65.6)} L${X(k * 0.1)},${Y(67.6)} Z`} fill={mixHex(o.shirt, 0.14)} {...S} strokeWidth={ink * 0.6} />)}</>) : null}
       {overall ? <>
         <path d={`M${X(-6.4)},${Y(60)} L${X(6.4)},${Y(60)} L${X(6.8)},${Y(52)} L${X(14)},${Y(51)} L${X(14)},${Y(36)} L${X(-14)},${Y(36)} L${X(-14)},${Y(51)} L${X(-6.8)},${Y(52)} Z`} fill={o.vest} {...S} strokeWidth={ink * 0.7} />
         {[-1, 1].map((s) => <g key={s}><path d={`M${X(s * 5.6)},${Y(60)} L${X(s * 6.6)},${Y(72)}`} stroke={o.vest} strokeWidth={2.4 * u} /><circle cx={X(s * 5.4)} cy={Y(58)} r={1 * u} fill="#d8b860" stroke={INK} strokeWidth={ink * 0.4} /></g>)}
@@ -126,6 +131,12 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
       <path d={`M${X(5.6)},${Y(73)} L${X(14)},${Y(73)} L${X(14)},${Y(botU - 3)} L${X(7.4)},${Y(botU - 3)} Z`} fill="rgba(0,0,0,.14)" />
     </g>
     <path d={torso} fill="none" {...S} strokeWidth={ink * 1.15} />
+    {o.work && !coat ? <g><rect x={X(-10.4)} y={Y(43)} width={20.8 * u} height={3.1 * u} fill="#4a3320" {...S} strokeWidth={ink * 0.6} />{o.back ? null : <rect x={X(-1.9)} y={Y(43.4)} width={3.8 * u} height={3.9 * u} rx={0.5 * u} fill="#d2b36a" {...S} strokeWidth={ink * 0.5} />}</g> : null}
+    {o.pack ? (o.back ? <g><path d={`M${X(-8.6)},${Y(72)} Q${X(-10.6)},${Y(70)} ${X(-10.6)},${Y(64)} L${X(-11)},${Y(47.5)} Q${X(-11)},${Y(44.6)} ${X(-8)},${Y(44.6)} L${X(8)},${Y(44.6)} Q${X(11)},${Y(44.6)} ${X(11)},${Y(47.5)} L${X(10.6)},${Y(64)} Q${X(10.6)},${Y(70)} ${X(8.6)},${Y(72)} Z`} fill={o.pack} {...S} />
+        <path d={`M${X(-10.4)},${Y(70)} Q${x},${Y(74.6)} ${X(10.4)},${Y(70)} L${X(10.2)},${Y(60)} Q${x},${Y(56.6)} ${X(-10.2)},${Y(60)} Z`} fill={mixHex(o.pack, 0.1)} {...S} strokeWidth={ink * 0.8} /><rect x={X(-6)} y={Y(55)} width={12 * u} height={8 * u} rx={1 * u} fill={mixHex(o.pack, -0.08)} {...S} strokeWidth={ink * 0.6} />
+        {[-4.4, 4.4].map((v) => <g key={v}><path d={`M${X(v)},${Y(66)} L${X(v)},${Y(53)}`} stroke="#5b3d22" strokeWidth={1.5 * u} /><rect x={X(v - 1.1)} y={Y(58.4)} width={2.2 * u} height={1.9 * u} fill="#cfae62" {...S} strokeWidth={ink * 0.35} /></g>)}
+        <g><rect x={X(-11.6)} y={Y(76.4)} width={23.2 * u} height={5.6 * u} rx={2.8 * u} fill={mixHex(o.pack, -0.22)} {...S} strokeWidth={ink * 0.9} />{[-6, 6].map((v) => <path key={v} d={`M${X(v)},${Y(76.2)} v${5.2 * u}`} stroke="#5b3d22" strokeWidth={1.4 * u} />)}</g></g>
+      : <g>{[-1, 1].map((k) => <g key={k}><path d={`M${X(k * 6.2)},${Y(71.6)} Q${X(k * 7.0)},${Y(60)} ${X(k * 8.6)},${Y(50)}`} stroke={INK} strokeWidth={2.5 * u + ink * 0.9} fill="none" /><path d={`M${X(k * 6.2)},${Y(71.6)} Q${X(k * 7.0)},${Y(60)} ${X(k * 8.6)},${Y(50)}`} stroke={mixHex(o.pack, 0.02)} strokeWidth={2.5 * u} fill="none" /><rect x={X(k * 7.0) - 1.5 * u} y={Y(61.4)} width={3 * u} height={2 * u} fill="#cfae62" {...S} strokeWidth={ink * 0.35} /></g>)}</g>) : null}
     {o.trench ? [-1, 1].map((s) => <path key={s} d={`M${X(s * 5)},${Y(71.6)} L${X(s * 9.4)},${Y(68.4)} L${X(s * 9)},${Y(66)} L${X(s * 4.6)},${Y(69)} Z`} fill={mixHex(base, 0.1)} {...S} strokeWidth={ink * 0.5} />) : null}
     {o.flag && front ? PIN(3.0, 64.6, 6.2) : null}
     {o.pearls && front ? [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((i) => { const q = i / 5; return <circle key={i} cx={X(q * 5)} cy={Y(65.2 + 6.4 * q * q)} r={1.05 * u} fill="#fffdf4" stroke={INK} strokeWidth={ink * 0.42} />; }) : null}
@@ -148,8 +159,15 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
     const ang = (Math.atan2(w[0] - e[0], w[1] - e[1]) * 180) / Math.PI;
     const node = <g key={side}>
       <path d={`M${s[0]},${s[1]} L${m1[0]},${m1[1]} Q${e[0]},${e[1]} ${m2[0]},${m2[1]} L${w[0]},${w[1]}`} stroke={ARM} strokeWidth={2.9 * u} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      {o.armCloth ? (() => { const full = o.armCloth === "long", k = 0.72, q: P = [s[0] + (e[0] - s[0]) * k, s[1] + (e[1] - s[1]) * k], f: P = [e[0] + (w[0] - e[0]) * 0.8, e[1] + (w[1] - e[1]) * 0.8], d2 = full ? `M${s[0]},${s[1]} L${m1[0]},${m1[1]} Q${e[0]},${e[1]} ${m2[0]},${m2[1]} L${f[0]},${f[1]}` : `M${s[0]},${s[1]} L${q[0]},${q[1]}`, c = coat ?? o.shirt, z: P = full ? f : q, n = full ? [w[0] - e[0], w[1] - e[1]] : [e[0] - s[0], e[1] - s[1]], l = Math.hypot(n[0], n[1]) || 1, v: P = [n[0] / l, n[1] / l], a: P = [z[0] - v[0] * 1.3 * u, z[1] - v[1] * 1.3 * u], b: P = [z[0] + v[0] * 1.3 * u, z[1] + v[1] * 1.3 * u];
+        return <><path d={d2} stroke={INK} strokeWidth={4.9 * u + ink * 1.7} fill="none" strokeLinecap="butt" strokeLinejoin="round" /><path d={d2} stroke={mixHex(c, -0.06)} strokeWidth={4.9 * u} fill="none" strokeLinecap="butt" strokeLinejoin="round" /><circle cx={s[0]} cy={s[1]} r={2.4 * u} fill={mixHex(c, -0.06)} />
+          <path d={`M${a[0]},${a[1]} L${b[0]},${b[1]}`} stroke={INK} strokeWidth={6.1 * u + ink * 1.6} strokeLinecap="butt" /><path d={`M${a[0] + v[0] * ink * 0.5},${a[1] + v[1] * ink * 0.5} L${b[0] - v[0] * ink * 0.5},${b[1] - v[1] * ink * 0.5}`} stroke={mixHex(c, 0.12)} strokeWidth={6.1 * u} strokeLinecap="butt" /></>; })() : null}
+      {pose.tool?.side === side ? <g transform={`translate(${w[0]} ${w[1]}) rotate(${pose.tool.a}) scale(${u})`} strokeLinejoin="round" strokeLinecap="round">
+        <path d="M0,26 L0,-34" stroke={INK} strokeWidth={3.0} /><path d="M0,26 L0,-34" stroke="#b98a52" strokeWidth={1.7} /><path d="M0.4,24 L0.4,-32" stroke="#dcb27a" strokeWidth={0.4} />
+        {pose.tool.kind === "shovel" ? <><path d="M-4.4,-33 L4.4,-33 L4.6,-43 Q3.6,-48.5 0,-51.5 Q-3.6,-48.5 -4.6,-43 Z" fill="#7d8287" stroke={INK} strokeWidth={1} /><path d="M-1.3,-31 L1.3,-31 L0.8,-42 L-0.8,-42 Z" fill="#5d6166" /><path d="M-3.1,-35 L-3.2,-42.5" stroke="rgba(255,255,255,.5)" strokeWidth={0.7} /></>
+          : <><path d="M-1.8,-36.5 L1.8,-36.5 L8.6,-39.2 Q10.4,-34.4 8.6,-29.8 L1.8,-31.5 L-1.8,-31.5 L-9.6,-30 L-10.2,-32 L-1.8,-35.4 Z" fill="#7d8287" stroke={INK} strokeWidth={1} /><path d="M8.3,-38.2 Q9.6,-34.4 8.3,-30.8" stroke="#e6eaee" strokeWidth={0.9} fill="none" /></>}</g> : null}
       {o.pen === side ? <g transform={`translate(${w[0]} ${w[1]}) rotate(${-ang}) scale(${u * 1.2})`}><g transform="translate(1.2 5.4) rotate(-118)"><path d="M0,-7 L0,4.4 L0.5,6.6 L1,4.4 L1,-7 Z" transform="translate(-0.5 0)" fill="#16203c" stroke={INK} strokeWidth={0.5} strokeLinejoin="round" /><path d="M-0.45,4.2 L0,6.8 L0.45,4.2 Z" fill="#e6b840" stroke={INK} strokeWidth={0.25} /><path d="M-0.62,-1 h1.24 M0.62,-6.4 v3.4" stroke="#e6b840" strokeWidth={0.5} /></g></g> : null}
-      <Hand x={w[0]} y={w[1]} ang={ang} side={side} u={u * 1.2} ink={ink} skin={GLOVE} grip={grip ?? "relaxed"} />
+      <Hand x={w[0]} y={w[1]} ang={ang} side={side} u={u * 1.2} ink={ink} skin={o.gloves ?? GLOVE} grip={grip ?? "relaxed"} />
       {o.watch && side === "l" ? <g transform={`translate(${w[0]} ${w[1]}) rotate(${-ang}) scale(${u})`}><rect x={-2.1} y={-2.6} width={4.2} height={2.4} rx={0.5} fill={o.watch} stroke={INK} strokeWidth={0.5} /><circle cx={0} cy={-1.4} r={2.1} fill={o.watch} stroke={INK} strokeWidth={0.5} /><circle cx={0} cy={-1.4} r={1.35} fill="#fffbe8" /><path d="M0,-1.4 L0,-2.3 M0,-1.4 L0.6,-1.1" stroke={INK} strokeWidth={0.28} /></g> : null}
     </g>;
     // hanging or stretched-out arms start behind the vest; arms reaching across the body or up go in front
@@ -183,7 +201,8 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
     <path d={`M${x - w * R},${my - R * 0.08} Q${x},${my - R * 0.02} ${x + w * R},${my - R * 0.08} Q${x + w * R * 0.7},${my + d * R} ${x},${my + d * R} Q${x - w * R * 0.7},${my + d * R} ${x - w * R},${my - R * 0.08} Z`} fill="none" {...S} /></g>;
   const line = (d: string) => <path d={d} {...S} fill="none" />;
   // a laughing or grinning mouth only narrows a little when "talking": swapping shapes reads as a jumping face
-  const mouth = pose.talk && (mood === "laugh" || mood === "grin") ? openMouth(0.3, 0.25)
+  const fearMouth = (k: number) => { const w = 0.27 * R * Math.sqrt(k), a = my - 0.12 * R * k, b = my + 0.17 * R * k, d = `M${x - w},${b} Q${x - w * 1.02},${a} ${x},${a} Q${x + w * 1.02},${a} ${x + w},${b} Q${x + w * 0.5},${b - R * 0.07} ${x},${b - R * 0.05} Q${x - w * 0.5},${b - R * 0.07} ${x - w},${b} Z`; return <g><clipPath id={`f${id}`}><path d={d} /></clipPath><g clipPath={`url(#f${id})`}><rect x={x - R} y={my - R} width={2 * R} height={2 * R} fill="#4a1614" /><rect x={x - R} y={a - R * 0.02} width={2 * R} height={R * 0.11} fill="#fff" /><ellipse cx={x} cy={b - R * 0.01} rx={w * 0.6} ry={R * 0.11 * k} fill="#e0665c" /></g><path d={d} fill="none" {...S} /></g>; };
+  const mouth = pose.fear ? fearMouth(pose.fear) : pose.talk && (mood === "laugh" || mood === "grin") ? openMouth(0.3, 0.25)
     : pose.talk ? <g><ellipse cx={x} cy={my + R * 0.05} rx={R * 0.14} ry={R * 0.09} fill="#4a1614" {...S} /><ellipse cx={x} cy={my + R * 0.09} rx={R * 0.08} ry={R * 0.035} fill="#e0665c" /></g>
     : mood === "grin" ? openMouth(0.3, 0.26)
     : mood === "laugh" ? openMouth(0.36, 0.34)
@@ -253,6 +272,7 @@ export const Sheet2D: React.FC<{ x: number; y: number; h: number; o: Outfit; pos
   return (
     <g transform={lean ? `rotate(${lean} ${x} ${y})` : undefined}>
       <defs><clipPath id={`t${id}`}><path d={torso} /></clipPath><clipPath id={`h${id}`}><circle cx={x} cy={hy} r={R} /></clipPath></defs>
+      {o.pack && !o.back ? <g><path d={`M${X(-10.8)},${Y(72)} Q${X(-13.6)},${Y(70)} ${X(-13.6)},${Y(62)} L${X(-13.2)},${Y(47)} L${X(13.2)},${Y(47)} L${X(13.6)},${Y(62)} Q${X(13.6)},${Y(70)} ${X(10.8)},${Y(72)} Z`} fill={mixHex(o.pack, -0.16)} {...S} /><rect x={X(-12.6)} y={Y(75.6)} width={25.2 * u} height={5.4 * u} rx={2.7 * u} fill={mixHex(o.pack, -0.28)} {...S} strokeWidth={ink * 0.9} /></g> : null}
       {armParts.map((a) => (a.front ? null : a.node))}
       {leg(lh, lk, lf)}{leg(rh, rk, rf)}
       {/* waist: joins the two legs */}
