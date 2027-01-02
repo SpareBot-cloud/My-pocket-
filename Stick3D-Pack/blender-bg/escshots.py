@@ -10,7 +10,7 @@ from dolkit import V
 h = lambda x, y: float(H(np.array(float(x)), np.array(float(y))))
 up = lambda x, y, z: (x, y, h(x, y) + z)                                                            # z metres above the ground
 PINES = lambda: W.scatter_trees((-420, 420, -900, -165), 4200, 4, 0.34, 10, 20) + W.scatter_trees((-900, 900, -1550, -880), 3200, 9, 0.30, 13, 24)                      # the wooded far side of the gulch
-SIDE = lambda: W.scatter_trees((-460, 460, -118, 104), 260, 8, 0.44, 7, 15, keep=lambda x, y: (np.abs(x - 2) > 17) | (y < -62)) + [(-13.5, 24, 9.5), (14.5, 31, 11), (-17, -24, 10), (19, -31, 12), (-11, 62, 9), (12.5, 70, 10), (-24, 8, 12), (26, 5, 11)]   # pines on the grass hill itself (Arghya 2027-01-02: "the hill should also have trees"), never where people run
+SIDE = lambda: W.scatter_trees((-460, 460, -118, 104), 260, 8, 0.44, 7, 15, keep=lambda x, y: (np.abs(x - 2) > 17) | (y < -62)) + [(-13.5, 24, 9.5), (14.5, 31, 11), (-17, -24, 10), (19, -31, 12), (-11, 62, 9), (12.5, 70, 10), (-24, 8, 12), (26, 5, 11), (-10.5, 36, 8.5), (8.8, 41, 9), (-6.0, 50, 9.5), (13.0, 47, 10), (-14.5, 52, 11), (3.6, 59, 9), (-1.8, 70, 10), (17.0, 61, 12), (-10.0, 74, 11), (7.5, 77, 10.5)]   # pines on the grass hill itself (Arghya 2027-01-02: "the hill should also have trees"), never where people run
 # name: camera place, look-at point, lens, people scale ...
 CAMS = {
     "S1": dict(loc=up(0.3, 2.9, 0.80), tgt=up(0.0, 0.0, 0.98), lens=50, clear=0.6),

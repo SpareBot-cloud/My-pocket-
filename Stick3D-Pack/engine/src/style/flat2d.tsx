@@ -51,7 +51,7 @@ export type Outfit = {
   /** V1.2: short beard (colour) around the jaw, neck scarf (colour) with a hanging tail */
   beard?: string; scarf?: string;
   /** escape fire Short: glove colour, canvas pack (colour), cloth on the upper arms (rolled = cuff above the elbow), work shirt (collar, placket, flap pockets, belt) */
-  gloves?: string; pack?: string; armCloth?: "rolled" | "long"; work?: boolean;
+  gloves?: string; pack?: string; armCloth?: "rolled" | "long"; work?: boolean; hairLow?: boolean;
   /** V1.2 sheet body only: notched lapels + long tie on a coat, sewn-on patches, judge's robe, shop apron, fire coat bands (colour), big bushy moustache, dark glasses, hair on top (colour) */
   suit?: boolean; patches?: boolean; robe?: boolean; apron?: string; turnout?: string; bushy?: boolean; shades?: boolean; top?: string;
   /** airport Short: pinstripes (colour), gold wristwatch, gold name badge (two lines), seen from behind, dress instead of coat + trousers, pearls, hair up with a bun (colour), close-cropped hair (colour), belted trench coat, country pin, fountain pen in a hand, thick round glasses, white of the eyes (dark skin) */

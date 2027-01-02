@@ -60,10 +60,14 @@ def clip(n):
         _CL[n] = a
     return _CL[n]
 # ---------------------------------------------------------------- fire
+def footed(im, k):
+    """soft foot for flames seen from above (their flat lower edge would show as boxes)"""
+    if not k: return im
+    h = im.shape[0]; r = np.clip((h - np.arange(h) - .5) / (k * h), 0, 1).astype(np.float32); return im * (r * r * (3 - 2 * r))[:, None, None]
 class Fire:
     """a fire front that runs over the ground. arrive(x, y) = second at which each spot catches; burns for life seconds; everything (flames, black ground, glow, smoke, sparks) follows from it"""
-    def __init__(s, arrive, box, step, size, life, clips=("wall0", "wall1"), seed=1, cap=420, lean=0.25, gain=1.0, t0=-1e9, t1=1e9, rate=1.0, low=None):
-        rg = np.random.default_rng(seed); nx, ny = int((box[1] - box[0]) / step) + 1, int((box[3] - box[2]) / step) + 1; x, y = np.meshgrid(box[0] + np.arange(nx) * step, box[2] + np.arange(ny) * step); x = (x + rg.uniform(-.5, .5, x.shape) * step).ravel(); y = (y + rg.uniform(-.5, .5, y.shape) * step).ravel(); T = arrive(x, y); k = np.isfinite(T) & (T < t1) & (T > t0 - life); s.x, s.y, s.T = x[k], y[k], T[k]; n = len(s.x); s.z = H(s.x, s.y); s.sz = size * rg.uniform(0.55, 1.35, n) * (0.6 + 0.8 * vn(s.x / (size * 1.4), s.y / (size * 1.4), 5)); s.ph = rg.integers(0, 9999, n); s.c = rg.integers(0, len(clips), n); s.fl = rg.random(n) < 0.5; s.life = life * rg.uniform(0.7, 1.3, n); s.clips = clips; s.cap = cap; s.lean = lean; s.gain = gain; s.arrive = arrive; s.rate = rate; s.size = size; s.rnd = rg.random(n)
+    def __init__(s, arrive, box, step, size, life, clips=("wall0", "wall1"), seed=1, cap=420, lean=0.25, gain=1.0, t0=-1e9, t1=1e9, rate=1.0, low=None, foot=0.0):
+        rg = np.random.default_rng(seed); nx, ny = int((box[1] - box[0]) / step) + 1, int((box[3] - box[2]) / step) + 1; x, y = np.meshgrid(box[0] + np.arange(nx) * step, box[2] + np.arange(ny) * step); x = (x + rg.uniform(-.5, .5, x.shape) * step).ravel(); y = (y + rg.uniform(-.5, .5, y.shape) * step).ravel(); T = arrive(x, y); k = np.isfinite(T) & (T < t1) & (T > t0 - life); s.x, s.y, s.T = x[k], y[k], T[k]; n = len(s.x); s.z = H(s.x, s.y); s.sz = size * rg.uniform(0.55, 1.35, n) * (0.6 + 0.8 * vn(s.x / (size * 1.4), s.y / (size * 1.4), 5)); s.ph = rg.integers(0, 9999, n); s.c = rg.integers(0, len(clips), n); s.fl = rg.random(n) < 0.5; s.life = life * rg.uniform(0.7, 1.3, n); s.clips = clips; s.cap = cap; s.lean = lean; s.gain = gain; s.arrive = arrive; s.foot = foot; s.rate = rate; s.size = size; s.rnd = rg.random(n)
     def live(s, t):
         a = (t - s.T) / s.life; k = (a > 0) & (a < 1); e = sm(a / 0.16) * (1 - sm((a - 0.45) / 0.55)); return np.nonzero(k)[0], e
     def items(s, P, t):
@@ -73,7 +77,7 @@ class Fire:
         hh = s.sz[k] * (0.35 + 0.65 * e[k]); b = np.stack([s.x[k], s.y[k], s.z[k] - 0.02 * hh], 1); tp = b + np.stack([0.10 * hh * np.sin(t * 1.7 + s.ph[k]), s.lean * hh, hh * 0.98], 1); bx, by, d = P.proj(b); tx, ty, d2 = P.proj(tp); pxm = P.f / np.maximum(d, 0.1)
         for i, j in enumerate(k):
             if d[i] < 0.4 or d2[i] < 0.2: continue
-            c = s.clips[s.c[j]]; w = hh[i] * {"wall": 0.50, "low0": 1.25, "low1": 1.25}.get(c[:4], 0.6); out.append((d[i], lambda C, i=i, j=j, c=c, w=w: (lambda im: put_clip(P, C, im, (bx[i], by[i]), (tx[i], ty[i]), w * pxm[i], d[i], 0.25 + 0.06 * hh[i], gain=s.gain, flip=s.fl[j], fade=min(1.0, 2.2 * e[j])))(clip(c)[int(t * 30 * s.rate + s.ph[j]) % len(clip(c))])))
+            c = s.clips[s.c[j]]; w = hh[i] * {"wall": 0.50, "low0": 1.25, "low1": 1.25}.get(c[:4], 0.6); out.append((d[i], lambda C, i=i, j=j, c=c, w=w: (lambda im: put_clip(P, C, im, (bx[i], by[i]), (tx[i], ty[i]), w * pxm[i], d[i], 0.25 + 0.06 * hh[i], gain=s.gain, flip=s.fl[j], fade=min(1.0, 2.2 * e[j])))(footed(clip(c)[int(t * 30 * s.rate + s.ph[j]) % len(clip(c))], s.foot))))
         return out
     def lights(s, t, n=9):
         """a few warm lamps that stand for all flames: place, strength"""
@@ -120,8 +124,8 @@ def png(f):
     return _PNG[f]
 class Card:
     """an upright (or tilted) cut-out standing at x, y; up = direction of the body, default straight up; face = it always turns to the camera"""
-    def __init__(s, img, P, x, y, h=1.75, z=0.0, up=None, right=None, lit=1.0, dust=0.0, fire=0.0, firedir=(0, -1, 0), flip=False, soft=0.07, shade=1.0, fade=1.0, emit=0.0):
-        s.emit = emit; s.im, s.P, s.h, s.lit, s.fire, s.fdir, s.flip, s.soft, s.dust, s.shade, s.fade = img, P, h, lit, fire, np.array(firedir, float), flip, soft, dust, shade, fade; s.o = np.array([x, y, float(H(x, y)) + z + 0.012 * h]); v = P.c - s.o; s.u = np.array(up if up is not None else (0, 0, 1), float); s.u /= np.linalg.norm(s.u); r = np.array(right, float) if right is not None else np.cross(s.u, v); r = r - s.u * (r @ s.u); s.r = r / np.linalg.norm(r); s.n = np.cross(s.r, s.u); s.d = float(P.proj(s.o + s.u * h * 0.5)[2])
+    def __init__(s, img, P, x, y, h=1.75, z=0.0, up=None, right=None, lit=1.0, dust=0.0, fire=0.0, firedir=(0, -1, 0), flip=False, soft=0.07, shade=1.0, fade=1.0, emit=0.0, front=0.0):
+        s.front = front; s.emit = emit; s.im, s.P, s.h, s.lit, s.fire, s.fdir, s.flip, s.soft, s.dust, s.shade, s.fade = img, P, h, lit, fire, np.array(firedir, float), flip, soft, dust, shade, fade; s.o = np.array([x, y, float(H(x, y)) + z + 0.012 * h]); v = P.c - s.o; s.u = np.array(up if up is not None else (0, 0, 1), float); s.u /= np.linalg.norm(s.u); r = np.array(right, float) if right is not None else np.cross(s.u, v); r = r - s.u * (r @ s.u); s.r = r / np.linalg.norm(r); s.n = np.cross(s.r, s.u); s.d = float(P.proj(s.o + s.u * h * 0.5)[2])
     def corners(s): k = s.h / HEAD; return [s.o + s.r * a * k + s.u * b * k for a, b in ((-460, FOOT), (460, FOOT), (460, FOOT - H_PX), (-460, FOOT - H_PX))]
     def shadow(s, sun):
         """share of sunlight that is left on every pixel: the real shadow of the cut-out on grass and ground"""
@@ -143,7 +147,7 @@ class Card:
         if s.fire: c = c + (im[..., :3] + 0.05 * a[..., None]) * A3(1.0, 0.42, 0.10) * (1.9 * side(s.fdir)[..., None] + 0.10) * s.fire
         src = np.array([[0, 0], [iw, 0], [iw, ih], [0, ih]], np.float32) if not s.flip else np.array([[iw, 0], [0, 0], [0, ih], [iw, ih]], np.float32); dst = np.stack([X, Y], 1).astype(np.float32); x0, y0 = np.floor(dst.min(0)).astype(int) - 2; x1, y1 = np.ceil(dst.max(0)).astype(int) + 2; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(P.w, x1), min(P.h, y1)
         if x1 <= x0 or y1 <= y0: return
-        T = cv2.getPerspectiveTransform(src, dst - np.array([x0, y0], np.float32)); q = np.maximum(cv2.warpPerspective(np.dstack([c, a]), T, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR if sc < 1.5 else cv2.INTER_CUBIC), 0); sl = (slice(y0, y1), slice(x0, x1)); ray = P.ray[sl]; den = ray @ s.n; den = np.where(np.abs(den) < 1e-4, 1e-4, den); z = np.clip(float((s.o - P.c) @ s.n) / den, 0.1, 1e4).astype(np.float32); v = cv2.GaussianBlur(np.clip((P.z[sl] - z) / s.soft + 0.7, 0, 1).astype(np.float32), (0, 0), 0.7 * max(SC, 0.5)); al = np.clip(q[..., 3], 0, 1) * v * s.fade; C[sl] = C[sl] * (1 - al[..., None]) + q[..., :3] * (v * s.fade)[..., None]; D[sl] = np.where(al > 0.5, np.minimum(D[sl], z), D[sl])
+        T = cv2.getPerspectiveTransform(src, dst - np.array([x0, y0], np.float32)); q = np.maximum(cv2.warpPerspective(np.dstack([c, a]), T, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR if sc < 1.5 else cv2.INTER_CUBIC), 0); sl = (slice(y0, y1), slice(x0, x1)); ray = P.ray[sl]; den = ray @ s.n; den = np.where(np.abs(den) < 1e-4, 1e-4, den); z = np.clip(float((s.o - P.c) @ s.n) / den, 0.1, 1e4).astype(np.float32); v = cv2.GaussianBlur(np.clip((P.z[sl] - z + s.front) / s.soft + 0.7, 0, 1).astype(np.float32), (0, 0), 0.7 * max(SC, 0.5)); al = np.clip(q[..., 3], 0, 1) * v * s.fade; C[sl] = C[sl] * (1 - al[..., None]) + q[..., :3] * (v * s.fade)[..., None]; D[sl] = np.where(al > 0.5, np.minimum(D[sl], z), D[sl])
 # ---------------------------------------------------------------- sparks, ash, heat, lens
 def sparks(P, C, t, src, n=120, seed=3, life=2.2, rise=3.2, size=0.02, col=(9.0, 3.2, 0.5), wind=(0.3, 1.2), z=None, spread=0.5):
     """glowing bits that fly up and swirl; src(k, rg) -> start places (n, 3)"""

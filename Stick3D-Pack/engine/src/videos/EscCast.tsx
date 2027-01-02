@@ -16,7 +16,7 @@ const FRONT: Record<string, Outfit> = {
   red: crew("#a8996a", "#75683f", "#2a1c14", "#6f6f48", { scarf: "#d3261f" }),
   c1: crew("#b5a26c", "#7b6c42", "#8a5a2e", "#77744a"), c2: crew("#9d9468", "#6e6440", "#2b1d14", "#858058", { armCloth: "long" }), c3: crew("#bfae80", "#84744a", "#c79a4e", "#6c6b45"), c4: crew("#aa9a62", "#716540", "#3a281b", "#7f7a50", { armCloth: "long" }), c5: crew("#a5a077", "#7a6e48", "#6a3d20", "#70704a"),
 };
-export const CAST: Record<string, Outfit> = { ...FRONT, ...Object.fromEntries(Object.entries(FRONT).map(([k, o]) => [`${k}B`, { ...o, back: true }])), ...Object.fromEntries(["dodge", "dodgeB"].map((k) => { const o = { ...FRONT.dodge, back: k.endsWith("B") }; return [k.replace("dodge", "bare"), { ...o, pack: undefined }]; })) };
+export const CAST: Record<string, Outfit> = { ...FRONT, ...Object.fromEntries(Object.entries(FRONT).map(([k, o]) => [`${k}B`, { ...o, back: true, hairLow: true }])), ...Object.fromEntries(["dodge", "dodgeB"].map((k) => { const o = { ...FRONT.dodge, back: k.endsWith("B"), hairLow: true }; return [k.replace("dodge", "bare"), { ...o, pack: undefined }]; })) };
 type Spec = { o: string; s?: Parameters<typeof mk>[1] & { sweat?: boolean; turn?: number; rigid?: boolean; lift?: [number, number]; tool?: Pose["tool"]; feet?: 1 | -1; fear?: number }; walk?: number; dir?: 1 | -1; run?: 1 };
 export const N_CARDS = (cards as unknown as Spec[]).length;
 /** dinner guests of the cutaway: a little flame and a big one. t = flicker phase 0..1 (loops), chew 0..1 = mouth open, lids 0..1 = eyes half shut, puff = full cheeks */
