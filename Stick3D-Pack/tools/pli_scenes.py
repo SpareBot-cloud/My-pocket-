@@ -45,7 +45,7 @@ class Set:
     def ship(s, layer="ship", c=(0, 0, 1), up=0.0, turn=0.0, side=0.0, scale=1.0, decals=(), deck=(), fogcol=None, fogk=0.0, mirror=True):
         """a moving layer; decals = functions(view, picture), deck = [(spec, x, y, z, more)] people who ride on it"""
         ms = [(img(d[0]), d) for d in deck]
-        sh = P.Ship(f"{PL[0]}/{s.n}_{layer}.npz").start(*s.z)
+        k_ = s.v.f / s.v.proj(np.array(c, float))[2]; need = (abs(up) + abs(side)) * k_ + (abs(math.sin(math.radians(turn))) + abs(1 - scale)) * 1100 * SC; sh = P.Ship(f"{PL[0]}/{s.n}_{layer}.npz").start(*s.z, pad=int(need // 40 + 1) * 40 if need > 1 else 0)
         for f in decals: f(sh.v, sh.C)
         for im, d in sorted(ms, key=lambda m: -m[1][2]): P.Person(im, sh.v, *d[1:3], z=d[3], **(d[4] if len(d) > 4 else {})).put(sh.C, sh.D, sh.a, *s.lit)
         if fogk: sh.C[:] = sh.C * (1 - fogk) + A3(*fogcol) * sh.a[..., None] * fogk
@@ -79,7 +79,7 @@ def mark_tex(ring=1.0, bar=1.0, a0=-90, n=520, R=.62, w=.125, L=.94, left=False)
     if ring > 0: cv2.ellipse(a, (int(c * 16), int(c * 16)), (int(u * R * 16), int(u * R * 16)), 0, a0, a0 + 360 * ring, 1.0, int(u * w), cv2.LINE_AA, 4)
     if bar > 0: x0, x1 = (c + u * L - 2 * u * L * bar, c + u * L) if left else (c - u * L, c - u * L + 2 * u * L * bar); cv2.rectangle(a, (int(x0), int(c - u * w * .5)), (int(x1), int(c + u * w * .5)), 1.0, -1, cv2.LINE_AA)
     a = cv2.GaussianBlur(a, (0, 0), 1.6); g = grain(n, n, 4); g2 = grain(n, n, 11, 4); return np.clip((a - .5 + (g - .5) * .35) * 3 + .5, 0, 1) * (1 - .22 * np.clip((g2 - .55) * 4, 0, 1))
-def mark(x, z, r, ring=1.0, bar=1.0, y=None, k=1.0, **o): return lambda v, C: decal(v, C, mark_tex(ring, bar, **o), x - r, z + r, 2 * r, 2 * r, y=y, k=k, tol=1.6)
+def mark(x, z, r, ring=1.0, bar=1.0, y=None, k=1.0, lum=1.0, **o): return lambda v, C: decal(v, C, mark_tex(ring, bar, **o), x - r, z + r, 2 * r, 2 * r, tuple(c * lum for c in (.54, .53, .50)), y=y, k=k, tol=1.6)
 def chalk_tex(lines, k, w, h, px=420, th=.028, seed=3):
     """chalk strokes; lines = [[(x, z) ...] ...] in metres from the lower left corner, k = share drawn"""
     W, H = int(w * px), int(h * px); a = np.zeros((H, W), np.float32); ln = [sum(math.dist(p, r) for p, r in zip(l, l[1:])) for l in lines]; todo = k * sum(ln); tip = lines[0][0]
@@ -126,7 +126,7 @@ GREY = dict(deep=(.016, .024, .027), shallow=(.055, .075, .074)); BLUE = dict(de
 def S1(t):
     k = t / 3.34; s = Set("S1", t, 1.08, lerp(.47, .53, e01(t, 0, 3.3)), .5, OV); x = .27 * t - .12; w = lambda o, dx, y, hold=None, **m: s.man(wk(o, x + dx + 5, 1, hold, **m), x + dx, y)
     w("bob2", -1.42, -5.55, mood="flat", look=[.8, 0], r=[17, 56], rh="open"); w("sam", -.72, -5.95, [dict(k="cuffs", h="l")], mood="sad", look=[-.3, .5], l=[-3.5, 41], r=[3.5, 41], blink=blink(t, 1)); w("ned", .12, -5.85, [dict(k="cuffs", h="l")], mood="worry", look=[-.8, -.2], l=[-3.5, 41], r=[3.5, 41], blink=blink(t, 2)); w("bob", .92, -6.0, mood="frown", look=[.8, 0], l=[-17, 55], lh="open")
-    s.man(st("owner", [dict(k="cane", h="r")], mood="angry", look=[-.3, .2], l=[q(-27 - 2 * math.sin(t * 5)), 72], lh="point", r=[17, 40]), 1.95, -2.0); s.go(); s.ship(c=(1.5, 4.5, 0), up=.04 * math.sin(t * 1.3), turn=.25 * math.sin(t * .9)); s.sea(HARB, **GREY, detail=.6, mirk=.6, soft=3); gulls(s, t, 6, 3, ((-12, 12), (10, 30), (9, 17))); s.people(); return s.end(.55, focus=3.3, blur=5, haze=((.52, .56, .60), 25, 240))
+    s.man(st("owner", [dict(k="cane", h="r")], mood="angry", look=[-.3, .2], l=[q(-27 - 2 * math.sin(t * 5)), 72], lh="point", r=[17, 40]), 1.70, -2.0); s.go(); s.ship(c=(1.5, 4.5, 0), up=.04 * math.sin(t * 1.3), turn=.25 * math.sin(t * .9)); s.sea(HARB, **GREY, detail=.6, mirk=.6, soft=3); gulls(s, t, 6, 3, ((-12, 12), (10, 30), (9, 17))); s.people(); return s.end(.80, sat=1.14, focus=3.3, blur=5, haze=((.52, .56, .60), 25, 240))
 def S2a(t):
     u = t - 3.34; s = Set("S2a", t, 1.03 + .03 * u, .5, .5, ((1.3, 1.18, 1.0), (.62, .68, .76))); s.lum = 1.1
     s.man(st("jimB", look=[0, 0], r=[q(24 + 1.5 * math.sin(t * 4)), 78], rh="point"), -.62, -5.6); s.man(st("oldB"), .30, -5.3); s.man(wk("m3", u * .8 + 3, -1, [dict(k="bucket", h="l")], mood="flat", l=[-14, 40], lh="fist"), 2.5 - u * .8, -4.2); s.go(); s.ship("ship2", (-26, 52, 0), side=.5 * u); s.ship(c=(2, 24, 0), up=.05 * math.sin(t * 1.1), turn=.3 * math.sin(t * .8)); smoke(s, t, (-24.5, 52, 10), size=3.2, col=(.25, .25, .27)); s.sea(CALM, **GREY, mirk=.75, soft=2, glitter=.6, ships=[(2, 24, -8, 32, .12)], hulls=[P.hullmap(z=1.0)]); gulls(s, t, 7, 5, ((-14, 14), (8, 34), (8, 20))); s.people(); return s.end(.35, haze=((.66, .70, .72), 30, 260))
@@ -134,7 +134,7 @@ def rough(s, t, hv, rl, deck, ps, ss, rk, jets=((-5.2, 1), (-1.6, 2), (1.2, 3), 
     """the overloaded ship in heavy grey water: rolls, leaks, waves slap up to the rail"""
     s.go(); s.ship(c=(0, -3.8, 0), up=hv, turn=rl, deck=deck); s.sea(ROUGH, **GREY, mirror_far=5, mirk=.30, soft=5, foam=(.44, 2.3, .6), fleck=.9, ships=[(0, 0, 0, 32, .5)], hulls=[P.hullmap(z=1.5)])
     for x, sd in jets: stream(s, t, (x, -3.85, .36 + hv), (0, -1.1, .3), 90, .55, .010, sd)
-    for i, x in enumerate(ps): spray(s, t, 4.9 + i * .47, (x, -4.1, .15), (.2, -.55, ss), 320, (1.1, .45, 1.0), .010, i + 3, op=.75)
+    for i, x in enumerate(ps): spray(s, t, 4.9 + i * .47, (x, -4.1, .15), (.2, -.55, ss), 620, (1.1, .45, 1.0), .0065, i + 3, op=.62)
     s.C = P.rain(s.v, s.C, t, 420, .24)
 def S2b(t):
     u = t - 5.05; k = e01(t, 5.05, 7.0); hv = .34 * math.sin(u * 1.55 + .4); rl = 1.5 * math.sin(u * 1.2); s = Set("S2b", t, lerp(1.12, 1.28, k), .5, lerp(.5, .52, k), OV); s.lum = .62; D_ = -.12; deck = [(st("old", mood="worry", look=[.5, .3]), -3.1, -3.3, D_, dict(h=2.0)), (st("tom", mood="scared", r=[17, 78], er="up", rh="open"), 2.7, -3.3, D_, dict(h=2.0))]
@@ -144,7 +144,7 @@ def S2c(t):
     u = t - 5.05; hv = .30 * math.sin(u * 1.55 + .4) - .10 * e01(t, 7.3, 8.4); rl = 1.3 * math.sin(u * 1.2); s = Set("S2c", t, 1.20 + .12 * e01(t, 6.9, 9.2), .5, .5, OV); s.lum = .62; D_ = -.12; cyc = lambda o: ((t + o) / 1.5) % 1
     def bail(o, who, mood, sd):
         c = cyc(o); a = e01(c, .0, .35); b = e01(c, .42, .56); r_ = 1 - e01(c, .68, 1); y = lerp(50, 70, a * r_); x = (lerp(4, 9, a) + 12 * b * r_) * sd; A_, B_ = [q(x - 7), q(y + (2 if sd > 0 else 0))], [q(x + 7), q(y + (0 if sd > 0 else 2))]; return st(who, [dict(k="bucket", h="r" if sd > 0 else "l", a=q(-62 * b * r_ * sd, 2))], mood=mood, lean=q((7 * b * r_ - 3 * a * (1 - b)) * sd), l=A_, r=B_, lh="fist", rh="fist", look=[.5 * sd, .5])
-    pump = math.sin(t * 7.5); deck = [(bail(0, "sam", "worry", -1), -1.35, -3.35, D_, {}), (bail(.8, "tom", "scared", 1), 1.15, -3.35, D_, {}), (st("old", mood="frown", lean=q(4 + 4 * pump), l=[-4, q(60 + 7 * pump)], r=[9, q(60 + 7 * pump)], lh="fist", rh="fist", look=[.2, .6]), -.1, -3.1, D_ + .1, {})]
+    pump = math.sin(t * 7.5); deck = [(bail(0, "sam", "worry", -1), -1.35, -3.35, D_, {}), (bail(.8, "tom", "scared", 1), 1.15, -3.35, D_, {}), (st("old", mood="frown", lean=q(4 + 4 * pump), l=[-4, q(60 + 7 * pump)], r=[9, q(60 + 7 * pump)], lh="fist", rh="fist", look=[.2, .6]), -.28, -3.52, D_ + .1, {})]
     if DRY[0]: [img(d[0]) for d in deck]
     rough(s, t, hv, rl, deck, (-1.5, 1.8, .2, -2.4, 1.1, -.8, 2.2, -1.9, .6, 1.5), 3.6, 0, ((-2.2, 1), (-.5, 2), (1.5, 3)))
     for i in range(8):
@@ -175,7 +175,7 @@ def S4(t):
     for i in range(60): a = r.random(); px = np.array([-.92 + sh[0] * a + r.normal(0, .18) + .05 * math.sin(t * .7 + i), .5 + sh[1] * a, 2.5 + sh[2] * a + r.normal(0, .25) + .04 * math.sin(t + i * 2)]); x, y, d = s.v.proj(px); cv2.circle(s.C, (int(x * 8), int(y * 8)), int(max(.7, .004 * s.v.f / d) * 8), (.85, .78, .62), -1, cv2.LINE_AA, 3) if 0 < x < s.v.w and 0 < y < s.v.h else None
     return s.end(.35, focus=4.3, blur=2.5, vig=.36)
 def S5(t):
-    u = t - 14.86; s = Set("S5", t, 1.05, .5, .5, OV); s.lum = .6; s.go(); k = e01(t, 15.3, 17.0); fc = (.50, .54, .575); s.C[:] = np.where((s.v.z > 3e4)[..., None], s.C * (1 - .5 * k) + A3(*fc) * .5 * k, s.C); s.ship(c=(-1.5, 27, 0), up=.12 * math.sin(u * 1.4) - .5 * k, turn=1.2 * math.sin(u * 1.1), scale=1 - .10 * k, fogcol=fc, fogk=.25 + .75 * k); hb = ROUGH.h(.35, -6.3, t) * .5; s.ship("buoy", (.35, -6.3, .1), up=float(hb), turn=7 * math.sin(u * 1.7), side=lerp(1.1, -.25, e01(t, 14.7, 17.2)))
+    u = t - 14.86; s = Set("S5", t, 1.05, .5, .5, OV); s.lum = .6; s.go(); k = e01(t, 15.3, 17.0); fc = (.50, .54, .575); s.C[:] = np.where((s.v.z > 3e4)[..., None], s.C * (1 - .5 * k) + A3(*fc) * .5 * k, s.C); s.ship(c=(2.4, 28, 0), up=.12 * math.sin(u * 1.4) - .5 * k, turn=1.2 * math.sin(u * 1.1), scale=1 - .10 * k, fogcol=fc, fogk=.25 + .75 * k); hb = ROUGH.h(.35, -6.3, t) * .5; s.ship("buoy", (.35, -6.3, .1), up=float(hb), turn=7 * math.sin(u * 1.7), side=lerp(1.1, -.25, e01(t, 14.7, 17.2)))
     s.sea(ROUGH, **GREY, mirror_far=5, mirk=.35 * (1 - k * .8), soft=5, foam=(.40, 1.8, .5)); s.C = P.fog(s.v, s.C, s.D, fc, lerp(18, 7, k), lerp(60, 14, k), 1.0)
     for i in range(9): P.puff(s.v, s.C, (-9 + i * 2.6 + .5 * u, 9 + (i % 3) * 4, 1.2 + (i % 2)), 7.5, fc, .30 * (.3 + .7 * k), i, soft=2.5)
     return s.end(.45, shake=shake(t, 3), roll=.7 * math.sin(u * 1.2), vig=.34)
@@ -201,7 +201,7 @@ def S6(t):
     return s.end(.30, focus=3.3, blur=1.5, vig=.32)
 def S7(t):
     k = e01(t, 21.7, 24.4); s = Set("S7", t, 1.06 + .13 * k, lerp(.5, .53, k), lerp(.5, .52, k), OV); s.lum = .8; m = e01(t, 23.45, 23.75); s.man(st("widowB", bob=q(.5 * math.sin(t * 2.2), .25), r=[11, 42]), -.84, -2.95, h=1.66); s.man(st("childB", l=[q(-15), 62], lh="fist", bob=q(.4 * math.sin(t * 2.2 + 1), .25)), -.40, -2.85, h=1.12); s.man(st("plim", mood="sad" if t < 23.3 else "angry", look=[q(lerp(-.9, 0, m), .1), q(lerp(.25, 0, m), .1)], r=[q(lerp(14, 15, m)), q(lerp(40, 43, m))], l=[-14, 41], lh="relaxed" if m < .5 else "fist", rh="relaxed" if m < .5 else "fist", bob=q(.5 * math.sin(t * 2), .25), blink=blink(t, 4)), .62, -3.25)
-    s.go(); s.ship(c=(-5, 62, 0), up=.10 * math.sin(t * .9), turn=.25 * math.sin(t * .7)); s.sea(OPEN, **GREY, mirk=.35, soft=3, foam=(.36, 1.5, .4)); gulls(s, t, 4, 8, ((-8, 8), (12, 26), (5, 10))); s.people(); return s.end(.50, focus=3.8, blur=4.5, haze=((.56, .60, .64), 30, 200), vig=.30)
+    s.go(); s.ship(c=(-5, 62, 0), up=.10 * math.sin(t * .9), turn=.25 * math.sin(t * .7), side=.5, scale=.88); s.sea(OPEN, **GREY, mirk=.35, soft=3, foam=(.36, 1.5, .4)); gulls(s, t, 4, 8, ((-8, 8), (12, 26), (5, 10))); s.people(); return s.end(.66, focus=4.2, blur=2.4, haze=((.56, .60, .64), 60, 420), vig=.28)
 _r = np.random.default_rng(11); MPS = []
 for sd in (-1, 1):
     for r_ in range(4):
@@ -244,13 +244,15 @@ def S9b(t):
     for i, (o, x, y, h, w) in enumerate((a_, b_, c_ + .65, d_, e_) for a_, b_, c_, d_, e_ in CROWD):
         a = math.sin(t * 8 + i * 1.9); z = .05 * abs(math.sin(t * 6.2 + i * 1.3)); mood = ("grin", "laugh", "angry")[i % 3] if w != "news" else "angry"; p = st(o, [dict(k="news", h="l", a=q(2.5 * a, .5))], mood=mood, l=[-14, 57], r=[14, 57], look=[0, .1]) if w == "news" else st(o, [dict(k="fold", h="r", a=q(8 + 6 * a, 1))], mood=mood, r=[17, q(89 + 2 * a)], er="up") if w == "fold" else st(o, mood=mood, r=[18, q(88 + 4 * a)], rh="fist", er="up") if w == "fist" else st(o, mood=mood, l=[-19, q(86 + 3 * a)], r=[19, q(86 - 3 * a)], lh="open", rh="open", el="up", er="up"); s.man(p, x, y, z=(.14 if abs(x) > 4.2 else 0) + z, h=h, cast=y < 2)
     s.go(1.1, 1.0); gulls(s, t, 4, 6, ((-8, 8), (20, 40), (14, 26))); s.people(); return s.end(.25, focus=3.8, blur=3, haze=((.66, .74, .84), 22, 150))
-MX, MZ, MR = .27, 1.70, .46
-def painter(s, t, ring, bar, x, tip, mood="flat", look=(.8, .1), **k): h = to(x, .555, tip, back=.30); dx, dz = tip[0] - x - .15, tip[1] - .555 - 1.155; s.man(st("plim", [dict(k="brush", h="r", a=q(math.degrees(math.atan2(dx, dz)), 2))], mood=mood, r=h, l=[-15, 42], lh="relaxed", look=[q(look[0], .1), q(look[1], .1)], **k), x, -4.27, z=.555, cast=False)
+MX, MZ, MR = .42, 1.97, .46
+def painter(s, t, tip, mood="flat", look=(.8, .1), x0=-.47, **k):
+    """he takes small steps along the plank so that the arm with the brush (.26 m) always reaches the wet end of the line"""
+    x = min(.20, max(x0, tip[0] - .64)); h = to(x, .555, tip, back=.27); dx, dz = tip[0] - x - .15, tip[1] - .555 - 1.155; s.man(wk("plim", x - x0, 1, [dict(k="brush", h="r", a=q(math.degrees(math.atan2(dx, dz)), 2))], mood=mood, r=h, l=[-15, 42], lh="relaxed", look=[q(look[0], .1), q(look[1], .1)], **k), x, -4.27, z=.555, cast=False)
 def S10(t):
-    b = e01(t, 32.62, 33.95); L = MR * .94 * .97; tip = (MX + L - 2 * L * b, MZ); ap = e01(t, 32.17, 32.6); s = Set("S10", t, 1.06 + .22 * e01(t, 32.4, 34.3), lerp(.5, .51, b), .5, SU); painter(s, t, 0, b, lerp(.06, -.60, b), (lerp(tip[0] - .05, tip[0], ap), lerp(MZ - .5, tip[1], ap)), "flat", (.7, .1)); s.go(); paint_ship(s, t, 0, b); s.people(); return s.end(.22, focus=3.5, blur=1.0)
-def paint_ship(s, t, ring, bar, a0=-90): up = .012 * math.sin(t * 1.5); s.ship(c=(0, -3.8, 1.5), up=up, decals=[mark(MX, MZ, MR, ring, bar, left=True, a0=a0)]); s.ship("stage", (0, -4.3, .5), up=up); s.sea(HARB, **BLUE, detail=.5, mirk=.8, soft=2, glitter=.4)
+    b = e01(t, 32.62, 33.95); L = MR * .94 * .97; tip = (MX + L - 2 * L * b, MZ); ap = e01(t, 32.17, 32.6); s = Set("S10", t, 1.06 + .22 * e01(t, 32.4, 34.3), lerp(.5, .51, b), .5, SU); painter(s, t, (lerp(tip[0] - .05, tip[0], ap), lerp(MZ - .5, tip[1], ap)), "flat", (.7, .1)); s.go(); paint_ship(s, t, 0, b); s.people(); return s.end(.22, focus=3.5, blur=1.0)
+def paint_ship(s, t, ring, bar, a0=-90): up = .012 * math.sin(t * 1.5); s.ship(c=(0, -3.8, 1.5), up=up, decals=[mark(MX, MZ, MR, ring, bar, lum=.74, left=True, a0=a0)]); s.ship("stage", (0, -4.3, .5), up=up); s.sea(HARB, **BLUE, detail=.5, mirk=.8, soft=2, glitter=.4)
 def S11(t):
-    r = e01(t, 34.42, 35.35); a = math.radians(-180 + 360 * r); R = MR * .62 * .97; tip = (MX + R * math.cos(a), MZ - R * math.sin(a)); d = e01(t, 35.4, 35.7); tip = (lerp(tip[0], MX - .55, d), lerp(tip[1], MZ - .38, d)); s = Set("S11", t, 1.34 + .16 * e01(t, 34.4, 36), .50, .492, SU, plate="S10"); painter(s, t, r, 1, -.42, tip, "smile" if d > .5 else "flat", (.8, .1) if d < .6 else (0, 0)); s.go(); paint_ship(s, t, r, 1, -180); s.people(); return s.end(.22, focus=3.5, blur=1.0)
+    r = e01(t, 34.42, 35.35); a = math.radians(-180 + 360 * r); R = MR * .62 * .97; tip = (MX + R * math.cos(a), MZ - R * math.sin(a)); d = e01(t, 35.4, 35.7); tip = (lerp(tip[0], .03, d), lerp(tip[1], 1.22, d)); s = Set("S11", t, 1.34 + .16 * e01(t, 34.4, 36), .50, .492, SU, plate="S10"); painter(s, t, tip, "smile" if d > .5 else "flat", (.8, .1) if d < .6 else (0, 0)); s.go(); paint_ship(s, t, r, 1, -180); s.people(); return s.end(.22, focus=3.5, blur=1.0)
 def S11b(t):
     u = t - 36.0; s = Set("S11b", t, 1.05 + .30 * e01(t, 36.0, 37.7), lerp(.47, .5, u / 1.7), lerp(.5, .56, e01(t, 36, 37.7)), SU); s.go(); pop = lambda i: outback(t, 36.02 + .22 * i, 36.25 + .22 * i); m = [mark(i * 41.5 - 1 , .32, max(.01, (1.35, 2.0, 2.6, 3.0)[i] * pop(i))) for i in range(4)]; s.ship("ships", (41, 0, 0), up=.85 + .03 * math.sin(t * 1.2), decals=m[1:]); s.ship("ship", (0, 0, 0), up=.85 + .03 * math.sin(t * 1.4), decals=m[:1]); s.sea(CALM, **BLUE, detail=.6, mirk=.85, soft=2, glitter=.5); gulls(s, t, 6, 4, ((-10, 25), (-4, 20), (8, 16))); return s.end(.25, haze=((.66, .74, .82), 40, 420))
 def S12a(t):
@@ -287,7 +289,7 @@ def S15(t):
     for i, n_, t0 in BX:
         a = t0 - t; k = zf + .25; drop = 4.9 * a * a * 1.3 if a > 0 else 0
         if a < .62: s.ship(n_, (0, -.9, 1.5), up=k + drop - .0175 * sq, turn=w * i * .5 + .5 * math.sin(t * 1.6) * i * .4, side=.01 * i * math.sin(t * 1.6))
-    s.sea(CALM, **BLUE, detail=.6, mirk=.8, soft=2, glitter=.5, clear=1.6, ships=[(0, -.9, 0, .5, .30)], hulls=[np.full(40, .16)]); [spray(s, t, t0 + .05, (dx, -1.0, .05), (dx * 2, -.5, 1.6), 30, (.5, .3, .5), .014, i + int(dx * 9) + 9, life=.7) for i, _, t0 in BX for dx in (-.25, .25)]; return s.end(.25, focus=3.8, blur=1.6, haze=((.68, .76, .84), 300, 2600))
+    s.sea(CALM, **BLUE, detail=.6, mirk=.8, soft=2, glitter=.5, clear=1.6, ships=[(0, -.9, 0, .5, .30)], hulls=[np.full(40, .16)]); [spray(s, t, t0 + .05, (dx, -1.0, .05), (dx * 2, -.5, 1.6), 70, (.55, .3, .55), .008, i + int(dx * 9) + 9, life=.7) for i, _, t0 in BX for dx in (-.25, .25)]; return s.end(.25, focus=3.8, blur=1.6, haze=((.68, .76, .84), 300, 2600))
 # ================================================================
 def frame(n, t, pdir): PL[0] = pdir; cv2.setNumThreads(int(os.environ.get("THREADS", 4))); return globals()[n](t)
 def times(n): t0, t1 = next(s[1:] for s in SHOTS if s[0] == n); return [i / 30 for i in range(int(round(t0 * 30)), int(round(t1 * 30)))]

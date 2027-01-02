@@ -22,8 +22,8 @@ class Place(E.Plate):
         if s.a is not None: s.lay["alpha"] = np.clip(s.a, 0, 1)
         m = path.replace(".npz", "_m.npz"); s.mir = np.load(m)["rgba"].astype(np.float32) if os.path.exists(m) else None
         if s.mir is not None and s.a is None: s.mir[..., :3] = np.maximum(s.mir[..., :3], 0)
-    def view(s, zoom=1.0, cx=0.5, cy=0.5):
-        v = super().view(zoom, cx, cy)
+    def view(s, zoom=1.0, cx=0.5, cy=0.5, pad=0):
+        v = super().view(zoom, cx, cy, pad)
         if s.mir is not None and not hasattr(v, "mir"):
             q = s.mir.shape[1] / s.W0; k = v.f / s.f0; X0, Y0 = s.W0 / 2 - v.px / k, s.H0 / 2 - v.py / k; A = np.array([[q / k * 2, 0, X0 * q], [0, q / k * 2, Y0 * q]]); v.mir = np.maximum(cv2.warpAffine(s.mir, A, (v.w // 2, v.h // 2), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE), 0)
         return v
@@ -130,14 +130,15 @@ def over(C, D, rgb, a, z, soft=None):
 class Ship:
     """a moving see-through layer: people can stand on it; draw() warps everything at once"""
     def __init__(s, path): s.p = place(path)
-    def start(s, zoom=1.0, cx=.5, cy=.5): v = s.v = s.p.view(zoom, cx, cy); s.C = (v.sun + v.sky).astype(np.float32).copy(); s.a = np.clip(v.alpha, 0, 1).copy(); s.D = np.where(s.a > .4, v.z, 6e4).astype(np.float32); return s
+    def start(s, zoom=1.0, cx=.5, cy=.5, pad=0): v = s.v = s.p.view(zoom, cx, cy, pad); s.C = (v.sun + v.sky).astype(np.float32).copy(); s.a = np.clip(v.alpha, 0, 1).copy(); s.D = np.where(s.a > .4, v.z, 6e4).astype(np.float32); return s
+    def shift(s, A): A = A.copy(); A[:, 2] -= A[:, :2] @ np.array(s.v.pad, float); return A
     def draw(s, C, D, A):
-        v = s.v; sz = (v.w, v.h); rgba = move(np.dstack([s.C, s.a]), A, sz); z = move(np.where(s.D > 5e4, 6e4, s.D), A, sz, cv2.BORDER_REPLICATE, True); over(C, D, np.maximum(rgba[..., :3], 0), np.clip(rgba[..., 3], 0, 1), z)
+        v = s.v; sz = C.shape[1::-1]; A = s.shift(A); rgba = move(np.dstack([s.C, s.a]), A, sz); z = move(np.where(s.D > 5e4, 6e4, s.D), A, sz, cv2.BORDER_REPLICATE, True); over(C, D, np.maximum(rgba[..., :3], 0), np.clip(rgba[..., 3], 0, 1), z)
 def mirror_mix(bg, ship=None, Am=None):
     """the picture in still water: place plus moved ship, half size, with alpha for 'sky here'"""
     m = bg.mir.copy()
     if ship is not None:
-        B = Am.copy(); B[:, 2] /= 2; q = np.maximum(cv2.warpAffine(ship.v.mir, B, (m.shape[1], m.shape[0]), flags=cv2.INTER_LINEAR), 0); a = np.clip(q[..., 3:], 0, 1); m[..., :3] = m[..., :3] * (1 - a) + q[..., :3]; m[..., 3:] = m[..., 3:] * (1 - a) + a
+        B = ship.shift(Am); B[:, 2] /= 2; q = np.maximum(cv2.warpAffine(ship.v.mir, B, (m.shape[1], m.shape[0]), flags=cv2.INTER_LINEAR), 0); a = np.clip(q[..., 3:], 0, 1); m[..., :3] = m[..., :3] * (1 - a) + q[..., :3]; m[..., 3:] = m[..., 3:] * (1 - a) + a
     return m
 # ---------------------------------------------------------------- people on a see-through layer or on the picture
 class Person(E.Card):
