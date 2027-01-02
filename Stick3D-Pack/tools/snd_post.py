@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Soft things and film look of the bucket-of-sand Short, laid over the Blender pictures (blender-bg/sndsets.py). Same usage as bls_post.py, whose mist, steam and sprites it uses.
+   wet = damp grey morning on the hill, top = sunny summit, morn = depot and doorstep in the morning sun"""
+import bls_post as P
+from bls_post import *
+P.MISTS.update(wet=dict(base=1 / 2300, low=1 / 620, top=24, col=None), top=dict(base=1 / 5200, low=1 / 1900, top=26, col=(0.78, 0.83, 0.90), sky=0.97), morn=dict(base=1 / 2600, low=1 / 520, top=12, col=(0.93, 0.86, 0.74), sky=0.95)); P.LIGHT.update(wet=0.84, top=1.0, morn=1.0)
+P.FILM.update(wet=("day", 0.34, 0.004, 0.94), top=("dawn", 0.34, 0.004, 0.98), morn=("dawn", 0.36, 0.004, 0.95))
+DRV = (-2.40, -0.80, 0.80, 2.40); WHITE = np.array([0.93, 0.95, 0.97]); SAND = np.array([0.86, 0.70, 0.44])
+def puffrun(img, z, cam, t, src, rate, life, v, r0, r1, al, col, seed=0, gate=None, lum=(0.25, 0.75), stretch=1.0):
+    """puffs born at src(tb) with speed v +- spread, slowing down and spreading"""
+    todo = []
+    for i in range(int((t - life) * rate), int(t * rate) + 1):
+        tb = (i + rnd(i, seed)) / rate; a = t - tb
+        if not 0 < a < life: continue
+        g = gate(tb) if gate else 1.0
+        if g <= 0.01: continue
+        w = np.array(v) * np.array([0.6 + 0.8 * rnd(i, seed + 1), 2 * rnd(i, seed + 2) - 1, 0.5 + rnd(i, seed + 3)]); q = np.asarray(src(tb, i), float) + w * (1 - math.exp(-3 * a)) / 3 + np.array([0, 0, 0.10 * a]); u = a / life; todo.append((q, r0 + (r1 - r0) * u ** 0.7, al * g * float(sm(u * 9) * (1 - u) ** 1.3), i))
+    for q, r, a, i in sorted(todo, key=lambda e: -np.linalg.norm(e[0] - cam.c)): stamp(img, z, cam, q, r, a, col, i % len(P.PA), rnd(i, seed + 5) * 360, stretch, None, 1.0, lum, 0.4 * r)
+def spray(img, z, cam, t, k=1.0, until=99.0):
+    """the spinning drivers throw a low wet mist back down the hill"""
+    for j, x in enumerate(DRV): puffrun(img, z, cam, t, lambda tb, i: cam.eng((x - 0.10, -0.78, 0.05)), 26, 0.75, (-2.4, 0.30, 0.75), 0.05, 0.34, 0.16 * k, WHITE * 0.86, seed=11 * j + 1, gate=lambda tb: float(tb < until))
+def leak(img, z, cam, t, k=1.0):
+    """steam from the cylinder cocks and the pop valve of a standing engine"""
+    puffrun(img, z, cam, t, lambda tb, i: cam.eng((4.2, -1.25, 0.55)), 16, 1.5, (0.5, 0.9, 0.35), 0.06, 0.55, 0.20 * k, WHITE, seed=71)
+def motes(img, cam, t, n=70, col=(1.0, 0.90, 0.68), k=0.5, seed=3):
+    """dust and pollen floating in the sun, soft because they are close to the lens"""
+    lay = np.zeros((H // 2, W // 2, 3), np.float32)
+    for i in range(n): x = (rnd(i, seed) * 1.2 - 0.1 + 0.012 * t * (rnd(i, seed + 1) + 0.3) + 0.010 * math.sin(t * 0.9 + i)) % 1.1; y = (rnd(i, seed + 2) * 1.2 - 0.008 * t * (rnd(i, seed + 3) + 0.2) + 0.008 * math.sin(t * 0.7 + 2 * i)) % 1.1; r = 1.2 + 5.5 * rnd(i, seed + 4) ** 3; a = (0.35 + 0.65 * rnd(i, seed + 5)) * (0.55 + 0.45 * math.sin(t * 1.3 + i * 1.9)) / (1 + 0.35 * r); cv2.circle(lay, (int(x * W / 2 * 8), int(y * H / 2 * 8)), int(r * 8), tuple(float(c * a) for c in col), -1, cv2.LINE_AA, 3)
+    img += cv2.resize(cv2.GaussianBlur(lay, (0, 0), 1.1), (W, H), interpolation=cv2.INTER_LINEAR) * k
+def beams(img, z, ang=-32.0, k=0.10, seed=2, col=(1.0, 0.87, 0.62), t=0.0, top=0.9):
+    """fake sun beams falling from the upper left: soft stripes, thinner toward the ground, only where there is air in front of something"""
+    y, x = np.mgrid[0:H // 8, 0:W // 8].astype(np.float32); a = math.radians(ang); u = (x * math.cos(a) + y * math.sin(a)) / 17.0; s = sm((vn(u + 0.03 * t, u * 0 + 1.5, seed) - 0.45) / 0.35) * np.clip(1 - y / (H / 8) / top, 0, 1) ** 0.8; s = cv2.resize(cv2.GaussianBlur(s.astype(np.float32), (0, 0), 1.6), (W, H), interpolation=cv2.INTER_LINEAR); img += (s * np.clip(z / 30.0, 0.12, 1.0))[..., None] * np.array(col, np.float32) * k
+def vn(x, y, s=0): return P.vn(np.asarray(x, np.float32), np.asarray(y, np.float32), s)
+def s7x(t): return 688.0 + 0.95 * (1 - float(sm((t - 26.0) / 3.1))) + 0.10 * float(sm((t - 29.65) / 0.65))
+def shot_fx(name, img, z, cam, meta, t):
+    look = meta["look"]; M = P.MISTS[look]; zref = cam.c[2] - 3.0
+    if name == "S5": zref = cam.c[2] - 30.0; M = dict(M, low=1 / 260, top=16)
+    if name == "S4": M = dict(M, base=1 / 2600, low=1 / 900)
+    if name not in ("S9a", "S9b"): img = mist(img, cam.zl, cam, M, t, zref)
+    if name == "S9a": img = img * 0.58
+    em = meta["emit"]
+    if em and name not in ("S4", "S9a", "S9b", "S7a"): steam(img, z, cam, em, t, look, {"S3": 0.8, "S10": 0.8, "S12": 0.7}.get(name, 1.0))
+    if name in ("S1a", "S1b", "S2b", "S6a", "S6b"): spray(img, z, cam, t, 1.5 if name == "S2b" else 1.0)
+    if name in ("S3", "S10", "S12", "S7b"): leak(img, z, cam, t)
+    if name == "S7a":                                                       # crunch: a low puff of sand dust where the wheel bites
+        puffrun(img, z, cam, t, lambda tb, i: cam.eng((-2.40 - 0.05 + 0.10 * rnd(i, 3), -0.76, 0.03)), 60, 0.95, (-0.55, 0.45, 0.42), 0.02, 0.19, 0.30, SAND, seed=5, gate=lambda tb: float(sm((tb - 27.22) / 0.05) * (1 - 0.85 * sm((tb - 27.5) / 0.9))) + 0.5 * float(29.70 < tb < 29.95)); spray(img, z, cam, t, 0.7, 27.25)
+    if name == "S8": puffrun(img, z, cam, t, lambda tb, i: cam.eng((-2.55, -0.80, 0.10)), 18, 0.8, (-0.7, 0.3, 0.3), 0.03, 0.16, 0.15, WHITE, seed=9)
+    if name == "S4": beams(img, np.minimum(z, 3.0) * 4, -58, 0.05, 5, (0.95, 0.92, 0.85), t); puffrun(img, z, cam, t, lambda tb, i: cam.eng((-4.15, 0.35 - 0.7 * rnd(i, 9), 2.10)), 7, 2.2, (-0.25, 0.1, 0.35), 0.05, 0.42, 0.05, WHITE * 0.8, seed=31); motes(img, cam, t, 40, (1.0, 0.62, 0.30), 0.35)
+    if name == "S9a": puffrun(img, z, cam, t, lambda tb, i: (-0.35 + 0.8 * float(sm((tb - 37.5) / 0.65)), -0.12, 1.50 + 0.17 * float(tb > 38)), 10, 1.0, (0.45, 0.06, 0.16), 0.03, 0.19, 0.22, np.array([1, 1, 1.0]), seed=8, gate=lambda tb: max(0.0, math.sin(tb * 2.9)))
+    if name == "S9b": puffrun(img, z, cam, t, lambda tb, i: (float(np.interp(tb, [38.8, 39.3, 40.1, 41.4, 42.55, 42.8, 44], [-4.1, -3.9, -2.6, -0.6, 0.75, 0.82, 0.82])) + 2.3 - 1.6 * rnd(i, 4), -3.2 + 3.0 * rnd(i, 6), 0.25), 26, 1.1, (1.2, 0.8, 1.1), 0.25, 1.5, 0.15, SAND * 1.05, seed=2, gate=lambda tb: float(tb < 42.75)); motes(img, cam, t, 60, (1.0, 0.82, 0.45), 0.6)
+    if name == "S11" and cam.E is None: pass
+    if look == "morn": beams(img, z, -34, 0.085 if name == "S3" else 0.05, 2, t=t); motes(img, cam, t, 60 if name == "S3" else 24, k=0.45)
+    if look == "top": beams(img, z, -30, 0.05, 7, t=t); motes(img, cam, t, 70, k=0.5)
+    return img
+P.shot_fx = shot_fx
+if __name__ == "__main__": P.main()
