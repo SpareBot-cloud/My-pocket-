@@ -41,7 +41,7 @@ export type Outfit = {
   vest?: string; jacket?: string; coat?: string; lapel?: boolean; buttons?: number;
   pants: string; belt?: string; shoes: string;
   hair?: "whiteSides" | "slick" | "none"; hairColor?: string; mustache?: string; glasses?: boolean; brows?: string;
-  hat?: "fedora" | "cap" | "hard" | "beanie" | "trapper" | "bowler" | "naval" | "flat" | "fire" | "none"; hatColor?: string; /** reflective band across a vest/jacket (hi-vis) */ stripe?: string; collarUp?: boolean; shade?: number;
+  hat?: "fedora" | "cap" | "hard" | "beanie" | "trapper" | "bowler" | "naval" | "flat" | "fire" | "top" | "helmet" | "bonnet" | "knit" | "paper" | "none"; hatColor?: string; /** reflective band across a vest/jacket (hi-vis) */ stripe?: string; collarUp?: boolean; shade?: number;
   /** V2.1+: story-fit footwear (default leather) + accent colour (laces/stripe/strap) */
   shoeStyle?: ShoeStyle; shoeAccent?: string;
   /** V2.2: closed high-collar jacket (gakuran) instead of the V opening */
@@ -56,6 +56,8 @@ export type Outfit = {
   suit?: boolean; patches?: boolean; robe?: boolean; apron?: string; turnout?: string; bushy?: boolean; shades?: boolean; top?: string;
   /** airport Short: pinstripes (colour), gold wristwatch, gold name badge (two lines), seen from behind, dress instead of coat + trousers, pearls, hair up with a bun (colour), close-cropped hair (colour), belted trench coat, country pin, fountain pen in a hand, thick round glasses, white of the eyes (dark skin) */
   stripes?: string; watch?: string; badge?: [string, string]; back?: boolean; dress?: string; pearls?: boolean; bun?: string; crop?: string; trench?: boolean; flag?: "BR" | "GB" | "NG" | "CH" | "US"; pen?: "l" | "r"; round?: string; eyeWhite?: boolean; /** low dress shoes instead of laced boots (sheet body) */ low?: boolean;
+  /** Plimsoll line Short (1870s): long full beard (colour; add mustache), side whiskers (colour), shawl (colour), full judge's wig, monocle, load line mark printed on the shirt (colour), sideways stripes (colour), knitted jersey, constable's belt + collar */
+  full?: string; chops?: string; shawl?: string; wig?: boolean; monocle?: boolean; mark?: string; hoops?: string; jersey?: boolean; police?: boolean; /** floor-length dress */ gown?: boolean;
 };
 
 const rad = (d: number) => (d * Math.PI) / 180;
