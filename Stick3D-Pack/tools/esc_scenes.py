@@ -98,7 +98,7 @@ def S10(t):
     if t > 45.35: f.man(dict(o="flame", s=dict(t=q((ph + .4) % 1, 1 / 24), fire2=True, look=[q(lerp(-.1, .2, sh), .1) if t > 46.4 else .5, q(lerp(-.1, .8, e01(t, 46.3, 46.5)) - .7 * sh, .1)], brow=q(lerp(0, 1, e01(t, 46.5, 46.8)), .2), smile=q(lerp(.9, -.6, e01(t, 46.5, 46.8)), .1), chew=q(.55 * (1 - abs(t - 46.72) / .18) if abs(t - 46.72) < .18 else 0, .1), l=[q(lerp(-20, -34, sh), .5), q(lerp(38, 54 + 2 * math.sin(t * 12) * 0, sh), .5)], r=[q(lerp(20, 34, sh), .5), q(lerp(38, 54, sh), .5)], lh="open", rh="open")), lerp(-2.6, -.62, k), y0 - 1.15, h=2.0, z=.42, lit=1.0, emit=.55)
     f.lamp = [(np.array([.4, y0 - .6, h(.4, y0) + 1.3]), 1.1)] + ([(np.array([lerp(-2.6, -.62, k), y0 - .7, h(0, y0) + 1.5]), 1.6)] if t > 45.35 else []); return f
 def S11(t):
-    f = F(view=(1.03 + .08 * (t - 47.95) / 2.15, .5, .5), shake=shake(t, 1.2), focus=2.9, blur=2.5); f.fires = [("dying", 1.0)]; f.plumes = PL["S11"]; f.sun = 1.0; f.glow = .9; return f
+    f = F(view=(1.03 + .08 * (t - 47.95) / 2.15, .5, .5), shake=shake(t, 1.2), focus=2.9, blur=2.5); f.var = os.environ.get("S11V", "A"); f.fires = [("dying", 1.0)]; f.plumes = PL["S11"]; f.sun = 1.0; f.glow = .9; return f
 def S12(t):
     u = t - 50.10; f = F(view=(1.04 + .10 * u / 4.1, .5, .5), shake=shake(t, 1)); f.plumes = PL["S12"]; f.haze = dict(base=1 / 1600); f.wind = .5
     for w, a, x1, y1 in (("c1", 51.75, .55, 93.3), ("c4", 52.55, -1.15, 92.9)):
@@ -113,7 +113,9 @@ def S14f(t, pdir):
     import OpenEXR
     def rd(n): c = OpenEXR.File(f"{pdir}/S14/{n}.exr").parts[0].channels; a = (c.get("RGB") or c.get("RGBA")).pixels.astype(np.float32); return a
     st = 58.30; i = int(round(t * 30)); a = rd("C0") if t < st + .04 else rd("C1") if t < FLIP[0] else rd("END") if i > int(FLIP[1] * 30) else rd(f"f{i:04d}"); H0, W0 = a.shape[:2]
-    k1, k2 = e01(t, 56.3, 58.1), e01(t, 59.6, 60.7); z = lerp(lerp(1.16, 1.52, k1), 1.05, k2); z = lerp(z, 1.42, e01(t, 62.2, 63.3)) + .03 * e01(t, 63.2, 63.8); cx = lerp(lerp(.53, .600, k1), .46, k2); cx = lerp(cx, .625, e01(t, 62.2, 63.3)); cy = lerp(lerp(.50, .52, k1), .52, k2); cy = lerp(cy, .52, e01(t, 62.2, 63.3)); sk = math.exp(-max(0, t - st) * 9) * (t > st) * 7
+    if st < t >= FLIP[0] and i <= int(FLIP[1] * 30):                      # page-turn frames hold only the book: the rest is the END picture
+        m = np.zeros((H0, W0), np.float32); m[int(.23 * H0):int(.69 * H0), :int(.87 * W0)] = 1; m = cv2.GaussianBlur(m, (0, 0), .004 * H0)[..., None]; a = a[..., :3] * m + cv2.resize(rd("END")[..., :3], (W0, H0), interpolation=cv2.INTER_AREA) * (1 - m)
+    k1, k2 = e01(t, 56.3, 58.1), e01(t, 59.6, 60.7); z = lerp(lerp(1.16, 1.52, k1), 1.05, k2); z = lerp(z, 1.80, e01(t, 62.2, 63.3)) + .03 * e01(t, 63.2, 63.8); cx = lerp(lerp(.53, .600, k1), .46, k2); cx = lerp(cx, .73, e01(t, 62.2, 63.3)); cy = lerp(lerp(.50, .52, k1), .52, k2); cy = lerp(cy, .52, e01(t, 62.2, 63.3)); sk = math.exp(-max(0, t - st) * 9) * (t > st) * 7
     def cut(a, dy=0.0, sc=1.0):
         z = globals()["_z"] * sc; k = E.W / W0 * z; A = np.array([[1 / k, 0, _c[0] * W0 - E.W / 2 / k], [0, 1 / k, _c[1] * H0 - E.HH / 2 / k - dy * H0]]); A[0, 2] = min(max(A[0, 2], 0), W0 - E.W / k) if sc == 1 else A[0, 2]; A[1, 2] = min(max(A[1, 2], 0), H0 - E.HH / k) if dy == 0 and sc == 1 else A[1, 2]; return cv2.warpAffine(a, A, (E.W, E.HH), flags=(cv2.INTER_AREA if k < .7 else cv2.INTER_LINEAR) | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE if a.shape[2] == 3 else cv2.BORDER_CONSTANT)
     globals()["_z"], globals()["_c"] = z, (cx, cy); C = cut(a[..., :3])
@@ -144,7 +146,7 @@ def places(n):
         C = lambda x, y: circ(x, y, 9.5, 7.2)
         def a(x, y): d = C(x, y); b = front(-11, 6.4, 3.0, 7)(x, y) + 37.5; lag = np.where(y > 9.5, np.clip(7.5 - np.abs(x), 0, 9) * .16, 0); return np.where(d < 0, -50.0, b + lag + .25 * np.exp(-d / 1.5))
         T["main"] = a; o["main"] = Fire(lambda x, y: np.where(C(x, y) < .25, INF, a(x, y)), (-19, 19, -26, 36), .95, 4.6, 1.25, seed=10, t0=37.8, t1=42.1, cap=520, lean=.75, foot=.35)
-    if n == "S11": b = T["dying"] = lambda x, y: np.where(y < .12 + .22 * (fbm(x * 2, y * 2, 6, 3) - .5), 0.0, INF); o["dying"] = Fire(lambda x, y: 47.2 + .35 * vn(x * 3, y * 3, 2), (-1.0, .9, -.95, .0), .17, .50, 2.0, clips=("low0", "low1"), seed=11, cap=60)
+    if n == "S11": b = T["dying"] = lambda x, y: np.where(y < .12 + .22 * (fbm(x * 2, y * 2, 6, 3) - .5), 0.0, INF); o["dying"] = Fire(lambda x, y: 47.2 + .35 * vn(x * 3, y * 3, 2), (-1.0, .9, -.95, .0), .17, .50, 3.1, clips=("low0", "low1"), seed=11, cap=60)
     if n == "S15": a = T["main"] = lambda x, y: np.where(y > 52, 63 + front(74, 2.4, 6, 12)(x, y), 0.0); o["main"] = Fire(a, (-60, 60, 52, 97), 2.1, 11.0, 5, seed=12, t0=63.5, t1=67.5, cap=300, lean=.2)
     if n == "S12": T["all"] = lambda x, y: np.where(y < 95.0 + 5 * (fbm(x / 2.6, y / 2.6, 8, 4) - .5), 0.0, INF)
     if n == "S13": T["all"] = lambda x, y: 0.0 * x
@@ -154,7 +156,7 @@ def _pl():
     wall = lambda sd, xs, ys, n, tall, size=12, op=.8, lean=.3: plume(g(sd), xs, ys, n, size, size * .85, op, (.06, .13), lean, tall)
     return dict(S1=plume(g(1), (-17, 17), (-22, -14), 14, 12, 9, .8) + wall(2, (-32, 32), (-50, -24), 34, 30, 13), S2=plume(g(3), (-75, 25), (-56, -36), 30, 20, 15, .62, (.06, .12), .5) + wall(4, (-90, 20), (-110, -55), 34, 40, 24, .6), S3=plume(g(5), (-9, 9), (-16, -9), 10, 9, 7, .75) + wall(6, (-25, 25), (-40, -20), 30, 30, 13), S4=plume(g(7), (-22, 8), (-20, -13), 12, 12, 9, .8) + wall(8, (-40, 15), (-45, -22), 32, 34, 13),
         S5=wall(9, (-60, -6), (-46, -26), 40, 30, 13), S6=wall(9, (-60, -6), (-46, -26), 40, 30, 13) + plume(g(31), (-3, 1.0), (1.2, 2.4), 6, 2.4, 1.2, .2, (.3, .5)), S6b=plume(g(10), (-14, 14), (-18, -11), 12, 12, 9, .85) + wall(11, (-28, 28), (-42, -20), 34, 32, 13), S7=wall(13, (-50, 50), (96, 130), 10, 30, 20, .22),
-        S8=plume(g(14), (-4.5, -1.6), (-.6, 6), 9, 2.2, 1.5, .15, (.22, .4)) + plume(g(24), (1.6, 4.5), (-.6, 6), 9, 2.2, 1.5, .15, (.22, .4)) + plume(g(15), (-6, 6), (7, 13), 12, 6, 4.5, .55, (.15, .25)), S9=plume(g(16), (-17, 17), (-26, -12), 10, 8, 8, .5, (.2, .3), .9), S11=plume(g(17), (-.6, .8), (-.8, -.05), 7, .9, .55, .4, (.3, .5), .15) + plume(g(18), (-14, -5), (-9, 2), 7, 6, 5, .3, (.1, .2)), S12=plume(g(19), (-20, 14), (60, 84), 12, 8, 7, .3, (.05, .1)), S13=plume(g(20), (-9, 9), (2, 13), 12, 3.2, 3.0, .35, (.1, .2)) + wall(23, (-40, 40), (40, 80), 10, 20, 16, .22),
+        S8=plume(g(14), (-4.5, -1.6), (-.6, 6), 9, 2.2, 1.5, .15, (.22, .4)) + plume(g(24), (1.6, 4.5), (-.6, 6), 9, 2.2, 1.5, .15, (.22, .4)) + plume(g(15), (-6, 6), (7, 13), 12, 6, 4.5, .55, (.15, .25)), S9=plume(g(16), (-17, 17), (-26, -12), 10, 8, 8, .5, (.2, .3), .9), S11=plume(g(17), (-.6, .8), (-.8, -.05), 9, 2.2, .16, .07, (.3, .5), .85) + plume(g(18), (-14, -5), (-9, 2), 7, 6, 5, .3, (.1, .2)), S12=plume(g(19), (-20, 14), (60, 84), 12, 8, 7, .3, (.05, .1)), S13=plume(g(20), (-9, 9), (2, 13), 12, 3.2, 3.0, .35, (.1, .2)) + wall(23, (-40, 40), (40, 80), 10, 20, 16, .22),
         S15=wall(21, (-60, 60), (86, 100), 44, 42, 16, .8, .12) + plume(g(22), (-12, 10), (2, 22), 16, 3.0, 2.6, .3, (.12, .2)))
 PL = _pl()
 _ST = {}
