@@ -48,7 +48,7 @@ TILE = [_tile(1), _tile(2), _tile(5, lo=6, hi=40, p=1.0)]
 _ENV = {}
 def env(name):
     if name not in _ENV:
-        h, st, rot, az, el, en = SKYS[name]; a = cv2.cvtColor(cv2.imread(f"{PH}/{h}.hdr", cv2.IMREAD_UNCHANGED), cv2.COLOR_BGR2RGB); a = cv2.resize(a, (1024, 512), interpolation=cv2.INTER_AREA); a = np.minimum(a, 18.0) * st; low = a[250:262].mean((0, 1)); a[258:] = low; a = tint_blue(cv2.GaussianBlur(a, (0, 0), 1.6)).astype(np.float32); _ENV[name] = (a, math.radians(rot), a[:250].mean((0, 1)))
+        h, st, rot, az, el, en = SKYS[name]; a = cv2.cvtColor(cv2.imread(f"{PH}/{h}.hdr", cv2.IMREAD_UNCHANGED), cv2.COLOR_BGR2RGB); a = cv2.resize(a, (1024, 512), interpolation=cv2.INTER_AREA); a = np.minimum(a, 18.0) * st; low = a[250:262].mean((0, 1)); a[258:] = low; a = tint_blue(cv2.GaussianBlur(a, (0, 0), dict(S14a=8, S14b=6, S15=6).get(name, 4.5))).astype(np.float32); _ENV[name] = (a, math.radians(rot), a[:250].mean((0, 1)))
     return _ENV[name]
 @nb.njit(fastmath=True, cache=True)
 def _env(e, rot, x, y, z):
@@ -86,13 +86,13 @@ def _sea(C, D, ray, cam, W, t, T0, T1, T2, e, rot, M, f, px, py, mir, mq, par, s
             X = cam[0] + dx * s; Y = cam[1] + dy * s; gx = gy = 0.0; jac = 1.0
             for i in range(nw):
                 q = W[i, 0] * X0 + W[i, 1] * Y0 - W[i, 2] * t + W[i, 3]; cs = math.cos(q); gx += W[i, 4] * W[i, 0] * cs; gy += W[i, 4] * W[i, 1] * cs; jac -= W[i, 5] * (W[i, 0] * W[i, 6] + W[i, 1] * W[i, 7]) * math.sin(q)
-            gx *= damp; gy *= damp; ln = math.sqrt(dx * dx + dy * dy + dz * dz); dist = s * ln; fade = 1.0 / (1.0 + (dist / 45.0) ** 1.5); f2 = 1.0 / (1.0 + (dist / 14.0) ** 2)
+            gx *= damp; gy *= damp; ln = math.sqrt(dx * dx + dy * dy + dz * dz); dist = s * ln; fade = 1.0 / (1.0 + (dist / 45.0) ** 1.5); f2 = 1.0 / (1.0 + (dist / 14.0) ** 2); fp = s / f / math.sqrt(max(.02, -dz / ln)); fade /= 1 + (fp * 62.0 * .55) ** 2; f2 /= 1 + (fp * 190.0 * .55) ** 2; f3 = 1 / (1 + (fp * 21.0 * .55) ** 2)   # ripples smaller than a pixel would only sparkle
             a0, a1, a2 = _tx(T0, (X + .55 * t) * 62.0, (Y + .30 * t) * 62.0); b0, b1, b2 = _tx(T1, (X * .83 - Y * .55 - .42 * t) * 190.0, (X * .55 + Y * .83 + .35 * t) * 190.0); c0, c1, c2 = _tx(T0, (Y * .9 + .2 * t) * 21.0, (X * .9 - .35 * t) * 21.0)
-            gx += det * (fade * .085 * a0 + f2 * .060 * b0 + .060 * c0 / (1 + dist / 260.0)); gy += det * (fade * .085 * a1 + f2 * .060 * b1 + .060 * c1 / (1 + dist / 260.0))
+            gx += det * (fade * .085 * a0 + f2 * .060 * b0 + .060 * c0 * f3 / (1 + dist / 260.0)); gy += det * (fade * .085 * a1 + f2 * .060 * b1 + .060 * c1 * f3 / (1 + dist / 260.0))
             nl = 1 / math.sqrt(gx * gx + gy * gy + 1); nx, ny, nz = -gx * nl, -gy * nl, nl; vx, vy, vz = dx / ln, dy / ln, dz / ln; cosv = -(vx * nx + vy * ny + vz * nz)
             
             if cosv < .14: k = .14 - cosv * .72 - .04; k = max(k, 0.0); nx -= vx * k; ny -= vy * k; nz -= vz * k; nl = 1 / math.sqrt(nx * nx + ny * ny + nz * nz); nx *= nl; ny *= nl; nz *= nl; cosv = max(.06, -(vx * nx + vy * ny + vz * nz))
-            F = .02 + .98 * (1 - cosv) ** 5 * (1 - .35 * min(1.0, dist / 400.0)); rx, ry, rz = vx + 2 * cosv * nx, vy + 2 * cosv * ny, vz + 2 * cosv * nz; rz = math.sqrt(rz * rz + .0012); rl = 1 / math.sqrt(rx * rx + ry * ry + rz * rz); rx *= rl; ry *= rl; rz *= rl
+            F = .02 + .98 * (1 - cosv) ** 5 * (1 - .35 * min(1.0, dist / 400.0)); rx, ry, rz = vx + 2 * cosv * nx, vy + 2 * cosv * ny, vz + 2 * cosv * nz; hid = min(1.0, max(0.0, (.05 - rz) / .22)); hid = hid * hid * (3 - 2 * hid) * .8; rz = .5 * (rz + math.sqrt(rz * rz + .008)) + .01; rl = 1 / math.sqrt(rx * rx + ry * ry + rz * rz); rx *= rl; ry *= rl; rz *= rl
             s0, s1, s2 = _env(e, rot, rx, ry, rz); far = min(L0, 2.0 + s * .6) if L0 > 0 else 9.0
             qx, qy, qz = X + rx * far - cam[0], Y + ry * far - cam[1], -(Z + rz * far) + 2 * Z - cam[2]; zc = -(qx * M[0, 2] + qy * M[1, 2] + qz * M[2, 2])
             if zc > .2:
@@ -104,6 +104,7 @@ def _sea(C, D, ray, cam, W, t, T0, T1, T2, e, rot, M, f, px, py, mir, mq, par, s
             # the body of the water: deep colour, lighter and greener where light shines through a thin crest
             cr = min(1.0, max(0.0, Z * chop + .35 + .6 * (1 - nz))); cr = cr * cr; B = [0.0, 0.0, 0.0]
             for i in range(3): B[i] = (deep[i] * (1 - cr) + shal[i] * cr) * (skyavg[i] * lit + suncol[i] * (.25 + .5 * sh))
+            s0 = s0 * (1 - hid) + (B[0] * 1.6 + .10 * skyavg[0]) * hid; s1 = s1 * (1 - hid) + (B[1] * 1.6 + .10 * skyavg[1]) * hid; s2 = s2 * (1 - hid) + (B[2] * 1.6 + .10 * skyavg[2]) * hid   # a ray that leaves downwards meets the next wave, not the sky
             if d0 < 3e4 and clear > 0:
                 tr = math.exp(-(d0 - s) * ln * clear); B[0] = B[0] * (1 - tr * .72) + C[r, c, 0] * tr * .72; B[1] = B[1] * (1 - tr * .9) + C[r, c, 1] * tr * .9; B[2] = B[2] * (1 - tr * .9) + C[r, c, 2] * tr * .9
             sp = max(0.0, rx * sun[0] + ry * sun[1] + rz * sun[2]); pw = 900.0 / (1 + dist * rough); g = sp ** pw * glit * (1 + pw * .02)
@@ -122,11 +123,17 @@ class Sea:
     def __init__(s, shot, waves, detail=1.0, mirror_far=12.0, rough=.02, clear=.9, chop=1.0, far_h=90.0, fleck=1.0, glitter=0.0, mirk=1.0, soft=0.0, deep=(.010, .024, .030), shallow=(.050, .092, .088), ships=(), hulls=(), foam=(.38, 2.2, .55)):
         s.W = waves; s.env, s.rot, avg = env(shot); h, st, rot, az, el, en = SKYS[shot]; a, e = math.radians(az), math.radians(el); s.sun = np.array([math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)]); s.suncol = np.array([1.0, .93, .82]) * en / math.pi * 1.25; s.avg = np.array(avg, float); s.par = np.array([detail, mirror_far, rough, clear, chop, far_h, fleck, glitter, mirk]); s.soft = soft; s.deep, s.shal = np.array(deep), np.array(shallow); s.ships = np.array([[x, y, math.cos(math.radians(yw)), math.sin(math.radians(yw)), L, p] for x, y, yw, L, p in ships] or np.zeros((0, 6)), float).reshape(-1, 6); s.h = np.array(list(hulls) or np.zeros((0, 40)), float).reshape(-1, 40); s.foam = np.array(foam, float)
     def draw(s, v, C, D, t, mir):
-        mir = np.ascontiguousarray((cv2.GaussianBlur(mir, (0, 0), s.soft * SC) if s.soft else mir).astype(np.float32)); z = _sea(C, D, v.ray, v.c.astype(np.float64), s.W.t, float(t), *TILE, s.env, s.rot, v.M.astype(np.float64), float(v.f), float(v.px), float(v.py), mir, mir.shape[1] / v.w, s.par, s.sun, s.suncol, s.avg, s.deep, s.shal, s.ships, s.h, s.foam); k = z < 5e4; D[k] = z[k]; return k
+        mir = np.ascontiguousarray((cv2.GaussianBlur(mir, (0, 0), s.soft * SC) if s.soft else mir).astype(np.float32)); z = _sea(C, D, v.ray, v.c.astype(np.float64), s.W.t, float(t), *TILE, s.env, s.rot, v.M.astype(np.float64), float(v.f), float(v.px), float(v.py), mir, mir.shape[1] / v.w, s.par, s.sun, s.suncol, s.avg, s.deep, s.shal, s.ships, s.h, s.foam); k = z < 5e4; defringe(C, ~k & (D < 5e4), k); D[k] = z[k]; return k
 # ---------------------------------------------------------------- putting layers together
+def defringe(C, front, new):
+    """things in front were cut out against the sky, so their rim is pale: give the rim the colour of the thing itself, softened into what is now behind it"""
+    K3 = np.ones((3, 3), np.uint8); n = new.astype(np.uint8); rim = front & (cv2.dilate(n, K3) > 0)
+    if not rim.any(): return
+    ys, xs = np.nonzero(rim); y0, y1, x0, x1 = max(0, ys.min() - 4), ys.max() + 5, max(0, xs.min() - 4), xs.max() + 5; q = (slice(y0, y1), slice(x0, x1)); c = C[q]; r = rim[q]; g = lambda m: (cv2.blur(c * m[..., None], (5, 5)), cv2.blur(m, (5, 5))[..., None]); fi, wi = g((front[q] & ~r).astype(np.float32)); fn, wn = g(new[q].astype(np.float32)); ok = r & (wi[..., 0] > .1) & (wn[..., 0] > .03)
+    c[ok] = (.68 * fi / np.maximum(wi, 1e-4) + .32 * fn / np.maximum(wn, 1e-4))[ok]
 def over(C, D, rgb, a, z, soft=None):
     """premultiplied layer with its own distance over the picture"""
-    vis = (z < D) | (D > 5e4); al = a * vis; C *= (1 - al[..., None]); C += rgb * vis[..., None]; D[:] = np.where(al > .5, z, D)
+    vis = (z < D) | (D > 5e4); al = a * vis; front = (D < 5e4) & ~vis & (a > .5); C *= (1 - al[..., None]); C += rgb * vis[..., None]; D[:] = np.where(al > .5, z, D); defringe(C, front, al > .5)
 class Ship:
     """a moving see-through layer: people can stand on it; draw() warps everything at once"""
     def __init__(s, path): s.p = place(path)

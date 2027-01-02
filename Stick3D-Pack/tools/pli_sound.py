@@ -13,7 +13,7 @@ def lp(x, hz): X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); return n
 hp = lambda x, hz: x - lp(x, hz); nrm = lambda x: x / max(1e-9, np.abs(x).max()); rms = lambda x: x / max(1e-9, np.sqrt((x ** 2).mean()))
 def fade(x, a=.01, b=.05): x = x.copy(); na, nb = max(1, int(a * SR)), max(1, int(b * SR)); x[:na] *= np.linspace(0, 1, na); x[-nb:] *= np.linspace(1, 0, nb); return x
 def pitch(x, k): n = int(len(x) / k); return np.interp(np.arange(n) * k, np.arange(len(x)), x)      # k > 1 higher and shorter
-POOL = {"rocks": ("waves/rocks", 0), "sand": ("waves/sand", 0), "gale": ("wind/gale", 0), "open": ("wind/open", 0), "murmur": ("cafe/busy", 0), "cheer": ("crowd/cheer", 0), "cheer2": ("crowd/cheer", 3), "boo": ("crowd/boo", 0), "st1": ("step/stone", 0), "st2": ("step/stone", 2), "st3": ("step/concrete", 1), "fb1": ("step/floorboard", 0), "fb2": ("step/floorboard", 2), "chain": ("chain/rattle", 0), "chain2": ("chain/rattle", 2), "slam": ("door/slam", 0), "boom": ("boom/door", 0), "creak": ("door/creak", 0), "floor": ("floor/creak", 0), "swing": ("swing/creak", 0), "pen": ("pen/ballpoint", 0), "pen2": ("pen/ballpoint", 2), "drop": ("water/drop", 0), "plunge": ("splash/plunge", 0), "big": ("splash/big", 0), "small": ("splash/small", 0), "small2": ("splash/small", 3), "pour": ("water/pour", 0), "bub": ("bubble/rise", 0), "coins": ("coins/floor", 0), "coins2": ("coins/handful", 0), "heavy": ("land/heavy", 0), "wood": ("land/wood", 0), "bag": ("bag/drop", 0), "stapler": ("stapler/press", 0), "drawer": ("drawer/wood", 0), "paper": ("paper/page", 0), "slidep": ("slide/paper", 0), "horn": ("ship_horn/blast", 0), "stamp": ("stamp/press", 0), "bell": ("bell/desk", 0), "saw": ("saw/wood", 0)}
+POOL = {"rocks": ("waves/rocks", 0), "sand": ("waves/sand", 0), "gale": ("wind/gale", 0), "open": ("wind/open", 0), "murmur": ("cafe/busy", 0), "cheer": ("crowd/cheer", 0), "cheer2": ("crowd/cheer", 3), "boo": ("crowd/boo", 0), "st1": ("step/stone", 0), "st2": ("step/stone", 2), "st3": ("step/concrete", 1), "fb1": ("step/floorboard", 0), "fb2": ("step/floorboard", 2), "chain": ("chain/rattle", 0), "chain2": ("chain/rattle", 2), "slam": ("door/slam", 0), "boom": ("boom/door", 0), "creak": ("door/creak", 0), "floor": ("floor/creak", 0), "swing": ("swing/creak", 0), "pen": ("pen/ballpoint", 0), "pencil": ("pencil/write", 0), "broom": ("broom/sweep", 0), "pen2": ("pen/ballpoint", 2), "drop": ("water/drop", 0), "plunge": ("splash/plunge", 0), "big": ("splash/big", 0), "small": ("splash/small", 0), "small2": ("splash/small", 3), "pour": ("water/pour", 0), "bub": ("bubble/rise", 0), "coins": ("coins/floor", 0), "coins2": ("coins/handful", 0), "heavy": ("land/heavy", 0), "wood": ("land/wood", 0), "bag": ("bag/drop", 0), "stapler": ("stapler/press", 0), "drawer": ("drawer/wood", 0), "paper": ("paper/page", 0), "slidep": ("slide/paper", 0), "horn": ("ship_horn/blast", 0), "stamp": ("stamp/press", 0), "bell": ("bell/desk", 0), "saw": ("saw/wood", 0)}
 COOK = {"gull": "seagull", "ship": "wooden ship creaking"}
 S = {}
 for n, (sid, sd) in POOL.items():
@@ -54,9 +54,9 @@ put(5.0, S["ship"], -17, 0); put(5.35, peak("big"), -12, .5); put(6.25, peak("pl
 for t in (7.72, 8.42, 9.02): put(t, pitch(peak("small"), .9), -14, -.3 if t != 8.42 else .4)
 put(5.9, bp(S["pour"], 300, 4000)[:int(2.5 * SR)], -24, .1)
 # 3 chalk on the planks, 4 cell door and scratches on the wall
-for a, d in ((9.42, .50), (9.96, .42), (10.42, .26), (10.74, .28)): put(a, scrape(d, 1.45, 700, 6500, "saw"), -19, .1); put(a, pitch(peak("stamp"), 1.5), -21, .1)
+for a, d in ((9.42, .50), (9.96, .42), (10.42, .26), (10.74, .28)): put(a, scrape(d, .85, 300, 9000, "pencil"), -10, .1); put(a, pitch(peak("stamp"), 1.5), -21, .1)
 put(11.60, far(pitch(onset("slam"), .82), .5), -9, .4); put(11.63, far(pitch(onset("boom"), .9), .4), -10, .4); put(11.9, far(hp(onset("chain2"), 1200)[:int(.5 * SR)], .5), -24, .4)
-for a in (12.10, 13.05, 13.65): put(a, far(scrape(.34, .8, 1300, 8000, "pen"), .25, .5), -13, -.3)
+for a in (12.10, 13.05, 13.65): put(a, far(scrape(.34, .7, 400, 9000, "pencil"), .25, .5), -13, -.3)
 put(14.42, far(onset("drop"), .7), -17, .5)
 # 5 fog: a bell on the buoy, ship's timbers far away
 for t, g in ((15.05, 0), (16.05, -4)): put(t, far(lp(pitch(onset("bell"), .33), 1800), .4, 1.4), -19 + g, .3)
@@ -75,14 +75,14 @@ for i in range(8):
     t = 28.54 + i * .245; put(t, lp(pitch(peak("stapler"), .55), 2600), -14 - (i % 2) * 3, .4); put(t + .12, lp(pitch(peak("drawer"), 1.5)[:int(.14 * SR)], 1500), -17, .2)
 put(28.98, onset("paper"), -11, -.4); put(30.42, fade(S["cheer"][:int(1.85 * SR)], .05, .25), -17, -.4); put(30.47, fade(S["cheer2"][:int(1.8 * SR)], .08, .25), -18, .4)
 # 10, 11 the brush: one long stroke, then round the ring
-put(32.60, scrape(1.36, .62, 350, 2600, "saw"), -21, .1); put(34.40, scrape(.96, .66, 350, 2800, "saw"), -21, 0); put(33.9, fade(S["gull"][:int(1.3 * SR)], .02, .3), -27, .6)
+put(32.60, scrape(1.36, 1.0, 250, 7000, "broom"), -14, .1); put(34.40, scrape(.96, 1.15, 250, 7000, "broom"), -14, 0); put(33.9, fade(S["gull"][:int(1.3 * SR)], .02, .3), -27, .6)
 for i in range(4): put(36.06 + i * .22, lp(pitch(peak("stamp"), .8 + .07 * i), 3000), -12 - i, -.3 + .25 * i)
 # 12 loading: chain of the crane, the load lands, the hull goes down
 put(37.80, lp(onset("chain"), 3500)[:int(.8 * SR)], -18, 0); put(38.58, pitch(peak("heavy"), .8), -9, 0); put(38.60, pitch(peak("bag"), .8), -9, 0); put(38.85, lp(S["ship"], 1500)[:int(2.6 * SR)], -18, 0); put(39.02, pitch(peak("plunge"), .85), -16, .2)
 put(40.30, pitch(peak("small"), .85), -19, .2); put(41.48, pitch(onset("swing"), 1.1)[:int(.6 * SR)], -17, .2); put(41.55, lp(onset("chain2"), 4000)[:int(.35 * SR)], -19, .3)
 put(43.1, fade(S["gull"][:int(1.5 * SR)], .02, .3), -25, .5)
 # 14 today: a far horn, big water at the bow; 15 boxes
-put(45.45, far(fade(lp(S["horn"], 2600)[:int(1.5 * SR)], .05, .5), .3), -21, .3); put(47.45, pitch(peak("big"), .8), -15, -.3); put(48.45, pitch(peak("plunge"), .8), -16, .3)
+put(45.45, far(fade(lp(S["horn"], 5000)[:int(1.9 * SR)], .05, .6), .10), -15, .3); put(47.45, pitch(peak("big"), .8), -15, -.3); put(48.45, pitch(peak("plunge"), .8), -16, .3)
 for i, t in enumerate((49.62, 50.28, 50.86, 51.34)): put(t - .04, pitch(peak("wood"), 1.12 - .05 * i), -9 - (i == 3) * 2, 0); put(t - .03, lp(pitch(peak("drawer"), .9), 2500), -13, 0); put(t + .03, pitch(peak(("small", "small2")[i % 2]), 1.1), -16, (-.3, .3)[i % 2])
 put(52.35, pitch(onset("bub"), .9), -21, 0)
 # ---------------------------------------------------------------- music: own notes -> FluidSynth
