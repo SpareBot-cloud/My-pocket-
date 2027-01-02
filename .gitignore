@@ -29,3 +29,5 @@ Stick3D-Pack/engine/public/blsfx/*
 Stick3D-Pack/engine/public/airport/*.wav
 Stick3D-Pack/engine/public/airfx/
 Stick3D-Pack/engine/public/escfx/
+Stick3D-Pack/engine/public/plifx/
+Stick3D-Pack/engine/public/plimsoll/*.wav
