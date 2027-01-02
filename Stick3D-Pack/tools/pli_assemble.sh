@@ -7,7 +7,7 @@ HERE="$(cd "$(dirname "$0")/.." && pwd)"; mkdir -p "$1"; OUT="$(realpath "$1")";
 [ -f "$SND/voice_sfx.wav" ] || python3 "$HERE/tools/pli_sound.py" "$SND"
 cd "$HERE/engine"; R="--gl=swangle --log=error"; cp "public/plifx/seq/f${THUMB_F:-0048}.jpg" public/plifx/thumb.jpg
 npx remotion still src/indexPli.ts PliThumb "$OUT/thumbnail.jpg" --scale=1.5 --image-format=jpeg --jpeg-quality=94 $R
-[ -n "$SKIP_RENDER" ] || npx remotion render src/indexPli.ts Plimsoll "$OUT/raw.mp4" --scale=1.5 --concurrency=4 --crf=17 $R
+[ -n "$SKIP_RENDER" ] || npx remotion render src/indexPli.ts Plimsoll "$OUT/raw.mp4" --scale=1.5 --concurrency=4 --jpeg-quality=95 --crf=17 $R
 cd "$OUT"
 ffmpeg -loglevel error -y -i raw.mp4 -i "$SND/voice_sfx.wav" -map 0:v -map 1:a -c:v copy -af apad -c:a aac -b:a 192k -shortest voiced.mp4
 bash "$HERE/tools/thumb_first.sh" voiced.mp4 thumbnail.jpg th.mp4

@@ -294,6 +294,11 @@ def S15(t):
         if a < .62: s.ship(n_, (0, -.9, 1.5), up=k + drop - .0175 * sq, turn=w * i * .5 + .5 * math.sin(t * 1.6) * i * .4, side=.01 * i * math.sin(t * 1.6))
     s.sea(CALM, **BLUE, detail=.6, mirk=.8, soft=2, glitter=.5, clear=1.6, ships=[(0, -.9, 0, .5, .30)], hulls=[np.full(40, .16)]); [spray(s, t, t0 + .05, (dx, -1.0, .05), (dx * 2, -.5, 1.6), 70, (.55, .3, .55), .008, i + int(dx * 9) + 9, life=.7) for i, _, t0 in BX for dx in (-.25, .25)]; return s.end(.25, focus=3.8, blur=1.6, haze=((.68, .76, .84), 300, 2600))
 # ================================================================
+_G = {}
+def grade(n, c):
+    """last brightness step: faces in daylight end near #ECDCCC; fog keeps half of it (S5)"""
+    if n not in _G: from scipy.interpolate import PchipInterpolator as Pc; x = np.linspace(0, 1, 1024); g = Pc((0, .10, .40, .72, .82, 1), (0, .105, .465, .83, .915, 1))(x); _G[n] = (x + (g - x) * (.45 if n == "S5" else 1)).astype(np.float32)
+    c = np.interp(np.clip(c, 0, 1), np.linspace(0, 1, 1024), _G[n]).astype(np.float32); m = c.mean(-1, keepdims=True); return np.clip(m + (c - m) * 1.05, 0, 1)
 def frame(n, t, pdir): PL[0] = pdir; cv2.setNumThreads(int(os.environ.get("THREADS", 4))); return globals()[n](t)
 def times(n): t0, t1 = next(s[1:] for s in SHOTS if s[0] == n); return [i / 30 for i in range(int(round(t0 * 30)), int(round(t1 * 30)))]
 def main(a):
@@ -310,5 +315,5 @@ def main(a):
     for j, t in enumerate(ts):
         fn = f"{out}/f{int(round(t * 30)):04d}.jpg"
         if j % wn != wi or (len(a) < 4 and os.path.exists(fn)): continue
-        z = time.time(); E.save(fn + ".part.jpg", frame(n, t, pdir)); os.replace(fn + ".part.jpg", fn); print(n, round(t, 2), round(time.time() - z, 1), "s", flush=True)
+        z = time.time(); E.save(fn + ".part.jpg", grade(n, frame(n, t, pdir))); os.replace(fn + ".part.jpg", fn); print(n, round(t, 2), round(time.time() - z, 1), "s", flush=True)
 if __name__ == "__main__": main(sys.argv[1:])
