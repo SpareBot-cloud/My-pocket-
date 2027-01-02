@@ -78,7 +78,7 @@ def gauge_face():
     for i in range(31):
         a = math.radians(-135 + 270 * i / 30); s, k = math.sin(a), -math.cos(a); r0 = 0.80 if i % 5 == 0 else 0.86; d.line([(c + s * r0 * c, c + k * r0 * c), (c + s * 0.93 * c, c + k * 0.93 * c)], fill="#17120d", width=16 if i % 5 == 0 else 7)
         if i % 5 == 0: d.text((c + s * 0.66 * c, c + k * 0.66 * c), str(i), font=fnt(112), fill="#17120d", anchor="mm")
-    d.text((c, c + 0.27 * c), "MILES", font=fnt(62), fill="#8c1d16", anchor="mm"); d.text((c, c + 0.42 * c), "PER HOUR", font=fnt(62), fill="#8c1d16", anchor="mm"); im.save(f); return f
+    d.text((c, c + 0.27 * c), "MILES", font=fnt(56), fill="#8c1d16", anchor="mm"); d.text((c, c + 0.40 * c), "PER HOUR", font=fnt(46), fill="#8c1d16", anchor="mm"); im.save(f); return f
 def disc(name, x, r, m, n=72):
     """round picture facing -x"""
     me = bpy.data.meshes.new(name); q = [(-math.sin(2 * math.pi * i / n), math.cos(2 * math.pi * i / n)) for i in range(n)]; me.from_pydata([(x, a * r, b * r) for a, b in q], [], [list(range(n))]); uv = me.uv_layers.new(); [setattr(uv.data[i], "uv", (0.5 - a / 2, 0.5 + b / 2)) for i, (a, b) in enumerate(q)]; me.materials.append(m); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
@@ -87,7 +87,7 @@ def disc(name, x, r, m, n=72):
 def gauge(loc, r, needle, tilt=0.0, yaw=0.0, parent=None):
     """round brass gauge facing -x (toward the back of the cab); needle(t) = miles an hour"""
     e = bpy.data.objects.new("gauge", None); bpy.context.scene.collection.objects.link(e); br = mat("gbrass", "#c1943f", 0.20, 1.0, grime=0.15); J_ = [J.revolve("gcase", [(0.10, 0.0), (0.10, r * 1.02), (-0.015, r * 1.10), (-0.045, r * 1.10), (-0.050, r * 1.03), (-0.022, r * 0.99), (-0.020, r * 0.97)], br, n=72, c=(0, 0, 0), crease=35)]; J_.append(disc("gface", -0.018, r, K.pic(gauge_face(), rough=0.55)))
-    nd = bpy.data.objects.new("needle", None); bpy.context.scene.collection.objects.link(nd); nm = mat("gneedle", "#12100e", 0.35); n1 = J.loft("nd", [[V((-0.030, -0.022 * r / 0.2, -0.20 * r)), V((-0.030, 0.022 * r / 0.2, -0.20 * r)), V((-0.026, 0.022 * r / 0.2, -0.20 * r)), V((-0.026, -0.022 * r / 0.2, -0.20 * r))], [V((-0.030, -0.0065, 0.80 * r)), V((-0.030, 0.0065, 0.80 * r)), V((-0.026, 0.0065, 0.80 * r)), V((-0.026, -0.0065, 0.80 * r))]], [mat("gneedr", "#1a0403", 0.9)], crease=20); n2 = J.revolve("ndc", [(-0.040, 0.0), (-0.038, 0.07 * r), (-0.024, 0.09 * r)], br, n=28)
+    nd = bpy.data.objects.new("needle", None); bpy.context.scene.collection.objects.link(nd); nm = mat("gneedle", "#12100e", 0.35); n1 = J.loft("nd", [[V((-0.030, -0.022 * r / 0.2, -0.20 * r)), V((-0.030, 0.022 * r / 0.2, -0.20 * r)), V((-0.026, 0.022 * r / 0.2, -0.20 * r)), V((-0.026, -0.022 * r / 0.2, -0.20 * r))], [V((-0.030, -0.0065, 0.57 * r)), V((-0.030, 0.0065, 0.57 * r)), V((-0.026, 0.0065, 0.57 * r)), V((-0.026, -0.0065, 0.57 * r))]], [mat("gneedr", "#1a0403", 0.9)], crease=20); n2 = J.revolve("ndc", [(-0.040, 0.0), (-0.038, 0.07 * r), (-0.024, 0.09 * r)], br, n=28)
     for o in (n1, n2): o.parent = nd
     for o in J_ + [nd]: o.parent = e
     e.location = loc; e.rotation_euler = (0, tilt, yaw); e.parent = parent; on(lambda t: setattr(nd, "rotation_euler", (math.radians(-135 + 270 * needle(t) / 30) * 1.0, 0, 0))); return e

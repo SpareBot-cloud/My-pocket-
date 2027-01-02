@@ -49,10 +49,11 @@ def _cells(samples, rings, near=0.0, margin=1.1, zup=3.0, seed=5):
         Z = np.zeros(len(X)); Z, S, D = BW.ground(X, Y, True); Z = BW.settled(X, Y, Z, D); vis, dm = seen(np.stack([X, Y, Z + zup], 1), samples, margin, near); out.append(np.stack([X[vis], Y[vis], Z[vis], S[vis], D[vis], dm[vis], np.full(vis.sum(), step)], 1)); r0 = r1
     return np.concatenate(out)
 def slope(X, Y, e=1.5): return np.hypot(BW.ground(X + e, Y) - BW.ground(X - e, Y), BW.ground(X, Y + e) - BW.ground(X, Y - e)) / (2 * e)
+STEEPU = 1.3                                                                            # the same for shrubs
 STEEP = 1.15                                                                            # no trees on ground steeper than this
-def woods(samples, density=1.0, clear=11.5, far=1500.0, seed=3, lit=1.0, keep=None, near_trees=True, drop=None):
+def woods(samples, density=1.0, clear=11.5, far=1500.0, seed=3, lit=1.0, keep=None, near_trees=True, drop=None, cells=5):
     """broadleaf woods in gold / orange / russet / olive with dark firs among them, thinning out up the mountain; bracken and shrubs along the line"""
-    lib = library(); loc = np.mean([s[2] for s in samples], 0); rg = RNG(seed); T = _cells(samples, ((5.0, 90.0), (6.2, 220.0), (8.0, 480.0), (11.5, 950.0), (18.0, far)), near=0.0, zup=6.0, margin=1.18)
+    lib = library(); loc = np.mean([s[2] for s in samples], 0); rg = RNG(seed); T = _cells(samples, ((5.0, 90.0), (6.2, 220.0), (8.0, 480.0), (11.5, 950.0), (18.0, far)), near=0.0, zup=6.0, margin=1.18, seed=cells)
     x, y, z, s, d, cd, st = T.T; zl = np.interp(s, BW.SS, BW._Z); hgt = z - zl; mask = BW.fbm(x / 70.0, y / 70.0, 91, 4); hr = np.where(d < 0, BW.bed_half_right(s), BW.HB); lim = clear + (hr - 5.5)
     fk = BW.sm((cd - 180) / 250.0); p = 0.95 * BW.sm((mask - 0.40 + 0.06 * fk) / 0.10) * (1 - (0.75 - 0.35 * fk) * BW.sm((hgt - 55) / 90.0)) + 0.07 + 0.16 * fk; p *= (np.abs(d) > lim); p *= np.where((np.abs(d) < lim + 12) & (d < 0), 0.35, 1.0); sl = slope(x, y); p *= (sl < STEEP); ok = rg.random(len(x)) < p * density
     if keep is not None: ok &= keep(x, y, s, d)
@@ -68,9 +69,13 @@ def _stand(lib, pick, x, y, z, H, loc, rg, lit, name):
         k = pick == i; c = lib[i]; sc = H[k] / c["h"]; fl = np.where(rg.random(k.sum()) < 0.5, -1, 1); o = _card(c)
         ob = _instance(f"{name}_{c['name']}", o, np.stack([x[k], y[k], z[k] - 0.02 * H[k]], 1), np.stack([0 * yaw[k], 0 * yaw[k], yaw[k]], 1), np.stack([sc * fl, sc, sc], 1), {"lit": lit * rg.uniform(0.72, 1.15, k.sum())}); ob.visible_shadow = False; ob.visible_diffuse = False; n += int(k.sum())
     return n
+def cliff(samples, s0, s1, d0, d1, n, seed=41, lit=1.0, H=(0.5, 1.7)):
+    """bushes holding on to a rock face: thrown evenly over the face (the usual scatter looks down from above and misses steep ground), in loose groups"""
+    lib = library(); loc = np.mean([q[2] for q in samples], 0); rg = RNG(seed); s, d = rg.uniform(s0, s1, n), rg.uniform(d0, d1, n); ok = rg.random(n) < BW.sm((BW.fbm(s / 7.0, d / 2.2, 77, 3) - 0.44) / 0.12); s, d = s[ok], d[ok]; x, y, z0, a, g = BW.at(s); z = BW.ground(x - d * np.sin(a), y + d * np.cos(a)); d = d - 0.55; x, y = x - d * np.sin(a), y + d * np.cos(a)          # stands out from the face (which falls toward -d), not inside it
+    sh = [i for i, c in enumerate(lib) if c["kind"].startswith("shrub")]; pick = np.array(sh)[rg.integers(0, len(sh), len(x))]; h = rg.uniform(*H, len(x)); k = _stand(lib, pick, x, y, z - 0.12 * h, h, loc, rg, lit * 1.15, "cliffbush"); print("CLIFF", k, flush=True); return k
 def undergrowth(samples, n_max=14000, clear=8.4, far=190.0, seed=8, lit=1.0, keep=None):
     """small shrubs in brown and olive: thick on the banks beside the line, as on the reference photo"""
-    lib = library(); loc = np.mean([s[2] for s in samples], 0); rg = RNG(seed); T = _cells(samples, ((1.7, 40.0), (2.6, 90.0), (4.2, far)), zup=0.6, margin=1.12); x, y, z, s, d, cd, st = T.T; hr = np.where(d < 0, BW.bed_half_right(s), BW.HB); m = BW.hue(x, y); p = BW.sm((m - 0.50) / 0.30) * (np.abs(d) > clear + hr - 5.5) * (slope(x, y) < 1.3) * (cd > 4.0); ok = rg.random(len(x)) < 0.62 * p
+    lib = library(); loc = np.mean([s[2] for s in samples], 0); rg = RNG(seed); T = _cells(samples, ((1.7, 40.0), (2.6, 90.0), (4.2, far)), zup=0.6, margin=1.12); x, y, z, s, d, cd, st = T.T; hr = np.where(d < 0, BW.bed_half_right(s), BW.HB); m = BW.hue(x, y); p = BW.sm((m - 0.50) / 0.30) * (np.abs(d) > clear + hr - 5.5) * (slope(x, y) < STEEPU) * (cd > 4.0); ok = rg.random(len(x)) < 0.62 * p
     if keep is not None: ok &= keep(x, y, s, d)
     x, y, z, cd, st = [q[ok][:n_max] for q in (x, y, z, cd, st)]; grp = [[i for i, c in enumerate(lib) if (c["kind"], c["tint"]) in g] for g in ((("shrub_01", 0),), (("shrub_02", 1),), (("shrub_01", 1), ("shrub_04", 0)))]; pick = np.array([grp[g][int(q * len(grp[g]))] for g, q in zip(np.searchsorted((0.45, 0.80), rg.random(len(x))), rg.random(len(x)))], int); H = rg.uniform(0.45, 1.5, len(x)) * np.where(st > 4, 1.5, 1.0); n = _stand(lib, pick, x, y, z, H, loc, rg, lit * 1.2, "under"); print("UNDER", n, flush=True); return n
 # ---------------------------------------------------------------- grass tufts (real blades)

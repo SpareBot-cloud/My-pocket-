@@ -27,7 +27,11 @@ export const N_CARDS = (cards as unknown as Spec[]).length;
 export const SandCards: React.FC = () => {
   const c = (cards as unknown as Spec[])[Math.min(useCurrentFrame(), Math.max(0, N_CARDS - 1))], p: Who = { x: 460, y: 1235, h: 1000 };
   if (!c) return null;
-  let pose: Pose = { ...mk(p, c.s ?? {}), softElbow: true, sweat: !!c.s?.sweat, turn: c.s?.turn, rigid: c.s?.rigid, lift: c.s?.lift, feet: c.s?.feet, fear: c.s?.fear };
+  // hand targets are where the glove must be SEEN: take the crouch (bob) and the lean of the body out of them first
+  const w0 = c.walk !== undefined ? (c.run ? run(c.walk, c.dir ?? 1) : walk(c.walk * 10, 10, c.dir ?? 1, {}, 41)) : undefined, bob = w0?.bob ?? c.s?.bob ?? 0, ln = ((w0?.lean ?? c.s?.lean ?? 0) * Math.PI) / 180;
+  const un = (v?: [number, number]): [number, number] | undefined => v && [v[0] * Math.cos(ln) - v[1] * Math.sin(ln), v[1] * Math.cos(ln) + v[0] * Math.sin(ln) + bob];
+  const cs = { ...c.s, ...(c.s?.l ? { l: un(c.s.l) } : {}), ...(c.s?.r ? { r: un(c.s.r) } : {}) };
+  let pose: Pose = { ...mk(p, cs), softElbow: true, sweat: !!c.s?.sweat, turn: c.s?.turn, rigid: c.s?.rigid, lift: c.s?.lift, feet: c.s?.feet, fear: c.s?.fear };
   if (c.walk !== undefined) { const w = c.run ? run(c.walk, c.dir ?? 1) : walk(c.walk * 10, 10, c.dir ?? 1, {}, 41); pose = { ...pose, ll: w.ll, rl: w.rl, bob: w.bob, lean: w.lean, feet: w.feet, ...(c.s?.l ? {} : { la: w.la }), ...(c.s?.r ? {} : { ra: w.ra }) }; }
   return <StickLook.Provider value="v1.1"><InkScale.Provider value={V2_INK}><AbsoluteFill><svg width={920} height={1280}><Sheet2D x={p.x} y={p.y} h={p.h} o={CAST[c.o]} pose={pose} /></svg></AbsoluteFill></InkScale.Provider></StickLook.Provider>;
 };

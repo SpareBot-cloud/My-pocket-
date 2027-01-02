@@ -10,7 +10,7 @@ from mathutils import Vector, Matrix
 import jetscene as JS, jet as J, grvworld as GW, blsworld as BW, blsveg as VG, blscore as BC, blsplate as BP, dolkit as K, sndworld as SW, sndloco as SL
 from jet import V, mat, box, tube, lin
 from blscore import C, camfn, camkeys, keys, ease, lerp, smooth, on, emitter, LOOKS
-GEN = os.path.expanduser("~/.cache/snd"); K.COMP = ("src/indexSnd.ts", "SandCards", "sand/cards.json"); K.GEN = GEN; K.CARDDIR = GEN + "/cards"; K.CSCALE = 1.0; os.makedirs(K.CARDDIR, exist_ok=True); MIST = BC.MIST
+GEN = os.path.expanduser("~/.cache/snd"); K.COMP = ("src/indexSnd.ts", "SandCards", "sand/cards.json"); K.GEN = GEN; K.CARDDIR = GEN + "/cards2"; K.CSCALE = 1.0; os.makedirs(K.CARDDIR, exist_ok=True); MIST = BC.MIST
 LOOKS["wet"] = dict(wet=0.7, hdr="overcast_soil_puresky", ws=0.80, sun=2.0, dir=(0.30, -0.66, 0.69), ang=0.22, col=(1.0, 0.95, 0.85), exp=0.30, lit=0.62, sat=1.0)
 LOOKS["top"] = dict(wet=0.15, hdr="kloofendal_48d_partly_cloudy_puresky", ws=0.75, sun=4.0, dir=(-0.50, -0.66, 0.50), ang=0.02, col=(1.0, 0.88, 0.70), exp=0.0, lit=0.95, sat=1.05)
 LOOKS["morn"] = dict(wet=0.0, hdr="kloofendal_48d_partly_cloudy_puresky", ws=0.8, sun=4.0, dir=(-0.45, -0.60, 0.60), ang=0.02, col=(1.0, 0.92, 0.80), exp=0.38, lit=1.0, sat=1.05)
@@ -163,6 +163,8 @@ class Stage:
         ker = np.ones((9, 9), np.uint8); flat = (cv2.dilate(zn, ker) - cv2.erode(zn, ker) < 0.05 * zn) & (zn < 9e4)          # inside one surface (a window pane) the see-through share is grainy: even it out, edges stay
         am = cv2.medianBlur((al[..., 0] * 255).astype(np.uint8), 11).astype(np.float32) / 255; am = np.where(am < 0.97, cv2.GaussianBlur(am, (0, 0), 1.5), am); al = np.where(flat & (am < 0.97), am, al[..., 0]).astype(np.float32)[..., None]
         vis = np.where(zn < 9e4, np.clip((Z * 1.004 + 0.05 - zn) / (0.003 * Z + 0.02), 0, 1), 1.0)[..., None]          # leaves and trees in front of the train hide it
+        q = (zn < 9e4) & (Z < zn - 0.02) & (Z > zn - 1.2)          # leaves that stick up between the rails are not in front of a wheel: the train has swept them away
+        if q.any(): Mc = np.array(s.sc.camera.matrix_world); pw = (np.stack([X[q], Y[q], -np.ones(q.sum())], -1) / ray[q][:, None] * Z[q][:, None]) @ Mc[:3, :3].T + Mc[:3, 3]; sq, dq = BW.sd(pw[:, 0], pw[:, 1]); m = (np.abs(dq) < 1.5) & (pw[:, 2] - BW.at(sq)[2] > 0.03); w = np.zeros((H, W), bool); w[q] = m; vis[cv2.dilate(w.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0] = 1.0
         vis[:int(H * getattr(C, "over", 0.0))] = 1.0          # above this line nothing of the place stands in front of the people (else a stray leaf sticks to the trousers)
         if os.environ.get("DBG"): np.savez("/root/w/dbg.npz", a=a, ix=C.index, Z=Z, vis=vis, zn=zn)
         if P.shape != a[..., :3].shape: raise SystemExit("plate and frame differ in size")
@@ -186,7 +188,12 @@ def main():
         return
     if C.mode == "cab":                                                    # the cab stands still for the camera: drawn once on a clear background; behind it the hill of that moment, in front of it the man and the needle
         I, ZI = S.plate(f"{out}/{name}.plate{C.sc.render.resolution_percentage}.npz", int(os.environ.get("PSMP", 48)), True); al = np.clip(I[..., 3:4], 0, 1); hit = (al[..., 0] > 0.5) & (ZI > 0.01); C.near = ("-",); S.lively()
-        for t in todo: d = np.load(path(t).replace(name, name + "o") + ".lin.npz"); sz = ZI.shape[::-1]; P, Z = (cv2.resize(d[k].astype(np.float32), sz, interpolation=cv2.INTER_CUBIC if k == "a" else cv2.INTER_NEAREST) for k in "az"); S.frame(t, np.maximum(P, 0) * (1 - al) + I[..., :3], np.where(hit, ZI, np.where(Z > 0.01, Z, 2400.0)).astype(np.float32), path(t), blur=not os.environ.get("NOBLUR"))
+        from bpy_extras.object_utils import world_to_camera_view as w2c
+        for t in todo:
+            d = np.load(path(t).replace(name, name + "o") + ".lin.npz"); sz = ZI.shape[::-1]; P, Z = (cv2.resize(d[k].astype(np.float32), sz, interpolation=cv2.INTER_CUBIC if k == "a" else cv2.INTER_NEAREST) for k in "az"); show(t, False); fl = np.maximum(P, 0) * (1 - al) + I[..., :3]; yy, xx = np.mgrid[0:sz[1], 0:sz[0]].astype(np.float32)
+            for p in K.PEOPLE:          # soft contact shadow under the boots
+                if p.spec: q = w2c(S.sc, C.cam, p.o.matrix_world.translation); u, v, rx = q.x * sz[0], (1 - q.y) * sz[1], 0.30 / q.z * C.cam.data.lens / 36 * sz[0] * (16 / 9 if C.cam.data.sensor_fit == "AUTO" else 1); fl = fl * (1 - 0.62 * np.exp(-(((xx - u) / rx) ** 2 + ((yy - v) / (rx * 0.30)) ** 2) * 1.3))[..., None]
+            S.frame(t, fl, np.where(hit, ZI, np.where(Z > 0.01, Z, 2400.0)).astype(np.float32), path(t), blur=not os.environ.get("NOBLUR"))
         return
     P, Z = S.plate(f"{out}/{name}.plate{C.sc.render.resolution_percentage}.npz", int(os.environ.get("PSMP", 48)))
     if os.environ.get("PLATE"): save(path(todo[0]), tone(P, C.sc.view_settings.exposure), Z); return

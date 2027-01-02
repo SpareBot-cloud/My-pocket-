@@ -36,6 +36,8 @@ export const Sand: React.FC<{ noCaps?: boolean; at?: number; still?: string }> =
 /** thumbnail = opening 0.5 s: a frame of the video itself, moved closer to the old man; all text inside y 160-1000 of 1280 */
 const line = (s: string, top: number, size: number, col: string, rot: number) => <div style={{ position: "absolute", left: 0, right: 0, top, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: size, letterSpacing: -2, lineHeight: 1, color: col, WebkitTextStroke: "20px #0b0b0d", paintOrder: "stroke fill", transform: `rotate(${rot}deg)`, textShadow: "0 9px 0 rgba(0,0,0,.45)" }}>{s}</div>;
 export const SandThumb: React.FC<{ zoom?: number; x?: number; y?: number }> = ({ zoom = 1, x = 0, y = 0 }) => <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
-  <Img src={staticFile("sndfx/thumb.jpg")} style={{ position: "absolute", left: x, top: y, width: 720 * zoom, height: 1280 * zoom }} />
-  {line("SAND STOPS", 176, 104, "#ffffff", -3)}{line("A TRAIN?", 286, 138, "#ffd21f", -3)}
+  {y > 0 && <Img src={staticFile("sndfx/thumb.jpg")} style={{ position: "absolute", left: x, top: y - 1280 * zoom + 90, width: 720 * zoom, height: 1280 * zoom, transform: "scaleY(-1)", filter: "blur(7px) brightness(1.1)" }} />}
+  <Img src={staticFile("sndfx/thumb.jpg")} style={{ position: "absolute", left: x, top: y, width: 720 * zoom, height: 1280 * zoom, filter: "brightness(1.14) saturate(1.15)", maskImage: y > 0 ? "linear-gradient(transparent 4px, #000 84px)" : undefined }} />
+  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(rgba(12,10,12,.5), rgba(12,10,12,.16) 20%, rgba(12,10,12,0) 32%)" }} />
+  {line("SAND STOPS", 164, 92, "#ffffff", -3)}{line("A TRAIN?", 256, 120, "#ffd21f", -3)}
 </AbsoluteFill>;
