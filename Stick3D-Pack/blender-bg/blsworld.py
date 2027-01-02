@@ -11,7 +11,7 @@ from jet import mat, lin, tube, loft, finish, V
 from kfworld import pbr_nodes, macro, TGAUGE
 from scipy.spatial import cKDTree
 JS.PH = os.path.expanduser(os.environ.get("TUN_PH", "~/.cache/tun_ph")); CARDS = os.path.expanduser("~/.cache/bls_gen/trees")
-GD = 2.25; BAL, FORM = GW.BAL, GW.FORM
+GD = 2.25; BAL, FORM = GW.BAL, GW.FORM; HB = 5.5                 # HB = half width of the track bed (sndworld.py: 2.75 for a single line)
 sm = lambda v: (lambda t: t * t * (3 - 2 * t))(np.clip(v, 0.0, 1.0))
 # ---------------------------------------------------------------- the line
 DS = 1.0; SS = np.arange(-600.0, 2600.0 + 1e-6, DS)
@@ -45,7 +45,7 @@ def ridged(x, y, seed=0, o=5):
     return r / t
 # ---------------------------------------------------------------- the ground
 SIDING = None                                   # (s where the points start, length of the turnout, extra offset): third track on the right
-def bed_half_right(s): return np.where((SIDING is not None) & True, 5.5 + (sm((np.asarray(s, float) - SIDING[0]) / SIDING[1]) * SIDING[2] if SIDING else 0.0), 5.5)
+def bed_half_right(s): return np.where((SIDING is not None) & True, HB + (sm((np.asarray(s, float) - SIDING[0]) / SIDING[1]) * SIDING[2] if SIDING else 0.0), HB)
 def natural(s, d, x, y):
     """hillside height relative to rail top. Valley part: level meadows, hills far out. Climb: mountain on the left, a falling slope with a stream on the right. Summit: a notch between two shoulders"""
     a = np.abs(d); left = d > 0; pas = sm((s - 180) / 260.0) * (1 - 0.35 * sm((s - 1420) / 200.0)); summ = np.exp(-((s - 1300) / 130.0) ** 2); far = sm((s - 1380) / 160.0)
@@ -59,7 +59,7 @@ def natural(s, d, x, y):
     roll = (fbm(x / 9.0, y / 9.0, 3, 4) - 0.5) * 1.1
     return np.where(left, up, dn) + roll - 0.75 + 1.5 * summ * sm((a - 8) / 12.0)
 def ground(x, y, wantsd=False):
-    x = np.asarray(x, float); y = np.asarray(y, float); s, d = sd(x, y); z = np.interp(s, SS, _Z); a = np.abs(d); hr = np.where(d < 0, bed_half_right(s), 5.5)
+    x = np.asarray(x, float); y = np.asarray(y, float); s, d = sd(x, y); z = np.interp(s, SS, _Z); a = np.abs(d); hr = np.where(d < 0, bed_half_right(s), HB)
     form = np.where(a < hr + 0.7, FORM, FORM - 0.55 * sm((a - hr - 0.7) / 0.9) + 0.40 * sm((a - hr - 2.2) / 1.0)); w = sm((a - hr - 2.6) / 7.0); g = z + form * (1 - w) + natural(s, d, x, y) * w
     return (g, s, d) if wantsd else g
 def hue(x, y): return np.clip(0.36 + (fbm(x / 58.0, y / 58.0, 301, 4) - 0.5) * 2.2 + (fbm(x / 9.0, y / 9.0, 311, 3) - 0.5) * 1.1, 0.0, 1.0)      # 0 olive grass .. 0.6 straw .. 1 russet bracken
@@ -71,10 +71,11 @@ def ramp(nt, fac, gain=1.0):
 gz = lambda x, y: float(ground(np.array([x]), np.array([y]))[0])
 def water_level(s): return np.interp(s, SS, _Z) - 14.2
 # ---------------------------------------------------------------- terrain meshes
+ROCK = "#8b99a8"                                                                        # tint of the bare rock
 def _hill_mat(name="hill"):
     """autumn hillside: tawny grass, olive grass and russet bracken in patches, grey rock where it is steep, dark earth on the formation"""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; N = nt.nodes.new; Lk = nt.links.new
-    gc, gr, gn = pbr_nodes(nt, "aerial_grass_rock", 14.0, tint="#c9b88a"); lc, lr, ln = pbr_nodes(nt, "forest_leaves_02", 3.0, tint="#8d7358"); rc, rr, rn = pbr_nodes(nt, "rock_face_03", 9.0, tint="#8b99a8"); ec, er, en = pbr_nodes(nt, "brown_mud_leaves_01", 3.0, tint="#8d7a66")
+    gc, gr, gn = pbr_nodes(nt, "aerial_grass_rock", 14.0, tint="#c9b88a"); lc, lr, ln = pbr_nodes(nt, "forest_leaves_02", 3.0, tint="#8d7358"); rc, rr, rn = pbr_nodes(nt, "rock_face_03", 9.0, tint=ROCK); ec, er, en = pbr_nodes(nt, "brown_mud_leaves_01", 3.0, tint="#8d7a66")
     def noise(scale, lo, hi, w):
         tc = N("ShaderNodeTexCoord"); n = N("ShaderNodeTexNoise"); n.noise_dimensions = "4D"; n.inputs["Scale"].default_value = scale; n.inputs["Detail"].default_value = 6; n.inputs["W"].default_value = w; Lk(tc.outputs["Object"], n.inputs["Vector"]); r = N("ShaderNodeMapRange"); r.inputs["From Min"].default_value = lo; r.inputs["From Max"].default_value = hi; Lk(n.outputs["Fac"], r.inputs["Value"]); return r.outputs[0]
     def mix(f, a, b_, t="RGBA"):
@@ -101,13 +102,13 @@ def terrain(s0, s1, cx, cy, fine=60.0):
     """near strip (s, d) mesh round the line + a mid grid round (cx, cy) + a coarse far grid of mountains"""
     m = _hill_mat(); d = [0.0]; st = 0.35
     while d[-1] < fine: st = min(st * 1.05, 1.3); d.append(d[-1] + st)
-    d = np.array([-v for v in d[:0:-1]] + d); s = np.arange(s0, s1 + 1e-6, 1.6); S, D = np.meshgrid(s, d); x, y, z, a, g = at(S); X, Y = x - D * np.sin(a), y + D * np.cos(a); Z = ground(X, Y); hr = np.where(D < 0, bed_half_right(S), 5.5); _mesh("near", X, Y, Z, 1 - sm((np.abs(D) - hr - 0.7) / 1.3), m)
+    d = np.array([-v for v in d[:0:-1]] + d); s = np.arange(s0, s1 + 1e-6, 1.6); S, D = np.meshgrid(s, d); x, y, z, a, g = at(S); X, Y = x - D * np.sin(a), y + D * np.cos(a); Z = ground(X, Y); hr = np.where(D < 0, bed_half_right(S), HB); _mesh("near", X, Y, Z, 1 - sm((np.abs(D) - hr - 0.7) / 1.3), m)
     for nm, R, step, drop in (("mid", 640.0, 4.0, 0.25), ("far", 3400.0, 17.0, 5.0)):
         gx = np.arange(cx - R, cx + R + 1e-6, step); gy = np.arange(cy - R, cy + R + 1e-6, step); X, Y = np.meshgrid(gx, gy); Z, S_, D_ = ground(X, Y, True); inn = (np.abs(D_) < fine - 6) & (S_ > s0 + 3) & (S_ < s1 - 3)
         if nm == "far": q = np.maximum(np.abs(X - cx), np.abs(Y - cy)); Z = Z - 6.0 * (q < 620); k = ~((q < 590))
         else: k = ~inn
         for _ in range(3): q = np.pad(Z, 1, mode="edge"); Z = np.minimum(Z, (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:]) / 4 + 0.3 * step)          # no single needle points on the crags
-        Z = Z - np.where(inn, 4.0, 0.0) - drop * (nm == "far"); CUTS[nm] = (gx[0], gy[0], step, Z); hr = np.where(D_ < 0, bed_half_right(S_), 5.5); _mesh(nm, X, Y, Z, 1 - sm((np.abs(D_) - hr - 0.7) / 1.3), m, k)
+        Z = Z - np.where(inn, 4.0, 0.0) - drop * (nm == "far"); CUTS[nm] = (gx[0], gy[0], step, Z); hr = np.where(D_ < 0, bed_half_right(S_), HB); _mesh(nm, X, Y, Z, 1 - sm((np.abs(D_) - hr - 0.7) / 1.3), m, k)
 def stream(s0, s1):
     """the burn at the foot of the right-hand slope: a rough dark ribbon with bright riffles"""
     m = bpy.data.materials.new("burn"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = lin("#26312f"); b.inputs["Roughness"].default_value = 0.12; tc = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.1; nz.inputs["Detail"].default_value = 8; nt.links.new(tc.outputs["Object"], nz.inputs["Vector"]); bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.5; nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])
@@ -135,12 +136,12 @@ def boxes(name, c, ex, ey, ez, size, m):
     me = bpy.data.meshes.new(name); me.from_pydata(v.reshape(-1, 3).tolist(), [], f.tolist()); me.materials.append(m); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
 def surf(s, d):
     """top of the ballast relative to rail top"""
-    hr = np.where(np.asarray(d) < 0, bed_half_right(s), 5.5); a = np.abs(d); e = hr - 1.25; return np.where(a <= e, BAL, np.maximum(FORM + 0.04, BAL - (a - e) * 0.42))
+    hr = np.where(np.asarray(d) < 0, bed_half_right(s), HB); a = np.abs(d); e = hr - 1.25; return np.where(a <= e, BAL, np.maximum(FORM + 0.04, BAL - (a - e) * 0.42))
 TIES = []                                        # (track offset function, first sleeper, end) of every laid track: stones keep off the sleepers
 def ballast_bed(s0, s1):
     m = GW.pbr("ballastbase", "rocky_gravel", 0.9, tint="#97938e", nstr=1.8, wet=GW.WET); s = np.arange(s0, s1 + 1e-6, 3.0); rings = []
     for q in s:
-        hr = float(bed_half_right(q)); rings.append([P(q, d, h) for d, h in ((-hr, FORM - 0.05), (-hr + 1.25, BAL - 0.035), (4.25, BAL - 0.035), (5.5, FORM - 0.05))])
+        hr = float(bed_half_right(q)); rings.append([P(q, d, h) for d, h in ((-hr, FORM - 0.05), (-hr + 1.25, BAL - 0.035), (HB - 1.25, BAL - 0.035), (HB, FORM - 0.05))])
     loft("bed", rings, [m], closed=False, crease=60.0)
 def track(s0, s1, skip=None, wet=0.7):
     ballast_bed(s0, s1); rail(off_main(GD), s0, s1, "G"); rail(off_main(-GD), s0, s1, "S"); ties(off_main(GD), s0, s1, "G", wet); ties(off_main(-GD), s0, s1, "S", wet)
