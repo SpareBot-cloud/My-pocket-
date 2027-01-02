@@ -1,17 +1,17 @@
 # Graph Report - My-pocket-  (2027-01-02)
 
 ## Corpus Check
-- 775 files · ~859,720 words
+- 775 files · ~859,897 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 6, .geojson 2)
 
 ## Summary
-- 7849 nodes · 24662 edges · 304 communities (220 shown, 84 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 1087 edges (avg confidence: 0.86)
+- 7849 nodes · 24658 edges · 304 communities (221 shown, 83 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 1083 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `242551ca`
+- Built from commit: `0828390d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -242,7 +242,7 @@
 - Using Three.js and React Three Fiber in Remotion
 - Using `<HtmlInCanvas>` in Remotion
 - Measuring text in Remotion
-- Fire
+- main
 - timing.md
 - Tunnel signals Short: director's plan (voice 64.7 s after trimming pauses, 1080x1920)
 - Brief: design the {{CATEGORY}} fragment
@@ -277,7 +277,7 @@
 - tun_seq.sh
 - Ore3D.tsx
 - remotion-markup/remotion-maps/REFERENCE.md
-- drops
+- puff
 - bls_seq.sh
 - blastpipe/FX-AUDIT.md
 - blastpipe/SOUND.md
@@ -293,7 +293,6 @@
 - Flyover data sources
 - Moving Map Render Stability
 - Flow
-- Hull
 - Rig
 - crack_web
 - Render effects
@@ -331,21 +330,21 @@
 10. `CanvasPlane()` - 147 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Compose the result` --references--> `glow()`  [INFERRED]
-  .claude/skills/remotion-best-practices/remotion-markup/video-matting.md → Stick3D-Pack/blender-bg/ore.py
 - `Usage` --references--> `sphere()`  [INFERRED]
   .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/blender-bg/oa.py
-- `Available effects` --references--> `glow()`  [INFERRED]
-  .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/blender-bg/ore.py
-- `Available effects` --references--> `glow()`  [INFERRED]
-  .claude/skills/remotion-best-practices/remotion-markup/REFERENCE.md → Stick3D-Pack/blender-bg/ore.py
+- `Compose the result` --references--> `glow()`  [INFERRED]
+  .claude/skills/remotion-best-practices/remotion-markup/video-matting.md → Stick3D-Pack/blender-bg/ore.py
 - `Available effects` --references--> `tint()`  [INFERRED]
   .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/blender-bg/ice_state.py
+- `Available effects` --references--> `noise()`  [INFERRED]
+  .claude/skills/remotion-best-practices/remotion-markup/effects.md → Stick3D-Pack/tools/boat_sound.py
+- `Available effects` --references--> `noise()`  [INFERRED]
+  .claude/skills/remotion-best-practices/remotion-markup/REFERENCE.md → Stick3D-Pack/tools/boat_sound.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (304 total, 84 thin omitted)
+## Communities (304 total, 83 thin omitted)
 
 ### Community 0 - "IceRoad.tsx"
 Cohesion: 0.07
@@ -449,7 +448,7 @@ Nodes (124): trees(), camjson(), _cards(), meta(), pose(), shot(), trainjson(), 
 
 ### Community 52 - "sun"
 Cohesion: 0.05
-Nodes (56): count_at(), led_png(), s2(), bend(), pose(), s5(), pose(), wheel() (+48 more)
+Nodes (55): count_at(), led_png(), s2(), bend(), pose(), s5(), pose(), wheel() (+47 more)
 
 ### Community 53 - "kfworld.py"
 Cohesion: 0.03
@@ -580,8 +579,8 @@ Cohesion: 0.11
 Nodes (13): add_music.sh script, air_assemble.sh script, bls_assemble.sh script, boat_assemble.sh script, dol_assemble.sh script, esc_assemble.sh script, grv_assemble.sh script, ice_assemble.sh script (+5 more)
 
 ### Community 103 - "H"
-Cohesion: 0.09
-Nodes (14): seen(), fbm(), H(), vn(), build(), put(), grass(), greyrock() (+6 more)
+Cohesion: 0.07
+Nodes (19): seen(), fbm(), H(), vn(), build(), put(), grass(), greyrock() (+11 more)
 
 ### Community 107 - "blsworld.py"
 Cohesion: 0.05
@@ -589,7 +588,7 @@ Nodes (47): chim(), go(), boulders(), _card(), _cells(), cutout(), grass(), _ins
 
 ### Community 108 - "pic"
 Cohesion: 0.06
-Nodes (34): badge3d(), mk(), badge_png(), briefcase(), mk(), glass(), pic(), quad() (+26 more)
+Nodes (39): badge3d(), mk(), badge_png(), briefcase(), mk(), mk(), thing(), glass() (+31 more)
 
 ### Community 109 - "Frozen-lake truck Short (style V1.2), plan written before any code (2026-12-26)"
 Cohesion: 0.33
@@ -604,8 +603,8 @@ Cohesion: 0.06
 Nodes (79): Box(), Bars(), Bottle(), DisplayTable(), DRAPE, drawLabel(), Funnel(), Gavel() (+71 more)
 
 ### Community 112 - "escprops.py"
-Cohesion: 0.07
-Nodes (37): year_png(), blueprint_png(), coin_png(), inscription(), fit(), font(), save(), map_png() (+29 more)
+Cohesion: 0.08
+Nodes (36): year_png(), blueprint_png(), inscription(), fit(), font(), save(), map_png(), year_png() (+28 more)
 
 ### Community 113 - "Zeigarnik.tsx"
 Cohesion: 0.05
@@ -628,8 +627,8 @@ Cohesion: 0.11
 Nodes (23): 11. What mix.py writes, apply_fades(), auto_curve(), check_files(), db2a(), decode(), dump(), env_index() (+15 more)
 
 ### Community 118 - "pli_scenes.py"
-Cohesion: 0.07
-Nodes (59): blend(), fog(), hullmap(), mirror_mix(), Person, puff(), rain(), chalk_tex() (+51 more)
+Cohesion: 0.12
+Nodes (44): hullmap(), Person, chalk_tex(), decal(), grain(), gulls(), img(), key() (+36 more)
 
 ### Community 122 - "Jet windmill Short: director's plan (written before any code)"
 Cohesion: 0.33
@@ -668,12 +667,12 @@ Cohesion: 0.11
 Nodes (20): blocks(), bus_comp(), edge_fades(), finish(), gate(), glue(), integrated(), _kw() (+12 more)
 
 ### Community 131 - "esc_comp.py"
-Cohesion: 0.07
-Nodes (23): bloom(), burnt(), clip(), dof(), finish(), firelight(), footed(), lin() (+15 more)
+Cohesion: 0.06
+Nodes (24): bloom(), burnt(), Card, clip(), dof(), finish(), firelight(), footed() (+16 more)
 
 ### Community 132 - "s8b"
-Cohesion: 0.25
-Nodes (6): grid(), island_h(), _n(), s8b(), pose(), sea_mat()
+Cohesion: 0.15
+Nodes (9): conveyor(), grid(), island_h(), _n(), s8b(), pose(), sea_mat(), copy() (+1 more)
 
 ### Community 133 - "pilatusworld.py"
 Cohesion: 0.14
@@ -696,8 +695,8 @@ Cohesion: 0.11
 Nodes (27): birth_time(), boat_x(), Bubbles, build(), build_bubbles(), build_nine(), build_prop(), cam_E() (+19 more)
 
 ### Community 139 - "pli_comp.py"
-Cohesion: 0.07
-Nodes (16): defringe(), env(), _env(), _hull(), move(), over(), place(), Place (+8 more)
+Cohesion: 0.06
+Nodes (19): defringe(), env(), _env(), fog(), _hull(), mirror_mix(), move(), over() (+11 more)
 
 ### Community 140 - "NvidiaV4.tsx"
 Cohesion: 0.04
@@ -812,8 +811,8 @@ Cohesion: 0.27
 Nodes (18): band(), clunk(), echo(), env(), highpass(), horn(), K(), lowpass() (+10 more)
 
 ### Community 171 - "dolkit.py"
-Cohesion: 0.06
-Nodes (24): conveyor(), mk(), column(), envelope(), legs(), movie_camera(), movie_poster(), palm() (+16 more)
+Cohesion: 0.09
+Nodes (19): column(), envelope(), legs(), movie_camera(), movie_poster(), palm(), s13(), pose() (+11 more)
 
 ### Community 172 - "build"
 Cohesion: 0.09
@@ -821,15 +820,15 @@ Nodes (22): airliner(), sec(), build(), bl(), door(), engine(), bsec(), fin() (+
 
 ### Community 173 - "pbr"
 Cohesion: 0.05
-Nodes (54): flag(), flag_png(), gavel(), panel(), s11(), pose(), block(), bump() (+46 more)
+Nodes (52): flag(), flag_png(), gavel(), panel(), s11(), pose(), block(), bump() (+44 more)
 
 ### Community 174 - "The process"
 Cohesion: 0.12
 Nodes (15): 0. Cue list from the picture, 10. Master, credits, mux, 1. Brief, 2. Sourcing, per category (`templates/prompts/sourcing.md`), 3. Licence audit (`templates/prompts/licence_audit.md`), 4. Music (`templates/prompts/music_supervisor.md`), 5. Design fragments, per category (`templates/prompts/designer.md`), 6-7. Integrate, QA, listen (+7 more)
 
 ### Community 175 - "plisets.py"
-Cohesion: 0.06
-Nodes (62): camera(), cloth(), flat_world(), begin(), bollard(), buoy(), arc(), chimney() (+54 more)
+Cohesion: 0.05
+Nodes (64): camera(), cloth(), flat_world(), lamp(), begin(), bollard(), buoy(), arc() (+56 more)
 
 ### Community 176 - "pli_sound.py"
 Cohesion: 0.14
@@ -1039,9 +1038,9 @@ Nodes (6): 2D effect with `onPaint`, Async `onPaint`, Basic usage, Enabling WebG
 Cohesion: 0.29
 Nodes (6): Best practices, Checking text overflow, Fitting text to a width, Measuring text dimensions, Measuring text in Remotion, Prerequisites
 
-### Community 228 - "Fire"
-Cohesion: 0.13
-Nodes (7): Fire, Plate, circ(), front(), places(), a(), setup()
+### Community 228 - "main"
+Cohesion: 0.40
+Nodes (4): frame(), grade(), main(), times()
 
 ### Community 229 - "timing.md"
 Cohesion: 0.29
@@ -1155,9 +1154,13 @@ Nodes (8): clamp(), FULL, Glare(), Q, Seq, SEQ, Spray(), Trn
 Cohesion: 0.25
 Nodes (6): [CesiumJS](techniques/cesium/TECHNIQUE.md), [Mapbox](techniques/mapbox/TECHNIQUE.md), [MapLibre](techniques/maplibre/TECHNIQUE.md), [MapTiler](techniques/maptiler/TECHNIQUE.md), Remotion Maps, [Static map](techniques/static-map/TECHNIQUE.md)
 
+### Community 263 - "puff"
+Cohesion: 0.11
+Nodes (11): blend(), drops(), puff(), puffs(), rain(), coin(), rough(), spray() (+3 more)
+
 ### Community 268 - "ease"
 Cohesion: 0.08
-Nodes (27): money_bag(), mk(), coin(), dress(), light(), loupe(), mk(), note() (+19 more)
+Nodes (27): money_bag(), mk(), coin(), coin_png(), dress(), loupe(), mk(), note() (+19 more)
 
 ### Community 269 - "variant.py"
 Cohesion: 0.14
@@ -1228,24 +1231,24 @@ Cohesion: 0.73
 Nodes (5): files(), get(), hdr(), model(), tex()
 
 ## Knowledge Gaps
-- **23 isolated node(s):** `Q`, `SMP`, `PCT`, `SMP`, `MB` (+18 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3143 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **84 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **23 isolated node(s):** `PCT`, `SMP`, `PCT`, `SMP`, `PCT` (+18 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3144 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **83 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `The rule (owner, 2026-12-27, replaces "pick what fits")` connect `Blastpipe.tsx` to `os`, `BridgeBg.tsx`, `math`?**
-  _High betweenness centrality (0.395) - this node is a cross-community bridge._
-- **What connects `Q`, `SMP`, `PCT` to the rest of the system?**
+  _High betweenness centrality (0.388) - this node is a cross-community bridge._
+- **What connects `PCT`, `SMP`, `PCT` to the rest of the system?**
   _23 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `IceRoad.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06610169491525424 - nodes in this community are weakly interconnected._
 - **Why does `radial()` connect `os` to `bls_post.py`, `Blastpipe.tsx`?**
-  _High betweenness centrality (0.261) - this node is a cross-community bridge._
+  _High betweenness centrality (0.267) - this node is a cross-community bridge._
 - **Should `orereal.py` be split into smaller, more focused modules?**
   _Cohesion score 0.14587737843551796 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `Pilatus.tsx` to `IceRoad.tsx`, `Sucralose.tsx`, `TungstenPH.tsx`, `King.tsx`, `Skyscraper.tsx`, `BridgeBg.tsx`, `JCom.tsx`, `Sarajevo.tsx`, `Vasa.tsx`, `lerp`, `Stratton.tsx`, `CanvasPlane`, `SkyBg.tsx`, `Alkemade.tsx`, `Genesis.tsx`, `react`, `flat2d.tsx`, `package.json`, `Tungsten.tsx`, `Cam`, `k`, `Blastpipe.tsx`, `Didius.tsx`, `Boat.tsx`, `Ore.tsx`, `YellowYellow.tsx`, `EagleKiller.tsx`, `Cyl`, `Zeigarnik.tsx`, `RichardIII.tsx`, `Gravel.tsx`, `NvidiaV4.tsx`, `LacquerLeaves.tsx`, `Stockholm.tsx`, `Pilatus.tsx`, `remotion-best-practices/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx`, `remotion-markup/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx`, `Ore3D.tsx`?**
-  _High betweenness centrality (0.141) - this node is a cross-community bridge._
+  _High betweenness centrality (0.138) - this node is a cross-community bridge._
 - **Should `Sucralose.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.11809923130677848 - nodes in this community are weakly interconnected._

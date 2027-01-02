@@ -14,20 +14,20 @@ Style V1.2 (Arghya's card, 2027-01-02). Script and visual plan are Arghya's own:
 | S8 | 32.45-37.80 | He steps into the black patch ... hot ash. | walks onto the smoking black circle, lies down on his face (36.1) |
 | S9 | 37.80-42.00 | 5:55. The big fire arrives. And it goes around him. | straight down: the fire parts around the black circle. Clock 5:55 |
 | S10 | 42.00-47.95 | Fire eats grass ... the plate was empty. | dinner plate: small flame eats the grass, second flame finds it empty and shrugs |
-| S11 | 47.95-50.10 | You can't burn the same grass twice. | burned ground beside living grass; a little flame dies at the edge. Sign YOU CAN'T BURN IT TWICE |
+| S11 | 47.95-50.10 | You can't burn the same grass twice. | burned ground beside unburned golden grass; a little flame dies at the edge. Sign YOU CAN'T BURN IT TWICE |
 | S12 | 50.10-54.20 | Thirteen men died ... crack in the rocks. | quiet burned hill, two men climb out of the gap. Sign 13 OF 16 |
 | S13 | 54.20-56.30 | And Dodge stood up out of the ashes. | rises slowly, grey with ash, blue sky |
 | S14 | 56.30-63.70 | The Forest Service ... An escape fire. | thick book, stamp comes down 50,000 FIRES (58.3), pages flip (59.95), page ESCAPE FIRE |
 | S15 | 63.70-67.30 | He didn't run ... He took away its food. | Dodge on the black patch, the fire moves away over the ridge. Sign HE TOOK AWAY ITS FOOD |
 
 ## Logic check
-- S11: the plan asks for GREEN grass beside the burned ground, the rest of the hill is dry gold. Both versions made, question sent to Arghya with the pictures.
+- S11: the plan asked for GREEN grass beside the burned ground; the rest of the hill is dry gold. Both versions were sent; Arghya left the choice to the thread, and GOLDEN is used.
 - S5/S6: his fire is lit uphill of him and burns away from him, the big fire comes from below.
 - S8/S9/S13: the black patch is burned out before he steps on it; no flames on it.
 - S12: no bodies, no graves. Dodge is the third survivor (13 + 2 + 1 = 16).
 - S2: sixteen figures, counted.
 ## How it is made (new: light layers, much faster than a full render per picture)
-1. Blender draws each place ONCE, as light layers (sun, sky, own colour, surface direction, distance): `blender-bg/escplate.py <ABS dir> <shot> <variant>` (A golden grass, B burned, G green line; table, desk and signs in `escprops.py`). Ground and grass `escground.py` / `escworld.py`, pines `esctrees.py`, rocks `escrock.py`, cameras `escshots.py`.
+1. Blender draws each place ONCE, as light layers (sun, sky, own colour, surface direction, distance): `blender-bg/escplate.py <ABS dir> <shot> <variant>` (A golden grass, B burned, G green line (not used); table, desk and signs in `escprops.py`). Ground and grass `escground.py` / `escworld.py`, pines `esctrees.py`, rocks `escrock.py`, cameras `escshots.py`.
 2. `tools/esc_flame.py` simulates flame and smoke clips (own solver); `tools/esc_cards.py` draws all people poses with Remotion (`EscCast.tsx`).
 3. `tools/esc_scenes.py <plates> <out> <shot>` mixes every picture at 30 a second: fire fronts that follow an arrival time, burned ground, firelight, real shadows, smoke, haze, sparks, heat shimmer, bloom, focus, moving grass, ACES 2.0. SCALE=0.5 for a quick look, PART/PARTS to share the work.
 4. `tools/esc_sound.py`, `tools/esc_assemble.sh` put it together (signs and captions in `Escape.tsx`).
