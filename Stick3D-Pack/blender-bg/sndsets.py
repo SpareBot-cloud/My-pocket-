@@ -21,6 +21,7 @@ def s3():
         actor(p, lambda t: (fa, dict(mood="flat" if t < 14.4 else "smirk", look=(0.55, -0.05 if t > 12.5 else 0.5), bob=0.35 * math.sin(2.6 * t), rw=ha(t), rh="fist", l=(-14, 40), blink=t % 2.9 < 0.1)))
         actor(q, lambda t: (fb, dict(mood="laugh" if t < 14.0 or t > 15.9 else "grin", talk=tk(t), look=(-0.55, 0.30 if t < 15 else 0.1), bob=1.5 * lg(t) * abs(math.sin(t * 10.5)) + 0.3, lean=-3 * lg(t), lw=fb + O((-0.52 - 0.05 * math.sin(t * 5), -0.20, 1.02 + 0.05 * math.sin(t * 10.5) * lg(t))), lh="point", el="up", r=(8, 47 + 1.2 * math.sin(t * 10.5) * lg(t)), rh="open")))
         carry(b, ha, lambda t: 0.03 * math.sin(3 * t))
+    hold(cars); C.near = ST.NEAR + ("walk",)
     planks("walk", s0 - 26, s0 + 24, -2.25, -7.4, zf, GW.pbr("walkwood", "weathered_planks", 1.2, tint="#a58d70")); m = mat("walkside", "#4b3a2a", 0.85, grime=0.5); J.loft("walks", [[BW.P(s, -2.3, zf - 0.05), BW.P(s, -2.3, zf - 0.6), BW.P(s, -7.35, zf - 0.6), BW.P(s, -7.35, zf - 0.05)] for s in np.linspace(s0 - 26, s0 + 24, 12)], [m], closed=False)
     import blsshots as B2; B2.shed(s0 - 46, s0 - 14, 9, 22); B2.water_crane(s0 + 9.5, 3.9); camkeys([(11.3, BW.P(s0 - 0.15, -9.6, zf + 1.40), BW.P(s0 + 0.05, -3.5, zf + 1.02), 60)], fst=3.2); C.focus = lambda t: 5.0
     world((11.3,), s0 - 130, s0 + 160, dens=2, leaves=0.25, lrail=0.1, keep=lambda x, y, s, d: ~((d > -9) & (d < 24) & (s > s0 - 52) & (s < s0 + 30)), lkeep=lambda S, D: D > -2.2, clear=14)
@@ -30,23 +31,25 @@ def top_board(s, d):
     m = mat("tbw", "#efe9da", 0.5, coat=0.2, grime=0.3); k = mat("tbk", "#17181a", 0.45); w = mat("tbp", "#5d4632", 0.8, grime=0.4); a = float(BW.at(s)[3]); p = at_ground(s, d); u = V((math.cos(a), math.sin(a), 0)); n = V((math.sin(a), -math.cos(a), 0)); c0 = n * 0.085; [tube("tpost", p + u * q - V((0, 0, 0.4)), p + u * q + V((0, 0, 2.75)), 0.06, w, n=12) for q in (-0.95, 0.95)]; c = p + c0 + V((0, 0, 2.35)); J.box("tboard", c, (2.3, 0.05, 0.62), m, rot=(0, 0, a), bevel=0.015); J.box("tbrd2", c - n * 0.005, (2.42, 0.045, 0.74), k, rot=(0, 0, a), bevel=0.015); SL.text("SUMMIT", 0.44, c + n * 0.030, (math.radians(90), 0, a), k, spacing=1.12)
 @shot("S10", 43.70, 48.40)
 def s10():
-    start("top", cscale=1.5); s0 = S_TOP; C.head = float(BW.at(s0)[3]); O = along(C.head); fa, fb = at_ground(s0 - 0.72, -4.9, 0.06), at_ground(s0 + 0.78, -4.8, 0.06)
+    start("top", cscale=1.5); C.over = 0.835; SW.TOP = (560.0, 110.0); s0 = S_TOP; C.head = float(BW.at(s0)[3]); O = along(C.head); fa, fb = at_ground(s0 - 0.72, -4.9, 0.06), at_ground(s0 + 0.78, -4.8, 0.06)
     with live():
         cars = train(lambda t: s0 + 3.0, ncar=6, power=0.30); SP.riders(cars, calm=True); p = person("driver", 1.74); b = SL.bucket(fill=0); q = person("fireman", 1.80); mid = (fa + fb) / 2 + O((0, -0.18, 0)); give = lambda t: ease(t, 44.5, 45.35); hp = lambda t: (fa + O((0.36, -0.14, HAND))).lerp(mid + O((-0.02, 0, 1.05)), give(t)).lerp(fb + O((-0.36, -0.14, HAND + 0.05)), ease(t, 45.75, 46.45)); tk = lambda t: 46.85 < t < 48.05 and math.sin(t * 22) > -0.1; off = lambda t: ease(t, 45.7, 46.0)
         actor(p, lambda t: (fa, dict(mood="smile" if t < 46.7 else "grin", talk=tk(t), look=(0.55, 0.0), bob=0.4 * math.sin(2.8 * t), rh="fist" if off(t) < 0.5 else ("point" if 46.8 < t < 48.2 else "relaxed"), blink=t % 2.7 < 0.1, l=(-9, 50), lh="fist", el="up", **({"rw": hp(t)} if off(t) < 0.5 else {"rw": (mid + O((-0.02, 0, 1.05))).lerp(fa + O((0.52, -0.1, 1.10 + 0.03 * math.sin(9 * t))), ease(t, 46.0, 46.7))}))))
         actor(q, lambda t: (fb, dict(mood="worry" if t < 45.9 else ("o" if t < 47.0 else "smile"), look=(-0.5, 0.5 * ease(t, 44.4, 44.9) * (1 - ease(t, 46.6, 47.0))), bob=0.4 * math.sin(2.5 * t + 1), lw=(fb + O((-0.30, -0.1, 0.72))).lerp(mid + O((0.07, 0, 1.06)), ease(t, 44.9, 45.5)) if t < 45.75 else hp(t), lh="open" if t < 45.5 else "fist", r=(14, 40) if t < 47.1 else (17, 90), er="down" if t < 47.1 else "up", rh="relaxed" if t < 47.1 else "open", blink=(t + 1) % 2.5 < 0.1)))
         carry(b, hp, lambda t: 0.05 * math.sin(5 * t))
+    hold(cars)
     top_board(s0 + 0.35, -3.0); camkeys([(43.7, BW.P(s0 - 0.25, -10.4, 1.05), BW.P(s0 + 0.05, -3.5, 1.02), 60)], fst=3.4); C.focus = lambda t: 5.5
     world((43.7,), s0 - 190, s0 + 170, dens=3, leaves=0.5, lrail=0.3, clear=14, keep=lambda x, y, s, d: thin(x, y, (np.abs(s - s0) / 1.8) ** 2 + (np.abs(d + 5.5) / 1.3) ** 2))
 @shot("S12", 51.75, 56.40)
 def s12():
-    start("top", cscale=2.0); s0 = S_TOP + 1.0; C.head = float(BW.at(s0)[3]); O = along(C.head); fa = at_ground(s0, -4.9, 0.06); hip = lambda t: fa + O((0.235, -0.16, 0.80)); pull = lambda t: ease(t, 53.95, 54.5)
+    start("top", cscale=2.0); C.over = 0.84; SW.TOP = (560.0, 110.0); s0 = S_TOP + 1.0; C.head = float(BW.at(s0)[3]); O = along(C.head); fa = at_ground(s0, -4.9, 0.06); hip = lambda t: fa + O((0.235, -0.16, 0.80)); pull = lambda t: ease(t, 53.95, 54.5)
     with live():
         cars = train(lambda t: s0 + 2.0, ncar=3, power=0.25); p = person("driver", 1.74); wc = mat("lining", "#efe8d8", 0.9); pk = bpy.data.objects.new("pocket", None); bpy.context.scene.collection.objects.link(pk); rings = []
         for i in range(9): u = i / 8; w = 0.050 + 0.030 * math.sin(math.pi * min(1, u * 1.05)); rings.append([V((math.cos(a) * w + 0.10 * u, math.sin(a) * 0.016, -0.02 - 0.17 * u + 0.012 * math.cos(a * 2))) for a in np.linspace(0, 2 * math.pi, 20, endpoint=False)])
         pc = J.loft("pocketcl", rings, [wc], crease=80); pc.parent = pk; on(lambda t: (setattr(pk, "location", hip(t)), setattr(pk, "rotation_euler", (0, 0, C.head)), setattr(pk, "scale", (max(0.01, pull(t)),) * 3))); tip = lambda t: hip(t) + O((0.10, -0.03, -0.18)) * pull(t) + O((0.01 * math.sin(7 * t), 0, 0)); tk = lambda t: 51.9 < t < 54.9 and math.sin(t * 21) > -0.1
         actor(p, lambda t: (fa, dict(mood="smile" if t < 54.6 else "grin", talk=tk(t), look=(0.0, 0.05) if t < 53.5 or t > 55.2 else (0.5, 0.75), bob=0.4 * math.sin(2.6 * t), rw=hip(t) + O((0.03 + 0.07 * pull(t), -0.02, 0.02 - 0.05 * pull(t))), rh="fist", l=(-10, 50), lh="fist", el="up", blink=t % 2.6 < 0.1)))
         SP.pour(tip, 54.25, 56.3, rate=900, r=0.0021, v0=(0.0, 0, -0.1), spread=0.025, width=0.010, floor=lambda P: np.full(len(P), fa.z + 0.06))
+    hold(cars)
     camkeys([(51.75, BW.P(s0 - 0.05, -9.6, 1.30), BW.P(s0 + 0.10, -4.0, 0.42), 74)], fst=2.6); C.focus = lambda t: 4.35
     world((51.75,), s0 - 190, s0 + 170, dens=3, leaves=0.5, lrail=0.3, clear=14, keep=lambda x, y, s, d: thin(x, y, (np.abs(s - s0) / 1.2) ** 2 + (np.abs(d + 5.5) / 1.3) ** 2))
 # ---------------------------------------------------------------- S8: wet leaves turn the rail into soap
@@ -76,9 +79,9 @@ def cabroll(): TS = np.arange(16.0, 20.5, 0.01); DS_ = np.cumsum([mph(float(q)) 
 def cabcam(s): camfn(lambda t: (frame_at(s(t)) @ V((-6.35, -0.05, 3.10)), frame_at(s(t)) @ V((-4.0, 0.08, 2.74)), 30), fst=5.0); C.focus = lambda t: 1.7
 @shot("S4", 16.40, 20.00)
 def s4():
-    start("wet", cscale=1.5); s = cabroll()
+    start("wet", cscale=1.5); s = lambda t: 700.0                              # for the camera in the cab the cab stands still; the hill (S4o) runs past
     with live():
-        cars = train(s, lambda t: 3.0 * t, ncar=0, power=1.0); e = cars[0][0]; M = lambda t: frame_at(s(t)); bh = e.bh; br = mat("cbrass", "#b98f45", 0.25, 1.0, grime=0.2); ir = mat("cabiron", "#26282b", 0.5, 0.5, grime=0.4); cu = mat("ccop", "#a8663c", 0.3, 1.0, grime=0.3); obs = []; Z = SL.ZB
+        cars = train(s, ncar=0, power=1.0); e = cars[0][0]; M = lambda t: frame_at(s(t)); bh = e.bh; br = mat("cbrass", "#b98f45", 0.25, 1.0, grime=0.2); ir = mat("cabiron", "#26282b", 0.5, 0.5, grime=0.4); cu = mat("ccop", "#a8663c", 0.3, 1.0, grime=0.3); obs = []; Z = SL.ZB
         for y in np.linspace(-0.75, 0.75, 7): obs += [tube("rvt", V((bh, y, Z + math.sqrt(0.88 ** 2 - y * y) * q)), V((bh - 0.02, y, Z + math.sqrt(0.88 ** 2 - y * y) * q)), 0.018, ir, n=10) for q in (-0.9, 1)]
         obs += [J.revolve("fdoor", [(0.0, 0.0), (0.0, 0.25), (-0.05, 0.25), (-0.06, 0.20), (-0.06, 0.0)], ir, n=40, c=(bh - 0.01, 0.0, Z - 0.28), crease=30), box("fdh", (bh - 0.09, 0.14, Z - 0.28), (0.03, 0.20, 0.03), br)]; glow = mat("fglow", "#2a0a02", 0.6, emit="#ff7a1e", estr=14.0); obs += [box("fsl", (bh - 0.065, 0, Z - 0.28 + q), (0.01, 0.26, 0.022), glow) for q in (-0.10, -0.05, 0.0, 0.05, 0.10)]
         for y, z, r in ((-0.52, 0.30, 0.095), (0.50, 0.34, 0.095), (0.56, 0.05, 0.075)): obs += [J.revolve("sg", [(0.0, 0.0), (0.0, r * 1.1), (-0.05, r * 1.1), (-0.05, r * 0.92), (-0.035, r * 0.9), (-0.035, 0.0)], br, n=36, c=(bh - 0.03, y, Z + z), crease=30), tube("sgf", V((bh - 0.066, y, Z + z)), V((bh - 0.070, y, Z + z)), r * 0.88, mat("sgface", "#efe6cd", 0.5), n=36), box("sgn", (bh - 0.075, y + 0.02, Z + z + 0.02), (0.004, 0.010, r * 1.1), mat("sgn", "#1a1512", 0.4), rot=(0.7, 0, 0))]
@@ -88,7 +91,7 @@ def s4():
         lt = bpy.data.lights.new("cabl", "AREA"); lt.energy = 60; lt.size = 1.0; lt.color = (1.0, 0.86, 0.68); lo = bpy.data.objects.new("cabl", lt); bpy.context.scene.collection.objects.link(lo); lo.parent = e.root; lo.location = (-6.2, -0.3, 3.75); lo.rotation_euler = (0, math.radians(-62), 0); lo.visible_camera = False; fl = bpy.data.lights.new("fl", "POINT"); fl.energy = 9; fl.color = (1, 0.42, 0.12); fl.shadow_soft_size = 0.15; fo = bpy.data.objects.new("fl", fl); bpy.context.scene.collection.objects.link(fo); fo.parent = e.root; fo.location = (bh - 0.30, 0, Z - 0.28); on(lambda t: setattr(fl, "energy", 9 + 2 * math.sin(t * 23) + 1.5 * math.sin(t * 37)))
         SP.gauge((-4.62, -0.20, 3.34), 0.235, lambda t: mph(t) + (0.10 * math.sin(t * 41) if t > 17 else 0), tilt=0.10, yaw=0.0, parent=e.root); SL.add(e, box("fallplate", (-6.35, 0, SL.CABZ - 0.045), (1.75, 2.6, 0.05), mat("fplate", "#3a3c3f", 0.45, 0.7, grime=0.5), bevel=0.01)); SL.add(e, tube("gst", V((-4.56, -0.20, 3.12)), V((-4.56, -0.20, 2.95)), 0.03, br, n=14)); SL.add(e, tube("gst2", V((-4.56, -0.20, 2.96)), V((bh, -0.20, 2.96)), 0.025, br, n=14)); p = person("fireman", 1.80, glow=0.30); gp = lambda t: M(t) @ V((bh - 0.60, 0.40, Z + 0.52)); fe = lambda t: M(t) @ V((-4.86, 0.72, SL.CABZ))
         actor(p, lambda t: (fe(t), dict(mood="worry" if t < 17.7 else "scared", fear=0.5 + 0.5 * ease(t, 18.7, 19.5) if t > 17.7 else 0, sweat=t > 17.8, look=((0.75, -0.25) if t > 17.4 else (0.2, 0.3)), bob=0.5 * math.sin(t * 9) * ease(t, 17.5, 19.5), rw=gp(t), rh="fist", l=(-13, 46), lh="fist")))
-    C.mode = "cab"; cabcam(s); C.S = None
+    hold(cars, ("needle",)); C.mode = "cab"; cabcam(s); C.S = None
 # ---------------------------------------------------------------- S9a: grit on an icy step
 @shot("S9a", 36.60, 39.15)
 def s9a():

@@ -10,11 +10,11 @@ def save(p, x): x = np.atleast_2d(x.T).T; w = wave.open(p, "wb"); w.setnchannels
 def load(p, ch=1): return np.frombuffer(subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", p, "-f", "f32le", "-ac", str(ch), "-ar", str(SR), "-"]), "<f4").astype(np.float64).reshape(-1, ch).squeeze()
 def lp(x, hz): X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(X / (1 + (f / hz) ** 4), len(x))
 hp = lambda x, hz: x - lp(x, hz); nrm = lambda x: x / max(1e-9, np.abs(x).max()); rms = lambda x: x / max(1e-9, np.sqrt((x ** 2).mean())); bp = lambda x, a, b: lp(hp(x, a), b)
-def fade(x, a=.01, b=.05): x = x.copy(); na, nb = max(1, int(a * SR)), max(1, int(b * SR)); x[:na] *= np.linspace(0, 1, na); x[-nb:] *= np.linspace(1, 0, nb); return x
+def fade(x, a=.01, b=.05): x = x.copy(); na, nb = min(len(x), max(1, int(a * SR))), min(len(x), max(1, int(b * SR))); x[:na] *= np.linspace(0, 1, na); x[-nb:] *= np.linspace(1, 0, nb); return x
 def pitch(x, k): n = int(len(x) / k); return np.interp(np.arange(n) * k, np.arange(len(x)), x)      # k > 1 higher and shorter
 POOL = {"chuff": ("steam_engine/chuff", 0), "chuff2": ("steam_engine/chuff", 2), "wind": ("wind/trees", 0), "mount": ("wind/mountain", 0), "birds": ("forest/morning", 0), "fire": ("fire/camp", 0), "metal1": ("step/metal", 0), "metal2": ("step/metal", 3), "wood1": ("step/floorboard", 0), "grit1": ("step/gravel", 0), "grit2": ("step/gravel", 2), "grit3": ("step/gravel", 5), "peb": ("step/pebbles", 0),
-        "leaf": ("step/leaves", 0), "lid": ("pot_lid/set", 0), "clang": ("pot/clang", 0), "drop": ("metal/drop", 0), "laugh": ("laugh/person", 0), "skate": ("ice_skate/glide", 0), "pass": ("train/pass", 0), "horn": ("train/horn", 0), "air": ("swell/air", 0), "bub": ("bubble/rise", 0), "bub2": ("bubble/rise", 2), "pop": ("pop/bubble", 0), "snow": ("step/snow", 0), "powder": ("step/powder", 0),
-        "crack": ("ice/crack", 0), "crack2": ("ice/crack", 2), "cloth": ("cloth/rustle", 0), "chain": ("chain/rattle", 0), "gasp": ("gasp/breath", 0), "truck": ("truck/reverse", 0), "creak": ("bed/creak", 0)}
+        "leaf": ("step/leaves", 0), "lid": ("pot_lid/set", 0), "clang": ("pot/clang", 0), "drop": ("metal/drop", 0), "laugh": ("laugh/person", 0), "skate": ("ice_skate/glide", 0), "pass": ("train/pass", 0), "air": ("swell/air", 0), "bub": ("bubble/rise", 0), "bub2": ("bubble/rise", 2), "pop": ("pop/bubble", 0), "snow": ("step/snow", 0), "powder": ("step/powder", 0),
+        "crack": ("ice/crack", 0), "crack2": ("ice/crack", 2), "cloth": ("cloth/rustle", 0), "chain": ("chain/rattle", 0), "gasp": ("gasp/breath", 0), "creak": ("bed/creak", 0), "patter": ("rain/street", 0), "hiss": ("hose/spray", 0), "idle": ("tractor/idle", 0), "stop": ("subway/arrive", 0), "snow2": ("step/snow", 2)}
 S = {}
 for n, (sid, sd) in POOL.items():
     p = f"{esd}/{n}.wav"
@@ -41,18 +41,18 @@ def chuffs(a, b, tread, db, pan=0.0, soft=1.0):
     q = np.arange(a, b, .002); ph = np.floor(np.array([tread(v) for v in q]) / (2 * math.pi * .72) * 4); k = 0
     for i in np.nonzero(np.diff(ph) > 0)[0]: x = BE[(k * 5) % len(BE)]; m = len(x); u = np.arange(m) / SR; body = bp(rg.standard_normal(m), 160, 2400) * np.exp(-u * 11) * np.minimum(u / .012, 1); put(q[i], fade(x * .7 + nrm(body) * .55 * soft, .004, .08), db - (0 if k % 4 == 0 else 1.6), pan); k += 1
 def sand(a, b, db, pan=0.0, dens=260, env=None):
-    """running sand: hundreds of tiny grit grains + a soft, fluttering hiss"""
-    m = int((b - a) * SR); y = np.zeros(m + SR); gr = [hp(onset(n, .0, .030), 1800) for n in ("grit1", "grit2", "grit3")]
-    for t in rg.uniform(0, b - a, int((b - a) * dens)): x = pitch(gr[rg.integers(3)], rg.uniform(1.3, 2.9)) * rg.uniform(.15, 1) ** 2; i = int(t * SR); y[i:i + len(x)] += fade(x, .001, .008)
-    y = y[:m]; h = bp(rg.standard_normal(m), 2600, 9500) * (1 + .35 * np.interp(np.arange(m) / SR, np.arange(0, b - a + .1, .045), rg.standard_normal(int((b - a + .1) / .045) + 1)[:len(np.arange(0, b - a + .1, .045))])); y = rms(y) * .7 + rms(h) * .8; y = fade(4 * np.tanh(y / 4) * .12, .12, .25)
+    """running sand: the fine patter of thousands of small recorded taps (dry, its low end cut away) + grit grains"""
+    m = int((b - a) * SR); y = np.zeros(m + SR); gr = [hp(onset(n, .0, .05), 900) for n in ("grit1", "grit2", "grit3")]
+    for t in rg.uniform(0, b - a, int((b - a) * dens * 5)): x = pitch(gr[rg.integers(3)][rg.integers(0, 900):], rg.uniform(.8, 1.6)) * rg.uniform(.15, 1) ** 2; i = int(t * SR); y[i:i + len(x)] += fade(x, .003, .012)
+    q = lambda n, lo: rms(np.resize(bp(S[n], lo, 14000)[SR // 2:], m)); y = fade(4 * np.tanh(rms(q("patter", 1200) * .8 + q("hiss", 1500) * .25 + rms(y[:m]) * .35) / 4) * .12, .12, .25)
     put(a, y * (np.interp(a + np.arange(m) / SR, *zip(*env)) if env else 1), db, pan)
 def crunch(t, db, k=1.0, n=7, spread=.16, pan=0.0):
-    for i in range(n): put(t + abs(rg.normal(0, spread)) * (i > 0), pitch(onset(("grit1", "grit2", "grit3", "peb")[rg.integers(4)], .002, .30), k * rg.uniform(.62, 1.0)), db - 4 * rg.random() - (i > 0) * 2, pan)
+    for i in range(n): put(t + abs(rg.normal(0, spread)) * (i > 0), pitch(onset(("grit1", "snow", "grit3", "snow2", "crack")[rg.integers(5)], .002, .30), k * rg.uniform(.62, 1.0)), db - 4 * rg.random() - (i > 0) * 2, pan)
 def thud(t, db, f=62, d=.35): u = np.arange(int(d * SR)) / SR; put(t, np.sin(2 * math.pi * f * u * (1 - .25 * u / d)) * np.exp(-u * 11) * .8, db)
 # ---------------------------------------------------------------- along the story
 bed("wind", 0, 11.4, [(0, 1), (11, .9), (11.4, 0)], -7); bed("wind", 19.9, 36.7, [(19.9, 0), (20.2, 1.3), (22.1, 1), (32, .8), (36.5, .5), (36.7, 0)], -7); bed("mount", 19.95, 22.2, [(19.95, 0), (20.3, 1), (22, .8), (22.2, 0)], -7)
-chuffs(0.05, 5.8, lambda t: 3.4 * t, -11); chuffs(7.80, 9.05, lambda t: 3.6 * t, -7); chuffs(9.05, 11.2, lambda t: 3.4 * t, -19, .5); chuffs(22.05, 27.2, lambda t: 3.0 * t, -17)                                       # wheels spinning on the spot
-bed("skate", 0.0, 2.6, [(0, .6), (2.6, .5)], -14, 5000); bed("skate", 7.8, 9.1, [(7.8, 0), (7.9, 1), (9.0, 1), (9.1, 0)], -7); bed("pass", 0, 2.7, [(0, .5), (2.7, .2)], -13, 500); bed("pass", 5.9, 7.9, [(5.9, .3), (7.9, .2)], -15, 500)
+chuffs(0.05, 5.8, lambda t: 3.4 * t, -9, 0, .15); chuffs(7.80, 9.05, lambda t: 3.6 * t, -6, 0, .9); bed("hiss", 7.80, 9.05, [(7.8, 0), (7.9, 1), (8.9, 1), (9.05, 0)], -13, 7000); chuffs(9.05, 11.2, lambda t: 3.4 * t, -19, .5); chuffs(22.05, 27.2, lambda t: 3.0 * t, -17)                                       # wheels spinning on the spot
+bed("skate", 0.0, 2.6, [(0, .6), (2.6, .5)], -19, 5000); bed("skate", 7.8, 9.1, [(7.8, 0), (7.9, 1), (9.0, 1), (9.1, 0)], -13); bed("pass", 0, 2.7, [(0, .5), (2.7, .2)], -13, 500); bed("pass", 5.9, 7.9, [(5.9, .3), (7.9, .2)], -15, 500)
 for t in (3.15, 3.62, 4.05): put(t, onset("metal1" if t != 3.62 else "metal2"), -15)
 put(4.55, pitch(onset("lid", .01, .5), .9), -20); put(7.02, onset("leaf", .01, .4), -19); "gasp" in S and put(9.75, S["gasp"], -19, .2)
 bed("birds", 11.3, 16.45, [(11.3, 0), (11.6, 1), (16.2, 1), (16.45, 0)], -13); put(12.35, S["laugh"][:int(1.9 * SR)] * np.interp(np.arange(len(S["laugh"][:int(1.9 * SR)])) / SR, [0, .1, 1.3, 1.9], [0, 1, .7, 0]), -15, .25); put(11.8, fade(lp(S["air"], 3000), .3, .6), -25)
@@ -61,10 +61,10 @@ bed("pass", 20.0, 22.1, [(20, .5), (22.1, .4)], -12, 1400, .3)
 for i, t in enumerate((22.25, 22.68, 23.10, 23.50)): put(t, onset("metal1" if i % 2 else "metal2"), -12)
 put(22.9, pitch(onset("lid", .01, .4), 1.1), -24); sand(24.0, 27.15, -8, -.1)
 # crunch, bite, stop, creep
-chuffs(27.15, 28.5, lambda t: 3.0 * t - 1.2 * max(0, t - 27.5) ** 2, -13); crunch(27.24, -3, .9, 9, .13); thud(27.26, -8); bed("skate", 27.15, 28.7, [(27.15, .7), (27.6, .6), (28.5, .15), (28.7, 0)], -12, 6000); crunch(28.0, -10, 1.0, 5, .2)
-thud(29.74, -4, 55, .5); crunch(29.74, -5, .8, 7, .10); put(29.76, pitch(onset("drop", .005, .6), .55), -15)
-for i in range(6): put(30.62 + .075 * i, pitch(onset("drop", .003, .35), .6 + .03 * i), -17 - 1.5 * i, -.1 * i)                                                                                                     # the couplings run together when it stops ...
-for i in range(6): put(31.42 + .10 * i, pitch(onset("drop", .003, .35), .7 - .02 * i), -19 - 1.3 * i, -.1 * i)                                                                                                     # ... and pull tight again
+chuffs(27.15, 28.5, lambda t: 3.0 * t - 1.2 * max(0, t - 27.5) ** 2, -13); crunch(27.24, -3, .9, 9, .13); thud(27.26, -15); bed("skate", 27.15, 28.7, [(27.15, .7), (27.6, .6), (28.5, .15), (28.7, 0)], -12, 6000); crunch(28.0, -10, 1.0, 5, .2)
+thud(29.74, -12, 55, .4); crunch(29.74, -11, .8, 5, .10); put(29.76, pitch(onset("clang", .005, 1.1), .62), -11); put(29.80, pitch(onset("chain", .005, .9), .8), -17); put(29.05, fade(pitch(S["stop"], .85)[int(5.2 * SR):int(7.4 * SR)], .25, .7), -9); put(29.85, fade(hp(pitch(S["air"], 1.3), 700), .15, .8), -15)
+for i in range(6): put(30.62 + .075 * i, pitch(onset("drop", .003, .35), .6 + .03 * i), -13 - 1.5 * i, -.1 * i)                                                                                                     # the couplings run together when it stops ...
+for i in range(6): put(31.42 + .10 * i, pitch(onset("drop", .003, .35), .7 - .02 * i), -15 - 1.3 * i, -.1 * i)                                                                                                     # ... and pull tight again
 for t in (31.38, 31.95, 32.42): put(t, pitch(np.pad(BE[int(t * 7) % len(BE)], (0, 2000)), .72), -5)
 # soap
 bed("skate", 32.6, 36.6, [(32.6, .4), (34.1, .8), (36.4, .7), (36.6, 0)], -15, 5000)
@@ -77,7 +77,7 @@ u = np.arange(int(3.6 * SR)) / SR; put(39.15, fade(rms(lp(rg.standard_normal(len
 # the top
 bed("birds", 43.65, 48.45, [(43.65, 0), (43.9, 1), (48.3, 1), (48.45, 0)], -12); put(43.9, fade(lp(S["air"], 3000), .3, .6), -23); put(45.35, onset("lid", .01, .8), -15, .1); put(46.3, pitch(onset("lid", .01, .4), 1.15), -23, .2)
 # today
-bed("truck", 48.4, 51.8, [(48.4, 0), (48.55, 1), (51.6, 1), (51.8, 0)], -10, 420, 0, .8); put(49.9, fade(S["horn"][:int(1.3 * SR)], .05, .6), -21, -.3); sand(48.5, 51.8, -12, .15, 220)
+bed("idle", 48.4, 51.8, [(48.4, 0), (48.55, 1), (51.6, 1), (51.8, 0)], -7, 7000, 0, .92); sand(50.3, 51.8, -21, .15, 220)
 bed("birds", 51.7, 56.4, [(51.7, 0), (51.95, 1), (55.6, 1), (56.4, 0)], -12); put(54.0, onset("cloth", .01), -12); sand(54.3, 56.25, -13, .1, 160, [(54.3, 1), (55.6, .7), (56.25, 0)])
 # ---------------------------------------------------------------- music: own notes -> FluidSynth
 def midi(path, notes, progs, tpq=480, bpm=120):

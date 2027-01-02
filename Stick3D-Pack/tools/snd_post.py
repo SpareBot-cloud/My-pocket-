@@ -30,6 +30,19 @@ def motes(img, cam, t, n=70, col=(1.0, 0.90, 0.68), k=0.5, seed=3):
 def beams(img, z, ang=-32.0, k=0.10, seed=2, col=(1.0, 0.87, 0.62), t=0.0, top=0.9):
     """fake sun beams falling from the upper left: soft stripes, thinner toward the ground, only where there is air in front of something"""
     y, x = np.mgrid[0:H // 8, 0:W // 8].astype(np.float32); a = math.radians(ang); u = (x * math.cos(a) + y * math.sin(a)) / 17.0; s = sm((vn(u + 0.03 * t, u * 0 + 1.5, seed) - 0.45) / 0.35) * np.clip(1 - y / (H / 8) / top, 0, 1) ** 0.8; s = cv2.resize(cv2.GaussianBlur(s.astype(np.float32), (0, 0), 1.6), (W, H), interpolation=cv2.INTER_LINEAR); img += (s * np.clip(z / 30.0, 0.12, 1.0))[..., None] * np.array(col, np.float32) * k
+LEAF = np.array([(0, -1), (0.42, -0.45), (0.50, 0.1), (0.25, 0.65), (0, 1), (-0.25, 0.65), (-0.50, 0.1), (-0.42, -0.45)], float)
+LCOL = np.array([(0.52, 0.17, 0.02), (0.60, 0.33, 0.04), (0.40, 0.09, 0.02), (0.34, 0.19, 0.06)])
+def drift(img, z, cam, t, n=46, lum=0.42, seed=5, near=2.2):
+    """autumn leaves sailing down through the air, turning over as they fall; fixed in the world and hidden by what stands in front of them"""
+    L = np.array([16.0, 16.0, 9.0])
+    for i in range(n):
+        r = [rnd(i, seed + k) for k in range(8)]; p = np.array(r[:3]) * L + np.array([0.5 + 0.7 * r[3], 0.5 * (r[4] - 0.5), -(0.55 + 0.4 * r[5])]) * t + np.array([0.28 * math.sin(2.1 * t + 9 * r[6]), 0.22 * math.cos(1.7 * t + 7 * r[7]), 0]); p = (p - cam.c + L / 2) % L - L / 2 + cam.c; u, v, d = cam.px(p)
+        if d < near or not (-40 < u < W + 40 and -40 < v < H + 40): continue
+        sz = 0.034 * (0.7 + 0.6 * r[3]) * cam.f / d; a = 2.3 * t * (0.6 + r[4]) + 6.3 * r[5]; f = math.cos(3.1 * t * (0.5 + r[6]) + 6.3 * r[7]); q = LEAF * sz * np.array([0.25 + 0.75 * abs(f), 1.0]); c, e = math.cos(a), math.sin(a); q = q @ np.array([[c, e], [-e, c]]); m = int(sz * 1.3) + 4; x0, y0 = int(u) - m, int(v) - m; k = np.zeros((2 * m, 2 * m), np.float32)
+        for b in (-0.33, 0, 0.33): cv2.fillConvexPoly(k2 := np.zeros_like(k), np.round((q + [u - x0, v - y0 + b * 0.75 / 60 * cam.f / d]) * 16).astype(np.int32), 1.0, cv2.LINE_AA, 4); k += k2 / 3
+        k = cv2.GaussianBlur(k, (0, 0), 0.6 + 0.9 * max(0.0, 5 / d - 1)); X0, Y0, X1, Y1 = max(x0, 0), max(y0, 0), min(x0 + 2 * m, W), min(y0 + 2 * m, H)
+        if X1 <= X0 or Y1 <= Y0: continue
+        k = k[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0] * np.clip((z[Y0:Y1, X0:X1] - d) * 8, 0, 1); img[Y0:Y1, X0:X1] = img[Y0:Y1, X0:X1] * (1 - k[..., None]) + k[..., None] * LCOL[i % 4] * lum * (0.65 + 0.5 * abs(f))
 def vn(x, y, s=0): return P.vn(np.asarray(x, np.float32), np.asarray(y, np.float32), s)
 def s7x(t): return 688.0 + 0.95 * (1 - float(sm((t - 26.0) / 3.1))) + 0.10 * float(sm((t - 29.65) / 0.65))
 def shot_fx(name, img, z, cam, meta, t):
@@ -45,12 +58,15 @@ def shot_fx(name, img, z, cam, meta, t):
     if name == "S7a":                                                       # crunch: a low puff of sand dust where the wheel bites
         puffrun(img, z, cam, t, lambda tb, i: cam.eng((-2.40 - 0.05 + 0.10 * rnd(i, 3), -0.76, 0.03)), 60, 0.95, (-0.55, 0.45, 0.42), 0.02, 0.19, 0.30, SAND, seed=5, gate=lambda tb: float(sm((tb - 27.22) / 0.05) * (1 - 0.85 * sm((tb - 27.5) / 0.9))) + 0.5 * float(29.70 < tb < 29.95)); spray(img, z, cam, t, 0.7, 27.25)
     if name == "S8": puffrun(img, z, cam, t, lambda tb, i: cam.eng((-2.55, -0.80, 0.10)), 18, 0.8, (-0.7, 0.3, 0.3), 0.03, 0.16, 0.15, WHITE, seed=9)
+    if name == "S4":                                                        # the fire door breathes
+        u, v, d = cam.px(cam.eng((-4.08, 0.0, 2.14))); y, x = np.mgrid[0:H // 8, 0:W // 8].astype(np.float32); q = np.exp(-((x * 8 - u) ** 2 + (y * 8 - v) ** 2) / (2 * 260.0 ** 2)) * (0.055 + 0.022 * math.sin(t * 23) + 0.018 * math.sin(t * 37.3 + 1)); img += cv2.resize(q, (W, H), interpolation=cv2.INTER_LINEAR)[..., None] * np.array([1.0, 0.42, 0.12], np.float32)
     if name == "S4": beams(img, np.minimum(z, 3.0) * 4, -58, 0.05, 5, (0.95, 0.92, 0.85), t); puffrun(img, z, cam, t, lambda tb, i: cam.eng((-4.15, 0.35 - 0.7 * rnd(i, 9), 2.10)), 7, 2.2, (-0.25, 0.1, 0.35), 0.05, 0.42, 0.05, WHITE * 0.8, seed=31); motes(img, cam, t, 40, (1.0, 0.62, 0.30), 0.35)
     if name == "S9a": puffrun(img, z, cam, t, lambda tb, i: (-0.35 + 0.8 * float(sm((tb - 37.5) / 0.65)), -0.12, 1.50 + 0.17 * float(tb > 38)), 10, 1.0, (0.45, 0.06, 0.16), 0.03, 0.19, 0.22, np.array([1, 1, 1.0]), seed=8, gate=lambda tb: max(0.0, math.sin(tb * 2.9)))
     if name == "S9b": puffrun(img, z, cam, t, lambda tb, i: (float(np.interp(tb, [38.8, 39.3, 40.1, 41.4, 42.55, 42.8, 44], [-4.1, -3.9, -2.6, -0.6, 0.75, 0.82, 0.82])) + 2.3 - 1.6 * rnd(i, 4), -3.2 + 3.0 * rnd(i, 6), 0.25), 26, 1.1, (1.2, 0.8, 1.1), 0.25, 1.5, 0.15, SAND * 1.05, seed=2, gate=lambda tb: float(tb < 42.75)); motes(img, cam, t, 60, (1.0, 0.82, 0.45), 0.6)
     if name == "S11" and cam.E is None: pass
     if look == "morn": beams(img, z, -34, 0.085 if name == "S3" else 0.05, 2, t=t); motes(img, cam, t, 60 if name == "S3" else 24, k=0.45)
     if look == "top": beams(img, z, -30, 0.05, 7, t=t); motes(img, cam, t, 70, k=0.5)
+    if name not in ("S4", "S9a", "S9b", "S2a"): drift(img, z, cam, t, {"S8": 16, "S2b": 24, "S11": 24, "S7a": 20}.get(name, 46), 0.42 if look == "wet" else 0.85)
     return img
 P.shot_fx = shot_fx
 if __name__ == "__main__": P.main()

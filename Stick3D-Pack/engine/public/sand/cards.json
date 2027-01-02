@@ -1,1 +1,1 @@
-[{"o": "fireman", "s": {"mood": "scared", "fear": 1.0, "sweat": true, "look": [0.75, -0.25], "bob": -0.21, "rh": "fist", "l": [-13, 46], "lh": "fist", "r": [19.34, 70.31]}}]
+[{"o": "driver", "s": {"mood": "grin", "talk": true, "look": [0.55, 0.0], "bob": 0.35, "rh": "point", "blink": false, "l": [-9, 50], "lh": "fist", "el": "up", "r": [30.06, 60.09]}}, {"o": "fireman", "s": {"mood": "smile", "look": [-0.5, 0.0], "bob": 0.14, "lh": "fist", "r": [17, 90], "er": "up", "rh": "open", "blink": false, "l": [-18.93, 39.4]}}]

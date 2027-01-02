@@ -24,6 +24,16 @@ class live:
     """with live(): whatever is made inside moves (train, people, props); all the rest is the place"""
     def __enter__(s): s.b = set(bpy.data.objects)
     def __exit__(s, *a): bpy.context.view_layer.update(); C.live |= {o.name for o in bpy.data.objects if o not in s.b}
+def hold(cars, but=()):
+    """a train that stands still belongs to the place (drawn once, in high quality); call after the live block. but = names of empties whose children still move"""
+    roots = {v.root for v, d in cars}
+    def up(o):
+        while o:
+            if o.name.split(".")[0] in but: return False
+            if o in roots: return True
+            o = o.parent
+        return False
+    C.live -= {o.name for o in bpy.data.objects if up(o)}
 # ---------------------------------------------------------------- the place
 def world(times, s0, s1, *, trees=1.0, grass=True, stones=True, leaves=1.0, poles=False, curve=False, clear=11.5, dens=2, far=1500.0, gfar=420.0, mid=None, stone_scale=1.0, drop=None, keep=None, lfar=150.0, lrail=1.0, lbed=1.0, lkeep=None, lsize=0.060, under=True):
     S = BC.cam_samples(times); C.S = S; loc = np.mean([q[2] for q in S], 0) if mid is None else BW.P(mid); BW.terrain(s0, s1, loc[0], loc[1]); SW.track(s0, s1, wet=C.L["wet"])
@@ -93,25 +103,28 @@ def tone(a, exposure, look="AgX - Medium High Contrast"):
 def exr(path):
     """render the scene now -> (linear RGBA, distance)"""
     import OpenEXR
-    sc = C.sc; q = sc.render.image_settings; bpy.ops.render.render(write_still=False); im = bpy.data.images["Render Result"]; q.media_type = "MULTI_LAYER_IMAGE"; q.file_format = "OPEN_EXR_MULTILAYER"; q.color_depth = "32"; q.exr_codec = "NONE"; im.save_render(path, scene=sc); f = OpenEXR.File(path); a = z = ix = None
+    sc = C.sc; q = sc.render.image_settings; t0 = time.process_time(); bpy.ops.render.render(write_still=False); C.rt = round(time.process_time() - t0, 1); im = bpy.data.images["Render Result"]; q.media_type = "MULTI_LAYER_IMAGE"; q.file_format = "OPEN_EXR_MULTILAYER"; q.color_depth = "32"; q.exr_codec = "NONE"; im.save_render(path, scene=sc); f = OpenEXR.File(path); a = z = ix = dp = None
     for p in f.parts:
         n = p.name()
         for k, c in p.channels.items():
             if "Combined" in n or "Combined" in k: a = c.pixels if c.pixels.ndim == 3 else a
             if "Mist" in n or "Mist" in k: z = c.pixels
             if "Index" in n or "Index" in k: ix = c.pixels
+            if "Depth" in n or "Depth" in k: dp = c.pixels
     os.remove(path); q.media_type = "IMAGE"; z = z if z.ndim == 2 else z[..., 0]
     if a.shape[-1] == 3: a = np.concatenate([a, np.ones(a.shape[:2] + (1,), a.dtype)], -1)
-    C.index = None if ix is None else (ix if ix.ndim == 2 else ix[..., 0]); return a.astype(np.float32), (z * MIST).astype(np.float32)
+    C.index = None if ix is None else (ix if ix.ndim == 2 else ix[..., 0]); C.depth = None if dp is None else (dp if dp.ndim == 2 else dp[..., 0]); return a.astype(np.float32), (z * MIST).astype(np.float32)
 # ---------------------------------------------------------------- the two renders
+LP = float(os.environ.get("LP", 0.67))                                                 # the moving part is drawn a little smaller and brought up to size: under motion blur nobody sees it, and it takes half the time
 class Stage:
     def __init__(s, name):
         fn, s.t0, s.t1 = SHOTS[name]; s.name = name; T = time.time(); fn(); bpy.context.view_layer.update(); s.sc = C.sc; C.live |= {p.o.name for p in K.PEOPLE}; s.set = [o for o in bpy.data.objects if o.name not in C.live and o.type in ("MESH",) and not o.hide_render]; s.live = [o for o in bpy.data.objects if o.name in C.live and o.type in ("MESH", "LIGHT")]; s.hid = {o.name for o in s.live if o.hide_render}; print("BUILD", name, round(time.time() - T, 1), "s", len(s.set), len(s.live), flush=True)
-    def plate(s, path, smp):
+    def plate(s, path, smp, clear=False):
+        """clear: on an empty background, with its alpha (the cab)"""
         if os.path.exists(path): d = np.load(path); return d["a"].astype(np.float32), d["z"].astype(np.float32)
-        show(s.t0, False); sc = s.sc; n0 = sc.cycles.samples; sc.cycles.samples = smp; sc.render.film_transparent = False
+        show(s.t0, False); sc = s.sc; n0 = sc.cycles.samples; sc.cycles.samples = smp; sc.render.film_transparent = clear
         for o in s.live: o.hide_render = True
-        T = time.time(); a, z = exr(path + ".exr"); sc.cycles.samples = n0; a = a[..., :3]
+        T = time.time(); a, z = exr(path + ".exr"); sc.cycles.samples = n0; a = a if clear else a[..., :3]
         for o in s.live: o.hide_render = o.name in s.hid
         np.savez(path, a=a.astype(np.float16), z=z.astype(np.float16)); print("PLATE", s.name, round(time.time() - T, 1), "s", flush=True); return a, z
     def lively(s):
@@ -123,7 +136,8 @@ class Stage:
                 if o.data.materials and o.name.split(".")[0] not in C.meta.get("keepmat", ()):                  # a plain surface catches the same shadow in a third of the time
                     for i in range(len(o.data.materials)): o.data.materials[i] = m
             else: o.hide_render = True
-        s.sc.render.film_transparent = True; s.sc.view_layers[0].use_pass_object_index = True
+        s.sc.render.film_transparent = True; vl = s.sc.view_layers[0]; vl.use_pass_object_index = vl.use_pass_z = True; vl.pass_alpha_threshold = 0.02          # the distance of window glass and of soft card edges themselves
+        c = s.sc.cycles; c.transparent_max_bounces = 10; c.max_bounces = 5; c.diffuse_bounces = 2; c.denoising_prefilter = "FAST"; c.denoising_quality = os.environ.get("DQ", "BALANCED")          # the moving part is small and simple: light settings
         for o in s.live: o.pass_index = 1
     def box(s, pad=0.05):
         """the part of the picture where anything moves (with room for its shadow)"""
@@ -138,14 +152,21 @@ class Stage:
         c = lambda v: min(1.0, max(0.0, v))
         return (c(min(xs) - pad), c(max(xs) + pad), c(min(ys) - pad), c(max(ys) + pad)) if xs else (0.0, 0.01, 0.0, 0.01)
     def frame(s, t, P, Z, path, blur=True, shutter=0.5):
-        T = time.time()
+        T = time.time(); T1 = time.process_time()
         if blur: BP.K = _PoseProxy; BP.keyed(t, 1 / 30, shutter); show(t); s.sc.frame_set(1); bpy.context.view_layer.update()          # pictures, grains and heaps of this very moment; places come from the keys
         else: show(t)
-        r = s.sc.render; b = s.box(); H, W = Z.shape; r.use_border, r.use_crop_to_border = True, False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = b; a, z = exr(path + ".exr"); r.use_border = False; al = a[..., 3:4]; zn = cv2.medianBlur(np.where(C.index > 0.5, z / np.maximum(al[..., 0], 0.04), z).astype(np.float32), 5 if W > 700 else 3);          # at soft edges the distance is mixed with the empty background (0), on a shadow it is right
-        ix = cv2.dilate(C.index.astype(np.float32), np.ones((3, 3), np.uint8)); vis = np.where(ix > 0.5, np.clip((Z * 1.004 + 0.05 - zn) / (0.003 * Z + 0.02), 0, 1), 1.0)[..., None]          # leaves and trees in front of the train hide it
-        if os.environ.get("DBG"): np.savez("/root/w/dbg.npz", a=a, z=z, ix=C.index, Z=Z, vis=vis, zn=zn)
+        r = s.sc.render; b = s.box(); H, W = Z.shape; r.use_border, r.use_crop_to_border = True, False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = b; fp = r.resolution_percentage; r.resolution_percentage = int(fp * LP); a, z = exr(path + ".exr"); r.use_border = False; r.resolution_percentage = fp;
+        full = lambda m, q: cv2.resize(m.astype(np.float32), (W, H), interpolation=q) if m.shape[:2] != (H, W) else m.astype(np.float32)
+        A = np.clip(full(a[..., 3], cv2.INTER_CUBIC), 0, 1); q = np.clip(full(a[..., :3] / (1 + np.maximum(a[..., :3], 0)), cv2.INTER_CUBIC), 0, 0.99); a = np.dstack([q / (1 - q), A]); al = a[..., 3:4]          # enlarged in a squeezed scale, else bright windows get a dark rim
+        f = s.sc.camera.data.view_frame(scene=s.sc); d = -f[0].z; xs, ys = [v.x / d for v in f], [v.y / d for v in f]; X, Y = np.meshgrid(np.linspace(min(xs), max(xs), W), np.linspace(max(ys), min(ys), H)); ray = np.sqrt(1 + X ** 2 + Y ** 2)          # Blender's depth is measured along the view axis, the plate's along the ray
+        zn = np.where(full(C.index, cv2.INTER_NEAREST) > 0.5, full(C.depth, cv2.INTER_NEAREST) * ray, 1e5).astype(np.float32); zn = cv2.erode(zn, np.ones((5, 5) if W > 700 else (3, 3), np.uint8))          # the rim of a thing takes the distance of the thing
+        ker = np.ones((9, 9), np.uint8); flat = (cv2.dilate(zn, ker) - cv2.erode(zn, ker) < 0.05 * zn) & (zn < 9e4)          # inside one surface (a window pane) the see-through share is grainy: even it out, edges stay
+        am = cv2.medianBlur((al[..., 0] * 255).astype(np.uint8), 11).astype(np.float32) / 255; am = np.where(am < 0.97, cv2.GaussianBlur(am, (0, 0), 1.5), am); al = np.where(flat & (am < 0.97), am, al[..., 0]).astype(np.float32)[..., None]
+        vis = np.where(zn < 9e4, np.clip((Z * 1.004 + 0.05 - zn) / (0.003 * Z + 0.02), 0, 1), 1.0)[..., None]          # leaves and trees in front of the train hide it
+        vis[:int(H * getattr(C, "over", 0.0))] = 1.0          # above this line nothing of the place stands in front of the people (else a stray leaf sticks to the trousers)
+        if os.environ.get("DBG"): np.savez("/root/w/dbg.npz", a=a, ix=C.index, Z=Z, vis=vis, zn=zn)
         if P.shape != a[..., :3].shape: raise SystemExit("plate and frame differ in size")
-        r = P * (1 - al * vis) + a[..., :3] * vis; zz = np.where((al[..., 0] * np.squeeze(vis) > 0.5) & (z > 0.01), np.minimum(z, Z), Z); px = tone(r, C.sc.view_settings.exposure); save(path, px, zz); print("FRAME", s.name, t, round(time.time() - T, 1), "s", flush=True)
+        r = P * (1 - al * vis) + a[..., :3] * vis; zz = np.where(al[..., 0] * np.squeeze(vis) > 0.5, np.minimum(zn, Z), Z); px = tone(r, C.sc.view_settings.exposure); save(path, px, zz); print("FRAME", s.name, t, round(time.time() - T, 1), "s", "cpu", round(time.process_time() - T1, 1), "render", C.rt, flush=True)
 class _PoseProxy:
     C = C
     @staticmethod
@@ -163,12 +184,15 @@ def main():
         for t in todo:
             T = time.time(); BP.K = _PoseProxy; BP.keyed(t, 1 / 30, 0.5); r = S.sc.render; r.use_border, r.use_crop_to_border = True, False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = C.win; a, z = exr(path(t) + ".exr"); np.savez(path(t) + ".lin.npz", a=a[..., :3].astype(np.float16), z=z.astype(np.float16)); open(path(t) + ".npz", "w").close(); print("FRAME", name, t, round(time.time() - T, 1), "s", flush=True)
         return
-    if C.mode == "cab":                                                    # the cab on a clear background, laid over those
-        import cv2
-        C.near = ("-",); S.lively()
-        for t in todo: d = np.load(path(t).replace(name, name + "o") + ".lin.npz"); w = C.sc.render; sz = (w.resolution_x * w.resolution_percentage // 100, w.resolution_y * w.resolution_percentage // 100); P, Z = (cv2.resize(d[k].astype(np.float32), sz, interpolation=cv2.INTER_CUBIC if k == "a" else cv2.INTER_NEAREST) for k in "az"); S.frame(t, np.maximum(P, 0), np.where(Z > 0.01, Z, 2400.0).astype(np.float32), path(t), blur=not os.environ.get("NOBLUR"))
+    if C.mode == "cab":                                                    # the cab stands still for the camera: drawn once on a clear background; behind it the hill of that moment, in front of it the man and the needle
+        I, ZI = S.plate(f"{out}/{name}.plate{C.sc.render.resolution_percentage}.npz", int(os.environ.get("PSMP", 48)), True); al = np.clip(I[..., 3:4], 0, 1); hit = (al[..., 0] > 0.5) & (ZI > 0.01); C.near = ("-",); S.lively()
+        for t in todo: d = np.load(path(t).replace(name, name + "o") + ".lin.npz"); sz = ZI.shape[::-1]; P, Z = (cv2.resize(d[k].astype(np.float32), sz, interpolation=cv2.INTER_CUBIC if k == "a" else cv2.INTER_NEAREST) for k in "az"); S.frame(t, np.maximum(P, 0) * (1 - al) + I[..., :3], np.where(hit, ZI, np.where(Z > 0.01, Z, 2400.0)).astype(np.float32), path(t), blur=not os.environ.get("NOBLUR"))
         return
     P, Z = S.plate(f"{out}/{name}.plate{C.sc.render.resolution_percentage}.npz", int(os.environ.get("PSMP", 48)))
     if os.environ.get("PLATE"): save(path(todo[0]), tone(P, C.sc.view_settings.exposure), Z); return
     if not S.live: [save(path(t), tone(P, C.sc.view_settings.exposure), Z) for t in todo]; return
+    if os.environ.get("SMPS"):                                             # timing test: one moment with different numbers of samples
+        S.lively()
+        for q in os.environ["SMPS"].split(","): C.sc.cycles.samples = int(q); print("SAMPLES", q); S.frame(todo[0], P, Z, path(todo[0]) + "_" + q)
+        return
     S.lively(); [S.frame(t, P, Z, path(t), blur=not os.environ.get("NOBLUR")) for t in todo]

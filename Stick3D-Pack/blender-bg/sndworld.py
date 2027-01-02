@@ -19,10 +19,11 @@ def _kappa(s):
 def _grade(s): return 0.095 * sm((s - 40) / 90.0) * (1 - sm((s - 1190) / 100.0)) - 0.045 * sm((s - 1330) / 120.0)
 CL = lambda s: sm((s + 60) / 60.0) * (1 - sm((s - 215) / 70.0))                       # where the line runs along the cliff
 _nat0 = BW.natural
+TOP = (1170.0, 110.0)          # where the climb opens into the summit, and over how many metres
 def natural(s, d, x, y):
     g = _nat0(np.maximum(s, 640.0 + 0 * s) if np.ndim(s) else max(s, 640.0), d, x, y); a = np.abs(d); c = CL(s); rk = (BW.ridged(x / 17.0, y / 17.0, 61, 5) - 0.45) * 7.0 + (BW.ridged(x / 5.0, y / 5.0, 67, 4) - 0.45) * 1.8
     spur = 17.0 * sm((a - 4.2) / 11.0) + 16.0 * sm((a - 17) / 30.0) + rk * sm((a - 4.5) / 5.0); cliff = -46.0 * sm((a - 3.4) / 17.0) - 26.0 * sm((a - 20) / 60.0) + rk * 1.3 * sm((a - 4.0) / 6.0)
-    T = sm((s - 1170) / 110.0); dome = -1.2 * sm((a - 5) / 14.0) - 26.0 * sm((a - 18) / 150.0) - 60.0 * sm((a - 120) / 500.0) + 5.0 * (BW.fbm(x / 60.0, y / 60.0, 71, 4) - 0.5) * sm((a - 8) / 30.0)          # the top of the line: open ground that falls away on both sides
+    T = sm((s - TOP[0]) / TOP[1]); dome = -1.2 * sm((a - 5) / 14.0) - 26.0 * sm((a - 18) / 150.0) - 60.0 * sm((a - 120) / 500.0) + 5.0 * (BW.fbm(x / 60.0, y / 60.0, 71, 4) - 0.5) * sm((a - 8) / 30.0)          # the top of the line: open ground that falls away on both sides
     return (g + c * np.where(d > 0, spur, cliff)) * (1 - T) + dome * T
 _ground0 = BW.ground
 def ground(x, y, wantsd=False):
