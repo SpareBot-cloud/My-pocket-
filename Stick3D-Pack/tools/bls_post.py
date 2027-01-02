@@ -236,7 +236,9 @@ def seq(raw, out, name, part=0, parts=1):
     for j in range(part * n // parts, (part + 1) * n // parts):
         f = f"{out}/{name}/f{j:04d}.jpg"
         if os.path.exists(f): continue
-        t = round(t0 + j / 30, 3); i = max(0, int(np.searchsorted(have, t + 0.002)) - 1); a = have[i]; b = have[min(i + 1, len(have) - 1)]
+        t = round(t0 + j / 30, 3)
+        if f"{t:07.3f}" not in meta["frames"]: continue          # past the end of the shot
+        i = max(0, int(np.searchsorted(have, t + 0.002)) - 1); a = have[i]; b = have[min(i + 1, len(have) - 1)]
         if abs(a - t) < 0.004 or a == b or meta["mode"] != "full": im, z = get(a)
         else: fr = meta["frames"]; im, z = tween(get(a), get(b), fr[f"{a:07.3f}"], fr[f"{b:07.3f}"], fr[f"{t:07.3f}"], (t - a) / (b - a))
         cv2.imwrite(f, (finish(name, t, meta, im, z)[..., ::-1] * 255 + 0.5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 95])

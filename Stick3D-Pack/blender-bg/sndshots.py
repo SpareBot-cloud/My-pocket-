@@ -23,10 +23,10 @@ def s1a():
     world((0.0,), 420, 800, dens=3)
 # ---------------------------------------------------------------- S1b: the old driver climbs out with the bucket
 @shot("S1b", 2.6, 5.9)
-def s1b():
-    start("wet"); s = lambda t: 690.0 - 0.75 * (t - 2.6); C.head = float(BW.at(688.5)[3]); x = lambda t: lerp(-4.35, -2.35, ease(t, 2.9, 5.0))
+def s1b():          # inside the cab he keeps clear of its side wall: neither boot nor bucket may pass through it
+    start("wet"); s = lambda t: 690.0 - 0.75 * (t - 2.6); C.head = float(BW.at(688.5)[3]); x = lambda t: lerp(-4.35, -2.35, ease(t, 2.9, 5.0)) + 0.137 * ease(t, 4.7, 5.5)
     with live():
-        cars = train(s, lambda t: 3.0 * t, ncar=2, power=1.0); p, b = crew_kit(); feet = lambda t: pt(C.engine, s(t), (x(t), -1.17, lerp(SL.CABZ, BZ, ease(t, 3.3, 3.9)))); hand = lambda t: feet(t) + V((0.42, -0.12, HAND + 0.03 * math.sin(6 * t)))
+        cars = train(s, lambda t: 3.0 * t, ncar=2, power=1.0); p, b = crew_kit(); feet = lambda t: pt(C.engine, s(t), (x(t), lerp(-1.10, -1.17, ease(t, 4.0, 4.4)), lerp(SL.CABZ, BZ, ease(t, 3.3, 3.9)))); hand = lambda t: feet(t) + V((0.42, lerp(-0.10, -0.12, ease(t, 4.0, 4.4)), HAND + 0.03 * math.sin(6 * t)))
         actor(p, lambda t: (feet(t), dict(mood="worry" if t < 4.6 else "flat", look=(0.55, 0.15), walk=(x(t) + 4.35) * 1.0, dir=1, rw=hand(t), rh="fist", lw=rail(s(t), x(t) - 0.44), lh="fist"))); carry(b, hand)
     loc, tgt = cam_at(688.6, (1.2, -5.4, 2.55), (-2.75, -0.9, 2.30)); camkeys([(2.6, loc, tgt, 44)], fst=4.0); C.focus = lambda t: 5.6
     world((2.6,), 560, 760, dens=2)

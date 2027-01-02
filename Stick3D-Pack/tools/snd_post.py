@@ -73,11 +73,11 @@ def shot_fx(name, img, z, cam, meta, t):
     if name == "S4":                                                        # the fire door breathes
         u, v, d = cam.px(cam.eng((-4.08, 0.0, 2.14))); y, x = np.mgrid[0:H // 8, 0:W // 8].astype(np.float32); q = np.exp(-((x * 8 - u) ** 2 + (y * 8 - v) ** 2) / (2 * 260.0 ** 2)) * (0.055 + 0.022 * math.sin(t * 23) + 0.018 * math.sin(t * 37.3 + 1)); img += cv2.resize(q, (W, H), interpolation=cv2.INTER_LINEAR)[..., None] * np.array([1.0, 0.42, 0.12], np.float32)
     if name == "S4": beams(img, np.minimum(z, 3.0) * 4, -58, 0.05, 5, (0.95, 0.92, 0.85), t); puffrun(img, z, cam, t, lambda tb, i: cam.eng((-4.15, 0.35 - 0.7 * rnd(i, 9), 2.10)), 7, 2.2, (-0.25, 0.1, 0.35), 0.05, 0.42, 0.05, WHITE * 0.8, seed=31); motes(img, cam, t, 40, (1.0, 0.62, 0.30), 0.35)
-    if name == "S9a": puffrun(img, z, cam, t, lambda tb, i: (-0.35 + 0.8 * float(sm((tb - 37.5) / 0.65)), -0.12, 1.50 + 0.17 * float(tb > 38)), 10, 1.0, (0.45, 0.06, 0.16), 0.03, 0.19, 0.22, np.array([1, 1, 1.0]), seed=8, gate=lambda tb: max(0.0, math.sin(tb * 2.9)))
+    if name == "S9a": puffrun(img, z, cam, t, lambda tb, i: (-0.28 if tb < 38 else 0.41, -0.12, 1.50 + 0.17 * float(tb > 38)), 10, 1.0, (0.45, 0.06, 0.16), 0.03, 0.19, 0.22, np.array([1, 1, 1.0]), seed=8, gate=lambda tb: float(36.0 < tb < 36.75 or 38.32 < tb < 38.8))
     if name == "S9b": puffrun(img, z, cam, t, lambda tb, i: (float(np.interp(tb, [38.8, 39.3, 40.1, 41.4, 42.55, 42.8, 44], [-4.1, -3.9, -2.6, -0.6, 0.75, 0.82, 0.82])) + 2.3 - 1.6 * rnd(i, 4), -3.2 + 3.0 * rnd(i, 6), 0.25), 26, 1.1, (1.2, 0.8, 1.1), 0.25, 1.5, 0.15, SAND * 1.05, seed=2, gate=lambda tb: float(tb < 42.75)); motes(img, cam, t, 60, (1.0, 0.82, 0.45), 0.6)
     if name == "S11" and cam.E is None: pass
     if look == "morn": beams(img, z, -34, 0.085 if name == "S3" else 0.05, 2, t=t); motes(img, cam, t, 60 if name == "S3" else 24, k=0.45)
-    if look == "top": beams(img, z, -30, 0.05, 7, t=t); motes(img, cam, t, 70, k=0.5)
+    if look == "top": beams(img, z, -30, 0.05, 7, t=t); motes(img, cam, t, *((12, (1.0, 0.90, 0.68), 0.2) if name == "S11" else (70, (1.0, 0.90, 0.68), 0.5)))
     if name not in ("S4", "S9a", "S9b", "S2a"): drift(img, z, cam, t, {"S8": 16, "S2b": 24, "S11": 24, "S7a": 20}.get(name, 46), 0.42 if look == "wet" else 0.85)
     return img
 P.shot_fx = shot_fx

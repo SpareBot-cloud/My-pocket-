@@ -113,14 +113,27 @@ def s9a():
     for k in range(10): q = k / 9; px, py = -0.98 + 0.44 * q + 0.10 * (-1) ** k, -3.7 + 3.60 * q; u, w = gx - px - 0.12 * (gy - py), gy - py; d = (u / 0.062) ** 2 + (w / 0.15) ** 2; steps += -0.105 * np.exp(-d ** 3) + 0.022 * np.exp(-(d - 2.2) ** 2)          # the footprints he left in the snow
     pz = 0.16 * sm_((gy + 0.60) / -0.5) + 0.30 * sm_((gy - 0.2) / 0.8) * (gx < -0.1); BW._mesh("catchsnow", gx, gy, -0.02 + steps + pz * (0.55 + 0.9 * BW.fbm(gx * 0.9, gy * 0.9, 4, 4)) - 0.5 * ((gx > 0.02) & (gx < 3.1) & (gy > -0.3)), np.zeros_like(gx), sn)
     bk = SL.bucket(tag="s9", fold=-1.75); bk.location = (0.10, -1.65, 0.085 + 0.25 + SL.BH); bk.rotation_euler = (0.03, 0.05, 0.5)          # the bucket of sand he brought
-    fx = lambda t: keys([(36.0, (-0.52,)), (37.55, (-0.52,)), (38.15, (0.30,)), (39.5, (0.30,))], t)[0]; fz = lambda t: keys([(36.0, (0.02,)), (37.66, (0.02,)), (37.92, (0.235,)), (38.13, (0.186,)), (39.5, (0.186,))], t)[0]; sw = lambda t: math.sin((t - 36.5) * 7.5)
+    U = 1.72 / 100; HX = 4.6 * U; LL = 41 * U          # his step up: first one foot, then the other, legs bent so that both feet really stand where they should
+    def foot(t, x0, x1, t0, t1, up): k = ease(t, t0, t1); return x0 + (x1 - x0) * k, 0.02 + 0.166 * min(1, 1.9 * k) + up * math.sin(math.pi * k)
+    fr = lambda t: foot(t, -0.52 + HX, 0.17 + HX, 37.46, 37.84, 0.055); fl_ = lambda t: foot(t, -0.52 - HX, 0.17 - HX, 37.74, 38.22, 0.06)
+    fx = lambda t: -0.52 + 0.345 * ease(t, 37.44, 37.84) + 0.345 * ease(t, 37.76, 38.30)
+    def fz(t):
+        h = 0.02 + LL + 0.166 * ease(t, 37.74, 38.26)
+        for (x, z), q, free in ((fr(t), HX, 0.4 * (37.46 < t < 37.80)), (fl_(t), -HX, 0.22 * ease(t, 37.72, 38.06) * (t < 38.22))): h = min(h, free + z + math.sqrt(max(0.0, ((1 - 0.008 * (ease(t, 37.44, 37.54) - ease(t, 38.22, 38.40))) * LL) ** 2 - (x - fx(t) - q) ** 2)))
+        return h - LL
+    def legs(t):
+        out = []
+        for (x, z), q, sg in ((fl_(t), -HX, -1), (fr(t), HX, 1)):
+            dx, dy = x - fx(t) - q, fz(t) + LL - z; d = min(math.hypot(dx, dy), LL * 0.9999); th, ph = math.degrees(math.atan2(dx, dy)), math.degrees(math.acos(d / LL)); out.append((sg * (th + ph), sg * (th - ph)))
+        return dict(ll=out[0], rl=out[1], bob=0, **(dict(feet=1) if t > 37.84 else {}))
+    sw = lambda t: math.sin((t - 36.5) * 7.5)
     with live():
         p = person("p3", 1.72); hand = lambda t: V((fx(t) + 0.50 + 0.13 * sw(t), -0.10, 1.02 + fz(t) + 0.03 * sw(t))) if t < 37.5 else None; feet = lambda t: V((fx(t), 0.15, fz(t)))
         def fn(t):
             d = dict(mood="flat" if t < 38.1 else "smile", look=(0.5, 0.75) if t < 38.25 else (0.2, 0.1), bob=0.3 * math.sin(3 * t), l=(-14, 44) if t < 37.6 else (-20, 50), lh="relaxed", blink=t % 2.3 < 0.1); mv = ease(t, 37.5, 37.9)
             if t < 37.5: d.update(rw=hand(t), rh="open")
             else: d.update(r=(25 - 8 * mv, 58 - 10 * mv), rh="open")
-            if 37.55 < t < 38.15: k = math.sin(math.pi * (t - 37.55) / 0.6); d.update(rl=(6 + 9 * k, 7 * k), ll=(-6 - 7 * k, 1.5 * k))
+            if t > 37.44: d.update(legs(t))
             return feet(t), d
         actor(p, fn); zt = lambda P: np.where(P[:, 0] < 0, 0.02, np.where(P[:, 0] < 0.62, 0.186, np.where(P[:, 0] < 1.24, 0.356, 0.526)))
         SP.pour(lambda t: V((fx(36.6) + 0.50 + 0.13 * sw(t), -0.12, 1.00)), 36.2, 37.5, rate=520, r=0.0046, v0=(0.80, 0.02, 0.25), spread=0.34, width=0.05, floor=zt)
