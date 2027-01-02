@@ -112,14 +112,16 @@ def book(cover=0.0, flips=(), stamped=True, title=True, done=0.0):
     K.sheet("spine", 1, 1, cloth, lambda u, v: (hx - .016 * math.sin(math.pi * v) * (1 - cover) - .001, BH * u, .0 + hz * v), 2, 12)
     for i, f in enumerate(flips):
         if not 0 < f < 1: continue
-        th = math.pi * f; n = 30; xs, zs = [0.0], [.010 + .5 * (tr + tl) * .25]
-        for j in range(n): s = (j + .5) / n; ph = min(math.pi, max(0.0, th + .95 * math.sin(th) * (.35 - s) * (1 if f < .5 else 1))); xs.append(xs[-1] + w / n * math.cos(ph)); zs.append(max(zs[-1] + w / n * math.sin(ph), pr((j + 1) / n, tr if xs[-1] > 0 else tl) + .001))
-        for side, off in ((0, .0004), (1, -.0004)): K.sheet("fl", 1, 1, pic(page_rows(2 + (i + side) % 3), .85, sss=.25), lambda u, v, off=off, side=side: (xs[int(round(u * n))], .006 + hh * v, zs[int(round(u * n))] + off), n, 2)
+        th = math.pi * f; n = 30; xs, zs, phs = [0.0], [.010 + .5 * (tr + tl) * .25], []
+        for j in range(n): s = (j + .5) / n; ph = min(math.pi, max(0.0, th + .95 * math.sin(th) * (.35 - s) * (1 if f < .5 else 1))); xs.append(xs[-1] + w / n * math.cos(ph)); zs.append(max(zs[-1] + w / n * math.sin(ph), pr((j + 1) / n, tr if xs[-1] > 0 else tl) + .001)); phs.append(ph)
+        nm = [(-math.sin(p), math.cos(p)) for p in phs[:1] + phs]        # the two faces sit along the page's own normal, and the back runs outer edge to spine, so it never reads mirrored
+        for side, off in ((0, .0004), (1, -.0004)): K.sheet("fl", 1, 1, pic(page_rows(2 + (i + side) % 3), .85, sss=.25), lambda u, v, off=off, side=side: (lambda k: (xs[k] + nm[k][0] * off, .006 + hh * v, zs[k] + nm[k][1] * off))(int(round((1 - u if side else u) * n))), n, 2)
     new = [o for o in bpy.data.objects if o not in b0]; e = K.empty("bk", (-.005, .02, .0)); e.rotation_euler = (math.radians(13), 0, 0); _BK.extend(new + [e])
     for o in new: o.parent = e
 CAM14 = ((.045, -.50, .56), (.045, .150, .060), 44)
 def beauty(path, alpha=False):
     r = K.sc.render; r.film_transparent = alpha; q = r.image_settings; q.media_type = "IMAGE"; q.file_format = "OPEN_EXR"; q.color_depth = "16"; q.exr_codec = "DWAA"; q.color_mode = "RGBA" if alpha else "RGB"; r.filepath = path; bpy.ops.render.render(write_still=True); print("BEAUTY", path, flush=True)
+BOOK = (0.0, .88, .22, .70)                                                                         # x0, x1, y0, y1 (from the top) of the page-turn frames that are rendered
 FLIP = (59.95, 62.35)                                                                               # cover opens and pages turn between these seconds of the voice
 def flip_state(t):
     k = (t - FLIP[0]) / (FLIP[1] - FLIP[0]); e = lambda a, b: float(sm(np.array((k - a) / (b - a)))); n = 9; fl = [e(.22 + .060 * i, .22 + .060 * i + .30) for i in range(n)]; return e(0, .36), fl, sum(fl) / n
@@ -133,6 +135,7 @@ def s14(out, variants):
         if v in ("C0", "C1"): book(0.0, stamped=v == "C1"); beauty(f"{out}/S14/{v}.exr")
         elif v == "END": book(1.0, done=1.0); beauty(f"{out}/S14/END.exr")
         else:
+            r = K.sc.render; r.use_border, r.use_crop_to_border = True, False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = 0.0, BOOK[1], 1 - BOOK[3], 1 - BOOK[2]      # only the book changes, the rest comes from END
             ts = [i for i in range(int(math.ceil(FLIP[0] * 30)), int(FLIP[1] * 30) + 1)]; st = int(os.environ.get("STEP", 1))
             for i in ts[::st]:
                 p = f"{out}/S14/f{i:04d}.exr"
