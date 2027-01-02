@@ -6,3 +6,4 @@
 - Stop: a short brake groan, soft metal clunks as the couplings close up. Creep: slow, heavy steam beats.
 - Explainer: bubbles for soap, a boot on ice, cracking grains. Top: birds, the bucket handle. Today: a diesel engine idling. End: a pocket turned out, a little sand.
 - Listening check (earshot): cab "fire in a steam engine cab" strong; slip "steam locomotive wheels slipping" strong; sand, crunch and laugh weak but nearest to dry leaves / gravel, which fits; idle engine recording "diesel engine idling" strong.
+- While the voice speaks the effects stay about 8 to 10 dB below it (`under()` in `tools/snd_sound.py`); only the crunch at 27.2 s comes close.

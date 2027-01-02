@@ -7,6 +7,7 @@ import SCRIPT from "../../public/sand/script.json";
 
 const W = words as { word: string; start: number; end: number }[];
 export const SND_END = 56.4, SND_FRAMES = Math.round(SND_END * 30);
+/* (at the top of the hill the captions sit above the heads, so they never cover the bucket) */
 /* ---------- captions: one or two words, a little word starts a group and never ends one ---------- */
 const GROUPS: { text: string; a: number }[] = (() => {
   const g: { text: string; a: number }[] = []; let cur: number[] = []; const S = SCRIPT as string[];
@@ -23,7 +24,7 @@ const Captions: React.FC<{ t: number }> = ({ t }) => {
   const i = GROUPS.findIndex((g, j) => t >= g.a - 0.02 && t < (GROUPS[j + 1]?.a ?? 99) - 0.02), g = GROUPS[Math.max(0, i)];
   if (t > W[W.length - 1].end + 0.25) return null;
   const sc = interpolate(t - g.a, [0, 0.12], [0.75, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(2.6)) });
-  return <div style={{ position: "absolute", left: 30, right: 30, top: 1012, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: Math.min(88, Math.floor(640 / (0.64 * g.text.length))), whiteSpace: "nowrap", lineHeight: 1.05, color: "#fff", WebkitTextStroke: "12px #000", paintOrder: "stroke fill", transform: `scale(${sc})`, textShadow: "0 6px 0 rgba(0,0,0,.35)" }}>{g.text}</div>;
+  return <div style={{ position: "absolute", left: 30, right: 30, top: t >= 43.68 && t < 48.38 ? 602 : 1012, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: Math.min(88, Math.floor(640 / (0.64 * g.text.length))), whiteSpace: "nowrap", lineHeight: 1.05, color: "#fff", WebkitTextStroke: "12px #000", paintOrder: "stroke fill", transform: `scale(${sc})`, textShadow: "0 6px 0 rgba(0,0,0,.35)" }}>{g.text}</div>;
 };
 export const Sand: React.FC<{ noCaps?: boolean; at?: number; still?: string }> = ({ noCaps, at, still }) => {
   const fr = useCurrentFrame(), t = at ?? fr / 30, f = String(Math.min(Math.round(t * 30), SND_FRAMES - 1)).padStart(4, "0");
